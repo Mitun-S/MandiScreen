@@ -233,9 +233,11 @@ def best_first(names):
     Uses only the first page already saved for each name: how many different days its 10 rows cover, and how recent they are.
     """
     dates = {}
-    for line in open(RAW / "onion.jsonl", encoding="utf-8"):
-        row = json.loads(line)
-        dates.setdefault(row["_q"], []).append(iso(row["Arrival_Date"]))
+    saved = RAW / "onion.jsonl"
+    if saved.exists():  # a first run has nothing saved yet
+        for line in open(saved, encoding="utf-8"):
+            row = json.loads(line)
+            dates.setdefault(row["_q"], []).append(iso(row["Arrival_Date"]))
     value, eras = {}, {}
     for name in names:
         ten = sorted(dates.get(name, []), reverse=True)[:10]

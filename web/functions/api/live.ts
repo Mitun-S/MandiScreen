@@ -46,10 +46,13 @@ export async function onRequestGet({ request, env, waitUntil }: Context) {
     const mine = rows.filter((r) => r.commodity === 'Onion' && mandiId(r.market) === id && r.modal_price > 0)
     if (!mine.length) out = reply({ price: null }, 900)
     else {
-      const prices = mine.map((r) => Number(r.modal_price)).sort((a, b) => a - b)
+      // Rows can come from several days, so keep only the newest one and report its date.
+      const dated = mine.map((r) => ({ day: r.arrival_date.split('/').reverse().join('-'), price: Number(r.modal_price) }))
+      const newest = dated.reduce((a, b) => (b.day > a.day ? b : a)).day
+      const prices = dated.filter((r) => r.day === newest).map((r) => r.price).sort((a, b) => a - b)
       const mid = prices.length >> 1
       const price = prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2
-      out = reply({ price: Math.round(price), date: mine[0].arrival_date.split('/').reverse().join('-') }, 1800)
+      out = reply({ price: Math.round(price), date: newest }, 1800)
     }
   } catch {
     return reply({ price: null, unavailable: true }, 60)

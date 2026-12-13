@@ -6,6 +6,15 @@ import { day, load, type Snapshot } from './data'
 
 const readHash = () => location.hash.replace(/^#\/?/, '').split('/')
 
+/** A hash can hold broken escapes like %E0. Show it as it is instead of letting it blank the page. */
+const decode = (text: string) => {
+  try {
+    return decodeURIComponent(text)
+  } catch {
+    return text
+  }
+}
+
 export default function App() {
   const [route, setRoute] = useState(readHash)
   const [snap, setSnap] = useState<Snapshot | null>(null)
@@ -44,7 +53,7 @@ export default function App() {
       ) : tab === 'test' ? (
         <Method snap={snap} />
       ) : (
-        <Home snap={snap} id={page === 'mandi' && id ? decodeURIComponent(id) : undefined} />
+        <Home snap={snap} id={page === 'mandi' && id ? decode(id) : undefined} />
       )}
       {snap && (
         <footer>

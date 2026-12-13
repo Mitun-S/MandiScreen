@@ -5,6 +5,7 @@ If the town is not found, the district's main town is used and marked as approxi
 """
 import json
 import re
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -21,6 +22,7 @@ DISTRICT = {"nashik": "nashik", "nasik": "nashik", "ahmednagar": "ahilyanagar", 
             "amarawati": "amravati", "jalana": "jalna", "raigarh(mh)": "raigad", "vashim": "washim", "beed": "beed"}
 MAIN_TOWN = {"chhatrapati sambhajinagar": "Aurangabad", "dharashiv": "Osmanabad", "ahilyanagar": "Ahmednagar",
              "raigad": "Alibag", "mumbai": "Navi Mumbai"}
+lock = threading.Lock()
 
 
 @lru_cache(None)
@@ -69,10 +71,12 @@ def main():
         key, q = item
         if places.get(key) is None:
             try:
-                places[key] = locate(q["name"], q["district"])
+                place = locate(q["name"], q["district"])
             except TimeoutError:
                 return  # leave it out, so the next run tries again
-            CACHE.write_text(json.dumps(places, indent=1), encoding="utf-8")
+            with lock:  # one writer at a time, so no town is lost and the file is never half written
+                places[key] = place
+                CACHE.write_text(json.dumps(places, indent=1), encoding="utf-8")
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(one, quality.items()))
