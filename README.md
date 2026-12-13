@@ -1,127 +1,187 @@
 # MandiScreen
 
-**Is this onion price fair?** Pick a mandi and see its price next to the rest of Maharashtra, and whether its prices are behaving oddly.
+**Is today's onion price fair?** Pick any of 386 onion markets in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
 
-**Live:** https://mandiscreen.pages.dev (also at https://mandiscreen.vercel.app)
+**Live:** https://mandiscreen.pages.dev (mirror: https://mandiscreen.vercel.app)
 
-**Demo video (2 min):** https://mandiscreen.vercel.app/demo.mp4
+**Demo video:** https://mandiscreen.pages.dev/demo.mp4
 
-**The idea in one line:** when buyers secretly agree, a price sits low and goes quiet. MandiScreen looks for that.
+![Needamangalam, a Tamil Nadu farmers' market, in MandiScreen: the price is low today, the board is up to date, and a market 12 km away pays far more](docs/screenshot.png)
 
-![MandiScreen showing one mandi's price, result and history](docs/screenshot.png)
-
-Built for Rack It Up 2026, theme **Local Business & Commerce**.
+Built for Rack It Up 2026 by CodersNextDoor. Theme: Local Business & Commerce.
 
 ## The problem
 
-Farmers get about [36% of what shoppers pay for onions](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58813) (RBI working paper, 2024). Price apps show today's rate. They don't say whether that rate is low for the day, or whether a mandi's prices have stopped moving the way they should.
+In the month to 4 December 2026, India's average onion price [fell about 41%](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345576), from ₹4,656 to ₹2,745 for 100 kg. A farmer who is offered a price that morning sees one number. That number can be:
+
+- **low**, and nobody says so
+- **old**, because the board was not changed
+- **fixed**, because a few buyers agreed. In 2021 the secretary of Kurnool's market yard [told a newspaper](https://www.deccanchronicle.com/nation/in-other-news/100821/onion-traders-make-farmers-cry-in-kurnool.html) that traders and agents usually collude to fix low prices
+
+Price apps show the number. They don't say whether it is fair.
 
 ## Who it's for
 
-- **Onion farmers and farmer producer groups** deciding where to send a truck.
-- **Small traders** checking a quote against the rest of the state.
-- **Market officials and reporters** deciding which mandi to look at first.
+- **Onion farmers and farmer groups**, before they load the truck
+- **Small shops, kirana stores and vegetable vendors** who buy onions. One tap switches the app from selling to buying
+- **Market officials and reporters** deciding which market to look at first
 
 ## What it does
 
-1. Shows a mandi's latest price, how far it is from the typical Maharashtra price that day, and whether that is low even for this mandi.
-2. Checks the pattern of its last 25 price reports: **Normal**, **Worth a closer look** or **Data too weak to judge**, with reasons in plain words.
-3. Lists better prices within 150 km, shows any price reported today, and shares the result in one tap.
-4. Marks earlier stretches when the mandi's prices stood out.
-5. **Plant a fake ring:** on the [How it works](https://mandiscreen.pages.dev/#/test) page, anyone can hide a ring in real Lasalgaon prices and watch the screen catch it.
+1. **Is the price low?** Today's price next to the nearest markets of the same kind, and next to what is usual for this market.
+2. **Can the price be trusted?** See the next section.
+3. **Where is it better?** Nearby markets, after paying for transport.
 
-## How it decides
+It also shows what else could explain the price (rain, supply, repeated reports), prices reported today, the price history, a map, a WhatsApp message, a one-page slip to print, and the free farmer helpline.
 
-A group of buyers who agree on a price keep it low and keep it steady. So for each block of 25 price reports, MandiScreen asks three questions:
+## Two kinds of market, two fair checks
 
-| Question | Why |
-|---|---|
-| Is the gap to other mandis unusually steady? | Catches a ring that follows the market at a fixed discount |
-| Does the price move less than usual, next to other mandis on the same days? | Catches a ring that holds the price still |
-| Is the price lower than usual for this mandi? | A ring of buyers pushes prices down |
+| | Wholesale market | Farmers' market (Uzhavar Sandhai, Rythu Bazar) |
+|---|---|---|
+| In MandiScreen | 197 | 189 |
+| How the price is made | Buyers bid | Officials and farmers [post a price each morning](https://agritech.tnau.ac.in/agricultural_marketing/agrimark_Farmers%20market.html), worked out from the wholesale rate |
+| What can go wrong | A few buyers secretly agree | The board is not changed |
+| What we check | Has the price gone **quiet**? (AI) | Is the board **up to date**? |
 
-Each mandi is compared with its own past, so a small mandi isn't judged by a big one's habits. A block is "worth a closer look" when it is more unusual than 95% of all real blocks.
+Looking for a buyers' ring where nobody bids would be wrong, so we don't.
 
-The starting point is the [variance screen](https://www.ftc.gov/reports/variance-screen-collusion) by Abrantes-Metz, Froeb, Geweke and Taylor. That screen looks only at how much a price varies. We found that isn't enough for mandis, as the test below shows.
+**The idea behind the AI:** when a ring fixes a price, the price stops moving with the market. Economists call this a [variance screen](https://www.ftc.gov/reports/variance-screen-collusion). It was used for fish, petrol and public tenders. We found no public project that does it for Indian markets.
+
+## How it works
+
+| Step | What happens | File |
+|---|---|---|
+| Collect | 79,311 price reports from data.gov.in. Arrivals from three state market boards. Rain from Open-Meteo | `fetch.py` `arrivals.py` `rain.py` |
+| Clean | 718 spellings joined into 386 markets. Big and small onions kept apart. 67 impossible rows removed | `clean.py` `names.py` `places.py` |
+| Compare | Each price against the 15 nearest markets of the same kind, inside the same state when it has enough of them | `screen.py` |
+| Rule out | Rain, unusual supply, and the same price sent again | `screen.py` `score.py` |
+| Judge | The AI for wholesale markets. The board check for farmers' markets | `model.py` `boards.py` |
+| Explain | Plain sentences in English, Tamil, Hindi, Marathi, Telugu, Kannada and Malayalam | `web/` |
+
+The AI is a set of gradient-boosted trees (LightGBM). It reads 14 measurements of the last 25 price reports, and each market is compared with its own past.
 
 ## Does it work?
 
-There is no public list of mandis with proven buyer rings. So we planted our own in real prices and counted how many each method found. We chose the design using 8 mandis, then tested it on 44 others (338 blocks of real prices) that it had never seen.
+Nobody publishes a list of markets with proven rings. So we hid rings in real prices, the way a burglar alarm is tested with a staged break-in.
 
-Share of planted rings found when they cut price movement by 70% and lower the price by 5%:
+The AI learned from **2014 to 2024** prices (6,995 stretches of 25 reports, 134 markets). We tested it on **2025 and 2026** prices it had never seen (1,011 stretches, 133 markets).
 
-| Method | Ring that follows the market | Ring that fixes the price | Lazy reporting wrongly flagged |
-|---|---|---|---|
-| Raw price variation (the best-known screen) | 17% | 65% | 7% |
-| Steady gap only | 93% | 18% | 3% |
-| Steady gap or small moves | 89% | 92% | 45% |
-| **MandiScreen, all three questions** | **90%** | **95%** | 45% |
+| Method | Finds a ring that copies the market and pays less | Finds a ring that holds one price | Harmless changes wrongly flagged | Real prices flagged |
+|---|---|---|---|---|
+| Old method: only how much a price swings | 8% | 57% | 4% | 4% |
+| Our first version: three fixed rules | 76% | 60% | 13% | 6% |
+| **MandiScreen AI** | **89%** | **90%** | **2%** | **4%** |
 
-"Lazy reporting" is an honest mandi that sends the same price three times in a row.
+Harmless changes are old prices sent again, a sudden drop, and a rain shock. The rings cut price movement by 70% and shift the price by 5%.
 
-**These rings were planted by us. The test shows what the screen can notice. It does not show that any real mandi is colluding.**
+"Finds" means the app marks the market "Worth a closer look" or "Price not updated". For the ring that holds one price that is 45% and 45%. "Price not updated" also appears on 20% of real periods, because many markets do send the same price again. The last two columns count only "Worth a closer look".
+
+**Trained without a state, then tested on it:**
+
+| State | Markets | Stretches | Copies the market | Holds one price | Harmless flagged |
+|---|---|---|---|---|---|
+| Andhra Pradesh | 6 | 166 | 90% | 87% | 3% |
+| Karnataka | 23 | 866 | 92% | 88% | 2% |
+| Kerala | 72 | 3,318 | 93% | 92% | 2% |
+| Maharashtra | 89 | 3,243 | 81% | 79% | 1% |
+| Telangana | 6 | 413 | 91% | 86% | 1% |
+
+Tamil Nadu is not in this table. All its onion markets in the feed are farmers' markets, so they get the board check.
+
+**The board check:** a board is out of date when its price stood still for 4 reports or more while nearby boards moved 8% or more and left it behind. In 311 past cases, its next change went the way the others had gone **80%** of the time. For ordinary changes it is 59%.
+
+**Are the prices right?** We compared 1,696 of them with a second official source, the state market boards of Karnataka, Maharashtra and Telangana. **98.5%** were the same.
+
+**We planted these rings ourselves. This shows what MandiScreen can notice. It does not show that any real market is cheating.**
 
 ## What it can't do
 
-- **Prove anything.** Weather, crop quality and late reporting can look the same as a ring.
-- **Find weak rings reliably.** When movement is cut by only half, it finds 60% of rings that follow the market and 63% of rings that fix the price.
-- **See a ring that covers the whole state, or one that never stops.** Both would look normal.
-- **Account for supply.** The feed has no arrival quantities.
+- **Prove anything.** A flag means "ask first".
+- **Catch every kind of ring.** When one kind is left out of training, the AI still finds 82% of rings that hold a price and 92% of price ceilings, but only 14% of rings that copy the market and 41% of those that follow it slowly.
+- **Catch weak rings well.** When a ring cuts price movement by only half, the AI finds 57% of them.
+- **See a ring that covers a whole region or never stops.** There is nothing normal to compare it with.
+- **Judge every market.** 114 of 415 price series are too short or too patchy, and the app says so.
+- **Know the supply everywhere.** We found no open daily arrivals for Tamil Nadu, Kerala or Andhra Pradesh.
+
+## Where it works
+
+| State | Markets | With enough data to judge |
+|---|---|---|
+| Tamil Nadu | 178 | 172 |
+| Kerala | 67 | 37 |
+| Karnataka | 30 | 15 |
+| Andhra Pradesh | 2 | 2 |
+| Telangana | 20 | 13 |
+| Maharashtra | 89 | 51 |
+
+The government feed has onion prices from only two markets in Andhra Pradesh. Most of our Tamil Nadu and Kerala history starts between April and June 2026, because the shared key gives only 10 rows a call.
 
 ## What we learned about the data
 
-From 22,546 onion price rows, 2024-11-28 to 2026-12-12:
+- **Names change.** `Yeola`, `Yeola APMC` and `APMC Yeola ` are one market. Kerala became Keralam. Joining raw names cuts histories into pieces.
+- **Villages share names.** A map search put Sattur 420 km from where it is. Tamil Nadu positions now come from the [state's register of Uzhavar Sandhais](https://agrimark.tn.gov.in), checked against Wikipedia and GeoNames.
+- **Small onions are a different product.** In Kerala they cost about three times as much as big ones.
+- **Some "most common" prices are calculated.** At Pune the figure is exactly halfway between the lowest and highest price on nearly every day. We show those prices but don't judge them.
+- **Our first test was too kind to us.** The planted prices were rounder than the real ones, so they gave themselves away. Now every planted price is rounded exactly like the real price it replaces.
 
-- **Mandis change names.** One mandi appears as `Yeola`, then `Yeola APMC`, then `APMC Yeola ` with a trailing space. Joining on the raw name cuts its history into pieces, and looking up one name misses newer prices. We joined 183 names into 89 mandis.
-- **Some "most common" prices aren't real prices.** At Pune, the figure is exactly halfway between the lowest and highest price on 97% of days. 17 mandis do this on most days, so we show their prices but don't judge them.
-- **1 row was impossible** and removed: Pune reported ₹11,000 on a day when other mandis reported ₹950 to ₹1,451.
-- **Right now, 1 mandi is worth a closer look (Manchar), 49 are normal, and 39 have data too weak to judge.**
+When a market reports several big-onion varieties on one day, we use the middle of their prices.
 
 ## Run it yourself
 
-You need Python 3.12 or newer and Node 22.18 or newer.
+You need Python 3.12 or newer and Node 22 or newer. All data is in the repository, so no key is needed.
 
 ```bash
+python -m venv .venv
+.venv/Scripts/activate          # on Linux or Mac: source .venv/bin/activate
 pip install -r requirements.txt
-python pipeline/clean.py      # raw rows -> one clean price per mandi per day
-python pipeline/places.py     # find mandi towns on the map
-python pipeline/validate.py   # planted-ring test
-python pipeline/score.py      # score mandis, write the website's data
+
+python pipeline/clean.py        # tidy the raw prices
+python pipeline/model.py        # train and test the AI, about 4 minutes
+python pipeline/boards.py       # test the board check
+python pipeline/score.py        # write the website's data
 
 cd web
 npm install
 npm run dev
 ```
 
-The downloaded prices are included in `data/raw`, so you don't need an API key. To fetch newer prices, run `python pipeline/fetch.py`. It uses data.gov.in's shared sample key, which is slow. Put your own free key in `.env` (see `.env.example`) to go faster.
-
-Run the tests:
+Tests:
 
 ```bash
 python -m unittest discover tests
 node --test tests/names.test.mjs
 ```
 
+For newer prices, run `python pipeline/fetch.py`, then `python pipeline/pack.py`. It uses data.gov.in's shared sample key at one call a second. Your own free key in `.env` is much faster. `pipeline/refresh.sh` does the whole rebuild, runs the tests and checks, and publishes only if they pass.
+
 ## How it's built
 
 ```
-data.gov.in  ->  fetch.py  ->  clean.py  ->  screen.py  ->  score.py     ->  JSON files  ->  React site
-                                                        \->  validate.py ->               /
-data.gov.in (today's prices)  ------------------------->  /api/live (Cloudflare function)
+data.gov.in ----> fetch, pack --> clean --> screen --+--> model  (AI, wholesale) ------+--> score --> JSON files --> React site
+state boards ---> arrivals ---------------------------+--> boards (farmers' markets) --+                               ^
+Open-Meteo -----> rain, places                                                                                         |
+data.gov.in (today) --------------------------------------> /api/live, a Cloudflare function ---------------------------+
 ```
 
-- **Data pipeline:** Python, pandas, NumPy
-- **Website:** React, TypeScript, Vite. The charts are hand-written SVG
-- **Hosting:** Cloudflare Pages, with one small function for today's prices
-- **Map positions:** Open-Meteo geocoder (GeoNames)
+- **Pipeline:** Python, pandas, NumPy, LightGBM
+- **Website:** React, TypeScript, Vite. Charts and map are hand-written SVG
+- **Hosting:** Cloudflare Pages with one function for today's prices. The site is made of saved files, so it keeps working when the government API is down
+- **Data format:** [docs/data-format.md](docs/data-format.md)
 
-The site is made of saved files, so it keeps working if the government API is down.
+## Data and licences
 
-## Data and licence
+| Data | Source |
+|---|---|
+| Current prices | [Variety-wise Daily Market Prices](https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity), Ministry of Agriculture and Farmers Welfare, Government Open Data License - India |
+| Training prices, 2014 to 2024 | Shelar, Hajare and Mangarule, [Mendeley Data, doi:10.17632/ds9jmxp9zy.1](https://doi.org/10.17632/ds9jmxp9zy.1), CC BY 4.0. We kept onion in five states and cleaned it |
+| Arrivals | [Krishi Marata Vahini](https://krama.karnataka.gov.in), [Maharashtra State Agricultural Marketing Board](https://www.msamb.com), Telangana Department of Agricultural Marketing. Exact addresses in `pipeline/arrivals.py` |
+| Rain, town search | [Open-Meteo](https://open-meteo.com), CC BY 4.0, with GeoNames |
+| Market names and positions | [Tamil Nadu Agricultural Marketing](https://agrimark.tn.gov.in), Wikipedia |
+| State outlines | Natural Earth, public domain |
 
-Prices come from [Variety-wise Daily Market Prices Data of Commodity](https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity), Ministry of Agriculture and Farmers Welfare, through data.gov.in, under the Government Open Data License - India. MandiScreen is not affiliated with the Government of India.
+MandiScreen is not a government website.
 
 ## AI tools used
 
-- **Claude Code** wrote the data pipeline, the screen, the tests and the first version of the website, directed by the team.
-- **OxCode** reviewed the code, fixed the bugs it found, added the share button, and made the commits.
+- **Claude Code** wrote the pipeline, the AI model, the tests and the website, directed by the team. The six translations were also made with it and checked by translating them back. No native speaker has signed them off yet.
+- **OxCode** reviewed our first version, fixed the bugs it found, added the share button, and made those commits.
