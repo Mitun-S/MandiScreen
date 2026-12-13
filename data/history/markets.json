@@ -1,0 +1,1502 @@
+{
+ "ap-alur": {
+  "place": "ap-alur",
+  "name": "Alur",
+  "state": "AP",
+  "district": "Kurnool",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 15.8309,
+  "lon": 78.0425
+ },
+ "ap-eluru-ii": {
+  "place": "ap-eluru-ii",
+  "name": "Eluru-II",
+  "state": "AP",
+  "district": "West Godavari",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 16.6443,
+  "lon": 81.5885
+ },
+ "ap-kovvur": {
+  "place": "ap-kovvur",
+  "name": "Kovvur",
+  "state": "AP",
+  "district": "West Godavari",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.6443,
+  "lon": 81.5885
+ },
+ "ap-kurnool": {
+  "place": "ap-kurnool",
+  "name": "Kurnool",
+  "state": "AP",
+  "district": "Kurnool",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 15.8309,
+  "lon": 78.0425
+ },
+ "ap-pattikonda": {
+  "place": "ap-pattikonda",
+  "name": "Pattikonda",
+  "state": "AP",
+  "district": "Kurnool",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 15.8309,
+  "lon": 78.0425
+ },
+ "ap-tadepalligudem": {
+  "place": "ap-tadepalligudem",
+  "name": "Tadepalligudem",
+  "state": "AP",
+  "district": "West Godavari",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.6443,
+  "lon": 81.5885
+ },
+ "ka-arasikere": {
+  "place": "ka-arasikere",
+  "name": "Arasikere",
+  "state": "KA",
+  "district": "Hassan",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 13.0302,
+  "lon": 76.1745
+ },
+ "ka-bagalakot": {
+  "place": "ka-bagalakot",
+  "name": "Bagalakot",
+  "state": "KA",
+  "district": "Bagalkot",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.1793,
+  "lon": 75.6999
+ },
+ "ka-bagepalli": {
+  "place": "ka-bagepalli",
+  "name": "Bagepalli",
+  "state": "KA",
+  "district": "Chikkamagaluru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 13.318,
+  "lon": 75.7739
+ },
+ "ka-belagavi": {
+  "place": "ka-belagavi",
+  "name": "Belagavi",
+  "state": "KA",
+  "district": "Belagavi",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 15.8573,
+  "lon": 74.5069
+ },
+ "ka-bengaluru": {
+  "place": "ka-bengaluru",
+  "name": "Bengaluru",
+  "state": "KA",
+  "district": "Bengaluru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 12.9768,
+  "lon": 77.5901
+ },
+ "ka-channarayapatna": {
+  "place": "ka-channarayapatna",
+  "name": "Channarayapatna",
+  "state": "KA",
+  "district": "Hassan",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 13.0302,
+  "lon": 76.1745
+ },
+ "ka-chikkamagaluru": {
+  "place": "ka-chikkamagaluru",
+  "name": "Chikkamagalore",
+  "state": "KA",
+  "district": "Chikkamagaluru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 13.318,
+  "lon": 75.7739
+ },
+ "ka-davangere": {
+  "place": "ka-davangere",
+  "name": "Davangere",
+  "state": "KA",
+  "district": "Davangere",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 14.4661,
+  "lon": 75.9206
+ },
+ "ka-doddaballapur": {
+  "place": "ka-doddaballapur",
+  "name": "Doddaballa Pur",
+  "state": "KA",
+  "district": "Bengaluru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 12.9768,
+  "lon": 77.5901
+ },
+ "ka-gadag": {
+  "place": "ka-gadag",
+  "name": "Gadag",
+  "state": "KA",
+  "district": "Gadag",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 15.4167,
+  "lon": 75.6816
+ },
+ "ka-hassan": {
+  "place": "ka-hassan",
+  "name": "Hassan",
+  "state": "KA",
+  "district": "Hassan",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 13.0302,
+  "lon": 76.1745
+ },
+ "ka-hubballi": {
+  "place": "ka-hubballi",
+  "name": "Hubballi",
+  "state": "KA",
+  "district": "Dharwad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 15.3707,
+  "lon": 75.1333
+ },
+ "ka-jamakhandi": {
+  "place": "ka-jamakhandi",
+  "name": "Jamakhandi",
+  "state": "KA",
+  "district": "Bagalkot",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.1793,
+  "lon": 75.6999
+ },
+ "ka-kadur": {
+  "place": "ka-kadur",
+  "name": "Kadur",
+  "state": "KA",
+  "district": "Chikkamagaluru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 13.318,
+  "lon": 75.7739
+ },
+ "ka-mysore-bandipalya": {
+  "place": "ka-mysore-bandipalya",
+  "name": "Mysore (Bandipalya)",
+  "state": "KA",
+  "district": "Mysuru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 12.3052,
+  "lon": 76.6554
+ },
+ "ka-ramanagara": {
+  "place": "ka-ramanagara",
+  "name": "Ramanagara",
+  "state": "KA",
+  "district": "Bengaluru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 12.9768,
+  "lon": 77.5901
+ },
+ "ka-vijayapura": {
+  "place": "ka-vijayapura",
+  "name": "Bijapur",
+  "state": "KA",
+  "district": "Vijayapura",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.827,
+  "lon": 75.7175
+ },
+ "kl-aluva": {
+  "place": "kl-aluva",
+  "name": "Aluva",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-aluva-small": {
+  "place": "kl-aluva",
+  "name": "Aluva",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-angamaly": {
+  "place": "kl-angamaly",
+  "name": "Angamaly",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-aralamoodu": {
+  "place": "kl-aralamoodu",
+  "name": "Aralamoodu",
+  "state": "KL",
+  "district": "Thiruvananthapuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 8.4882,
+  "lon": 76.9476
+ },
+ "kl-chala": {
+  "place": "kl-chala",
+  "name": "Chala",
+  "state": "KL",
+  "district": "Thiruvananthapuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 8.4882,
+  "lon": 76.9476
+ },
+ "kl-chala-small": {
+  "place": "kl-chala",
+  "name": "Chala",
+  "state": "KL",
+  "district": "Thiruvananthapuram",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 8.4882,
+  "lon": 76.9476
+ },
+ "kl-chalakudy": {
+  "place": "kl-chalakudy",
+  "name": "Chalakudy",
+  "state": "KL",
+  "district": "Thrissur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.5303,
+  "lon": 76.2147
+ },
+ "kl-chavakkad": {
+  "place": "kl-chavakkad",
+  "name": "Chavakkad",
+  "state": "KL",
+  "district": "Thrissur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.5303,
+  "lon": 76.2147
+ },
+ "kl-chelakkara": {
+  "place": "kl-chelakkara",
+  "name": "Chelakkara",
+  "state": "KL",
+  "district": "Thrissur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.5303,
+  "lon": 76.2147
+ },
+ "kl-ernakulam": {
+  "place": "kl-ernakulam",
+  "name": "Ernakulam",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-irinjalakkuda": {
+  "place": "kl-irinjalakkuda",
+  "name": "Irinjalakkuda",
+  "state": "KL",
+  "district": "Thrissur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.5303,
+  "lon": 76.2147
+ },
+ "kl-kallachi": {
+  "place": "kl-kallachi",
+  "name": "Kallachi",
+  "state": "KL",
+  "district": "KozhikodeCalicut",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.2451,
+  "lon": 75.7755
+ },
+ "kl-kodungalloor": {
+  "place": "kl-kodungalloor",
+  "name": "Kodungalloor",
+  "state": "KL",
+  "district": "Thrissur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.5303,
+  "lon": 76.2147
+ },
+ "kl-koduvayoor": {
+  "place": "kl-koduvayoor",
+  "name": "Koduvayoor",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-koduvayoor-small": {
+  "place": "kl-koduvayoor",
+  "name": "Koduvayoor",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-kollengode": {
+  "place": "kl-kollengode",
+  "name": "Kollengode",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-kollengode-small": {
+  "place": "kl-kollengode",
+  "name": "Kollengode",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-kondotty": {
+  "place": "kl-kondotty",
+  "name": "Kondotty",
+  "state": "KL",
+  "district": "Malappuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.1068,
+  "lon": 76.11
+ },
+ "kl-kothamangalam": {
+  "place": "kl-kothamangalam",
+  "name": "Kothamangalam",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-kothamangalam-small": {
+  "place": "kl-kothamangalam",
+  "name": "Kothamangalam",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-kottakkal": {
+  "place": "kl-kottakkal",
+  "name": "Kottakkal",
+  "state": "KL",
+  "district": "Malappuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.1068,
+  "lon": 76.11
+ },
+ "kl-manjeri": {
+  "place": "kl-manjeri",
+  "name": "Manjeri",
+  "state": "KL",
+  "district": "Malappuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.1068,
+  "lon": 76.11
+ },
+ "kl-moovattupuzha": {
+  "place": "kl-moovattupuzha",
+  "name": "Moovattupuzha",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-moovattupuzha-small": {
+  "place": "kl-moovattupuzha",
+  "name": "Moovattupuzha",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-mukkom": {
+  "place": "kl-mukkom",
+  "name": "Mukkom",
+  "state": "KL",
+  "district": "KozhikodeCalicut",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.2451,
+  "lon": 75.7755
+ },
+ "kl-palakkad": {
+  "place": "kl-palakkad",
+  "name": "Palakkad",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-palakkad-small": {
+  "place": "kl-palakkad",
+  "name": "Palakkad",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-palayam": {
+  "place": "kl-palayam",
+  "name": "Palayam",
+  "state": "KL",
+  "district": "KozhikodeCalicut",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.2451,
+  "lon": 75.7755
+ },
+ "kl-parappanangadi": {
+  "place": "kl-parappanangadi",
+  "name": "Parappanangadi",
+  "state": "KL",
+  "district": "Malappuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.1068,
+  "lon": 76.11
+ },
+ "kl-parassala-small": {
+  "place": "kl-parassala",
+  "name": "Parassala",
+  "state": "KL",
+  "district": "Thiruvananthapuram",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 8.4882,
+  "lon": 76.9476
+ },
+ "kl-pattambi": {
+  "place": "kl-pattambi",
+  "name": "Pattambi",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-pattambi-small": {
+  "place": "kl-pattambi",
+  "name": "Pattambi",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-perambra": {
+  "place": "kl-perambra",
+  "name": "Perambra",
+  "state": "KL",
+  "district": "KozhikodeCalicut",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.2451,
+  "lon": 75.7755
+ },
+ "kl-perinthalmanna": {
+  "place": "kl-perinthalmanna",
+  "name": "Perinthalmanna",
+  "state": "KL",
+  "district": "Malappuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.1068,
+  "lon": 76.11
+ },
+ "kl-perumbavoor": {
+  "place": "kl-perumbavoor",
+  "name": "Perumbavoor",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-piravam": {
+  "place": "kl-piravam",
+  "name": "Piravam",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-pothencode-small": {
+  "place": "kl-pothencode",
+  "name": "Pothencode",
+  "state": "KL",
+  "district": "Thiruvananthapuram",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 8.4882,
+  "lon": 76.9476
+ },
+ "kl-quilandy": {
+  "place": "kl-quilandy",
+  "name": "Quilandy",
+  "state": "KL",
+  "district": "KozhikodeCalicut",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.2451,
+  "lon": 75.7755
+ },
+ "kl-thamarassery": {
+  "place": "kl-thamarassery",
+  "name": "Thamarassery",
+  "state": "KL",
+  "district": "KozhikodeCalicut",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.2451,
+  "lon": 75.7755
+ },
+ "kl-thirurrangadi": {
+  "place": "kl-thirurrangadi",
+  "name": "Thirurrangadi",
+  "state": "KL",
+  "district": "Malappuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.1068,
+  "lon": 76.11
+ },
+ "kl-thrippunithura": {
+  "place": "kl-thrippunithura",
+  "name": "Thrippunithura",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-thrippunithura-small": {
+  "place": "kl-thrippunithura",
+  "name": "Thrippunithura",
+  "state": "KL",
+  "district": "Ernakulam",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 9.9837,
+  "lon": 76.274
+ },
+ "kl-thrissur": {
+  "place": "kl-thrissur",
+  "name": "Thrissur",
+  "state": "KL",
+  "district": "Thrissur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.5303,
+  "lon": 76.2147
+ },
+ "kl-vadakarapathy": {
+  "place": "kl-vadakarapathy",
+  "name": "vadakarapathy",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-vadakkenchery": {
+  "place": "kl-vadakkenchery",
+  "name": "Vadakkenchery",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-vadakkenchery-small": {
+  "place": "kl-vadakkenchery",
+  "name": "Vadakkenchery",
+  "state": "KL",
+  "district": "Palakkad",
+  "kind": "wholesale",
+  "onion": "small",
+  "lat": 10.274,
+  "lon": 76.2692
+ },
+ "kl-vamanapuram": {
+  "place": "kl-vamanapuram",
+  "name": "Vamanapuram",
+  "state": "KL",
+  "district": "Thiruvananthapuram",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 8.4882,
+  "lon": 76.9476
+ },
+ "kl-vengeri-kozhikode": {
+  "place": "kl-vengeri-kozhikode",
+  "name": "Vengeri (Kozhikode)",
+  "state": "KL",
+  "district": "KozhikodeCalicut",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 11.2451,
+  "lon": 75.7755
+ },
+ "kl-wadakkanchery": {
+  "place": "kl-wadakkanchery",
+  "name": "Wadakkanchery",
+  "state": "KL",
+  "district": "Thrissur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 10.5303,
+  "lon": 76.2147
+ },
+ "mh-ahilyanagar": {
+  "place": "mh-ahilyanagar",
+  "name": "Ahmednagar",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-akluj": {
+  "place": "mh-akluj",
+  "name": "Akluj",
+  "state": "MH",
+  "district": "Sholapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.67,
+  "lon": 75.9008
+ },
+ "mh-akole": {
+  "place": "mh-akole",
+  "name": "Akole",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-baramati": {
+  "place": "mh-baramati",
+  "name": "Baramati",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-barshi": {
+  "place": "mh-barshi",
+  "name": "Barshi",
+  "state": "MH",
+  "district": "Sholapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.67,
+  "lon": 75.9008
+ },
+ "mh-bhivandi": {
+  "place": "mh-bhivandi",
+  "name": "Bhivandi",
+  "state": "MH",
+  "district": "Thane",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1943,
+  "lon": 72.9702
+ },
+ "mh-bhusaval": {
+  "place": "mh-bhusaval",
+  "name": "Bhusaval",
+  "state": "MH",
+  "district": "Jalgaon",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 20.8429,
+  "lon": 75.5261
+ },
+ "mh-chalisgaon": {
+  "place": "mh-chalisgaon",
+  "name": "Chalisgaon",
+  "state": "MH",
+  "district": "Jalgaon",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 20.8429,
+  "lon": 75.5261
+ },
+ "mh-chattrapati-sambhajinagar": {
+  "place": "mh-chattrapati-sambhajinagar",
+  "name": "Chattrapati Sambhajinagar",
+  "state": "MH",
+  "district": "Chhatrapati Sambhajinagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.8762,
+  "lon": 75.3433
+ },
+ "mh-dharashiv": {
+  "place": "mh-dharashiv",
+  "name": "Dharashiv",
+  "state": "MH",
+  "district": "DharashivUsmanabad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.1851,
+  "lon": 76.0419
+ },
+ "mh-dhule": {
+  "place": "mh-dhule",
+  "name": "Dhule",
+  "state": "MH",
+  "district": "Dhule",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 21.1305,
+  "lon": 74.4901
+ },
+ "mh-gangapur": {
+  "place": "mh-gangapur",
+  "name": "Gangapur",
+  "state": "MH",
+  "district": "Chhatrapati Sambhajinagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.8762,
+  "lon": 75.3433
+ },
+ "mh-indapur": {
+  "place": "mh-indapur",
+  "name": "Indapur",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-jalgaon": {
+  "place": "mh-jalgaon",
+  "name": "Jalgaon",
+  "state": "MH",
+  "district": "Jalgaon",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 20.8429,
+  "lon": 75.5261
+ },
+ "mh-jamkhed": {
+  "place": "mh-jamkhed",
+  "name": "Jamkhed",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-junnar": {
+  "place": "mh-junnar",
+  "name": "Junnar",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-junnar-alephata": {
+  "place": "mh-junnar-alephata",
+  "name": "Junnar (Alephata)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-junnar-narayangaon": {
+  "place": "mh-junnar-narayangaon",
+  "name": "Junnar (Narayangaon)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-junnar-otur": {
+  "place": "mh-junnar-otur",
+  "name": "Junnar (Otur)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-kada": {
+  "place": "mh-kada",
+  "name": "Kada",
+  "state": "MH",
+  "district": "Beed",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.9918,
+  "lon": 75.9098
+ },
+ "mh-kamthi": {
+  "place": "mh-kamthi",
+  "name": "Kamthi",
+  "state": "MH",
+  "district": "Nagpur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 21.1498,
+  "lon": 79.0821
+ },
+ "mh-karad": {
+  "place": "mh-karad",
+  "name": "Karad",
+  "state": "MH",
+  "district": "Satara",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.6361,
+  "lon": 74.2983
+ },
+ "mh-karjat-raigad": {
+  "place": "mh-karjat-raigad",
+  "name": "Karjat (Raigad)",
+  "state": "MH",
+  "district": "Raigad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.4928,
+  "lon": 73.1381
+ },
+ "mh-khed-chakan": {
+  "place": "mh-khed-chakan",
+  "name": "Khed (Chakan)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-kolhapur": {
+  "place": "mh-kolhapur",
+  "name": "Kolhapur",
+  "state": "MH",
+  "district": "Kolhapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.7028,
+  "lon": 74.2405
+ },
+ "mh-kopargaon": {
+  "place": "mh-kopargaon",
+  "name": "Kopargaon",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-kurdwadi": {
+  "place": "mh-kurdwadi",
+  "name": "Kurdwadi",
+  "state": "MH",
+  "district": "Sholapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.67,
+  "lon": 75.9008
+ },
+ "mh-kurdwadi-modnimb": {
+  "place": "mh-kurdwadi-modnimb",
+  "name": "Kurdwadi (Modnimb)",
+  "state": "MH",
+  "district": "Sholapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.67,
+  "lon": 75.9008
+ },
+ "mh-lasur-station": {
+  "place": "mh-lasur-station",
+  "name": "Lasur Station",
+  "state": "MH",
+  "district": "Chhatrapati Sambhajinagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.8762,
+  "lon": 75.3433
+ },
+ "mh-lonand": {
+  "place": "mh-lonand",
+  "name": "Lonand",
+  "state": "MH",
+  "district": "Satara",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.6361,
+  "lon": 74.2983
+ },
+ "mh-manchar": {
+  "place": "mh-manchar",
+  "name": "Manchar",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-mangal-wedha": {
+  "place": "mh-mangal-wedha",
+  "name": "Mangal Wedha",
+  "state": "MH",
+  "district": "Sholapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.67,
+  "lon": 75.9008
+ },
+ "mh-mumbai": {
+  "place": "mh-mumbai",
+  "name": "Mumbai",
+  "state": "MH",
+  "district": "Mumbai",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.055,
+  "lon": 72.8692
+ },
+ "mh-nagpur": {
+  "place": "mh-nagpur",
+  "name": "Nagpur",
+  "state": "MH",
+  "district": "Nagpur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 21.1498,
+  "lon": 79.0821
+ },
+ "mh-nasik": {
+  "place": "mh-nasik",
+  "name": "Nasik",
+  "state": "MH",
+  "district": "Nashik",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 20.0112,
+  "lon": 73.7902
+ },
+ "mh-newasa-ghodegaon": {
+  "place": "mh-newasa-ghodegaon",
+  "name": "Newasa (Ghodegaon)",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-paithan": {
+  "place": "mh-paithan",
+  "name": "Paithan",
+  "state": "MH",
+  "district": "Chhatrapati Sambhajinagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.8762,
+  "lon": 75.3433
+ },
+ "mh-pandharpur": {
+  "place": "mh-pandharpur",
+  "name": "Pandharpur",
+  "state": "MH",
+  "district": "Sholapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.67,
+  "lon": 75.9008
+ },
+ "mh-parner": {
+  "place": "mh-parner",
+  "name": "Parner",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-pathardi": {
+  "place": "mh-pathardi",
+  "name": "Pathardi",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-phaltan": {
+  "place": "mh-phaltan",
+  "name": "Phaltan",
+  "state": "MH",
+  "district": "Satara",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.6361,
+  "lon": 74.2983
+ },
+ "mh-pune": {
+  "place": "mh-pune",
+  "name": "Pune",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-pune-khadiki": {
+  "place": "mh-pune-khadiki",
+  "name": "Pune (Khadiki)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-pune-manjri": {
+  "place": "mh-pune-manjri",
+  "name": "Pune (Manjri)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-pune-moshi": {
+  "place": "mh-pune-moshi",
+  "name": "Pune (Moshi)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-pune-pimpri": {
+  "place": "mh-pune-pimpri",
+  "name": "Pune (Pimpri)",
+  "state": "MH",
+  "district": "Pune",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 18.5214,
+  "lon": 73.8545
+ },
+ "mh-rahata": {
+  "place": "mh-rahata",
+  "name": "Rahata",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-rahuri": {
+  "place": "mh-rahuri",
+  "name": "Rahuri",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-rahuri-vambori": {
+  "place": "mh-rahuri-vambori",
+  "name": "Rahuri (Vambori)",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-ramtek": {
+  "place": "mh-ramtek",
+  "name": "Ramtek",
+  "state": "MH",
+  "district": "Nagpur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 21.1498,
+  "lon": 79.0821
+ },
+ "mh-sakri": {
+  "place": "mh-sakri",
+  "name": "Sakri",
+  "state": "MH",
+  "district": "Dhule",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 21.1305,
+  "lon": 74.4901
+ },
+ "mh-sangamner": {
+  "place": "mh-sangamner",
+  "name": "Sangamner",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-sangli-phale-bhajipala-market": {
+  "place": "mh-sangli-phale-bhajipala-market",
+  "name": "Sangli (Phale, Bhajipura Market)",
+  "state": "MH",
+  "district": "Sangli",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.1727,
+  "lon": 74.5868
+ },
+ "mh-satara": {
+  "place": "mh-satara",
+  "name": "Satara",
+  "state": "MH",
+  "district": "Satara",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.6361,
+  "lon": 74.2983
+ },
+ "mh-shevgaon": {
+  "place": "mh-shevgaon",
+  "name": "Shevgaon",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-shirpur": {
+  "place": "mh-shirpur",
+  "name": "Shirpur",
+  "state": "MH",
+  "district": "Dhule",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 21.1305,
+  "lon": 74.4901
+ },
+ "mh-shrigonda": {
+  "place": "mh-shrigonda",
+  "name": "Shrigonda",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-shrirampur": {
+  "place": "mh-shrirampur",
+  "name": "Shrirampur",
+  "state": "MH",
+  "district": "Ahilyanagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.1628,
+  "lon": 74.858
+ },
+ "mh-solapur": {
+  "place": "mh-solapur",
+  "name": "Solapur",
+  "state": "MH",
+  "district": "Sholapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.67,
+  "lon": 75.9008
+ },
+ "mh-vadgaonpeth": {
+  "place": "mh-vadgaonpeth",
+  "name": "Vadgaonpeth",
+  "state": "MH",
+  "district": "Kolhapur",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.7028,
+  "lon": 74.2405
+ },
+ "mh-vai": {
+  "place": "mh-vai",
+  "name": "Vai",
+  "state": "MH",
+  "district": "Satara",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.6361,
+  "lon": 74.2983
+ },
+ "mh-vaijpur": {
+  "place": "mh-vaijpur",
+  "name": "Vaijpur",
+  "state": "MH",
+  "district": "Chhatrapati Sambhajinagar",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.8762,
+  "lon": 75.3433
+ },
+ "mh-vashi-new-mumbai": {
+  "place": "mh-vashi-new-mumbai",
+  "name": "Vashi New Mumbai",
+  "state": "MH",
+  "district": "Mumbai",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.055,
+  "lon": 72.8692
+ },
+ "mh-vita": {
+  "place": "mh-vita",
+  "name": "Vita",
+  "state": "MH",
+  "district": "Sangli",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.1727,
+  "lon": 74.5868
+ },
+ "mh-yawal": {
+  "place": "mh-yawal",
+  "name": "Yawal",
+  "state": "MH",
+  "district": "Jalgaon",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 20.8429,
+  "lon": 75.5261
+ },
+ "ts-bowenpally": {
+  "place": "ts-bowenpally",
+  "name": "Bowenpally",
+  "state": "TS",
+  "district": "Hyderabad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.3606,
+  "lon": 78.4741
+ },
+ "ts-erragadda": {
+  "place": "ts-erragadda",
+  "name": "Erragadda",
+  "state": "TS",
+  "district": "Hyderabad",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 17.3606,
+  "lon": 78.4741
+ },
+ "ts-gudimalkapur": {
+  "place": "ts-gudimalkapur",
+  "name": "Gudimalkapur",
+  "state": "TS",
+  "district": "Hyderabad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.3606,
+  "lon": 78.4741
+ },
+ "ts-hanmarkonda": {
+  "place": "ts-hanmarkonda",
+  "name": "Hanmarkonda",
+  "state": "TS",
+  "district": "Warangal",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 17.9821,
+  "lon": 79.5971
+ },
+ "ts-hyderabad-f-v": {
+  "place": "ts-hyderabad-f-v",
+  "name": "Hyderabad (F&V)",
+  "state": "TS",
+  "district": "Hyderabad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.3606,
+  "lon": 78.4741
+ },
+ "ts-kukatpally": {
+  "place": "ts-kukatpally",
+  "name": "Kukatpally",
+  "state": "TS",
+  "district": "Ranga Reddy",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 17.1334,
+  "lon": 78.3971
+ },
+ "ts-l-b-nagar": {
+  "place": "ts-l-b-nagar",
+  "name": "L B Nagar",
+  "state": "TS",
+  "district": "Hyderabad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.3606,
+  "lon": 78.4741
+ },
+ "ts-mahboob-manison": {
+  "place": "ts-mahboob-manison",
+  "name": "Mahboob Mansion (Malakpet)",
+  "state": "TS",
+  "district": "Hyderabad",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.3606,
+  "lon": 78.4741
+ },
+ "ts-mehndipatnam": {
+  "place": "ts-mehndipatnam",
+  "name": "Mehndipatnam",
+  "state": "TS",
+  "district": "Ranga Reddy",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 17.1334,
+  "lon": 78.3971
+ },
+ "ts-miryalguda": {
+  "place": "ts-miryalguda",
+  "name": "Miryalguda",
+  "state": "TS",
+  "district": "Nalgonda",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 16.858,
+  "lon": 79.2175
+ },
+ "ts-ramakrisnapuram": {
+  "place": "ts-ramakrisnapuram",
+  "name": "Ramakrisnapuram",
+  "state": "TS",
+  "district": "Ranga Reddy",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 17.1334,
+  "lon": 78.3971
+ },
+ "ts-sadasivpet": {
+  "place": "ts-sadasivpet",
+  "name": "Sadasivpet",
+  "state": "TS",
+  "district": "Medak",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 17.9375,
+  "lon": 78.2117
+ },
+ "ts-siddipet": {
+  "place": "ts-siddipet",
+  "name": "Siddipet",
+  "state": "TS",
+  "district": "Medak",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 17.9375,
+  "lon": 78.2117
+ }
+}
