@@ -185,3 +185,11 @@ MandiScreen is not a government website.
 
 - **Claude Code** wrote the pipeline, the AI model, the tests and the website, directed by the team. The six translations were also made with it and checked by translating them back. No native speaker has signed them off yet.
 - **OxCode** reviewed our first version, fixed the bugs it found, added the share button, and made those commits.
+
+
+
+
+arjhun
+darshan
+mitun
+guru
