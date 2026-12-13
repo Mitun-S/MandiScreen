@@ -1,0 +1,209 @@
+{
+ "note": "These rings were planted by us. The test shows what the screen can notice. It does not show that any real mandi is colluding.",
+ "mandis": 44,
+ "unseen": true,
+ "designMandis": 8,
+ "blocks": 338,
+ "reportsPerBlock": 25,
+ "priceDrop": 0.05,
+ "falseFlagTarget": 0.05,
+ "tightness": [
+  0.5,
+  0.7,
+  0.9
+ ],
+ "screens": [
+  {
+   "id": "raw_variation",
+   "name": "Raw price variation",
+   "trend": {
+    "50": {
+     "rate": 0.133,
+     "low": 0.101,
+     "high": 0.158
+    },
+    "70": {
+     "rate": 0.172,
+     "low": 0.136,
+     "high": 0.211
+    },
+    "90": {
+     "rate": 0.189,
+     "low": 0.154,
+     "high": 0.227
+    }
+   },
+   "fixed": {
+    "50": {
+     "rate": 0.373,
+     "low": 0.339,
+     "high": 0.398
+    },
+    "70": {
+     "rate": 0.645,
+     "low": 0.613,
+     "high": 0.679
+    },
+    "90": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "lazy": {
+    "rate": 0.074,
+    "low": 0.054,
+    "high": 0.095
+   },
+   "real": {
+    "rate": 0.056,
+    "low": 0.034,
+    "high": 0.075
+   }
+  },
+  {
+   "id": "steady_gap",
+   "name": "Steady gap to other mandis",
+   "trend": {
+    "50": {
+     "rate": 0.589,
+     "low": 0.569,
+     "high": 0.616
+    },
+    "70": {
+     "rate": 0.932,
+     "low": 0.903,
+     "high": 0.959
+    },
+    "90": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "fixed": {
+    "50": {
+     "rate": 0.178,
+     "low": 0.136,
+     "high": 0.216
+    },
+    "70": {
+     "rate": 0.175,
+     "low": 0.132,
+     "high": 0.22
+    },
+    "90": {
+     "rate": 0.142,
+     "low": 0.088,
+     "high": 0.203
+    }
+   },
+   "lazy": {
+    "rate": 0.03,
+    "low": 0.014,
+    "high": 0.049
+   },
+   "real": {
+    "rate": 0.053,
+    "low": 0.023,
+    "high": 0.081
+   }
+  },
+  {
+   "id": "either",
+   "name": "Steady gap or small moves",
+   "trend": {
+    "50": {
+     "rate": 0.506,
+     "low": 0.475,
+     "high": 0.535
+    },
+    "70": {
+     "rate": 0.888,
+     "low": 0.856,
+     "high": 0.918
+    },
+    "90": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "fixed": {
+    "50": {
+     "rate": 0.518,
+     "low": 0.497,
+     "high": 0.538
+    },
+    "70": {
+     "rate": 0.923,
+     "low": 0.896,
+     "high": 0.95
+    },
+    "90": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "lazy": {
+    "rate": 0.45,
+    "low": 0.385,
+    "high": 0.516
+   },
+   "real": {
+    "rate": 0.05,
+    "low": 0.024,
+    "high": 0.076
+   }
+  },
+  {
+   "id": "full",
+   "name": "MandiScreen (all three)",
+   "trend": {
+    "50": {
+     "rate": 0.601,
+     "low": 0.558,
+     "high": 0.638
+    },
+    "70": {
+     "rate": 0.899,
+     "low": 0.867,
+     "high": 0.931
+    },
+    "90": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "fixed": {
+    "50": {
+     "rate": 0.627,
+     "low": 0.593,
+     "high": 0.662
+    },
+    "70": {
+     "rate": 0.953,
+     "low": 0.934,
+     "high": 0.973
+    },
+    "90": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "lazy": {
+    "rate": 0.453,
+    "low": 0.378,
+    "high": 0.528
+   },
+   "real": {
+    "rate": 0.041,
+    "low": 0.02,
+    "high": 0.065
+   }
+  }
+ ]
+}
