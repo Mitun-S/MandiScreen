@@ -1,0 +1,15 @@
+{
+ "markets": 182,
+ "reports": 35133,
+ "episodes": 311,
+ "right": {
+  "v": 0.8039,
+  "lo": 0.7664,
+  "hi": 0.849
+ },
+ "shareOfReports": 0.0473,
+ "now": 5,
+ "checkedNow": 180,
+ "ordinary": 0.5863,
+ "ordinaryChanges": 2681
+}
