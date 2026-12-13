@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Chart from './Chart'
+import { Meter } from './Meter'
 import { Badge } from './Badge'
 import { betterNearby, day, FRESH_DAYS, gapWords, load, REACH_KM, rupees, type Mandi, type Series, type Snapshot } from './data'
 
@@ -71,12 +72,11 @@ function Search({ mandis, current }: { mandis: Mandi[]; current: Mandi }) {
 /** Is the latest price low or good for this particular mandi? */
 function ForThisMandi({ mandi }: { mandi: Mandi }) {
   if (mandi.betterDays == null || mandi.usualGapPct == null) return null
-  const usual = `It is usually ${gapWords(mandi.usualGapPct).toLowerCase()}${Math.round(Math.abs(mandi.usualGapPct)) ? '' : ' the rest'}.`
-  if (mandi.betterDays >= 0.9)
-    return <p className="alert">Low, even for this mandi. {usual} It compared better than this on {Math.round(mandi.betterDays * 100)}% of earlier days.</p>
-  if (mandi.betterDays <= 0.1)
-    return <p className="good">Good for this mandi. {usual} It compared worse than this on {Math.round((1 - mandi.betterDays) * 100)}% of earlier days.</p>
-  return <p className="per">That is in the usual range for this mandi. {usual}</p>
+  const n = Math.round(Math.abs(mandi.usualGapPct))
+  const usual = n ? `Usually ${n}% ${mandi.usualGapPct > 0 ? 'above' : 'below'}.` : 'Usually level.'
+  if (mandi.betterDays >= 0.9) return <p className="alert">Low, even for this mandi. {usual}</p>
+  if (mandi.betterDays <= 0.1) return <p className="good">Good for this mandi. {usual}</p>
+  return <p className="per">In the usual range for this mandi. {usual}</p>
 }
 
 /** Shares the price as a short message, or copies it where the share sheet is missing. */
@@ -138,7 +138,7 @@ export default function Home({ snap, id }: { snap: Snapshot; id?: string }) {
     <main>
       <section className="ask">
         <h1>Is this onion price fair?</h1>
-        <p>Compare any of {snap.mandis.length} Maharashtra mandis with the rest, and see if its prices are behaving oddly.</p>
+        <p>If buyers secretly agree, a price sits low and goes quiet. We check {snap.mandis.length} mandis for both. <a href="#/test">See how</a></p>
         <Search mandis={snap.mandis} current={shown} />
         {id && !mandi && <p className="alert" role="alert">We don't have a mandi called "{id}". Showing {shown.name} instead.</p>}
       </section>
@@ -149,11 +149,11 @@ export default function Home({ snap, id }: { snap: Snapshot; id?: string }) {
           <p className="where">{shown.district} district</p>
           <p className="big">{rupees(shown.price)}</p>
           <p className="per">per quintal on {day(shown.date)}. {rupees(Math.round(shown.price / 100))} a kilo.</p>
-          {live?.id === shown.id && <p className="live">Just reported: <b>{rupees(live.price)}</b> on {day(live.date)}. Not yet compared with other mandis.</p>}
+          {live?.id === shown.id && <p className="live">Just reported: <b>{rupees(live.price)}</b> on {day(live.date)}</p>}
           {!fresh && <p className="alert">This is the newest price reported, and it is {shown.daysOld} days old.</p>}
           {shown.gapPct != null && shown.typical != null ? (
             <p className="gap">
-              <b>{gapWords(shown.gapPct)}</b> the typical Maharashtra price that day ({rupees(shown.typical)})
+              <b>{gapWords(shown.gapPct)}</b> the typical mandi price ({rupees(shown.typical)})
             </p>
           ) : (
             <p className="gap">Too few other mandis reported that day to compare.</p>
@@ -162,25 +162,21 @@ export default function Home({ snap, id }: { snap: Snapshot; id?: string }) {
           <Share mandi={shown} />
         </div>
         <div className={`verdict ${shown.flag}`}>
-          <h3>Price pattern{shown.flag !== 'weak' && `, last ${snap.reportsPerBlock} reports`}</h3>
+          <h3>{shown.flag === 'weak' ? 'Price pattern' : `Pattern of the last ${snap.reportsPerBlock} prices`}</h3>
           <Badge flag={shown.flag} />
+          {shown.score != null && <Meter score={shown.score} limit={snap.cutOff} label="Price pattern" />}
           <ul>{shown.reasons.map((r) => <li key={r}>{r.replace(/Rs /g, '₹')}</li>)}</ul>
-          <p className="limits">A pattern worth checking is not proof of wrongdoing. Weather, crop quality and late reporting can look the same.</p>
+          <p className="limits">A pattern to check, not proof. Weather or late reporting can look the same.</p>
         </div>
         <div className="wide">
           {series?.id === shown.id ? <Chart mandi={shown} series={series.data} /> : <div className="plot-wait">{failed ? 'The price history could not be loaded. Check your connection and reload.' : 'Loading price history'}</div>}
           {shown.past && shown.past.length > 0 && (
             <div className="past-list">
-              <h3>Earlier stretches that stood out</h3>
-              <ul>
-                {shown.past.map((p) => (
-                  <li key={p.from}>
-                    {day(p.from)} to {day(p.to)}: {p.why === 'steady' ? 'its gap to other mandis hardly changed' : `its price moved ${p.moves.toFixed(1)} times as much as prices elsewhere (usually ${p.usualMoves.toFixed(1)} times)`}, and the price was {gapWords(p.level).toLowerCase()} the typical price.
-                    {p.repeats >= 8 && ` ${p.repeats} of the 25 prices repeat the one before, so old prices may have been sent again.`}
-                  </li>
-                ))}
-              </ul>
-              <p className="limits">About 1 in 20 ordinary stretches will stand out by chance.</p>
+              <p>
+                <b>Stood out before:</b>{' '}
+                {shown.past.map((p) => `${day(p.from, false)} to ${day(p.to)}`).join('; ')}.
+                {shown.past.some((p) => p.repeats >= 8) && ' Many of those prices were exact repeats, so old prices may have been sent again.'}
+              </p>
             </div>
           )}
         </div>
@@ -200,7 +196,7 @@ export default function Home({ snap, id }: { snap: Snapshot; id?: string }) {
                 </li>
               ))}
             </ul>
-            <p className="limits">Prices from the last {FRESH_DAYS} days, before transport, loading and commission. Distances are straight lines, so roads are longer.</p>
+            <p className="limits">Last {FRESH_DAYS} days, before transport. Straight-line distance.</p>
           </>
         ) : (
           <p>{shown.place ? `No mandi within ${REACH_KM} km reported a higher price in the last ${FRESH_DAYS} days.` : 'We could not place this mandi on the map, so we cannot list its neighbours.'}</p>

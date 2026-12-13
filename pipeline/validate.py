@@ -80,6 +80,22 @@ def rates(t, cuts):
             for (kind, k), hit in (t[name] > cuts[name]).groupby([t.kind, t.k]).mean().items()}
 
 
+def example(daily, real, cuts, mandi="lasalgaon"):
+    """One real block and the same block with each ring planted, scored by the real screen. Used by the "plant a ring" demo."""
+    measured = {m: [s.measure(*b) for b in bs] for m, bs in real.items()}
+    spread = s.normal_spread(s.shifts(measured))
+    dates = s.blocks(daily[daily.id == mandi])[-1].date
+    lp, gap, moves = real[mandi][-1]
+
+    def case(new):
+        z = s.judge(s.shift(s.measure(new, new - (lp - gap), moves), measured[mandi][:-1]), spread)
+        return {"p": [round(float(x)) for x in np.exp(new)], "full": round(z["full"], 2), "raw": round(z["raw_variation"], 2)}
+
+    return {"mandi": mandi, "d": [str(d.date()) for d in dates], "typical": [round(float(x)) for x in np.exp(lp - gap)],
+            "limit": {"full": round(cuts["full"], 2), "raw": round(cuts["raw_variation"], 2)},
+            "cases": {"real": case(lp), "trend": case(trend_ring(lp, gap, 0.7)), "fixed": case(fixed_ring(lp, gap, 0.7))}}
+
+
 def main():
     daily = s.add_reference(pd.read_csv(ROOT / "data/clean/daily.csv", parse_dates=["date"]))
     quality = json.loads((ROOT / "data/clean/quality.json").read_text(encoding="utf-8"))["mandis"]
@@ -109,6 +125,7 @@ def main():
     out = ROOT / "web/public/data"
     out.mkdir(parents=True, exist_ok=True)
     (out / "validation.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+    (out / "example.json").write_text(json.dumps(example(daily, real, cuts), separators=(",", ":")), encoding="utf-8")
     print(f"{result['mandis']} mandis{' the design never saw' if result['unseen'] else ''}, {result['blocks']} real blocks")
     print(f"{'':30}" + "".join(f"trend{int(k*100):>3} " for k in TIGHTNESS) + "".join(f"fixed{int(k*100):>3} " for k in TIGHTNESS) + " lazy     real")
     for r in result["screens"]:

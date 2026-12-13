@@ -24,23 +24,22 @@ def pct(log_gap):
 
 def words(p):
     p = round(p)
-    return "about the same as" if p == 0 else f"{abs(p)}% {'above' if p > 0 else 'below'}"
+    return "the same as" if p == 0 else f"{abs(p)}% {'above' if p > 0 else 'below'}"
 
 
 def reasons(flag, now, usual, z, block):
     avg = round(block.price.mean())
     level, normal = pct(now["low_level"]), pct(usual["low_level"])
-    out = [f"Over its last {s.BLOCK} reports the price averaged Rs {avg:,} per quintal, {words(level)} the typical "
-           f"Maharashtra price. For this mandi, {words(normal)} is usual."]
+    out = [f"Average price Rs {avg:,}: {words(level)} the typical price. Usually {words(normal)}."]
     if flag == "look" and z["steady_gap"] > 1:
-        out.append(f"Its gap to other mandis has been unusually steady: it moved by about {now['steady_gap']:.1%}, against a usual {usual['steady_gap']:.1%}.")
+        out.append(f"Too steady: its gap to other mandis moved {now['steady_gap']:.1%}. Usually {usual['steady_gap']:.1%}.")
     if flag == "look" and z["small_moves"] > 1:
-        out.append(f"Its price usually moves {usual['small_moves']:.1f} times as much as prices at other mandis. Over these reports it moved only {now['small_moves']:.1f} times as much.")
+        out.append(f"Too still: it moved {now['small_moves']:.1f} times as much as other mandis. Usually {usual['small_moves']:.1f} times.")
     repeats = int((block.price.diff().dropna() == 0).sum())
     if flag == "look" and repeats >= 8:
-        out.append(f"Caution: {repeats} of these {s.BLOCK} prices are exact repeats of the one before. Old prices may simply have been sent again.")
+        out.append(f"But {repeats} of {s.BLOCK} prices are exact repeats, so old prices may have been sent again.")
     if flag == "normal":
-        out.append("Its prices are moving in the usual way for this mandi.")
+        out.append("Prices are moving as usual.")
     return out
 
 

@@ -43,7 +43,7 @@ export default function App() {
         <nav aria-label="Pages">
           {link('#/', 'check', 'Check a mandi')}
           {link('#/all', 'all', 'All mandis')}
-          {link('#/test', 'test', 'How we tested it')}
+          {link('#/test', 'test', 'How it works')}
         </nav>
       </header>
       {!snap ? (

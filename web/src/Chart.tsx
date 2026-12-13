@@ -82,9 +82,9 @@ export default function Chart({ mandi, series }: { mandi: Mandi; series: Series 
     <figure className="chart">
       <figcaption>
         <span><i className="key key-mandi" /> {mandi.name}</span>
-        <span><i className="key key-typical" /> Typical Maharashtra price</span>
-        {mandi.block && <span><i className="key key-block" /> The 25 reports we judged</span>}
-        {past.length > 0 && <span><i className="key key-past" /> Earlier stretch that stood out</span>}
+        <span><i className="key key-typical" /> Typical mandi price</span>
+        {mandi.block && <span><i className="key key-block" /> The 25 prices we judged</span>}
+        {past.length > 0 && <span><i className="key key-past" /> Stood out before</span>}
       </figcaption>
       <div
         ref={box}

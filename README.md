@@ -4,6 +4,8 @@
 
 **Live:** https://mandiscreen.pages.dev
 
+**The idea in one line:** when buyers secretly agree, a price sits low and goes quiet. MandiScreen looks for that.
+
 ![MandiScreen showing one mandi's price, result and history](docs/screenshot.png)
 
 Built for Rack It Up 2026, theme **Local Business & Commerce**.
@@ -24,6 +26,7 @@ Farmers get about [36% of what shoppers pay for onions](https://rbi.org.in/Scrip
 2. Checks the pattern of its last 25 price reports: **Normal**, **Worth a closer look** or **Data too weak to judge**, with reasons in plain words.
 3. Lists better prices within 150 km, shows any price reported today, and shares the result in one tap.
 4. Marks earlier stretches when the mandi's prices stood out.
+5. **Plant a fake ring:** on the [How it works](https://mandiscreen.pages.dev/#/test) page, anyone can hide a ring in real Lasalgaon prices and watch the screen catch it.
 
 ## How it decides
 

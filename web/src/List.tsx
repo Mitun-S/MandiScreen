@@ -32,7 +32,7 @@ export default function List({ snap }: { snap: Snapshot }) {
     <main>
       <section className="ask">
         <h1>All {snap.mandis.length} mandis</h1>
-        <p>Onion prices in {snap.state}, up to {day(snap.asOf)}. The ones worth a closer look come first.</p>
+        <p>Onion prices in {snap.state}, up to {day(snap.asOf)}. Closer looks come first.</p>
         <div className="filters" role="group" aria-label="Show">
           <button aria-pressed={only === 'all'} onClick={() => setOnly('all')}>All {snap.mandis.length}</button>
           {(['look', 'normal', 'weak'] as Flag[]).map((f) => (
@@ -68,7 +68,7 @@ export default function List({ snap }: { snap: Snapshot }) {
         </table>
         {!rows.length && <p className="none">No mandi has this result right now.</p>}
       </div>
-      <p className="limits">A flag means the price pattern is unusual for that mandi. It is a reason to ask questions, not a finding against anyone.</p>
+      <p className="limits">A flag is a reason to ask questions, not a finding against anyone.</p>
     </main>
   )
 }
