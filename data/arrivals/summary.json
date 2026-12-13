@@ -1,0 +1,451 @@
+{
+ "markets": {
+  "ka-arasikere": {
+   "t": 8.9,
+   "date": "2026-12-10"
+  },
+  "ka-bangarpet": {
+   "t": 0.6,
+   "date": "2026-12-11"
+  },
+  "ka-belagavi": {
+   "t": 1173.0,
+   "date": "2026-12-12",
+   "usual": 155.0
+  },
+  "ka-bengaluru": {
+   "t": 4613.0,
+   "date": "2026-12-11",
+   "usual": 2418.0
+  },
+  "ka-channarayapatna": {
+   "t": 4.9,
+   "date": "2026-12-07"
+  },
+  "ka-chickkaballapura": {
+   "t": 2.0,
+   "date": "2026-12-08"
+  },
+  "ka-chikkamagaluru": {
+   "t": 5.8,
+   "date": "2026-12-11",
+   "usual": 3.0
+  },
+  "ka-chintamani": {
+   "t": 0.5,
+   "date": "2026-12-11"
+  },
+  "ka-davangere": {
+   "t": 160.0,
+   "date": "2026-12-11",
+   "usual": 45.0
+  },
+  "ka-doddaballapur": {
+   "t": 2.8,
+   "date": "2026-12-11",
+   "usual": 1.0
+  },
+  "ka-gadag": {
+   "t": 161.0,
+   "date": "2026-12-12",
+   "usual": 138.0
+  },
+  "ka-gauribidanur": {
+   "t": 0.6,
+   "date": "2026-12-11"
+  },
+  "ka-hassan": {
+   "t": 48.0,
+   "date": "2026-12-10",
+   "usual": 258.0
+  },
+  "ka-hosapete": {
+   "t": 7.3,
+   "date": "2026-12-12"
+  },
+  "ka-hubballi": {
+   "t": 758.0,
+   "date": "2026-12-12",
+   "usual": 278.0
+  },
+  "ka-kadur": {
+   "t": 0.5,
+   "date": "2026-12-11",
+   "usual": 2.0
+  },
+  "ka-kalaburagi": {
+   "t": 296.0,
+   "date": "2026-12-09"
+  },
+  "ka-mysuru": {
+   "t": 40.0,
+   "date": "2026-12-09"
+  },
+  "ka-ramanagara": {
+   "t": 12.0,
+   "date": "2026-12-09"
+  },
+  "ka-ranebennur": {
+   "t": 113.0,
+   "date": "2026-12-09"
+  },
+  "ka-shivamogga": {
+   "t": 5.0,
+   "date": "2026-12-11"
+  },
+  "ka-udupi": {
+   "t": 3.4,
+   "date": "2026-12-10"
+  },
+  "ka-vijayapura": {
+   "t": 698.0,
+   "date": "2026-12-10",
+   "usual": 107.0
+  },
+  "mh-ahilyanagar": {
+   "t": 3582.0,
+   "date": "2026-12-10",
+   "usual": 3807.0
+  },
+  "mh-akola": {
+   "t": 53.0,
+   "date": "2026-12-12"
+  },
+  "mh-amrawati-frui-veg-market": {
+   "t": 38.0,
+   "date": "2026-12-11"
+  },
+  "mh-bhusaval": {
+   "t": 2.8,
+   "date": "2026-12-13",
+   "usual": 2.7
+  },
+  "mh-chandrapur-ganjwad": {
+   "t": 48.0,
+   "date": "2026-12-12"
+  },
+  "mh-chandwad": {
+   "t": 1465.0,
+   "date": "2026-12-12"
+  },
+  "mh-chattrapati-sambhajinagar": {
+   "t": 360.0,
+   "date": "2026-12-13",
+   "usual": 71.0
+  },
+  "mh-devala": {
+   "t": 664.0,
+   "date": "2026-12-11"
+  },
+  "mh-dharashiv": {
+   "t": 18.0,
+   "date": "2026-12-13",
+   "usual": 2.0
+  },
+  "mh-dhule": {
+   "t": 187.0,
+   "date": "2026-12-12",
+   "usual": 255.0
+  },
+  "mh-dindori-vani": {
+   "t": 389.0,
+   "date": "2026-12-10"
+  },
+  "mh-gangapur": {
+   "t": 83.0,
+   "date": "2026-12-11"
+  },
+  "mh-hingna": {
+   "t": 0.1,
+   "date": "2026-12-12"
+  },
+  "mh-jalgaon": {
+   "t": 492.0,
+   "date": "2026-12-10",
+   "usual": 89.0
+  },
+  "mh-jamkhed": {
+   "t": 101.0,
+   "date": "2026-12-12",
+   "usual": 54.0
+  },
+  "mh-junnar": {
+   "t": 26.0,
+   "date": "2026-12-10",
+   "usual": 61.0
+  },
+  "mh-junnar-narayangaon": {
+   "t": 3.2,
+   "date": "2026-12-13",
+   "usual": 3.0
+  },
+  "mh-junnar-otur": {
+   "t": 234.0,
+   "date": "2026-12-13",
+   "usual": 346.0
+  },
+  "mh-kalyan": {
+   "t": 0.6,
+   "date": "2026-12-11"
+  },
+  "mh-kamthi": {
+   "t": 2.6,
+   "date": "2026-12-11",
+   "usual": 1.0
+  },
+  "mh-karad": {
+   "t": 20.0,
+   "date": "2026-12-12",
+   "usual": 15.0
+  },
+  "mh-karjat": {
+   "t": 10.0,
+   "date": "2026-12-11"
+  },
+  "mh-khed": {
+   "t": 28.0,
+   "date": "2026-12-10"
+  },
+  "mh-khed-chakan": {
+   "t": 350.0,
+   "date": "2026-12-12",
+   "usual": 60.0
+  },
+  "mh-kolhapur": {
+   "t": 793.0,
+   "date": "2026-12-12",
+   "usual": 450.0
+  },
+  "mh-kopargaon": {
+   "t": 485.0,
+   "date": "2026-12-12",
+   "usual": 148.0
+  },
+  "mh-kurdwadi-modnimb": {
+   "t": 6.3,
+   "date": "2026-12-10",
+   "usual": 58.0
+  },
+  "mh-lasalgaon": {
+   "t": 1230.0,
+   "date": "2026-12-12"
+  },
+  "mh-lasalgaon-niphad": {
+   "t": 91.0,
+   "date": "2026-12-11"
+  },
+  "mh-lasalgaon-vinchur": {
+   "t": 598.0,
+   "date": "2026-12-12"
+  },
+  "mh-lasur-station": {
+   "t": 550.0,
+   "date": "2026-12-11",
+   "usual": 150.0
+  },
+  "mh-lonand": {
+   "t": 85.0,
+   "date": "2026-12-10",
+   "usual": 86.0
+  },
+  "mh-malkapur": {
+   "t": 101.0,
+   "date": "2026-12-10"
+  },
+  "mh-manchar": {
+   "t": 821.0,
+   "date": "2026-12-10",
+   "usual": 185.0
+  },
+  "mh-mangal-wedha": {
+   "t": 25.0,
+   "date": "2026-12-13",
+   "usual": 18.0
+  },
+  "mh-manmad": {
+   "t": 200.0,
+   "date": "2026-12-12"
+  },
+  "mh-mumbai-onion-potato-market": {
+   "t": 1076.0,
+   "date": "2026-12-12"
+  },
+  "mh-nagpur": {
+   "t": 210.0,
+   "date": "2026-12-12",
+   "usual": 200.0
+  },
+  "mh-nampur": {
+   "t": 242.0,
+   "date": "2026-12-11"
+  },
+  "mh-nandgaon": {
+   "t": 984.0,
+   "date": "2026-12-11"
+  },
+  "mh-nasik": {
+   "t": 141.0,
+   "date": "2026-12-12",
+   "usual": 154.0
+  },
+  "mh-newasa": {
+   "t": 36.0,
+   "date": "2026-12-10"
+  },
+  "mh-newasa-ghodegaon": {
+   "t": 766.0,
+   "date": "2026-12-12",
+   "usual": 1888.0
+  },
+  "mh-paithan": {
+   "t": 11.0,
+   "date": "2026-12-12"
+  },
+  "mh-paranda": {
+   "t": 55.0,
+   "date": "2026-12-11"
+  },
+  "mh-pathardi": {
+   "t": 16.0,
+   "date": "2026-12-09",
+   "usual": 34.0
+  },
+  "mh-pimpalgaon-baswant": {
+   "t": 1737.0,
+   "date": "2026-12-12"
+  },
+  "mh-pimpalgaon-baswant-saykheda": {
+   "t": 3.6,
+   "date": "2026-12-11"
+  },
+  "mh-pune": {
+   "t": 1391.0,
+   "date": "2026-12-11",
+   "usual": 1302.0
+  },
+  "mh-pune-khadiki": {
+   "t": 0.3,
+   "date": "2026-12-13",
+   "usual": 1.0
+  },
+  "mh-pune-manjri": {
+   "t": 14.0,
+   "date": "2026-12-13",
+   "usual": 6.8
+  },
+  "mh-pune-moshi": {
+   "t": 75.0,
+   "date": "2026-12-13",
+   "usual": 36.0
+  },
+  "mh-pune-pimpri": {
+   "t": 0.1,
+   "date": "2026-12-13",
+   "usual": 1.0
+  },
+  "mh-rahata": {
+   "t": 338.0,
+   "date": "2026-12-11",
+   "usual": 303.0
+  },
+  "mh-rahuri-vambori": {
+   "t": 272.0,
+   "date": "2026-12-12",
+   "usual": 575.0
+  },
+  "mh-ramtek": {
+   "t": 1.4,
+   "date": "2026-12-10",
+   "usual": 1.0
+  },
+  "mh-sangamner": {
+   "t": 759.0,
+   "date": "2026-12-11",
+   "usual": 720.0
+  },
+  "mh-sangli-phale-bhajipala-market": {
+   "t": 806.0,
+   "date": "2026-12-12",
+   "usual": 269.0
+  },
+  "mh-satana": {
+   "t": 590.0,
+   "date": "2026-12-11"
+  },
+  "mh-satara": {
+   "t": 33.0,
+   "date": "2026-12-13",
+   "usual": 25.0
+  },
+  "mh-shevgaon": {
+   "t": 44.0,
+   "date": "2026-12-12",
+   "usual": 91.0
+  },
+  "mh-sinner": {
+   "t": 95.0,
+   "date": "2026-12-11"
+  },
+  "mh-solapur": {
+   "t": 4691.0,
+   "date": "2026-12-12",
+   "usual": 2896.0
+  },
+  "mh-umrane": {
+   "t": 2150.0,
+   "date": "2026-12-11"
+  },
+  "mh-vaduj": {
+   "t": 14.0,
+   "date": "2026-12-12"
+  },
+  "mh-vai": {
+   "t": 1.5,
+   "date": "2026-12-10",
+   "usual": 2.0
+  },
+  "mh-vaijpur": {
+   "t": 456.0,
+   "date": "2026-12-11",
+   "usual": 188.0
+  },
+  "mh-yeola": {
+   "t": 803.0,
+   "date": "2026-12-12"
+  },
+  "ts-gudimalkapur": {
+   "t": 214.0,
+   "date": "2026-12-12",
+   "usual": 84.0
+  },
+  "ts-mahboob-manison": {
+   "t": 1465.0,
+   "date": "2026-12-12",
+   "usual": 1392.0
+  }
+ },
+ "crossCheck": {
+  "compared": 1696,
+  "same": 0.9853,
+  "markets": 99,
+  "byState": {
+   "KA": {
+    "compared": 1138,
+    "same": 0.9991
+   },
+   "MH": {
+    "compared": 385,
+    "same": 0.9636
+   },
+   "TS": {
+    "compared": 173,
+    "same": 0.9422
+   }
+  },
+  "sources": [
+   "Maharashtra State Agricultural Marketing Board",
+   "Karnataka Krishi Marata Vahini",
+   "Telangana Department of Agricultural Marketing"
+  ]
+ }
+}

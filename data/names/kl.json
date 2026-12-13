@@ -1,0 +1,333 @@
+{
+ "kl-alappuzha": {
+  "local": "ആലപ്പുഴ"
+ },
+ "kl-aluva": {
+  "local": "ആലുവ"
+ },
+ "kl-anchal": {
+  "local": "അഞ്ചൽ"
+ },
+ "kl-angamaly": {
+  "local": "അങ്കമാലി",
+  "at": [
+   10.196,
+   76.386
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-aralamoodu": {
+  "local": "ആറാലുംമൂട്"
+ },
+ "kl-aroor": {
+  "local": "അരൂർ"
+ },
+ "kl-athirampuzha": {
+  "local": "അതിരമ്പുഴ"
+ },
+ "kl-balarampuram": {
+  "local": "ബാലരാമപുരം"
+ },
+ "kl-broadway": {
+  "local": "ബ്രോഡ്‌വേ"
+ },
+ "kl-chala": {
+  "local": "ചാല"
+ },
+ "kl-chalakudy": {
+  "local": "ചാലക്കുടി",
+  "at": [
+   10.3,
+   76.33
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-chathanoor": {
+  "local": "ചാത്തന്നൂർ",
+  "at": [
+   8.8567,
+   76.7181
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-chavakkad": {
+  "local": "ചാവക്കാട്"
+ },
+ "kl-chelakkara": {
+  "local": "ചേലക്കര",
+  "at": [
+   10.7,
+   76.35
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-chengannur": {
+  "local": "ചെങ്ങന്നൂർ"
+ },
+ "kl-cherthala": {
+  "local": "ചേർത്തല"
+ },
+ "kl-ettumanoor": {
+  "local": "ഏറ്റുമാനൂർ"
+ },
+ "kl-harippad": {
+  "local": "ഹരിപ്പാട്"
+ },
+ "kl-irinjalakkuda": {
+  "local": "ഇരിങ്ങാലക്കുട",
+  "at": [
+   10.33,
+   76.23
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kallachi": {
+  "local": "കല്ലാച്ചി",
+  "at": [
+   11.6863,
+   75.6775
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kanjangadu": {
+  "local": "കാഞ്ഞങ്ങാട്",
+  "at": [
+   12.3,
+   75.09
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kanjirappally": {
+  "local": "കാഞ്ഞിരപ്പള്ളി",
+  "at": [
+   9.5582,
+   76.7872
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kannur": {
+  "local": "കണ്ണൂർ"
+ },
+ "kl-kattappana": {
+  "local": "കട്ടപ്പന",
+  "at": [
+   9.7542,
+   77.1158
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kayamkulam": {
+  "local": "കായംകുളം"
+ },
+ "kl-kodungalloor": {
+  "local": "കൊടുങ്ങല്ലൂർ",
+  "at": [
+   10.2338,
+   76.1946
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-koduvayoor": {
+  "local": "കൊടുവായൂർ",
+  "at": [
+   10.6632,
+   76.647
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kollengode": {
+  "local": "കൊല്ലങ്കോട്"
+ },
+ "kl-kondotty": {
+  "local": "കൊണ്ടോട്ടി"
+ },
+ "kl-kothamangalam": {
+  "local": "കോതമംഗലം",
+  "at": [
+   10.0683,
+   76.5954
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kottakkal": {
+  "local": "കോട്ടക്കൽ"
+ },
+ "kl-kottarakkara": {
+  "local": "കൊട്ടാരക്കര",
+  "at": [
+   8.9833,
+   76.7667
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-kottayam": {
+  "local": "കോട്ടയം"
+ },
+ "kl-kuruppanthura": {
+  "local": "കുറുപ്പന്തറ"
+ },
+ "kl-madhavapuram": {
+  "local": "മാധവപുരം"
+ },
+ "kl-manjeri": {
+  "local": "മഞ്ചേരി"
+ },
+ "kl-mannar": {
+  "local": "മാന്നാർ"
+ },
+ "kl-mukkom": {
+  "local": "മുക്കം",
+  "at": [
+   11.3244,
+   75.9928
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-munnar": {
+  "local": "മൂന്നാർ"
+ },
+ "kl-neeleswaram": {
+  "local": "നീലേശ്വരം",
+  "at": [
+   12.26,
+   75.13
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-north-paravur": {
+  "local": "വടക്കൻ പറവൂർ",
+  "at": [
+   10.15,
+   76.23
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-pala": {
+  "local": "പാലാ"
+ },
+ "kl-palakkad": {
+  "local": "പാലക്കാട്"
+ },
+ "kl-palayam": {
+  "local": "പാളയം"
+ },
+ "kl-pampady": {
+  "local": "പാമ്പാടി",
+  "at": [
+   9.5667,
+   76.6667
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-parappanangadi": {
+  "local": "പരപ്പനങ്ങാടി"
+ },
+ "kl-pattambi": {
+  "local": "പട്ടാമ്പി"
+ },
+ "kl-perambra": {
+  "local": "പേരാമ്പ്ര",
+  "at": [
+   11.5575,
+   75.7605
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-perinthalmanna": {
+  "local": "പെരിന്തൽമണ്ണ",
+  "at": [
+   10.9765,
+   76.2269
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-perumbavoor": {
+  "local": "പെരുമ്പാവൂർ"
+ },
+ "kl-piravam": {
+  "local": "പിറവം"
+ },
+ "kl-pothencode": {
+  "local": "പോത്തൻകോട്"
+ },
+ "kl-punalur": {
+  "local": "പുനലൂർ"
+ },
+ "kl-quilandy": {
+  "local": "കൊയിലാണ്ടി",
+  "at": [
+   11.439,
+   75.695
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-taliparamba": {
+  "local": "തളിപ്പറമ്പ്"
+ },
+ "kl-thalasserry": {
+  "local": "തലശ്ശേരി",
+  "at": [
+   11.7491,
+   75.489
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-thalayolaparambu": {
+  "local": "തലയോലപ്പറമ്പ്"
+ },
+ "kl-thamarassery": {
+  "local": "താമരശ്ശേരി",
+  "at": [
+   11.4139,
+   75.9228
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-thirurrangadi": {
+  "local": "തിരൂരങ്ങാടി",
+  "at": [
+   11.05,
+   75.93
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-thodupuzha": {
+  "local": "തൊടുപുഴ"
+ },
+ "kl-thrippunithura": {
+  "local": "തൃപ്പൂണിത്തുറ",
+  "at": [
+   9.9439,
+   76.3494
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-thrissur": {
+  "local": "തൃശ്ശൂർ"
+ },
+ "kl-vadakarapathy": {
+  "local": "വടകരപ്പതി"
+ },
+ "kl-vadakkenchery": {
+  "local": "വടക്കഞ്ചേരി",
+  "at": [
+   10.5905,
+   76.4834
+  ],
+  "source": "Wikipedia"
+ },
+ "kl-vamanapuram": {
+  "local": "വാമനപുരം"
+ },
+ "kl-vandiperiyar": {
+  "local": "വണ്ടിപ്പെരിയാർ"
+ },
+ "kl-wadakkanchery": {
+  "local": "വടക്കാഞ്ചേരി",
+  "at": [
+   10.6594,
+   76.2494
+  ],
+  "source": "Wikipedia"
+ }
+}

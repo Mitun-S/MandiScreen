@@ -1,0 +1,1426 @@
+{
+ "tn-a-jattihalli": {
+  "local": "ஏ.ஜெட்டிஅள்ளி",
+  "at": [
+   12.0942,
+   78.1362
+  ],
+  "source": "state register"
+ },
+ "tn-alangudi": {
+  "local": "ஆலங்குடி",
+  "at": [
+   10.3588,
+   78.9769
+  ],
+  "source": "state register"
+ },
+ "tn-ambattur": {
+  "local": "அம்பத்தூர்",
+  "at": [
+   13.1133,
+   80.1489
+  ],
+  "source": "state register"
+ },
+ "tn-ammapet": {
+  "local": "அம்மாபேட்டை",
+  "at": [
+   11.6611,
+   78.198
+  ],
+  "source": "state register"
+ },
+ "tn-anaiyur": {
+  "local": "ஆனையூர்",
+  "at": [
+   9.9619,
+   78.1021
+  ],
+  "source": "state register"
+ },
+ "tn-andipatti": {
+  "local": "ஆண்டிபட்டி",
+  "at": [
+   9.9922,
+   77.6198
+  ],
+  "source": "state register"
+ },
+ "tn-anna-nagar": {
+  "local": "அண்ணா நகர்",
+  "at": [
+   9.9243,
+   78.1478
+  ],
+  "source": "state register"
+ },
+ "tn-arani": {
+  "local": "ஆரணி",
+  "at": [
+   12.6733,
+   79.2837
+  ],
+  "source": "state register"
+ },
+ "tn-aranthangi": {
+  "local": "அறந்தாங்கி",
+  "at": [
+   10.1755,
+   78.9939
+  ],
+  "source": "state register"
+ },
+ "tn-arcot": {
+  "local": "ஆற்காடு",
+  "at": [
+   12.9051,
+   79.3135
+  ],
+  "source": "state register"
+ },
+ "tn-ariyalur": {
+  "local": "அரியலூர்",
+  "at": [
+   11.1317,
+   79.0788
+  ],
+  "source": "state register"
+ },
+ "tn-aruppukottai": {
+  "local": "அருப்புக்கோட்டை",
+  "at": [
+   9.5087,
+   78.0907
+  ],
+  "source": "state register"
+ },
+ "tn-athur": {
+  "local": "ஆத்தூர்",
+  "at": [
+   11.5944,
+   78.6108
+  ],
+  "source": "state register"
+ },
+ "tn-attayampatti": {
+  "local": "ஆட்டையாம்பட்டி",
+  "at": [
+   11.534,
+   78.0495
+  ],
+  "source": "state register"
+ },
+ "tn-avallapalli": {
+  "local": "ஆவலப்பள்ளி",
+  "at": [
+   12.7472,
+   77.8417
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-bodinayakanur": {
+  "local": "போடிநாயக்கனூர்",
+  "at": [
+   10.0172,
+   77.35
+  ],
+  "source": "state register"
+ },
+ "tn-chengalpet": {
+  "local": "செங்கல்பட்டு",
+  "at": [
+   12.6819,
+   79.9888
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-chengam": {
+  "local": "செங்கம்",
+  "at": [
+   12.3139,
+   78.7929
+  ],
+  "source": "state register"
+ },
+ "tn-cheyyar": {
+  "local": "செய்யாறு",
+  "at": [
+   12.668,
+   79.5394
+  ],
+  "source": "state register"
+ },
+ "tn-chidambaram": {
+  "local": "சிதம்பரம்",
+  "at": [
+   11.3982,
+   79.6954
+  ],
+  "source": "state register"
+ },
+ "tn-chinnalapatti": {
+  "local": "சின்னாளப்பட்டி",
+  "at": [
+   10.2878,
+   77.9187
+  ],
+  "source": "state register"
+ },
+ "tn-chinnamanur": {
+  "local": "சின்னமனூர்",
+  "at": [
+   9.8394,
+   77.3836
+  ],
+  "source": "state register"
+ },
+ "tn-chokkikulam": {
+  "local": "சொக்கிகுளம்",
+  "at": [
+   9.9467,
+   78.1292
+  ],
+  "source": "state register"
+ },
+ "tn-coonoor": {
+  "local": "குன்னூர்",
+  "at": [
+   11.3482,
+   76.799
+  ],
+  "source": "state register"
+ },
+ "tn-cuddalore": {
+  "local": "கடலூர்",
+  "at": [
+   11.7447,
+   79.768
+  ],
+  "source": "state register"
+ },
+ "tn-denkanikottai": {
+  "local": "தேன்கனிக்கோட்டை",
+  "at": [
+   12.5267,
+   77.7928
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-devakottai": {
+  "local": "தேவகோட்டை",
+  "at": [
+   9.966,
+   78.8022
+  ],
+  "source": "state register"
+ },
+ "tn-devaram": {
+  "local": "தேவாரம்",
+  "at": [
+   9.8946,
+   77.2798
+  ],
+  "source": "state register"
+ },
+ "tn-dharapuram": {
+  "local": "தாராபுரம்",
+  "at": [
+   10.7314,
+   77.5189
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-dharmapuri": {
+  "local": "தருமபுரி",
+  "at": [
+   12.1394,
+   78.1632
+  ],
+  "source": "state register"
+ },
+ "tn-dindigul": {
+  "local": "திண்டுக்கல்",
+  "at": [
+   10.3744,
+   77.993
+  ],
+  "source": "state register"
+ },
+ "tn-edapadi": {
+  "local": "எடப்பாடி",
+  "at": [
+   11.5842,
+   77.8389
+  ],
+  "source": "state register"
+ },
+ "tn-elampillai": {
+  "local": "இளம்பிள்ளை",
+  "at": [
+   11.6039,
+   78.0049
+  ],
+  "source": "state register"
+ },
+ "tn-gandarvakottai": {
+  "local": "கந்தர்வக்கோட்டை",
+  "at": [
+   10.5784,
+   79.0152
+  ],
+  "source": "state register"
+ },
+ "tn-gandhigramam": {
+  "local": "காந்திகிராமம்",
+  "at": [
+   10.9447,
+   78.1021
+  ],
+  "source": "state register"
+ },
+ "tn-gingee": {
+  "local": "செஞ்சி",
+  "at": [
+   12.2488,
+   79.4126
+  ],
+  "source": "state register"
+ },
+ "tn-gobichettipalayam": {
+  "local": "கோபிசெட்டிபாளையம்",
+  "at": [
+   11.4549,
+   77.4365
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-gudalur": {
+  "local": "கூடலூர்",
+  "at": [
+   11.5066,
+   76.4923
+  ],
+  "source": "state register"
+ },
+ "tn-gudiyatham": {
+  "local": "குடியாத்தம்",
+  "at": [
+   12.9474,
+   78.8696
+  ],
+  "source": "state register"
+ },
+ "tn-guduvancheri": {
+  "local": "கூடுவாஞ்சேரி",
+  "at": [
+   12.8469,
+   80.0631
+  ],
+  "source": "state register"
+ },
+ "tn-harur": {
+  "local": "அரூர்",
+  "at": [
+   12.061,
+   78.4773
+  ],
+  "source": "state register"
+ },
+ "tn-hasthampatti": {
+  "local": "அஸ்தம்பட்டி",
+  "at": [
+   11.6756,
+   78.1614
+  ],
+  "source": "state register"
+ },
+ "tn-hosur": {
+  "local": "ஓசூர்",
+  "at": [
+   12.7409,
+   77.8253
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-jalagandapuram": {
+  "local": "ஜலகண்டபுரம்",
+  "at": [
+   11.7,
+   77.88
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-jameenrayapettai": {
+  "local": "ஜமீன் ராயப்பேட்டை",
+  "at": [
+   12.9488,
+   80.153
+  ],
+  "source": "state register"
+ },
+ "tn-jeyankondam": {
+  "local": "ஜெயங்கொண்டம்",
+  "at": [
+   11.2112,
+   79.353
+  ],
+  "source": "state register"
+ },
+ "tn-kahithapattarai": {
+  "local": "காகிதப்பட்டறை",
+  "at": [
+   12.9333,
+   79.1486
+  ],
+  "source": "state register"
+ },
+ "tn-kallakurichi": {
+  "local": "கள்ளக்குறிச்சி",
+  "at": [
+   11.7374,
+   78.9652
+  ],
+  "source": "state register"
+ },
+ "tn-kambam": {
+  "local": "கம்பம்",
+  "at": [
+   9.7347,
+   77.2818
+  ],
+  "source": "state register"
+ },
+ "tn-kancheepuram": {
+  "local": "காஞ்சிபுரம்",
+  "at": [
+   12.8321,
+   79.7146
+  ],
+  "source": "state register"
+ },
+ "tn-kangayam": {
+  "local": "காங்கேயம்",
+  "at": [
+   11.0054,
+   77.562
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-karaikudi": {
+  "local": "காரைக்குடி",
+  "at": [
+   10.0715,
+   78.7818
+  ],
+  "source": "state register"
+ },
+ "tn-karambakkudi": {
+  "local": "கறம்பக்குடி",
+  "at": [
+   10.4575,
+   79.1396
+  ],
+  "source": "state register"
+ },
+ "tn-karimangalam": {
+  "local": "காரிமங்கலம்",
+  "at": [
+   12.3126,
+   78.2028
+  ],
+  "source": "state register"
+ },
+ "tn-kariyapatti": {
+  "local": "காரியாபட்டி",
+  "at": [
+   9.6748,
+   78.1035
+  ],
+  "source": "state register"
+ },
+ "tn-karur": {
+  "local": "கரூர்",
+  "at": [
+   10.9561,
+   78.0787
+  ],
+  "source": "state register"
+ },
+ "tn-katpadi": {
+  "local": "காட்பாடி",
+  "at": [
+   12.9735,
+   79.1372
+  ],
+  "source": "state register"
+ },
+ "tn-kaveripattinam": {
+  "local": "காவேரிப்பட்டணம்",
+  "at": [
+   12.4219,
+   78.2188
+  ],
+  "source": "GeoNames"
+ },
+ "tn-keelpennathur": {
+  "local": "கீழ்பென்னாத்தூர்",
+  "at": [
+   12.2586,
+   79.2308
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-kknagar": {
+  "local": "கே.கே.நகர்",
+  "at": [
+   10.7582,
+   78.6817
+  ],
+  "source": "state register"
+ },
+ "tn-kodaikkanal": {
+  "local": "கொடைக்கானல்",
+  "at": [
+   10.2392,
+   77.4998
+  ],
+  "source": "state register"
+ },
+ "tn-kovilpatti": {
+  "local": "கோவில்பட்டி",
+  "at": [
+   9.1738,
+   77.8647
+  ],
+  "source": "state register"
+ },
+ "tn-krishnagiri": {
+  "local": "கிருஷ்ணகிரி",
+  "at": [
+   12.5196,
+   78.222
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-kulithalai": {
+  "local": "குளித்தலை",
+  "at": [
+   10.94,
+   78.42
+  ],
+  "source": "checked by hand: on the Kaveri, opposite Musiri"
+ },
+ "tn-kumarapalayam": {
+  "local": "குமாரபாளையம்",
+  "at": [
+   11.4488,
+   77.6955
+  ],
+  "source": "state register"
+ },
+ "tn-kumbakonam": {
+  "local": "கும்பகோணம்",
+  "at": [
+   10.9584,
+   79.3829
+  ],
+  "source": "state register"
+ },
+ "tn-kundrathur": {
+  "local": "குன்றத்தூர்",
+  "at": [
+   12.997,
+   80.0914
+  ],
+  "source": "state register"
+ },
+ "tn-kurichi": {
+  "local": "குறிச்சி",
+  "at": [
+   10.9603,
+   76.9787
+  ],
+  "source": "state register"
+ },
+ "tn-lalgudi": {
+  "local": "லால்குடி",
+  "at": [
+   10.8714,
+   78.8174
+  ],
+  "source": "state register"
+ },
+ "tn-madhuranthagam": {
+  "local": "மதுராந்தகம்",
+  "at": [
+   12.5046,
+   79.8897
+  ],
+  "source": "state register"
+ },
+ "tn-manachanallur": {
+  "local": "மண்ணச்சநல்லூர்",
+  "at": [
+   10.9144,
+   78.7003
+  ],
+  "source": "state register"
+ },
+ "tn-manapparai": {
+  "local": "மணப்பாறை",
+  "at": [
+   10.6086,
+   78.4208
+  ],
+  "source": "state register"
+ },
+ "tn-mannargudi-i": {
+  "local": "மன்னார்குடி 1",
+  "at": [
+   10.6657,
+   79.4472
+  ],
+  "source": "state register"
+ },
+ "tn-mannargudi-ii": {
+  "local": "மன்னார்குடி 2",
+  "at": [
+   10.6597,
+   79.4551
+  ],
+  "source": "state register"
+ },
+ "tn-mayiladuthurai": {
+  "local": "மயிலாடுதுறை",
+  "at": [
+   11.107,
+   79.6552
+  ],
+  "source": "state register"
+ },
+ "tn-mecheri": {
+  "local": "மேச்சேரி",
+  "at": [
+   11.8316,
+   77.9451
+  ],
+  "source": "state register"
+ },
+ "tn-medavakkam": {
+  "local": "மேடவாக்கம்",
+  "at": [
+   12.9173,
+   80.195
+  ],
+  "source": "state register"
+ },
+ "tn-melapalayam": {
+  "local": "மேலப்பாளையம்",
+  "at": [
+   8.7029,
+   77.7145
+  ],
+  "source": "state register"
+ },
+ "tn-melur": {
+  "local": "மேலூர்",
+  "at": [
+   10.0349,
+   78.3439
+  ],
+  "source": "state register"
+ },
+ "tn-mettupalayam": {
+  "local": "மேட்டுப்பாளையம்",
+  "at": [
+   11.3012,
+   76.9374
+  ],
+  "source": "state register"
+ },
+ "tn-mettur": {
+  "local": "மேட்டூர்",
+  "at": [
+   11.7861,
+   77.7967
+  ],
+  "source": "state register"
+ },
+ "tn-mohanur": {
+  "local": "மோகனூர்",
+  "at": [
+   11.0627,
+   78.1373
+  ],
+  "source": "state register"
+ },
+ "tn-musiri": {
+  "local": "முசிறி",
+  "at": [
+   10.9797,
+   78.446
+  ],
+  "source": "state register"
+ },
+ "tn-muthupettai": {
+  "local": "முத்துப்பேட்டை",
+  "at": [
+   10.4025,
+   79.5014
+  ],
+  "source": "state register"
+ },
+ "tn-myladi": {
+  "local": "மயிலாடி",
+  "at": [
+   8.1539,
+   77.5052
+  ],
+  "source": "state register"
+ },
+ "tn-nagapattinam": {
+  "local": "நாகப்பட்டினம்",
+  "at": [
+   10.7724,
+   79.8436
+  ],
+  "source": "state register"
+ },
+ "tn-namakkal": {
+  "local": "நாமக்கல்",
+  "at": [
+   11.2195,
+   78.1642
+  ],
+  "source": "state register"
+ },
+ "tn-nanganallur": {
+  "local": "நங்கநல்லூர்",
+  "at": [
+   12.9775,
+   80.1813
+  ],
+  "source": "state register"
+ },
+ "tn-naravarikuppam": {
+  "local": "நாரவாரிக்குப்பம்",
+  "at": [
+   13.1934,
+   80.161
+  ],
+  "source": "state register"
+ },
+ "tn-natrampalli": {
+  "local": "நாட்றம்பள்ளி",
+  "at": [
+   12.592,
+   78.5154
+  ],
+  "source": "state register"
+ },
+ "tn-needamangalam": {
+  "local": "நீடாமங்கலம்",
+  "at": [
+   10.7733,
+   79.4169
+  ],
+  "source": "state register"
+ },
+ "tn-ngo-colony": {
+  "local": "என்.ஜி.ஓ. காலனி",
+  "at": [
+   8.6869,
+   77.7412
+  ],
+  "source": "state register"
+ },
+ "tn-padappai": {
+  "local": "படப்பை",
+  "at": [
+   12.887,
+   80.0218
+  ],
+  "source": "state register"
+ },
+ "tn-palacode": {
+  "local": "பாலக்கோடு",
+  "at": [
+   12.303,
+   78.073
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-palanganatham": {
+  "local": "பழங்காநத்தம்",
+  "at": [
+   9.9051,
+   78.0936
+  ],
+  "source": "state register"
+ },
+ "tn-palani": {
+  "local": "பழனி",
+  "at": [
+   10.4494,
+   77.5206
+  ],
+  "source": "state register"
+ },
+ "tn-palayamkottai": {
+  "local": "பாளையங்கோட்டை",
+  "at": [
+   8.7081,
+   77.7476
+  ],
+  "source": "state register"
+ },
+ "tn-pallavaram": {
+  "local": "பல்லாவரம்",
+  "at": [
+   12.971,
+   80.1478
+  ],
+  "source": "state register"
+ },
+ "tn-pallikonda": {
+  "local": "பள்ளிகொண்டா",
+  "at": [
+   12.9043,
+   78.9393
+  ],
+  "source": "state register"
+ },
+ "tn-panruti": {
+  "local": "பண்ருட்டி",
+  "at": [
+   11.7819,
+   79.5542
+  ],
+  "source": "state register"
+ },
+ "tn-papanasam": {
+  "local": "பாபநாசம்",
+  "at": [
+   10.9333,
+   79.2833
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-paramakudi": {
+  "local": "பரமக்குடி",
+  "at": [
+   9.5434,
+   78.5893
+  ],
+  "source": "state register"
+ },
+ "tn-paramathivelur": {
+  "local": "பரமத்தி வேலூர்",
+  "at": [
+   11.1128,
+   78.0092
+  ],
+  "source": "state register"
+ },
+ "tn-paruthipattu": {
+  "local": "பருத்திப்பட்டு",
+  "at": [
+   13.1163,
+   80.1041
+  ],
+  "source": "state register"
+ },
+ "tn-pattukottai": {
+  "local": "பட்டுக்கோட்டை",
+  "at": [
+   10.43,
+   79.32
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-pennagaram": {
+  "local": "பென்னாகரம்",
+  "at": [
+   12.1326,
+   77.9029
+  ],
+  "source": "state register"
+ },
+ "tn-perambakkam": {
+  "local": "பேரம்பாக்கம்",
+  "at": [
+   13.0367,
+   79.8136
+  ],
+  "source": "state register"
+ },
+ "tn-perambalur": {
+  "local": "பெரம்பலூர்",
+  "at": [
+   11.2418,
+   78.8663
+  ],
+  "source": "state register"
+ },
+ "tn-perampet": {
+  "local": "பேரணாம்பட்டு",
+  "at": [
+   12.9406,
+   78.7235
+  ],
+  "source": "state register"
+ },
+ "tn-peravurani": {
+  "local": "பேராவூரணி",
+  "at": [
+   10.2946,
+   79.2078
+  ],
+  "source": "state register"
+ },
+ "tn-periyakulam": {
+  "local": "பெரியகுளம்",
+  "at": [
+   10.1237,
+   77.5421
+  ],
+  "source": "state register"
+ },
+ "tn-perundurai": {
+  "local": "பெருந்துறை",
+  "at": [
+   11.2746,
+   77.5827
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-pollachi": {
+  "local": "பொள்ளாச்சி",
+  "at": [
+   10.6626,
+   77.0017
+  ],
+  "source": "state register"
+ },
+ "tn-polur": {
+  "local": "போளூர்",
+  "at": [
+   12.5094,
+   79.1275
+  ],
+  "source": "state register"
+ },
+ "tn-ponnamaravathi": {
+  "local": "பொன்னமராவதி",
+  "at": [
+   10.2695,
+   78.5386
+  ],
+  "source": "state register"
+ },
+ "tn-pudukottai": {
+  "local": "புதுக்கோட்டை",
+  "at": [
+   10.3843,
+   78.8152
+  ],
+  "source": "state register"
+ },
+ "tn-rajapalayam": {
+  "local": "ராஜபாளையம்",
+  "at": [
+   9.4515,
+   77.5543
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-ramanathapuram": {
+  "local": "ராமநாதபுரம்",
+  "at": [
+   9.3641,
+   78.8374
+  ],
+  "source": "state register"
+ },
+ "tn-ranipettai": {
+  "local": "ராணிப்பேட்டை",
+  "at": [
+   12.9284,
+   79.3299
+  ],
+  "source": "state register"
+ },
+ "tn-rasipuram": {
+  "local": "ராசிபுரம்",
+  "at": [
+   11.4562,
+   78.191
+  ],
+  "source": "state register"
+ },
+ "tn-rspuram": {
+  "local": "ஆர்.எஸ்.புரம்",
+  "at": [
+   11.0141,
+   76.9443
+  ],
+  "source": "state register"
+ },
+ "tn-sampath-nagar": {
+  "local": "சம்பத் நகர்",
+  "at": [
+   11.3388,
+   77.7054
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-sankarankoil": {
+  "local": "சங்கரன்கோவில்",
+  "at": [
+   9.1828,
+   77.5359
+  ],
+  "source": "state register"
+ },
+ "tn-sankarapuram": {
+  "local": "சங்கராபுரம்",
+  "at": [
+   11.8874,
+   78.9148
+  ],
+  "source": "state register"
+ },
+ "tn-sathiyamagalam": {
+  "local": "சத்தியமங்கலம்",
+  "at": [
+   11.5167,
+   77.25
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-sathur": {
+  "local": "சாத்தூர்",
+  "at": [
+   9.3605,
+   77.9155
+  ],
+  "source": "state register"
+ },
+ "tn-singampunari": {
+  "local": "சிங்கம்புணரி",
+  "at": [
+   10.1851,
+   78.4173
+  ],
+  "source": "state register"
+ },
+ "tn-singanallur": {
+  "local": "சிங்காநல்லூர்",
+  "at": [
+   11.0002,
+   77.0262
+  ],
+  "source": "state register"
+ },
+ "tn-sirkali": {
+  "local": "சீர்காழி",
+  "at": [
+   11.2346,
+   79.7381
+  ],
+  "source": "state register"
+ },
+ "tn-sivagangai": {
+  "local": "சிவகங்கை",
+  "at": [
+   9.8516,
+   78.4896
+  ],
+  "source": "state register"
+ },
+ "tn-sivakasi": {
+  "local": "சிவகாசி",
+  "at": [
+   9.4533,
+   77.8024
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-sooramangalam": {
+  "local": "சூரமங்கலம்",
+  "at": [
+   11.6702,
+   78.1161
+  ],
+  "source": "state register"
+ },
+ "tn-srivilliputhur": {
+  "local": "ஸ்ரீவில்லிபுத்தூர்",
+  "at": [
+   9.5142,
+   77.6337
+  ],
+  "source": "state register"
+ },
+ "tn-sulur": {
+  "local": "சூலூர்",
+  "at": [
+   11.0274,
+   77.1302
+  ],
+  "source": "state register"
+ },
+ "tn-sundarapuram": {
+  "local": "சுந்தராபுரம்",
+  "at": [
+   10.9509,
+   76.9721
+  ],
+  "source": "state register"
+ },
+ "tn-sunguvarchatram": {
+  "local": "சுங்குவார்சத்திரம்",
+  "at": [
+   12.9252,
+   79.8791
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-tamarainagar": {
+  "local": "தாமரை நகர்",
+  "at": [
+   12.2192,
+   79.0603
+  ],
+  "source": "state register"
+ },
+ "tn-tenkasi": {
+  "local": "தென்காசி",
+  "at": [
+   8.9741,
+   77.3014
+  ],
+  "source": "state register"
+ },
+ "tn-thalavadi": {
+  "local": "தாளவாடி",
+  "at": [
+   11.7773,
+   77.004
+  ],
+  "source": "state register"
+ },
+ "tn-thalavaipuram": {
+  "local": "தளவாய்புரம்",
+  "at": [
+   9.39,
+   77.4917
+  ],
+  "source": "state register"
+ },
+ "tn-thammampatti": {
+  "local": "தம்மம்பட்டி",
+  "at": [
+   11.4458,
+   78.4844
+  ],
+  "source": "state register"
+ },
+ "tn-thanjavur": {
+  "local": "தஞ்சாவூர்",
+  "at": [
+   10.765,
+   79.1408
+  ],
+  "source": "state register"
+ },
+ "tn-thathakapatti": {
+  "local": "தாதகாப்பட்டி",
+  "at": [
+   11.6538,
+   78.1554
+  ],
+  "source": "district town"
+ },
+ "tn-theni": {
+  "local": "தேனி",
+  "at": [
+   10.0202,
+   77.4778
+  ],
+  "source": "state register"
+ },
+ "tn-thirukalukundram": {
+  "local": "திருக்கழுக்குன்றம்",
+  "at": [
+   12.6034,
+   80.0574
+  ],
+  "source": "state register"
+ },
+ "tn-thirumangalam": {
+  "local": "திருமங்கலம்",
+  "at": [
+   9.8254,
+   77.9803
+  ],
+  "source": "state register"
+ },
+ "tn-thirupathur": {
+  "local": "திருப்பத்தூர்",
+  "at": [
+   12.4867,
+   78.562
+  ],
+  "source": "state register"
+ },
+ "tn-thiruverumbur": {
+  "local": "திருவெறும்பூர்",
+  "at": [
+   10.7695,
+   78.7975
+  ],
+  "source": "state register"
+ },
+ "tn-thuraiyur": {
+  "local": "துறையூர்",
+  "at": [
+   11.1371,
+   78.5919
+  ],
+  "source": "state register"
+ },
+ "tn-tindivanam": {
+  "local": "திண்டிவனம்",
+  "at": [
+   12.2371,
+   79.6478
+  ],
+  "source": "state register"
+ },
+ "tn-tiruchengode": {
+  "local": "திருச்செங்கோடு",
+  "at": [
+   11.3836,
+   77.8966
+  ],
+  "source": "state register"
+ },
+ "tn-tirukattupalli": {
+  "local": "திருக்காட்டுப்பள்ளி",
+  "at": [
+   10.8443,
+   78.9565
+  ],
+  "source": "GeoNames"
+ },
+ "tn-tirupatthur": {
+  "local": "திருப்பத்தூர்",
+  "at": [
+   10.2908,
+   78.6006
+  ],
+  "source": "state register"
+ },
+ "tn-tiruppur-north": {
+  "local": "திருப்பூர் (வடக்கு)",
+  "at": [
+   11.1322,
+   77.3419
+  ],
+  "source": "state register"
+ },
+ "tn-tiruppur-south": {
+  "local": "திருப்பூர் (தெற்கு)",
+  "at": [
+   11.0889,
+   77.345
+  ],
+  "source": "state register"
+ },
+ "tn-tiruthani": {
+  "local": "திருத்தணி",
+  "at": [
+   13.1714,
+   79.6146
+  ],
+  "source": "state register"
+ },
+ "tn-tiruvallur": {
+  "local": "திருவள்ளூர்",
+  "at": [
+   13.1395,
+   79.907
+  ],
+  "source": "state register"
+ },
+ "tn-tiruvannamalai": {
+  "local": "திருவண்ணாமலை",
+  "at": [
+   12.2367,
+   79.075
+  ],
+  "source": "state register"
+ },
+ "tn-tiruvarur": {
+  "local": "திருவாரூர்",
+  "at": [
+   10.7659,
+   79.6356
+  ],
+  "source": "state register"
+ },
+ "tn-tuticorin": {
+  "local": "தூத்துக்குடி",
+  "at": [
+   8.8101,
+   78.137
+  ],
+  "source": "state register"
+ },
+ "tn-udhagamandalam": {
+  "local": "உதகமண்டலம்",
+  "at": [
+   11.4121,
+   76.7095
+  ],
+  "source": "state register"
+ },
+ "tn-udumalpettai": {
+  "local": "உடுமலைப்பேட்டை",
+  "at": [
+   10.5795,
+   77.2482
+  ],
+  "source": "state register"
+ },
+ "tn-ulundurpet": {
+  "local": "உளுந்தூர்பேட்டை",
+  "at": [
+   11.6916,
+   79.2851
+  ],
+  "source": "state register"
+ },
+ "tn-usilampatti": {
+  "local": "உசிலம்பட்டி",
+  "at": [
+   9.9651,
+   77.7885
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-vadalur": {
+  "local": "வடலூர்",
+  "at": [
+   11.5608,
+   79.557
+  ],
+  "source": "state register"
+ },
+ "tn-vadaseri": {
+  "local": "வடசேரி",
+  "at": [
+   8.1905,
+   77.4316
+  ],
+  "source": "state register"
+ },
+ "tn-vadavalli": {
+  "local": "வடவள்ளி",
+  "at": [
+   11.0283,
+   76.9064
+  ],
+  "source": "state register"
+ },
+ "tn-vandavasi": {
+  "local": "வந்தவாசி",
+  "at": [
+   12.5059,
+   79.6042
+  ],
+  "source": "state register"
+ },
+ "tn-vaniyampadi": {
+  "local": "வாணியம்பாடி",
+  "at": [
+   12.6808,
+   78.6168
+  ],
+  "source": "state register"
+ },
+ "tn-vazhapadi": {
+  "local": "வாழப்பாடி",
+  "at": [
+   11.6575,
+   78.4104
+  ],
+  "source": "state register"
+ },
+ "tn-vedaranyam": {
+  "local": "வேதாரண்யம்",
+  "at": [
+   10.3849,
+   79.8489
+  ],
+  "source": "state register"
+ },
+ "tn-vedasandur": {
+  "local": "வேடசந்தூர்",
+  "at": [
+   10.5348,
+   77.9484
+  ],
+  "source": "state register"
+ },
+ "tn-velayuthampalayam": {
+  "local": "வேலாயுதம்பாளையம்",
+  "at": [
+   11.0744,
+   78.0034
+  ],
+  "source": "state register"
+ },
+ "tn-vellore": {
+  "local": "வேலூர்",
+  "at": [
+   12.8976,
+   79.1315
+  ],
+  "source": "state register"
+ },
+ "tn-villupuram": {
+  "local": "விழுப்புரம்",
+  "at": [
+   11.9401,
+   79.4978
+  ],
+  "source": "state register"
+ },
+ "tn-viralimalai": {
+  "local": "விராலிமலை",
+  "at": [
+   10.6017,
+   78.5464
+  ],
+  "source": "Wikipedia"
+ },
+ "tn-virudhunagar": {
+  "local": "விருதுநகர்",
+  "at": [
+   9.5923,
+   77.9511
+  ],
+  "source": "state register"
+ },
+ "tn-viruthachalam": {
+  "local": "விருத்தாசலம்",
+  "at": [
+   11.5196,
+   79.3252
+  ],
+  "source": "state register"
+ }
+}

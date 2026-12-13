@@ -1,0 +1,111 @@
+{
+ "ts-alwal": {
+  "local": "అల్వాల్"
+ },
+ "ts-bowenpally": {
+  "local": "బోయిన్‌పల్లి",
+  "at": [
+   17.4761,
+   78.4828
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-devarakadra": {
+  "local": "దేవరకద్ర",
+  "at": [
+   16.6167,
+   77.85
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-erragadda": {
+  "local": "ఎర్రగడ్డ"
+ },
+ "ts-excise-colony": {
+  "local": "ఎక్సైజ్ కాలనీ",
+  "at": [
+   18.0061,
+   79.5481
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-falaknuma": {
+  "local": "ఫలక్‌నుమా",
+  "at": [
+   17.331,
+   78.4675
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-gudimalkapur": {
+  "local": "గుడిమల్కాపూర్",
+  "at": [
+   17.3797,
+   78.4358
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-hyderabad-f-v": {
+  "local": "హైదరాబాద్ (పండ్లు, కూరగాయలు)"
+ },
+ "ts-kukatpally": {
+  "local": "కూకట్‌పల్లి"
+ },
+ "ts-l-b-nagar": {
+  "local": "ఎల్.బి. నగర్",
+  "at": [
+   17.3484,
+   78.551
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-mahboob-manison": {
+  "local": "మహబూబ్ మాన్షన్ (మలక్‌పేట)"
+ },
+ "ts-mehdipatnam": {
+  "local": "మెహదీపట్నం"
+ },
+ "ts-miryalguda": {
+  "local": "మిర్యాలగూడ"
+ },
+ "ts-patancheru": {
+  "local": "పటాన్‌చెరు"
+ },
+ "ts-sadasivpet": {
+  "local": "సదాశివపేట"
+ },
+ "ts-sangareddy": {
+  "local": "సంగారెడ్డి",
+  "at": [
+   17.6119,
+   78.0819
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-saroornagar": {
+  "local": "సరూర్‌నగర్",
+  "at": [
+   17.3561,
+   78.5333
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-siddipet": {
+  "local": "సిద్దిపేట"
+ },
+ "ts-vanasthalipuram": {
+  "local": "వనస్థలిపురం",
+  "at": [
+   17.332,
+   78.5753
+  ],
+  "source": "Wikipedia"
+ },
+ "ts-weekly-market-area": {
+  "at": [
+   18.4386,
+   79.1288
+  ],
+  "source": "Wikipedia"
+ }
+}

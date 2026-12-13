@@ -1,0 +1,357 @@
+{
+ "mh-ahilyanagar": {
+  "local": "अहिल्यानगर"
+ },
+ "mh-akola": {
+  "local": "अकोला"
+ },
+ "mh-akole": {
+  "local": "अकोले"
+ },
+ "mh-amrawati-frui-veg-market": {
+  "local": "अमरावती (फळे भाजीपाला)",
+  "at": [
+   20.9258,
+   77.7647
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-barshi": {
+  "local": "बार्शी"
+ },
+ "mh-bhusaval": {
+  "local": "भुसावळ"
+ },
+ "mh-chandrapur-ganjwad": {
+  "local": "चंद्रपूर (गंजवड)"
+ },
+ "mh-chandwad": {
+  "local": "चांदवड",
+  "at": [
+   20.3292,
+   74.2444
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-chattrapati-sambhajinagar": {
+  "local": "छत्रपती संभाजीनगर",
+  "at": [
+   19.88,
+   75.32
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-devala": {
+  "local": "देवळा",
+  "at": [
+   20.4919,
+   74.2311
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-dharashiv": {
+  "local": "धाराशिव"
+ },
+ "mh-dhule": {
+  "local": "धुळे"
+ },
+ "mh-dindori": {
+  "local": "दिंडोरी"
+ },
+ "mh-dindori-vani": {
+  "local": "दिंडोरी (वणी)"
+ },
+ "mh-gangapur": {
+  "local": "गंगापूर"
+ },
+ "mh-hingna": {
+  "local": "हिंगणा"
+ },
+ "mh-jalgaon": {
+  "local": "जळगाव"
+ },
+ "mh-jamkhed": {
+  "local": "जामखेड",
+  "at": [
+   18.72,
+   75.32
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-junnar": {
+  "local": "जुन्नर"
+ },
+ "mh-junnar-alephata": {
+  "local": "जुन्नर (आळेफाटा)"
+ },
+ "mh-junnar-narayangaon": {
+  "local": "जुन्नर (नारायणगाव)"
+ },
+ "mh-junnar-otur": {
+  "local": "जुन्नर (ओतूर)"
+ },
+ "mh-kalvan": {
+  "local": "कळवण"
+ },
+ "mh-kalyan": {
+  "local": "कल्याण"
+ },
+ "mh-kamthi": {
+  "local": "कामठी"
+ },
+ "mh-karad": {
+  "local": "कराड"
+ },
+ "mh-karjat": {
+  "local": "कर्जत"
+ },
+ "mh-khed": {
+  "local": "खेड",
+  "at": [
+   18.8667,
+   73.9
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-khed-chakan": {
+  "local": "खेड (चाकण)"
+ },
+ "mh-kolhapur": {
+  "local": "कोल्हापूर"
+ },
+ "mh-kopargaon": {
+  "local": "कोपरगाव",
+  "at": [
+   19.885,
+   74.478
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-kurdwadi-modnimb": {
+  "local": "कुर्डुवाडी (मोडनिंब)"
+ },
+ "mh-lasalgaon": {
+  "local": "लासलगाव"
+ },
+ "mh-lasalgaon-niphad": {
+  "local": "लासलगाव (निफाड)"
+ },
+ "mh-lasalgaon-vinchur": {
+  "local": "लासलगाव (विंचूर)"
+ },
+ "mh-lasur-station": {
+  "local": "लासूर स्टेशन"
+ },
+ "mh-lonand": {
+  "local": "लोणंद"
+ },
+ "mh-malkapur": {
+  "local": "मलकापूर"
+ },
+ "mh-manchar": {
+  "local": "मंचर"
+ },
+ "mh-mangal-wedha": {
+  "local": "मंगळवेढा",
+  "at": [
+   17.5167,
+   75.4667
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-manmad": {
+  "local": "मनमाड"
+ },
+ "mh-mumbai-onion-potato-market": {
+  "local": "मुंबई (कांदा बटाटा मार्केट)"
+ },
+ "mh-nagpur": {
+  "local": "नागपूर"
+ },
+ "mh-nampur": {
+  "local": "नामपूर",
+  "at": [
+   20.7286,
+   74.3108
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-nandgaon": {
+  "local": "नांदगाव"
+ },
+ "mh-nasik": {
+  "local": "नाशिक",
+  "at": [
+   19.9975,
+   73.7898
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-newasa": {
+  "local": "नेवासा",
+  "at": [
+   19.5514,
+   74.9278
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-newasa-ghodegaon": {
+  "local": "नेवासा (घोडेगाव)"
+ },
+ "mh-paithan": {
+  "local": "पैठण"
+ },
+ "mh-paranda": {
+  "local": "परांडा"
+ },
+ "mh-parner": {
+  "local": "पारनेर"
+ },
+ "mh-pathardi": {
+  "local": "पाथर्डी"
+ },
+ "mh-phaltan": {
+  "local": "फलटण"
+ },
+ "mh-pimpalgaon": {
+  "local": "पिंपळगाव"
+ },
+ "mh-pimpalgaon-baswant": {
+  "local": "पिंपळगाव बसवंत"
+ },
+ "mh-pimpalgaon-baswant-saykheda": {
+  "local": "पिंपळगाव बसवंत (सायखेडा)"
+ },
+ "mh-pune": {
+  "local": "पुणे"
+ },
+ "mh-pune-khadiki": {
+  "local": "पुणे (खडकी)",
+  "at": [
+   18.564,
+   73.851
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-pune-manjri": {
+  "local": "पुणे (मांजरी)"
+ },
+ "mh-pune-moshi": {
+  "local": "पुणे (मोशी)",
+  "at": [
+   18.6801,
+   73.8502
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-pune-pimpri": {
+  "local": "पुणे (पिंपरी)"
+ },
+ "mh-rahata": {
+  "local": "राहाता"
+ },
+ "mh-rahuri": {
+  "local": "राहुरी"
+ },
+ "mh-rahuri-vambori": {
+  "local": "राहुरी (वांबोरी)"
+ },
+ "mh-ramtek": {
+  "local": "रामटेक"
+ },
+ "mh-sakri": {
+  "local": "साक्री"
+ },
+ "mh-sangamner": {
+  "local": "संगमनेर"
+ },
+ "mh-sangli-phale-bhajipala-market": {
+  "local": "सांगली (फळे भाजीपाला)"
+ },
+ "mh-satana": {
+  "local": "सटाणा"
+ },
+ "mh-satara": {
+  "local": "सातारा"
+ },
+ "mh-shevgaon": {
+  "local": "शेवगाव"
+ },
+ "mh-shirpur": {
+  "local": "शिरपूर"
+ },
+ "mh-shri-siddheshwar": {
+  "local": "श्री सिद्धेश्वर"
+ },
+ "mh-shrirampur": {
+  "local": "श्रीरामपूर"
+ },
+ "mh-sinner": {
+  "local": "सिन्नर",
+  "at": [
+   19.85,
+   74
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-solapur": {
+  "local": "सोलापूर"
+ },
+ "mh-umrane": {
+  "local": "उमराणे"
+ },
+ "mh-vadgaonpeth": {
+  "local": "वडगाव पेठ",
+  "at": [
+   16.83,
+   74.31
+  ],
+  "source": "checked by hand: north of Kolhapur"
+ },
+ "mh-vaduj": {
+  "local": "वडूज"
+ },
+ "mh-vai": {
+  "local": "वाई",
+  "at": [
+   17.95,
+   73.89
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-vaijpur": {
+  "local": "वैजापूर",
+  "at": [
+   19.92,
+   74.73
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-vashi-new-mumbai": {
+  "local": "वाशी, नवी मुंबई"
+ },
+ "mh-yeola": {
+  "local": "येवला"
+ },
+ "mh-laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
+  "at": [
+   18.2342,
+   75.695
+  ],
+  "source": "Wikipedia"
+ },
+ "mh-malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik": {
+  "at": [
+   20.55,
+   74.55
+  ],
+  "source": "Wikipedia (Malegaon)"
+ },
+ "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
+  "at": [
+   20.4919,
+   74.2311
+  ],
+  "source": "Wikipedia"
+ }
+}

@@ -1,0 +1,8018 @@
+{
+ "summary": {
+  "rawRows": 79311,
+  "duplicateRows": 4942,
+  "unclearType": 577,
+  "rejectedRows": 67,
+  "rejectedByReason": {
+   "over 5 times away from that day's price": 51,
+   "missing or zero price": 14,
+   "price outside its own range": 2
+  },
+  "goodRows": 73725,
+  "rawNames": 718,
+  "markets": 386,
+  "firstDate": "2008-05-14",
+  "lastDate": "2026-12-12",
+  "rowsByState": {
+   "TN": 33910,
+   "MH": 20399,
+   "KL": 10805,
+   "KA": 5061,
+   "TS": 3212,
+   "AP": 338
+  },
+  "rejectedExamples": [
+   {
+    "State": "Karnataka",
+    "Market": "Hassan APMC",
+    "day": "16 Nov 2026",
+    "Variety": "Other",
+    "low": 1000,
+    "high": 1100,
+    "modal": 1000.0,
+    "reason": "over 5 times away from that day's price"
+   },
+   {
+    "State": "Karnataka",
+    "Market": "Ranebennur APMC",
+    "day": "18 Nov 2026",
+    "Variety": "Local",
+    "low": 1000,
+    "high": 1000,
+    "modal": 1000.0,
+    "reason": "over 5 times away from that day's price"
+   },
+   {
+    "State": "Karnataka",
+    "Market": "Ranebennur APMC",
+    "day": "20 Nov 2026",
+    "Variety": "Local",
+    "low": 1000,
+    "high": 1000,
+    "modal": 1000.0,
+    "reason": "over 5 times away from that day's price"
+   },
+   {
+    "State": "Karnataka",
+    "Market": "Hassan APMC",
+    "day": "21 Nov 2026",
+    "Variety": "Other",
+    "low": 1100,
+    "high": 1100,
+    "modal": 1100.0,
+    "reason": "over 5 times away from that day's price"
+   },
+   {
+    "State": "Karnataka",
+    "Market": "Ranebennur APMC",
+    "day": "22 Nov 2026",
+    "Variety": "Local",
+    "low": 1000,
+    "high": 1000,
+    "modal": 1000.0,
+    "reason": "over 5 times away from that day's price"
+   },
+   {
+    "State": "Karnataka",
+    "Market": "Hassan APMC",
+    "day": "24 Nov 2026",
+    "Variety": "Other",
+    "low": 1000,
+    "high": 1000,
+    "modal": 1000.0,
+    "reason": "over 5 times away from that day's price"
+   },
+   {
+    "State": "Karnataka",
+    "Market": "Ranebennur APMC",
+    "day": "24 Nov 2026",
+    "Variety": "Local",
+    "low": 1000,
+    "high": 1000,
+    "modal": 1000.0,
+    "reason": "over 5 times away from that day's price"
+   },
+   {
+    "State": "Karnataka",
+    "Market": "Ranebennur APMC",
+    "day": "26 Nov 2026",
+    "Variety": "Local",
+    "low": 1000,
+    "high": 1000,
+    "modal": 1000.0,
+    "reason": "over 5 times away from that day's price"
+   }
+  ]
+ },
+ "markets": {
+  "ap-kurnool": {
+   "place": "ap-kurnool",
+   "name": "Kurnool",
+   "state": "AP",
+   "district": "Kurnool",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kurnool APMC"
+   ],
+   "days": 200,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.045,
+   "spread": 0.821,
+   "weak": []
+  },
+  "ap-yerraguntla": {
+   "place": "ap-yerraguntla",
+   "name": "Yerraguntla",
+   "state": "AP",
+   "district": "YSR Kadapa",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Yerraguntla APMC"
+   ],
+   "days": 138,
+   "first": "2026-07-23",
+   "last": "2026-12-11",
+   "middleShare": 0.986,
+   "spread": 0.129,
+   "weak": []
+  },
+  "ka-arakalgud": {
+   "place": "ka-arakalgud",
+   "name": "Arakalgud",
+   "state": "KA",
+   "district": "Hassan",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Arakalgud APMC"
+   ],
+   "days": 8,
+   "first": "2026-08-07",
+   "last": "2026-12-03",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ka-arasikere": {
+   "place": "ka-arasikere",
+   "name": "Arasikere",
+   "state": "KA",
+   "district": "Hassan",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Arasikere APMC"
+   ],
+   "days": 34,
+   "first": "2025-11-07",
+   "last": "2026-11-17",
+   "middleShare": 0.853,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ka-bangarpet": {
+   "place": "ka-bangarpet",
+   "name": "Bangarpet",
+   "state": "KA",
+   "district": "Kolar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Bangarpet APMC"
+   ],
+   "days": 280,
+   "first": "2025-12-09",
+   "last": "2026-12-11",
+   "middleShare": 0.293,
+   "spread": 0.388,
+   "weak": []
+  },
+  "ka-belagavi": {
+   "place": "ka-belagavi",
+   "name": "Belagavi",
+   "state": "KA",
+   "district": "Belagavi",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Belgaum APMC"
+   ],
+   "days": 227,
+   "first": "2025-11-15",
+   "last": "2026-12-12",
+   "middleShare": 0.004,
+   "spread": 0.833,
+   "weak": []
+  },
+  "ka-bengaluru": {
+   "place": "ka-bengaluru",
+   "name": "Bengaluru",
+   "state": "KA",
+   "district": "Bengaluru",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Bangalore APMC",
+    "Bengaluru APMC"
+   ],
+   "days": 291,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.464,
+   "spread": 0.4,
+   "weak": []
+  },
+  "ka-channarayapatna": {
+   "place": "ka-channarayapatna",
+   "name": "Channarayapatna",
+   "state": "KA",
+   "district": "Hassan",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Channarayapatna APMC"
+   ],
+   "days": 24,
+   "first": "2025-11-03",
+   "last": "2026-12-07",
+   "middleShare": 0.958,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ka-chickkaballapura": {
+   "place": "ka-chickkaballapura",
+   "name": "Chickkaballapura",
+   "state": "KA",
+   "district": "Chikkaballapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chickkaballapura APMC"
+   ],
+   "days": 255,
+   "first": "2025-11-01",
+   "last": "2026-12-08",
+   "middleShare": 0.718,
+   "spread": 0.105,
+   "weak": []
+  },
+  "ka-chikkamagaluru": {
+   "place": "ka-chikkamagaluru",
+   "name": "Chikkamagaluru",
+   "state": "KA",
+   "district": "Chikkamagaluru",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chikkamagalore APMC",
+    "Chikkamagaluru APMC"
+   ],
+   "days": 270,
+   "first": "2025-11-28",
+   "last": "2026-12-11",
+   "middleShare": 0.944,
+   "spread": 0.068,
+   "weak": []
+  },
+  "ka-chintamani": {
+   "place": "ka-chintamani",
+   "name": "Chintamani",
+   "state": "KA",
+   "district": "Chikkaballapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chintamani APMC"
+   ],
+   "days": 33,
+   "first": "2025-11-28",
+   "last": "2026-12-11",
+   "middleShare": 0.515,
+   "spread": 0.286,
+   "weak": []
+  },
+  "ka-davangere": {
+   "place": "ka-davangere",
+   "name": "Davangere",
+   "state": "KA",
+   "district": "Davangere",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Davangere APMC"
+   ],
+   "days": 261,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.199,
+   "spread": 0.55,
+   "weak": []
+  },
+  "ka-doddaballapur": {
+   "place": "ka-doddaballapur",
+   "name": "Doddaballapur",
+   "state": "KA",
+   "district": "Bengaluru Rural",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Doddaballa Pur APMC",
+    "Doddaballapur APMC"
+   ],
+   "days": 243,
+   "first": "2025-12-04",
+   "last": "2026-12-11",
+   "middleShare": 0.453,
+   "spread": 0.286,
+   "weak": []
+  },
+  "ka-gadag": {
+   "place": "ka-gadag",
+   "name": "Gadag",
+   "state": "KA",
+   "district": "Gadag",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Gadag APMC"
+   ],
+   "days": 68,
+   "first": "2025-12-05",
+   "last": "2026-12-12",
+   "middleShare": 0.037,
+   "spread": 1.304,
+   "weak": []
+  },
+  "ka-gauribidanur": {
+   "place": "ka-gauribidanur",
+   "name": "Gauribidanur",
+   "state": "KA",
+   "district": "Chikkaballapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Gauribidanur APMC",
+    "Gowribidanoor APMC"
+   ],
+   "days": 283,
+   "first": "2025-11-17",
+   "last": "2026-12-11",
+   "middleShare": 0.678,
+   "spread": 0.4,
+   "weak": []
+  },
+  "ka-hassan": {
+   "place": "ka-hassan",
+   "name": "Hassan",
+   "state": "KA",
+   "district": "Hassan",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Hassan APMC"
+   ],
+   "days": 96,
+   "first": "2026-02-02",
+   "last": "2026-12-09",
+   "middleShare": 0.24,
+   "spread": 0.621,
+   "weak": []
+  },
+  "ka-hosapete": {
+   "place": "ka-hosapete",
+   "name": "Hosapete",
+   "state": "KA",
+   "district": "Vijayanagara",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Hospet APMC"
+   ],
+   "days": 215,
+   "first": "2025-11-25",
+   "last": "2026-12-09",
+   "middleShare": 0.358,
+   "spread": 0.143,
+   "weak": []
+  },
+  "ka-hubballi": {
+   "place": "ka-hubballi",
+   "name": "Hubballi",
+   "state": "KA",
+   "district": "Dharwad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Hubballi",
+    "Hubballi APMC",
+    "Hubli (Amaragol) APMC"
+   ],
+   "days": 264,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.03,
+   "spread": 0.889,
+   "weak": []
+  },
+  "ka-jamakhandi": {
+   "place": "ka-jamakhandi",
+   "name": "Jamakhandi",
+   "state": "KA",
+   "district": "Bagalkot",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Jamakhandi APMC"
+   ],
+   "days": 27,
+   "first": "2026-03-28",
+   "last": "2026-07-28",
+   "middleShare": 0.444,
+   "spread": 1.0,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "ka-k-r-pet": {
+   "place": "ka-k-r-pet",
+   "name": "K.R. Pet",
+   "state": "KA",
+   "district": "Mandya",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "K.R. Pet APMC"
+   ],
+   "days": 24,
+   "first": "2026-01-30",
+   "last": "2026-11-12",
+   "middleShare": 0.958,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ka-kadur": {
+   "place": "ka-kadur",
+   "name": "Kadur",
+   "state": "KA",
+   "district": "Chikkamagaluru",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kadur APMC"
+   ],
+   "days": 165,
+   "first": "2025-12-15",
+   "last": "2026-12-11",
+   "middleShare": 0.467,
+   "spread": 0.092,
+   "weak": []
+  },
+  "ka-kalaburagi": {
+   "place": "ka-kalaburagi",
+   "name": "Kalaburagi",
+   "state": "KA",
+   "district": "Kalaburagi",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kalaburagi APMC",
+    "Kalburgi APMC"
+   ],
+   "days": 88,
+   "first": "2025-11-12",
+   "last": "2026-12-09",
+   "middleShare": 0.955,
+   "spread": 1.6,
+   "weak": [
+    "middle"
+   ]
+  },
+  "ka-malur": {
+   "place": "ka-malur",
+   "name": "Malur",
+   "state": "KA",
+   "district": "Kolar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Malur APMC"
+   ],
+   "days": 16,
+   "first": "2025-11-12",
+   "last": "2026-11-24",
+   "middleShare": 0.438,
+   "spread": 0.24,
+   "weak": []
+  },
+  "ka-mysuru": {
+   "place": "ka-mysuru",
+   "name": "Mysuru",
+   "state": "KA",
+   "district": "Mysuru",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Mysuru APMC"
+   ],
+   "days": 129,
+   "first": "2026-04-01",
+   "last": "2026-12-09",
+   "middleShare": 0.163,
+   "spread": 0.6,
+   "weak": []
+  },
+  "ka-raichur": {
+   "place": "ka-raichur",
+   "name": "Raichur",
+   "state": "KA",
+   "district": "Raichur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Raichur APMC"
+   ],
+   "days": 77,
+   "first": "2025-12-01",
+   "last": "2026-03-25",
+   "middleShare": 0.013,
+   "spread": 0.765,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "ka-ramanagara": {
+   "place": "ka-ramanagara",
+   "name": "Ramanagara",
+   "state": "KA",
+   "district": "Bengaluru South",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Ramanagara APMC"
+   ],
+   "days": 44,
+   "first": "2025-11-05",
+   "last": "2026-12-09",
+   "middleShare": 0.114,
+   "spread": 0.375,
+   "weak": []
+  },
+  "ka-ranebennur": {
+   "place": "ka-ranebennur",
+   "name": "Ranebennur",
+   "state": "KA",
+   "district": "Haveri",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Ranebennur APMC"
+   ],
+   "days": 42,
+   "first": "2026-02-18",
+   "last": "2026-11-18",
+   "middleShare": 0.214,
+   "spread": 0.775,
+   "weak": []
+  },
+  "ka-shivamogga": {
+   "place": "ka-shivamogga",
+   "name": "Shivamogga",
+   "state": "KA",
+   "district": "Shivamogga",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Shimoga APMC"
+   ],
+   "days": 232,
+   "first": "2025-12-08",
+   "last": "2026-12-11",
+   "middleShare": 0.565,
+   "spread": 0.525,
+   "weak": [
+    "middle"
+   ]
+  },
+  "ka-t-narasipura": {
+   "place": "ka-t-narasipura",
+   "name": "T. Narasipura",
+   "state": "KA",
+   "district": "Mysuru",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "T. Narasipura APMC"
+   ],
+   "days": 137,
+   "first": "2025-11-14",
+   "last": "2026-11-26",
+   "middleShare": 0.0,
+   "spread": 0.25,
+   "weak": []
+  },
+  "ka-tumakuru": {
+   "place": "ka-tumakuru",
+   "name": "Tumakuru",
+   "state": "KA",
+   "district": "Tumakuru",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Tumakuru APMC"
+   ],
+   "days": 49,
+   "first": "2026-04-09",
+   "last": "2026-11-21",
+   "middleShare": 0.082,
+   "spread": 0.417,
+   "weak": []
+  },
+  "ka-udupi": {
+   "place": "ka-udupi",
+   "name": "Udupi",
+   "state": "KA",
+   "district": "Udupi",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Udupi APMC"
+   ],
+   "days": 239,
+   "first": "2025-11-03",
+   "last": "2026-12-10",
+   "middleShare": 0.142,
+   "spread": 0.062,
+   "weak": []
+  },
+  "ka-vijayapura": {
+   "place": "ka-vijayapura",
+   "name": "Vijayapura",
+   "state": "KA",
+   "district": "Vijayapura",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Bijapur APMC",
+    "Vijayapura APMC"
+   ],
+   "days": 132,
+   "first": "2025-11-03",
+   "last": "2026-12-10",
+   "middleShare": 0.106,
+   "spread": 1.333,
+   "weak": []
+  },
+  "kl-alappuzha": {
+   "place": "kl-alappuzha",
+   "name": "Alappuzha",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Alappuzha Market"
+   ],
+   "days": 25,
+   "first": "2026-11-12",
+   "last": "2026-12-12",
+   "middleShare": 0.56,
+   "spread": 0.065,
+   "weak": []
+  },
+  "kl-alappuzha-small": {
+   "place": "kl-alappuzha",
+   "name": "Alappuzha",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Alappuzha Market"
+   ],
+   "days": 1,
+   "first": "2026-11-12",
+   "last": "2026-11-12",
+   "middleShare": 1.0,
+   "spread": 0.015,
+   "weak": []
+  },
+  "kl-aluva": {
+   "place": "kl-aluva",
+   "name": "Aluva",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Aluva APMC",
+    "Aluva Market"
+   ],
+   "days": 141,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.546,
+   "spread": 0.164,
+   "weak": []
+  },
+  "kl-anchal": {
+   "place": "kl-anchal",
+   "name": "Anchal",
+   "state": "KL",
+   "district": "Kollam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Anchal APMC",
+    "Anchal Market"
+   ],
+   "days": 156,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.997,
+   "spread": 0.0,
+   "weak": []
+  },
+  "kl-anchal-small": {
+   "place": "kl-anchal",
+   "name": "Anchal",
+   "state": "KL",
+   "district": "Kollam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Anchal APMC",
+    "Anchal Market"
+   ],
+   "days": 150,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.967,
+   "spread": 0.0,
+   "weak": []
+  },
+  "kl-angamaly": {
+   "place": "kl-angamaly",
+   "name": "Angamaly",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Angamaly APMC",
+    "Angamaly Market"
+   ],
+   "days": 150,
+   "first": "2026-03-20",
+   "last": "2026-12-11",
+   "middleShare": 0.653,
+   "spread": 0.113,
+   "weak": []
+  },
+  "kl-angamaly-small": {
+   "place": "kl-angamaly",
+   "name": "Angamaly",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Angamaly Market"
+   ],
+   "days": 19,
+   "first": "2026-09-07",
+   "last": "2026-09-29",
+   "middleShare": 0.947,
+   "spread": 0.045,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-aralamoodu": {
+   "place": "kl-aralamoodu",
+   "name": "Aralamoodu",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Aralamoodu APMC",
+    "Aralamoodu Market"
+   ],
+   "days": 165,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.127,
+   "spread": 0.111,
+   "weak": []
+  },
+  "kl-aralamoodu-small": {
+   "place": "kl-aralamoodu",
+   "name": "Aralamoodu",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Aralamoodu Market"
+   ],
+   "days": 87,
+   "first": "2026-08-27",
+   "last": "2026-12-11",
+   "middleShare": 0.322,
+   "spread": 0.071,
+   "weak": []
+  },
+  "kl-aroor": {
+   "place": "kl-aroor",
+   "name": "Aroor",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Aroor APMC",
+    "Aroor Market"
+   ],
+   "days": 116,
+   "first": "2026-01-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.038,
+   "weak": []
+  },
+  "kl-aroor-small": {
+   "place": "kl-aroor",
+   "name": "Aroor",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Aroor APMC",
+    "Aroor Market"
+   ],
+   "days": 98,
+   "first": "2026-01-20",
+   "last": "2026-12-07",
+   "middleShare": 0.99,
+   "spread": 0.025,
+   "weak": []
+  },
+  "kl-athirampuzha": {
+   "place": "kl-athirampuzha",
+   "name": "Athirampuzha",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Athirampuzha APMC",
+    "Athirampuzha Market"
+   ],
+   "days": 123,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 1.0,
+   "spread": 0.043,
+   "weak": []
+  },
+  "kl-athirampuzha-small": {
+   "place": "kl-athirampuzha",
+   "name": "Athirampuzha",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Athirampuzha APMC",
+    "Athirampuzha Market"
+   ],
+   "days": 122,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.984,
+   "spread": 0.028,
+   "weak": []
+  },
+  "kl-balarampuram": {
+   "place": "kl-balarampuram",
+   "name": "Balarampuram",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Balarampuram APMC",
+    "Balarampuram Market"
+   ],
+   "days": 144,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.826,
+   "spread": 0.0,
+   "weak": []
+  },
+  "kl-broadway": {
+   "place": "kl-broadway",
+   "name": "Broadway",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Broadway market APMC",
+    "Broadway market Market"
+   ],
+   "days": 132,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.008,
+   "spread": 0.185,
+   "weak": []
+  },
+  "kl-chala": {
+   "place": "kl-chala",
+   "name": "Chala",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chala APMC",
+    "Chala Market"
+   ],
+   "days": 100,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.34,
+   "spread": 0.067,
+   "weak": []
+  },
+  "kl-chala-small": {
+   "place": "kl-chala",
+   "name": "Chala",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Chala APMC",
+    "Chala Market"
+   ],
+   "days": 90,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.5,
+   "spread": 0.059,
+   "weak": []
+  },
+  "kl-chalakudy": {
+   "place": "kl-chalakudy",
+   "name": "Chalakudy",
+   "state": "KL",
+   "district": "Thrissur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chalakudy APMC",
+    "Chalakudy Market"
+   ],
+   "days": 100,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.02,
+   "spread": 0.108,
+   "weak": []
+  },
+  "kl-chathanoor": {
+   "place": "kl-chathanoor",
+   "name": "Chathanoor",
+   "state": "KL",
+   "district": "Kollam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chathanoor APMC",
+    "Chathanoor Market"
+   ],
+   "days": 162,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "kl-chavakkad": {
+   "place": "kl-chavakkad",
+   "name": "Chavakkad",
+   "state": "KL",
+   "district": "Thrissur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chavakkad APMC",
+    "Chavakkad Market"
+   ],
+   "days": 139,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.0,
+   "spread": 0.152,
+   "weak": []
+  },
+  "kl-chelakkara": {
+   "place": "kl-chelakkara",
+   "name": "Chelakkara",
+   "state": "KL",
+   "district": "Thrissur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chelakkara APMC",
+    "Chelakkara Market"
+   ],
+   "days": 152,
+   "first": "2025-12-10",
+   "last": "2026-12-09",
+   "middleShare": 0.447,
+   "spread": 0.069,
+   "weak": []
+  },
+  "kl-chengannur": {
+   "place": "kl-chengannur",
+   "name": "Chengannur",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chengannur APMC",
+    "Chengannur Market"
+   ],
+   "days": 142,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.039,
+   "spread": 0.083,
+   "weak": []
+  },
+  "kl-chengannur-small": {
+   "place": "kl-chengannur",
+   "name": "Chengannur",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Chengannur APMC",
+    "Chengannur Market"
+   ],
+   "days": 135,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.052,
+   "spread": 0.047,
+   "weak": []
+  },
+  "kl-cherthala": {
+   "place": "kl-cherthala",
+   "name": "Cherthala",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Cherthala APMC",
+    "Cherthala Market"
+   ],
+   "days": 101,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.713,
+   "spread": 0.059,
+   "weak": []
+  },
+  "kl-ettumanoor": {
+   "place": "kl-ettumanoor",
+   "name": "Ettumanoor",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Ettumanoor APMC",
+    "Ettumanoor Market"
+   ],
+   "days": 145,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.724,
+   "spread": 0.088,
+   "weak": []
+  },
+  "kl-harippad": {
+   "place": "kl-harippad",
+   "name": "Harippad",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Harippad APMC",
+    "Harippad Market"
+   ],
+   "days": 33,
+   "first": "2025-12-10",
+   "last": "2026-11-09",
+   "middleShare": 0.0,
+   "spread": 0.167,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-harippad-small": {
+   "place": "kl-harippad",
+   "name": "Harippad",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Harippad APMC",
+    "Harippad Market"
+   ],
+   "days": 33,
+   "first": "2025-12-10",
+   "last": "2026-11-09",
+   "middleShare": 0.0,
+   "spread": 0.077,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-irinjalakkuda": {
+   "place": "kl-irinjalakkuda",
+   "name": "Irinjalakkuda",
+   "state": "KL",
+   "district": "Thrissur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Irinjalakkuda Market"
+   ],
+   "days": 70,
+   "first": "2026-06-10",
+   "last": "2026-12-11",
+   "middleShare": 0.214,
+   "spread": 0.049,
+   "weak": []
+  },
+  "kl-kallachi": {
+   "place": "kl-kallachi",
+   "name": "Kallachi",
+   "state": "KL",
+   "district": "Kozhikode",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kallachi APMC",
+    "Kallachi Market"
+   ],
+   "days": 172,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.988,
+   "spread": 0.083,
+   "weak": []
+  },
+  "kl-kanjangadu": {
+   "place": "kl-kanjangadu",
+   "name": "Kanjangadu",
+   "state": "KL",
+   "district": "Kasaragod",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kanjangadu APMC",
+    "Kanjangadu Market"
+   ],
+   "days": 142,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.211,
+   "spread": 0.125,
+   "weak": []
+  },
+  "kl-kanjirappally": {
+   "place": "kl-kanjirappally",
+   "name": "Kanjirappally",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kanjirappally APMC",
+    "Kanjirappally Market"
+   ],
+   "days": 143,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.014,
+   "spread": 0.104,
+   "weak": []
+  },
+  "kl-kannur": {
+   "place": "kl-kannur",
+   "name": "Kannur",
+   "state": "KL",
+   "district": "Kannur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kannur APMC",
+    "Kannur Market"
+   ],
+   "days": 163,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.982,
+   "spread": 0.038,
+   "weak": []
+  },
+  "kl-kattappana": {
+   "place": "kl-kattappana",
+   "name": "Kattappana",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kattappana APMC",
+    "Kattappana Market"
+   ],
+   "days": 39,
+   "first": "2025-12-10",
+   "last": "2026-12-06",
+   "middleShare": 0.205,
+   "spread": 0.083,
+   "weak": []
+  },
+  "kl-kattappana-small": {
+   "place": "kl-kattappana",
+   "name": "Kattappana",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Kattappana APMC",
+    "Kattappana Market"
+   ],
+   "days": 32,
+   "first": "2025-12-10",
+   "last": "2026-11-25",
+   "middleShare": 0.156,
+   "spread": 0.069,
+   "weak": []
+  },
+  "kl-kayamkulam": {
+   "place": "kl-kayamkulam",
+   "name": "Kayamkulam",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kayamkulam APMC",
+    "Kayamkulam Market"
+   ],
+   "days": 184,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.042,
+   "weak": []
+  },
+  "kl-kayamkulam-small": {
+   "place": "kl-kayamkulam",
+   "name": "Kayamkulam",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Kayamkulam APMC",
+    "Kayamkulam Market"
+   ],
+   "days": 182,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.029,
+   "weak": []
+  },
+  "kl-kodungalloor": {
+   "place": "kl-kodungalloor",
+   "name": "Kodungalloor",
+   "state": "KL",
+   "district": "Thrissur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kodungalloor Market"
+   ],
+   "days": 40,
+   "first": "2026-06-05",
+   "last": "2026-10-28",
+   "middleShare": 0.975,
+   "spread": 0.0,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-koduvayoor": {
+   "place": "kl-koduvayoor",
+   "name": "Koduvayoor",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Koduvayoor APMC",
+    "Koduvayoor Market"
+   ],
+   "days": 168,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.084,
+   "weak": []
+  },
+  "kl-koduvayoor-small": {
+   "place": "kl-koduvayoor",
+   "name": "Koduvayoor",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Koduvayoor APMC",
+    "Koduvayoor Market"
+   ],
+   "days": 169,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.988,
+   "spread": 0.047,
+   "weak": []
+  },
+  "kl-kollengode": {
+   "place": "kl-kollengode",
+   "name": "Kollengode",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kollengode APMC",
+    "Kollengode Market"
+   ],
+   "days": 146,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.993,
+   "spread": 0.095,
+   "weak": []
+  },
+  "kl-kollengode-small": {
+   "place": "kl-kollengode",
+   "name": "Kollengode",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Kollengode APMC",
+    "Kollengode Market"
+   ],
+   "days": 148,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.986,
+   "spread": 0.06,
+   "weak": []
+  },
+  "kl-kondotty": {
+   "place": "kl-kondotty",
+   "name": "Kondotty",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kondotty Market"
+   ],
+   "days": 124,
+   "first": "2026-06-10",
+   "last": "2026-12-09",
+   "middleShare": 0.315,
+   "spread": 0.098,
+   "weak": []
+  },
+  "kl-kondotty-small": {
+   "place": "kl-kondotty",
+   "name": "Kondotty",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Kondotty Market"
+   ],
+   "days": 126,
+   "first": "2026-06-09",
+   "last": "2026-12-09",
+   "middleShare": 0.294,
+   "spread": 0.05,
+   "weak": []
+  },
+  "kl-kothamangalam": {
+   "place": "kl-kothamangalam",
+   "name": "Kothamangalam",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kothamangalam APMC",
+    "Kothamangalam Market"
+   ],
+   "days": 120,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.667,
+   "spread": 0.184,
+   "weak": []
+  },
+  "kl-kottakkal": {
+   "place": "kl-kottakkal",
+   "name": "Kottakkal",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kottakkal APMC",
+    "Kottakkal Market"
+   ],
+   "days": 101,
+   "first": "2026-03-20",
+   "last": "2026-12-08",
+   "middleShare": 0.99,
+   "spread": 0.057,
+   "weak": []
+  },
+  "kl-kottarakkara": {
+   "place": "kl-kottarakkara",
+   "name": "Kottarakkara",
+   "state": "KL",
+   "district": "Kollam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kottarakkara APMC",
+    "Kottarakkara Market"
+   ],
+   "days": 103,
+   "first": "2025-12-10",
+   "last": "2026-10-07",
+   "middleShare": 0.854,
+   "spread": 0.0,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-kottayam": {
+   "place": "kl-kottayam",
+   "name": "Kottayam",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kottayam APMC",
+    "Kottayam Market"
+   ],
+   "days": 112,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 1.0,
+   "spread": 0.082,
+   "weak": []
+  },
+  "kl-kottayam-small": {
+   "place": "kl-kottayam",
+   "name": "Kottayam",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Kottayam APMC",
+    "Kottayam Market"
+   ],
+   "days": 104,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 1.0,
+   "spread": 0.052,
+   "weak": []
+  },
+  "kl-kuruppanthura": {
+   "place": "kl-kuruppanthura",
+   "name": "Kuruppanthura",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kuruppanthura APMC",
+    "Kuruppanthura Market"
+   ],
+   "days": 113,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.195,
+   "spread": 0.067,
+   "weak": []
+  },
+  "kl-kuruppanthura-small": {
+   "place": "kl-kuruppanthura",
+   "name": "Kuruppanthura",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Kuruppanthura APMC"
+   ],
+   "days": 2,
+   "first": "2025-12-10",
+   "last": "2026-01-20",
+   "middleShare": 0.5,
+   "spread": 0.105,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-madhavapuram": {
+   "place": "kl-madhavapuram",
+   "name": "Madhavapuram",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Madhavapuram APMC",
+    "Madhavapuram Market"
+   ],
+   "days": 114,
+   "first": "2025-12-10",
+   "last": "2026-12-07",
+   "middleShare": 0.588,
+   "spread": 0.094,
+   "weak": []
+  },
+  "kl-madhavapuram-small": {
+   "place": "kl-madhavapuram",
+   "name": "Madhavapuram",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Madhavapuram APMC",
+    "Madhavapuram Market"
+   ],
+   "days": 112,
+   "first": "2025-12-10",
+   "last": "2026-12-07",
+   "middleShare": 0.562,
+   "spread": 0.057,
+   "weak": []
+  },
+  "kl-manjeri": {
+   "place": "kl-manjeri",
+   "name": "Manjeri",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Manjeri APMC",
+    "Manjeri Market"
+   ],
+   "days": 182,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.989,
+   "spread": 0.021,
+   "weak": []
+  },
+  "kl-mannar": {
+   "place": "kl-mannar",
+   "name": "Mannar",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Mannar Market"
+   ],
+   "days": 40,
+   "first": "2026-06-04",
+   "last": "2026-12-10",
+   "middleShare": 0.85,
+   "spread": 0.057,
+   "weak": []
+  },
+  "kl-mannar-small": {
+   "place": "kl-mannar",
+   "name": "Mannar",
+   "state": "KL",
+   "district": "Alappuzha",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Mannar Market"
+   ],
+   "days": 30,
+   "first": "2026-06-10",
+   "last": "2026-12-10",
+   "middleShare": 0.933,
+   "spread": 0.028,
+   "weak": []
+  },
+  "kl-mukkom": {
+   "place": "kl-mukkom",
+   "name": "Mukkom",
+   "state": "KL",
+   "district": "Kozhikode",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Mukkom APMC",
+    "Mukkom Market"
+   ],
+   "days": 153,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.725,
+   "spread": 0.083,
+   "weak": []
+  },
+  "kl-munnar": {
+   "place": "kl-munnar",
+   "name": "Munnar",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Munnar APMC",
+    "Munnar Market"
+   ],
+   "days": 39,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "kl-munnar-small": {
+   "place": "kl-munnar",
+   "name": "Munnar",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Munnar APMC",
+    "Munnar Market"
+   ],
+   "days": 41,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "kl-neeleswaram": {
+   "place": "kl-neeleswaram",
+   "name": "Neeleswaram",
+   "state": "KL",
+   "district": "Kasaragod",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Neeleswaram APMC",
+    "Neeleswaram Market"
+   ],
+   "days": 123,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.976,
+   "spread": 0.071,
+   "weak": []
+  },
+  "kl-pala": {
+   "place": "kl-pala",
+   "name": "Pala",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pala Market"
+   ],
+   "days": 139,
+   "first": "2026-06-04",
+   "last": "2026-12-12",
+   "middleShare": 0.367,
+   "spread": 0.125,
+   "weak": []
+  },
+  "kl-pala-small": {
+   "place": "kl-pala",
+   "name": "Pala",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Pala Market"
+   ],
+   "days": 137,
+   "first": "2026-06-08",
+   "last": "2026-12-12",
+   "middleShare": 0.292,
+   "spread": 0.07,
+   "weak": []
+  },
+  "kl-palakkad": {
+   "place": "kl-palakkad",
+   "name": "Palakkad",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Palakkad APMC",
+    "Palakkad Market"
+   ],
+   "days": 153,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.0,
+   "spread": 0.135,
+   "weak": []
+  },
+  "kl-palakkad-small": {
+   "place": "kl-palakkad",
+   "name": "Palakkad",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Palakkad APMC",
+    "Palakkad Market"
+   ],
+   "days": 151,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.0,
+   "spread": 0.104,
+   "weak": []
+  },
+  "kl-palayam": {
+   "place": "kl-palayam",
+   "name": "Palayam",
+   "state": "KL",
+   "district": "Kozhikode",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Palayam APMC"
+   ],
+   "days": 11,
+   "first": "2025-12-10",
+   "last": "2026-05-14",
+   "middleShare": 0.182,
+   "spread": 0.059,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-pampady": {
+   "place": "kl-pampady",
+   "name": "Pampady",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pampady APMC",
+    "Pampady Market"
+   ],
+   "days": 85,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.388,
+   "spread": 0.24,
+   "weak": []
+  },
+  "kl-parappanangadi": {
+   "place": "kl-parappanangadi",
+   "name": "Parappanangadi",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Parappanangadi APMC",
+    "Parappanangadi Market"
+   ],
+   "days": 144,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.958,
+   "spread": 0.042,
+   "weak": []
+  },
+  "kl-parappanangadi-small": {
+   "place": "kl-parappanangadi",
+   "name": "Parappanangadi",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Parappanangadi APMC",
+    "Parappanangadi Market"
+   ],
+   "days": 141,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.993,
+   "spread": 0.023,
+   "weak": []
+  },
+  "kl-parassala": {
+   "place": "kl-parassala",
+   "name": "Parassala",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Parassala Market"
+   ],
+   "days": 54,
+   "first": "2026-08-22",
+   "last": "2026-12-12",
+   "middleShare": 0.963,
+   "spread": 0.059,
+   "weak": []
+  },
+  "kl-pattambi": {
+   "place": "kl-pattambi",
+   "name": "Pattambi",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pattambi APMC",
+    "Pattambi Market"
+   ],
+   "days": 157,
+   "first": "2025-12-10",
+   "last": "2026-12-09",
+   "middleShare": 0.42,
+   "spread": 0.083,
+   "weak": []
+  },
+  "kl-pattambi-small": {
+   "place": "kl-pattambi",
+   "name": "Pattambi",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Pattambi APMC",
+    "Pattambi Market"
+   ],
+   "days": 153,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.405,
+   "spread": 0.081,
+   "weak": []
+  },
+  "kl-perambra": {
+   "place": "kl-perambra",
+   "name": "Perambra",
+   "state": "KL",
+   "district": "Kozhikode",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Perambra APMC",
+    "Perambra Market"
+   ],
+   "days": 112,
+   "first": "2025-12-10",
+   "last": "2026-12-09",
+   "middleShare": 0.473,
+   "spread": 0.087,
+   "weak": []
+  },
+  "kl-perinthalmanna": {
+   "place": "kl-perinthalmanna",
+   "name": "Perinthalmanna",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Perinthalmanna APMC",
+    "Perinthalmanna Market"
+   ],
+   "days": 136,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.294,
+   "spread": 0.182,
+   "weak": []
+  },
+  "kl-perumbavoor": {
+   "place": "kl-perumbavoor",
+   "name": "Perumbavoor",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Perumbavoor APMC",
+    "Perumbavoor Market"
+   ],
+   "days": 151,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.662,
+   "spread": 0.2,
+   "weak": []
+  },
+  "kl-piravam": {
+   "place": "kl-piravam",
+   "name": "Piravam",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Piravam APMC",
+    "Piravam Market"
+   ],
+   "days": 89,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.506,
+   "spread": 0.286,
+   "weak": []
+  },
+  "kl-piravam-small": {
+   "place": "kl-piravam",
+   "name": "Piravam",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Piravam Market"
+   ],
+   "days": 3,
+   "first": "2026-08-19",
+   "last": "2026-11-12",
+   "middleShare": 0.667,
+   "spread": 0.143,
+   "weak": []
+  },
+  "kl-pothencode": {
+   "place": "kl-pothencode",
+   "name": "Pothencode",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pothencode APMC",
+    "Pothencode Market"
+   ],
+   "days": 162,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.012,
+   "spread": 0.077,
+   "weak": []
+  },
+  "kl-punalur": {
+   "place": "kl-punalur",
+   "name": "Punalur",
+   "state": "KL",
+   "district": "Kollam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Punalur Market"
+   ],
+   "days": 154,
+   "first": "2026-06-05",
+   "last": "2026-12-10",
+   "middleShare": 0.247,
+   "spread": 0.111,
+   "weak": []
+  },
+  "kl-quilandy": {
+   "place": "kl-quilandy",
+   "name": "Quilandy",
+   "state": "KL",
+   "district": "Kozhikode",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Quilandy APMC"
+   ],
+   "days": 11,
+   "first": "2026-01-20",
+   "last": "2026-05-21",
+   "middleShare": 0.0,
+   "spread": 0.045,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-taliparamba": {
+   "place": "kl-taliparamba",
+   "name": "Taliparamba",
+   "state": "KL",
+   "district": "Kannur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Taliparamba APMC",
+    "Taliparamba Market"
+   ],
+   "days": 182,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.962,
+   "spread": 0.04,
+   "weak": []
+  },
+  "kl-thalasserry": {
+   "place": "kl-thalasserry",
+   "name": "Thalasserry",
+   "state": "KL",
+   "district": "Kannur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Thalasserry APMC",
+    "Thalasserry Market"
+   ],
+   "days": 183,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.541,
+   "spread": 0.2,
+   "weak": []
+  },
+  "kl-thalayolaparambu": {
+   "place": "kl-thalayolaparambu",
+   "name": "Thalayolaparambu",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Thalayolaparambu APMC",
+    "Thalayolaparambu Market"
+   ],
+   "days": 133,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.195,
+   "spread": 0.073,
+   "weak": []
+  },
+  "kl-thalayolaparambu-small": {
+   "place": "kl-thalayolaparambu",
+   "name": "Thalayolaparambu",
+   "state": "KL",
+   "district": "Kottayam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Thalayolaparambu APMC",
+    "Thalayolaparambu Market"
+   ],
+   "days": 132,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.439,
+   "spread": 0.047,
+   "weak": []
+  },
+  "kl-thamarassery": {
+   "place": "kl-thamarassery",
+   "name": "Thamarassery",
+   "state": "KL",
+   "district": "Kozhikode",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Thamarassery APMC",
+    "Thamarassery Market"
+   ],
+   "days": 141,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 0.255,
+   "spread": 0.053,
+   "weak": []
+  },
+  "kl-thirurrangadi": {
+   "place": "kl-thirurrangadi",
+   "name": "Thirurrangadi",
+   "state": "KL",
+   "district": "Malappuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Thirurrangadi APMC",
+    "Thirurrangadi Market"
+   ],
+   "days": 71,
+   "first": "2025-12-10",
+   "last": "2026-12-08",
+   "middleShare": 0.592,
+   "spread": 0.0,
+   "weak": []
+  },
+  "kl-thodupuzha": {
+   "place": "kl-thodupuzha",
+   "name": "Thodupuzha",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Thodupuzha APMC",
+    "Thodupuzha Market"
+   ],
+   "days": 38,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.0,
+   "spread": 0.036,
+   "weak": []
+  },
+  "kl-thodupuzha-small": {
+   "place": "kl-thodupuzha",
+   "name": "Thodupuzha",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Thodupuzha APMC",
+    "Thodupuzha Market"
+   ],
+   "days": 36,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.0,
+   "spread": 0.025,
+   "weak": []
+  },
+  "kl-thrippunithura": {
+   "place": "kl-thrippunithura",
+   "name": "Thrippunithura",
+   "state": "KL",
+   "district": "Ernakulam",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Thrippunithura APMC",
+    "Thrippunithura Market"
+   ],
+   "days": 162,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.16,
+   "spread": 0.056,
+   "weak": []
+  },
+  "kl-thrissur": {
+   "place": "kl-thrissur",
+   "name": "Thrissur",
+   "state": "KL",
+   "district": "Thrissur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Thrissur APMC",
+    "Thrissur Market"
+   ],
+   "days": 57,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.684,
+   "spread": 0.0,
+   "weak": []
+  },
+  "kl-vadakarapathy": {
+   "place": "kl-vadakarapathy",
+   "name": "vadakarapathy",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "vadakarapathy APMC",
+    "vadakarapathy Market"
+   ],
+   "days": 79,
+   "first": "2026-05-17",
+   "last": "2026-12-04",
+   "middleShare": 0.354,
+   "spread": 0.222,
+   "weak": []
+  },
+  "kl-vadakarapathy-small": {
+   "place": "kl-vadakarapathy",
+   "name": "vadakarapathy",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "vadakarapathy APMC",
+    "vadakarapathy Market"
+   ],
+   "days": 53,
+   "first": "2025-12-10",
+   "last": "2026-11-10",
+   "middleShare": 0.415,
+   "spread": 0.156,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "kl-vadakkenchery": {
+   "place": "kl-vadakkenchery",
+   "name": "Vadakkenchery",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Vadakkenchery APMC",
+    "Vadakkenchery Market"
+   ],
+   "days": 152,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.026,
+   "spread": 0.125,
+   "weak": []
+  },
+  "kl-vadakkenchery-small": {
+   "place": "kl-vadakkenchery",
+   "name": "Vadakkenchery",
+   "state": "KL",
+   "district": "Palakkad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Vadakkenchery APMC",
+    "Vadakkenchery Market"
+   ],
+   "days": 152,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.013,
+   "spread": 0.074,
+   "weak": []
+  },
+  "kl-vamanapuram": {
+   "place": "kl-vamanapuram",
+   "name": "Vamanapuram",
+   "state": "KL",
+   "district": "Thiruvananthapuram",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Vamanapuram APMC",
+    "Vamanapuram Market"
+   ],
+   "days": 139,
+   "first": "2026-05-05",
+   "last": "2026-12-11",
+   "middleShare": 0.0,
+   "spread": 0.143,
+   "weak": []
+  },
+  "kl-vandiperiyar": {
+   "place": "kl-vandiperiyar",
+   "name": "Vandiperiyar",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Vandiperiyar APMC",
+    "Vandiperiyar Market"
+   ],
+   "days": 147,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.279,
+   "spread": 0.028,
+   "weak": []
+  },
+  "kl-vandiperiyar-small": {
+   "place": "kl-vandiperiyar",
+   "name": "Vandiperiyar",
+   "state": "KL",
+   "district": "Idukki",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "small",
+   "sourceNames": [
+    "Vandiperiyar APMC",
+    "Vandiperiyar Market"
+   ],
+   "days": 45,
+   "first": "2026-05-10",
+   "last": "2026-12-09",
+   "middleShare": 0.156,
+   "spread": 0.056,
+   "weak": []
+  },
+  "kl-wadakkanchery": {
+   "place": "kl-wadakkanchery",
+   "name": "Wadakkanchery",
+   "state": "KL",
+   "district": "Thrissur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Wadakkanchery Market"
+   ],
+   "days": 100,
+   "first": "2026-05-27",
+   "last": "2026-12-11",
+   "middleShare": 0.01,
+   "spread": 0.09,
+   "weak": []
+  },
+  "mh-ahilyanagar": {
+   "place": "mh-ahilyanagar",
+   "name": "Ahilyanagar",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Ahilyanagar",
+    "Ahilyanagar APMC",
+    "Ahmednagar",
+    "Ahmednagar APMC"
+   ],
+   "days": 182,
+   "first": "2025-03-20",
+   "last": "2026-12-10",
+   "middleShare": 0.404,
+   "spread": 1.462,
+   "weak": []
+  },
+  "mh-akola": {
+   "place": "mh-akola",
+   "name": "Akola",
+   "state": "MH",
+   "district": "Akola",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Akola",
+    "Akola APMC"
+   ],
+   "days": 277,
+   "first": "2025-12-01",
+   "last": "2026-12-12",
+   "middleShare": 0.256,
+   "spread": 0.933,
+   "weak": []
+  },
+  "mh-akole": {
+   "place": "mh-akole",
+   "name": "Akole",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Akole",
+    "Akole APMC"
+   ],
+   "days": 114,
+   "first": "2025-11-04",
+   "last": "2026-12-06",
+   "middleShare": 0.018,
+   "spread": 1.048,
+   "weak": []
+  },
+  "mh-amrawati-frui-veg-market": {
+   "place": "mh-amrawati-frui-veg-market",
+   "name": "Amrawati (Frui & Veg. Market)",
+   "state": "MH",
+   "district": "Amravati",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Amrawati(Frui & Veg. Market)",
+    "Amrawati(Frui & Veg. Market) APMC"
+   ],
+   "days": 303,
+   "first": "2025-12-08",
+   "last": "2026-12-11",
+   "middleShare": 0.983,
+   "spread": 0.963,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-barshi": {
+   "place": "mh-barshi",
+   "name": "Barshi",
+   "state": "MH",
+   "district": "Solapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Barshi APMC"
+   ],
+   "days": 16,
+   "first": "2026-04-23",
+   "last": "2026-06-16",
+   "middleShare": 0.0,
+   "spread": 1.236,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "mh-bhusaval": {
+   "place": "mh-bhusaval",
+   "name": "Bhusaval",
+   "state": "MH",
+   "district": "Jalgaon",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Bhusaval",
+    "Bhusaval APMC"
+   ],
+   "days": 302,
+   "first": "2025-12-12",
+   "last": "2026-12-12",
+   "middleShare": 0.291,
+   "spread": 0.4,
+   "weak": []
+  },
+  "mh-chandrapur-ganjwad": {
+   "place": "mh-chandrapur-ganjwad",
+   "name": "Chandrapur (Ganjwad)",
+   "state": "MH",
+   "district": "Chandrapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Chandrapur(Ganjwad)",
+    "Chandrapur(Ganjwad) APMC"
+   ],
+   "days": 236,
+   "first": "2025-12-01",
+   "last": "2026-12-12",
+   "middleShare": 0.237,
+   "spread": 0.286,
+   "weak": []
+  },
+  "mh-chandwad": {
+   "place": "mh-chandwad",
+   "name": "Chandwad",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "AGRICULTURE PRODUCE MARKET COMITEE CHANDWAD",
+    "APMC Chandwad",
+    "Chandvad APMC"
+   ],
+   "days": 269,
+   "first": "2025-12-11",
+   "last": "2026-12-12",
+   "middleShare": 0.006,
+   "spread": 1.061,
+   "weak": []
+  },
+  "mh-chattrapati-sambhajinagar": {
+   "place": "mh-chattrapati-sambhajinagar",
+   "name": "Chattrapati Sambhajinagar",
+   "state": "MH",
+   "district": "Chhatrapati Sambhajinagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Chattrapati Sambhajinagar",
+    "Chattrapati Sambhajinagar APMC"
+   ],
+   "days": 305,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.974,
+   "spread": 0.933,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-devala": {
+   "place": "mh-devala",
+   "name": "Devala",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Devala",
+    "Devala APMC"
+   ],
+   "days": 217,
+   "first": "2025-12-12",
+   "last": "2026-12-11",
+   "middleShare": 0.0,
+   "spread": 0.907,
+   "weak": []
+  },
+  "mh-dharashiv": {
+   "place": "mh-dharashiv",
+   "name": "Dharashiv",
+   "state": "MH",
+   "district": "Dharashiv",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Dharashiv",
+    "Dharashiv APMC"
+   ],
+   "days": 278,
+   "first": "2025-12-06",
+   "last": "2026-12-11",
+   "middleShare": 0.975,
+   "spread": 0.824,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-dhule": {
+   "place": "mh-dhule",
+   "name": "Dhule",
+   "state": "MH",
+   "district": "Dhule",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Dhule",
+    "Dhule APMC"
+   ],
+   "days": 189,
+   "first": "2025-12-03",
+   "last": "2026-12-12",
+   "middleShare": 0.058,
+   "spread": 0.882,
+   "weak": []
+  },
+  "mh-dindori": {
+   "place": "mh-dindori",
+   "name": "Dindori",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Dindori",
+    "Dindori APMC"
+   ],
+   "days": 95,
+   "first": "2026-05-05",
+   "last": "2026-10-03",
+   "middleShare": 0.063,
+   "spread": 0.3,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "mh-dindori-vani": {
+   "place": "mh-dindori-vani",
+   "name": "Dindori (Vani)",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Dindori(Vani)",
+    "Dindori(Vani) APMC"
+   ],
+   "days": 181,
+   "first": "2025-12-03",
+   "last": "2026-12-10",
+   "middleShare": 0.022,
+   "spread": 0.404,
+   "weak": []
+  },
+  "mh-gangapur": {
+   "place": "mh-gangapur",
+   "name": "Gangapur",
+   "state": "MH",
+   "district": "Chhatrapati Sambhajinagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Gangapur",
+    "Gangapur APMC"
+   ],
+   "days": 143,
+   "first": "2026-05-05",
+   "last": "2026-12-11",
+   "middleShare": 0.0,
+   "spread": 1.075,
+   "weak": []
+  },
+  "mh-hingna": {
+   "place": "mh-hingna",
+   "name": "Hingna",
+   "state": "MH",
+   "district": "Nagpur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Hingna",
+    "Agriculture Produce Market Committee Hingna",
+    "HINGNA - APMC",
+    "Hingna APMC"
+   ],
+   "days": 272,
+   "first": "2025-12-04",
+   "last": "2026-12-11",
+   "middleShare": 0.559,
+   "spread": 0.217,
+   "weak": []
+  },
+  "mh-jalgaon": {
+   "place": "mh-jalgaon",
+   "name": "Jalgaon",
+   "state": "MH",
+   "district": "Jalgaon",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Jalgaon",
+    "Jalgaon APMC"
+   ],
+   "days": 223,
+   "first": "2025-12-13",
+   "last": "2026-12-10",
+   "middleShare": 0.229,
+   "spread": 1.073,
+   "weak": []
+  },
+  "mh-jamkhed": {
+   "place": "mh-jamkhed",
+   "name": "Jamkhed",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Jamkhed",
+    "Jamkhed APMC"
+   ],
+   "days": 99,
+   "first": "2025-11-18",
+   "last": "2026-12-03",
+   "middleShare": 0.98,
+   "spread": 1.429,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-junnar": {
+   "place": "mh-junnar",
+   "name": "Junnar",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Junnar",
+    "Junnar APMC"
+   ],
+   "days": 84,
+   "first": "2025-11-27",
+   "last": "2026-12-10",
+   "middleShare": 0.071,
+   "spread": 0.851,
+   "weak": []
+  },
+  "mh-junnar-alephata": {
+   "place": "mh-junnar-alephata",
+   "name": "Junnar (Alephata)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Junnar(Alephata)",
+    "Junnar(Alephata) APMC"
+   ],
+   "days": 133,
+   "first": "2025-11-28",
+   "last": "2026-12-08",
+   "middleShare": 0.098,
+   "spread": 0.773,
+   "weak": []
+  },
+  "mh-junnar-narayangaon": {
+   "place": "mh-junnar-narayangaon",
+   "name": "Junnar (Narayangaon)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Junnar(Narayangaon)",
+    "Junnar(Narayangaon) APMC"
+   ],
+   "days": 237,
+   "first": "2025-12-07",
+   "last": "2026-12-12",
+   "middleShare": 0.46,
+   "spread": 1.412,
+   "weak": []
+  },
+  "mh-junnar-otur": {
+   "place": "mh-junnar-otur",
+   "name": "Junnar (Otur)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Junnar(Otur)",
+    "Junnar(Otur) APMC"
+   ],
+   "days": 93,
+   "first": "2025-12-04",
+   "last": "2026-12-10",
+   "middleShare": 0.161,
+   "spread": 0.773,
+   "weak": []
+  },
+  "mh-kalvan": {
+   "place": "mh-kalvan",
+   "name": "Kalvan",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Kalvan",
+    "Kalvan APMC"
+   ],
+   "days": 209,
+   "first": "2025-12-08",
+   "last": "2026-12-04",
+   "middleShare": 0.041,
+   "spread": 1.085,
+   "weak": []
+  },
+  "mh-kalyan": {
+   "place": "mh-kalyan",
+   "name": "Kalyan",
+   "state": "MH",
+   "district": "Thane",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Kalyan",
+    "Kalyan APMC"
+   ],
+   "days": 229,
+   "first": "2025-12-11",
+   "last": "2026-12-11",
+   "middleShare": 0.948,
+   "spread": 0.133,
+   "weak": []
+  },
+  "mh-kamthi": {
+   "place": "mh-kamthi",
+   "name": "Kamthi",
+   "state": "MH",
+   "district": "Nagpur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Kamthi",
+    "Kamthi APMC"
+   ],
+   "days": 223,
+   "first": "2025-12-08",
+   "last": "2026-12-11",
+   "middleShare": 0.709,
+   "spread": 0.216,
+   "weak": []
+  },
+  "mh-karad": {
+   "place": "mh-karad",
+   "name": "Karad",
+   "state": "MH",
+   "district": "Satara",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Karad",
+    "Karad APMC"
+   ],
+   "days": 242,
+   "first": "2025-11-17",
+   "last": "2026-12-12",
+   "middleShare": 0.0,
+   "spread": 0.592,
+   "weak": []
+  },
+  "mh-karjat": {
+   "place": "mh-karjat",
+   "name": "Karjat",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Karjat",
+    "Karjat APMC"
+   ],
+   "days": 91,
+   "first": "2025-11-01",
+   "last": "2026-12-11",
+   "middleShare": 0.242,
+   "spread": 1.056,
+   "weak": []
+  },
+  "mh-khed": {
+   "place": "mh-khed",
+   "name": "Khed",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Khed",
+    "Khed APMC"
+   ],
+   "days": 132,
+   "first": "2026-06-29",
+   "last": "2026-12-10",
+   "middleShare": 0.205,
+   "spread": 0.683,
+   "weak": []
+  },
+  "mh-khed-chakan": {
+   "place": "mh-khed-chakan",
+   "name": "Khed (Chakan)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Khed(Chakan)",
+    "Khed(Chakan) APMC"
+   ],
+   "days": 269,
+   "first": "2025-11-25",
+   "last": "2026-12-12",
+   "middleShare": 0.249,
+   "spread": 0.667,
+   "weak": []
+  },
+  "mh-kolhapur": {
+   "place": "mh-kolhapur",
+   "name": "Kolhapur",
+   "state": "MH",
+   "district": "Kolhapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Kolhapur",
+    "Kolhapur",
+    "Kolhapur APMC"
+   ],
+   "days": 382,
+   "first": "2025-07-21",
+   "last": "2026-12-12",
+   "middleShare": 0.128,
+   "spread": 1.3,
+   "weak": []
+  },
+  "mh-kopargaon": {
+   "place": "mh-kopargaon",
+   "name": "Kopargaon",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Kopargaon",
+    "Kopargaon APMC"
+   ],
+   "days": 275,
+   "first": "2025-12-11",
+   "last": "2026-12-12",
+   "middleShare": 0.004,
+   "spread": 0.881,
+   "weak": []
+  },
+  "mh-kurdwadi-modnimb": {
+   "place": "mh-kurdwadi-modnimb",
+   "name": "Kurdwadi (Modnimb)",
+   "state": "MH",
+   "district": "Solapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Kurdwadi(Modnimb)",
+    "Kurdwadi(Modnimb) APMC"
+   ],
+   "days": 84,
+   "first": "2025-11-03",
+   "last": "2026-12-10",
+   "middleShare": 0.06,
+   "spread": 1.176,
+   "weak": []
+  },
+  "mh-lasalgaon": {
+   "place": "mh-lasalgaon",
+   "name": "Lasalgaon",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Lasalgaon",
+    "Lasalgaon",
+    "Lasalgaon APMC"
+   ],
+   "days": 464,
+   "first": "2025-02-04",
+   "last": "2026-12-12",
+   "middleShare": 0.006,
+   "spread": 0.909,
+   "weak": []
+  },
+  "mh-lasalgaon-niphad": {
+   "place": "mh-lasalgaon-niphad",
+   "name": "Lasalgaon (Niphad)",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Lasalgaon(Niphad)",
+    "Lasalgaon(Niphad) APMC"
+   ],
+   "days": 284,
+   "first": "2025-12-04",
+   "last": "2026-12-11",
+   "middleShare": 0.005,
+   "spread": 0.725,
+   "weak": []
+  },
+  "mh-lasalgaon-vinchur": {
+   "place": "mh-lasalgaon-vinchur",
+   "name": "Lasalgaon (Vinchur)",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Lasalgaon(Vinchur)",
+    "Lasalgaon(Vinchur) APMC"
+   ],
+   "days": 289,
+   "first": "2025-12-08",
+   "last": "2026-12-12",
+   "middleShare": 0.009,
+   "spread": 0.864,
+   "weak": []
+  },
+  "mh-lasur-station": {
+   "place": "mh-lasur-station",
+   "name": "Lasur Station",
+   "state": "MH",
+   "district": "Chhatrapati Sambhajinagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Lasur Station",
+    "Lasur Station APMC"
+   ],
+   "days": 241,
+   "first": "2025-12-09",
+   "last": "2026-12-11",
+   "middleShare": 0.012,
+   "spread": 1.254,
+   "weak": []
+  },
+  "mh-laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
+   "place": "mh-laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur",
+   "name": "Laxmi-Sopan Agriculture Produce Marketing Co Ltd, Barshi, Dist Solapur",
+   "state": "MH",
+   "district": "Solapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Laxmi-Sopan Agriculture Produce Marketing Co Ltd, Barshi, Dist Solapur"
+   ],
+   "days": 166,
+   "first": "2026-04-02",
+   "last": "2026-12-11",
+   "middleShare": 0.036,
+   "spread": 1.0,
+   "weak": []
+  },
+  "mh-lonand": {
+   "place": "mh-lonand",
+   "name": "Lonand",
+   "state": "MH",
+   "district": "Satara",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Lonand",
+    "Lonand APMC"
+   ],
+   "days": 87,
+   "first": "2025-12-04",
+   "last": "2026-12-10",
+   "middleShare": 0.029,
+   "spread": 1.0,
+   "weak": []
+  },
+  "mh-malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik": {
+   "place": "mh-malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik",
+   "name": "Malharshree Khajgi Krushi Utpann Bajar, Chandanpuri Tal Malegaon, Nashik",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Malharshree Khajgi Krushi Utpann Bajar, Chandanpuri Tal Malegaon, Nashik"
+   ],
+   "days": 108,
+   "first": "2026-04-16",
+   "last": "2026-11-27",
+   "middleShare": 0.0,
+   "spread": 0.864,
+   "weak": []
+  },
+  "mh-malkapur": {
+   "place": "mh-malkapur",
+   "name": "Malkapur",
+   "state": "MH",
+   "district": "Buldhana",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Malkapur",
+    "Malkapur APMC"
+   ],
+   "days": 77,
+   "first": "2025-11-13",
+   "last": "2026-12-10",
+   "middleShare": 0.117,
+   "spread": 0.7,
+   "weak": []
+  },
+  "mh-manchar": {
+   "place": "mh-manchar",
+   "name": "Manchar",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Manchar",
+    "Manchar APMC"
+   ],
+   "days": 132,
+   "first": "2025-11-02",
+   "last": "2026-12-10",
+   "middleShare": 0.295,
+   "spread": 0.437,
+   "weak": []
+  },
+  "mh-mangal-wedha": {
+   "place": "mh-mangal-wedha",
+   "name": "Mangal Wedha",
+   "state": "MH",
+   "district": "Solapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Mangal Wedha",
+    "Mangal Wedha APMC"
+   ],
+   "days": 281,
+   "first": "2025-12-12",
+   "last": "2026-12-12",
+   "middleShare": 0.028,
+   "spread": 0.976,
+   "weak": []
+  },
+  "mh-manmad": {
+   "place": "mh-manmad",
+   "name": "Manmad",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Manmad",
+    "Manmad",
+    "Manmad APMC"
+   ],
+   "days": 291,
+   "first": "2025-10-29",
+   "last": "2026-12-12",
+   "middleShare": 0.012,
+   "spread": 0.985,
+   "weak": []
+  },
+  "mh-mumbai-onion-potato-market": {
+   "place": "mh-mumbai-onion-potato-market",
+   "name": "Mumbai-Onion & Potato Market",
+   "state": "MH",
+   "district": "Mumbai",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Mumbai-Onion & Potato Market",
+    "Mumbai-Onion & Potato Market APMC"
+   ],
+   "days": 205,
+   "first": "2026-04-01",
+   "last": "2026-12-12",
+   "middleShare": 0.995,
+   "spread": 0.571,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-nagpur": {
+   "place": "mh-nagpur",
+   "name": "Nagpur",
+   "state": "MH",
+   "district": "Nagpur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Nagpur",
+    "Nagpur APMC"
+   ],
+   "days": 242,
+   "first": "2025-12-06",
+   "last": "2026-12-12",
+   "middleShare": 0.008,
+   "spread": 0.267,
+   "weak": []
+  },
+  "mh-nampur": {
+   "place": "mh-nampur",
+   "name": "Nampur",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Nampur",
+    "Nampur APMC"
+   ],
+   "days": 199,
+   "first": "2025-11-27",
+   "last": "2026-12-11",
+   "middleShare": 0.015,
+   "spread": 1.075,
+   "weak": []
+  },
+  "mh-nandgaon": {
+   "place": "mh-nandgaon",
+   "name": "Nandgaon",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Nandgaon",
+    "Nandgaon APMC"
+   ],
+   "days": 172,
+   "first": "2025-12-11",
+   "last": "2026-12-11",
+   "middleShare": 0.012,
+   "spread": 1.127,
+   "weak": []
+  },
+  "mh-nasik": {
+   "place": "mh-nasik",
+   "name": "Nasik",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Nasik",
+    "Nasik APMC"
+   ],
+   "days": 274,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.029,
+   "spread": 0.92,
+   "weak": []
+  },
+  "mh-newasa": {
+   "place": "mh-newasa",
+   "name": "Newasa",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Newasa",
+    "Newasa APMC"
+   ],
+   "days": 75,
+   "first": "2026-05-14",
+   "last": "2026-12-03",
+   "middleShare": 0.0,
+   "spread": 0.843,
+   "weak": []
+  },
+  "mh-newasa-ghodegaon": {
+   "place": "mh-newasa-ghodegaon",
+   "name": "Newasa (Ghodegaon)",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Newasa(Ghodegaon)",
+    "Newasa(Ghodegaon) APMC"
+   ],
+   "days": 151,
+   "first": "2025-12-03",
+   "last": "2026-12-12",
+   "middleShare": 0.033,
+   "spread": 1.111,
+   "weak": []
+  },
+  "mh-om-chaitanya-multistate-agro-purpose-coop-society": {
+   "place": "mh-om-chaitanya-multistate-agro-purpose-coop-society",
+   "name": "Om Chaitanya Multistate Agro Purpose CoOp Society",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Om Chaitanya Multistate Agro Purpose CoOp Society",
+    "Om Chaitanya Multistate Agro Purpose CoOp Society  APMC"
+   ],
+   "days": 70,
+   "first": "2025-09-30",
+   "last": "2026-05-12",
+   "middleShare": 0.057,
+   "spread": 1.536,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "mh-omchatinya-multi-state-agro-purpose-co-op-society-dist-ahilyanagar": {
+   "place": "mh-omchatinya-multi-state-agro-purpose-co-op-society-dist-ahilyanagar",
+   "name": "Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar"
+   ],
+   "days": 107,
+   "first": "2026-04-03",
+   "last": "2026-12-11",
+   "middleShare": 0.056,
+   "spread": 1.227,
+   "weak": []
+  },
+  "mh-paithan": {
+   "place": "mh-paithan",
+   "name": "Paithan",
+   "state": "MH",
+   "district": "Chhatrapati Sambhajinagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Paithan",
+    "Paithan APMC"
+   ],
+   "days": 133,
+   "first": "2026-05-09",
+   "last": "2026-12-12",
+   "middleShare": 0.015,
+   "spread": 0.946,
+   "weak": []
+  },
+  "mh-paranda": {
+   "place": "mh-paranda",
+   "name": "Paranda",
+   "state": "MH",
+   "district": "Dharashiv",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Paranda",
+    "Paranda APMC"
+   ],
+   "days": 115,
+   "first": "2025-11-01",
+   "last": "2026-12-11",
+   "middleShare": 0.13,
+   "spread": 1.04,
+   "weak": []
+  },
+  "mh-parner": {
+   "place": "mh-parner",
+   "name": "Parner",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Parner",
+    "Parner APMC"
+   ],
+   "days": 138,
+   "first": "2025-12-03",
+   "last": "2026-12-10",
+   "middleShare": 0.029,
+   "spread": 1.236,
+   "weak": []
+  },
+  "mh-pathardi": {
+   "place": "mh-pathardi",
+   "name": "Pathardi",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Pathardi",
+    "Pathardi APMC"
+   ],
+   "days": 113,
+   "first": "2025-11-02",
+   "last": "2026-12-09",
+   "middleShare": 0.451,
+   "spread": 1.533,
+   "weak": []
+  },
+  "mh-phaltan": {
+   "place": "mh-phaltan",
+   "name": "Phaltan",
+   "state": "MH",
+   "district": "Satara",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Phaltan",
+    "Phaltan APMC"
+   ],
+   "days": 36,
+   "first": "2025-11-11",
+   "last": "2026-12-08",
+   "middleShare": 0.139,
+   "spread": 1.264,
+   "weak": []
+  },
+  "mh-pimpalgaon": {
+   "place": "mh-pimpalgaon",
+   "name": "Pimpalgaon",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pimpalgaon",
+    "Pimpalgaon APMC"
+   ],
+   "days": 341,
+   "first": "2025-03-10",
+   "last": "2026-06-18",
+   "middleShare": 0.018,
+   "spread": 1.165,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "mh-pimpalgaon-baswant": {
+   "place": "mh-pimpalgaon-baswant",
+   "name": "Pimpalgaon Baswant",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Pimpalgaon Baswant",
+    "Pimpalgaon Baswant APMC"
+   ],
+   "days": 177,
+   "first": "2026-05-05",
+   "last": "2026-12-12",
+   "middleShare": 0.006,
+   "spread": 1.068,
+   "weak": []
+  },
+  "mh-pimpalgaon-baswant-saykheda": {
+   "place": "mh-pimpalgaon-baswant-saykheda",
+   "name": "Pimpalgaon Baswant (Saykheda)",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pimpalgaon Baswant(Saykheda)",
+    "Pimpalgaon Baswant(Saykheda) APMC"
+   ],
+   "days": 269,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.005,
+   "spread": 0.666,
+   "weak": []
+  },
+  "mh-pune": {
+   "place": "mh-pune",
+   "name": "Pune",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Pune",
+    "Pune",
+    "Pune APMC"
+   ],
+   "days": 426,
+   "first": "2025-04-18",
+   "last": "2026-12-11",
+   "middleShare": 0.974,
+   "spread": 1.111,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-pune-khadiki": {
+   "place": "mh-pune-khadiki",
+   "name": "Pune (Khadiki)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pune(Khadiki)",
+    "Pune(Khadiki) APMC"
+   ],
+   "days": 292,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.942,
+   "spread": 0.571,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-pune-manjri": {
+   "place": "mh-pune-manjri",
+   "name": "Pune (Manjri)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pune(Manjri)",
+    "Pune(Manjri) APMC"
+   ],
+   "days": 359,
+   "first": "2025-12-06",
+   "last": "2026-12-12",
+   "middleShare": 0.423,
+   "spread": 0.583,
+   "weak": []
+  },
+  "mh-pune-moshi": {
+   "place": "mh-pune-moshi",
+   "name": "Pune (Moshi)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pune(Moshi)",
+    "Pune(Moshi) APMC"
+   ],
+   "days": 305,
+   "first": "2025-12-07",
+   "last": "2026-12-12",
+   "middleShare": 0.985,
+   "spread": 0.824,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-pune-pimpri": {
+   "place": "mh-pune-pimpri",
+   "name": "Pune (Pimpri)",
+   "state": "MH",
+   "district": "Pune",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Pune(Pimpri)",
+    "Pune(Pimpri) APMC"
+   ],
+   "days": 353,
+   "first": "2025-12-09",
+   "last": "2026-12-12",
+   "middleShare": 0.975,
+   "spread": 0.37,
+   "weak": []
+  },
+  "mh-rahata": {
+   "place": "mh-rahata",
+   "name": "Rahata",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Rahata",
+    "Rahata APMC"
+   ],
+   "days": 115,
+   "first": "2025-11-04",
+   "last": "2026-12-11",
+   "middleShare": 0.061,
+   "spread": 1.169,
+   "weak": []
+  },
+  "mh-rahuri": {
+   "place": "mh-rahuri",
+   "name": "Rahuri",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Rahuri",
+    "Rahuri APMC"
+   ],
+   "days": 129,
+   "first": "2025-12-09",
+   "last": "2026-12-04",
+   "middleShare": 0.682,
+   "spread": 1.724,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-rahuri-vambori": {
+   "place": "mh-rahuri-vambori",
+   "name": "Rahuri (Vambori)",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Rahuri(Vambori)",
+    "Rahuri(Vambori) APMC"
+   ],
+   "days": 154,
+   "first": "2025-12-04",
+   "last": "2026-12-12",
+   "middleShare": 0.055,
+   "spread": 1.4,
+   "weak": []
+  },
+  "mh-ramtek": {
+   "place": "mh-ramtek",
+   "name": "Ramtek",
+   "state": "MH",
+   "district": "Nagpur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Ramtek",
+    "Ramtek APMC"
+   ],
+   "days": 207,
+   "first": "2025-12-04",
+   "last": "2026-12-10",
+   "middleShare": 0.807,
+   "spread": 0.308,
+   "weak": []
+  },
+  "mh-sakri": {
+   "place": "mh-sakri",
+   "name": "Sakri",
+   "state": "MH",
+   "district": "Dhule",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Sakri",
+    "Sakri APMC"
+   ],
+   "days": 116,
+   "first": "2026-05-05",
+   "last": "2026-11-02",
+   "middleShare": 0.129,
+   "spread": 0.475,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "mh-sangamner": {
+   "place": "mh-sangamner",
+   "name": "Sangamner",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Sangamner",
+    "Sangamner APMC"
+   ],
+   "days": 250,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 0.914,
+   "spread": 1.521,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-sangli-phale-bhajipala-market": {
+   "place": "mh-sangli-phale-bhajipala-market",
+   "name": "Sangli (Phale, Bhajipala Market)",
+   "state": "MH",
+   "district": "Sangli",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Sangli(Phale, Bhajipala Market)",
+    "Sangli(Phale, Bhajipala Market) APMC",
+    "Sangli(Phale, Bhajipura Market) APMC"
+   ],
+   "days": 290,
+   "first": "2025-11-29",
+   "last": "2026-12-12",
+   "middleShare": 0.986,
+   "spread": 1.077,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-satana": {
+   "place": "mh-satana",
+   "name": "Satana",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Satana",
+    "Satana",
+    "Satana APMC"
+   ],
+   "days": 202,
+   "first": "2025-10-14",
+   "last": "2026-12-11",
+   "middleShare": 0.007,
+   "spread": 1.12,
+   "weak": []
+  },
+  "mh-satara": {
+   "place": "mh-satara",
+   "name": "Satara",
+   "state": "MH",
+   "district": "Satara",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Satara",
+    "Satara APMC"
+   ],
+   "days": 301,
+   "first": "2025-12-07",
+   "last": "2026-12-10",
+   "middleShare": 0.767,
+   "spread": 0.781,
+   "weak": [
+    "middle"
+   ]
+  },
+  "mh-shevgaon": {
+   "place": "mh-shevgaon",
+   "name": "Shevgaon",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Shevgaon",
+    "Shevgaon APMC"
+   ],
+   "days": 138,
+   "first": "2025-12-04",
+   "last": "2026-12-12",
+   "middleShare": 0.283,
+   "spread": 0.348,
+   "weak": []
+  },
+  "mh-shirpur": {
+   "place": "mh-shirpur",
+   "name": "Shirpur",
+   "state": "MH",
+   "district": "Dhule",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Shirpur",
+    "Shirpur APMC"
+   ],
+   "days": 79,
+   "first": "2025-11-01",
+   "last": "2026-12-09",
+   "middleShare": 0.0,
+   "spread": 1.119,
+   "weak": []
+  },
+  "mh-shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krush-utpann-bajar-samati-nashik": {
+   "place": "mh-shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krush-utpann-bajar-samati-nashik",
+   "name": "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krush Utpann Bajar, Samati-Nashik",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krush Utpann Bajar, Samati-Nashik"
+   ],
+   "days": 84,
+   "first": "2026-04-02",
+   "last": "2026-08-05",
+   "middleShare": 0.0,
+   "spread": 1.297,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
+   "place": "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik",
+   "name": "Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik"
+   ],
+   "days": 66,
+   "first": "2026-04-16",
+   "last": "2026-12-10",
+   "middleShare": 0.0,
+   "spread": 1.13,
+   "weak": []
+  },
+  "mh-shri-siddheshwar": {
+   "place": "mh-shri-siddheshwar",
+   "name": "Shri.Siddheshwar",
+   "state": "MH",
+   "district": "Solapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "SHRI.SIDDHESHWAR  APMC"
+   ],
+   "days": 100,
+   "first": "2026-05-02",
+   "last": "2026-09-02",
+   "middleShare": 0.14,
+   "spread": 1.902,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "mh-shrirampur": {
+   "place": "mh-shrirampur",
+   "name": "Shrirampur",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Shrirampur",
+    "Shrirampur APMC"
+   ],
+   "days": 78,
+   "first": "2025-11-10",
+   "last": "2026-11-30",
+   "middleShare": 0.0,
+   "spread": 0.944,
+   "weak": []
+  },
+  "mh-sinner": {
+   "place": "mh-sinner",
+   "name": "Sinner",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Sinner",
+    "Sinner APMC"
+   ],
+   "days": 221,
+   "first": "2025-12-11",
+   "last": "2026-12-11",
+   "middleShare": 0.0,
+   "spread": 0.803,
+   "weak": []
+  },
+  "mh-solapur": {
+   "place": "mh-solapur",
+   "name": "Solapur",
+   "state": "MH",
+   "district": "Solapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Solapur",
+    "Solapur",
+    "Solapur APMC"
+   ],
+   "days": 477,
+   "first": "2025-01-27",
+   "last": "2026-12-12",
+   "middleShare": 0.067,
+   "spread": 2.0,
+   "weak": []
+  },
+  "mh-umrane": {
+   "place": "mh-umrane",
+   "name": "Umrane",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Umrane",
+    "Umrane APMC"
+   ],
+   "days": 148,
+   "first": "2025-12-05",
+   "last": "2026-12-11",
+   "middleShare": 0.03,
+   "spread": 0.895,
+   "weak": []
+  },
+  "mh-vadgaonpeth": {
+   "place": "mh-vadgaonpeth",
+   "name": "Vadgaonpeth",
+   "state": "MH",
+   "district": "Kolhapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Vadgaonpeth",
+    "Vadgaonpeth APMC"
+   ],
+   "days": 191,
+   "first": "2025-12-07",
+   "last": "2026-12-12",
+   "middleShare": 0.173,
+   "spread": 0.5,
+   "weak": []
+  },
+  "mh-vaduj": {
+   "place": "mh-vaduj",
+   "name": "Vaduj",
+   "state": "MH",
+   "district": "Satara",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Vaduj",
+    "Vaduj APMC"
+   ],
+   "days": 266,
+   "first": "2025-12-20",
+   "last": "2026-12-12",
+   "middleShare": 0.365,
+   "spread": 0.667,
+   "weak": []
+  },
+  "mh-vai": {
+   "place": "mh-vai",
+   "name": "Vai",
+   "state": "MH",
+   "district": "Satara",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Vai",
+    "Vai APMC"
+   ],
+   "days": 191,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "middleShare": 0.319,
+   "spread": 0.7,
+   "weak": []
+  },
+  "mh-vaijpur": {
+   "place": "mh-vaijpur",
+   "name": "Vaijpur",
+   "state": "MH",
+   "district": "Chhatrapati Sambhajinagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Vaijpur",
+    "Vaijpur APMC"
+   ],
+   "days": 232,
+   "first": "2025-12-09",
+   "last": "2026-12-11",
+   "middleShare": 0.004,
+   "spread": 0.972,
+   "weak": []
+  },
+  "mh-vashi-new-mumbai": {
+   "place": "mh-vashi-new-mumbai",
+   "name": "Vashi New Mumbai",
+   "state": "MH",
+   "district": "Mumbai",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Vashi New Mumbai APMC"
+   ],
+   "days": 110,
+   "first": "2025-12-10",
+   "last": "2026-05-13",
+   "middleShare": 1.0,
+   "spread": 0.667,
+   "weak": [
+    "middle",
+    "stopped"
+   ]
+  },
+  "mh-yeola": {
+   "place": "mh-yeola",
+   "name": "Yeola",
+   "state": "MH",
+   "district": "Nashik",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Yeola",
+    "Yeola",
+    "Yeola APMC"
+   ],
+   "days": 375,
+   "first": "2025-03-22",
+   "last": "2026-12-12",
+   "middleShare": 0.003,
+   "spread": 1.088,
+   "weak": []
+  },
+  "tn-a-jattihalli": {
+   "place": "tn-a-jattihalli",
+   "name": "A.Jattihalli",
+   "state": "TN",
+   "district": "Dharmapuri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "A.Jattihalli(Uzhavar Sandhai )",
+    "AJattihalli(Uzhavar Sandhai )",
+    "AJattihalli(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 200,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-alangudi": {
+   "place": "tn-alangudi",
+   "name": "Alangudi",
+   "state": "TN",
+   "district": "Pudukkottai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Alangudi(Uzhavar Sandhai )",
+    "Alangudi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-ambattur": {
+   "place": "tn-ambattur",
+   "name": "Ambattur",
+   "state": "TN",
+   "district": "Tiruvallur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Ambattur(Uzhavar Sandhai )",
+    "Ambattur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 195,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-ammapet": {
+   "place": "tn-ammapet",
+   "name": "Ammapet",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Ammapet(Uzhavar Sandhai )",
+    "Ammapet(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-anaiyur": {
+   "place": "tn-anaiyur",
+   "name": "Anaiyur",
+   "state": "TN",
+   "district": "Madurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Anaiyur(Uzhavar Sandhai )",
+    "Anaiyur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-andipatti": {
+   "place": "tn-andipatti",
+   "name": "Andipatti",
+   "state": "TN",
+   "district": "Theni",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Andipatti(Uzhavar Sandhai )",
+    "Andipatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.054,
+   "weak": []
+  },
+  "tn-anna-nagar": {
+   "place": "tn-anna-nagar",
+   "name": "Anna nagar",
+   "state": "TN",
+   "district": "Madurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Anna nagar(Uzhavar Sandhai )",
+    "Anna nagar(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-arani": {
+   "place": "tn-arani",
+   "name": "Arani",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Arani(Uzhavar Sandhai )",
+    "Arani(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-aranthangi": {
+   "place": "tn-aranthangi",
+   "name": "Aranthangi",
+   "state": "TN",
+   "district": "Pudukkottai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Aranthangi(Uzhavar Sandhai )",
+    "Aranthangi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-arcot": {
+   "place": "tn-arcot",
+   "name": "Arcot",
+   "state": "TN",
+   "district": "Ranipet",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Arcot(Uzhavar Sandhai )",
+    "Arcot(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-ariyalur": {
+   "place": "tn-ariyalur",
+   "name": "Ariyalur",
+   "state": "TN",
+   "district": "Ariyalur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Ariyalur(Uzhavar Sandhai)",
+    "Ariyalur(Uzhavar Sandhai) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-aruppukottai": {
+   "place": "tn-aruppukottai",
+   "name": "Aruppukottai",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Aruppukottai(Uzhavar Sandhai )",
+    "Aruppukottai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-athur": {
+   "place": "tn-athur",
+   "name": "Athur",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Athur(Uzhavar Sandhai )",
+    "Athur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-attayampatti": {
+   "place": "tn-attayampatti",
+   "name": "Attayampatti",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Attayampatti(Uzhavar Sandhai )",
+    "Attayampatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 42,
+   "first": "2026-01-20",
+   "last": "2026-07-09",
+   "middleShare": 1.0,
+   "spread": 0.125,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "tn-avallapalli": {
+   "place": "tn-avallapalli",
+   "name": "Avallapalli",
+   "state": "TN",
+   "district": "Krishnagiri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Avallapalli(Uzhavar Sandhai )",
+    "Avallapalli(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-bodinayakanur": {
+   "place": "tn-bodinayakanur",
+   "name": "Bodinayakanur",
+   "state": "TN",
+   "district": "Theni",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Bodinayakanur(Uzhavar Sandhai )",
+    "Bodinayakanur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-chengalpet": {
+   "place": "tn-chengalpet",
+   "name": "Chengalpet",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Chengalpet(Uzhavar Sandhai )",
+    "Chengalpet(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.168,
+   "weak": []
+  },
+  "tn-chengam": {
+   "place": "tn-chengam",
+   "name": "Chengam",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Chengam(Uzhavar Sandhai )",
+    "Chengam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-cheyyar": {
+   "place": "tn-cheyyar",
+   "name": "Cheyyar",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Cheyyar(Uzhavar Sandhai )",
+    "Cheyyar(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": []
+  },
+  "tn-chidambaram": {
+   "place": "tn-chidambaram",
+   "name": "Chidambaram",
+   "state": "TN",
+   "district": "Cuddalore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Chidambaram(Uzhavar Sandhai )",
+    "Chidambaram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-chinnalapatti": {
+   "place": "tn-chinnalapatti",
+   "name": "Chinnalapatti",
+   "state": "TN",
+   "district": "Dindigul",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Chinnalapatti(Uzhavar Sandhai )",
+    "Chinnalapatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-chinnamanur": {
+   "place": "tn-chinnamanur",
+   "name": "Chinnamanur",
+   "state": "TN",
+   "district": "Theni",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Chinnamanur(Uzhavar Sandhai )",
+    "Chinnamanur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-chokkikulam": {
+   "place": "tn-chokkikulam",
+   "name": "Chokkikulam",
+   "state": "TN",
+   "district": "Madurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Chokkikulam(Uzhavar Sandhai )",
+    "Chokkikulam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.253,
+   "weak": []
+  },
+  "tn-coonoor": {
+   "place": "tn-coonoor",
+   "name": "Coonoor",
+   "state": "TN",
+   "district": "Nilgiris",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Coonoor(Uzhavar Sandhai )",
+    "Coonoor(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-cuddalore": {
+   "place": "tn-cuddalore",
+   "name": "Cuddalore",
+   "state": "TN",
+   "district": "Cuddalore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Cuddalore(Uzhavar Sandhai )",
+    "Cuddalore(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.143,
+   "weak": []
+  },
+  "tn-denkanikottai": {
+   "place": "tn-denkanikottai",
+   "name": "Denkanikottai",
+   "state": "TN",
+   "district": "Krishnagiri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Denkanikottai(Uzhavar Sandhai )",
+    "Denkanikottai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.095,
+   "weak": []
+  },
+  "tn-devakottai": {
+   "place": "tn-devakottai",
+   "name": "Devakottai",
+   "state": "TN",
+   "district": "Sivaganga",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Devakottai (Uzhavar Sandhai )",
+    "Devakottai (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.185,
+   "weak": []
+  },
+  "tn-devaram": {
+   "place": "tn-devaram",
+   "name": "Devaram",
+   "state": "TN",
+   "district": "Theni",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Devaram(Uzhavar Sandhai )",
+    "Devaram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-dharapuram": {
+   "place": "tn-dharapuram",
+   "name": "Dharapuram",
+   "state": "TN",
+   "district": "Tiruppur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Dharapuram(Uzhavar Sandhai )",
+    "Dharapuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.105,
+   "weak": []
+  },
+  "tn-dharmapuri": {
+   "place": "tn-dharmapuri",
+   "name": "Dharmapuri",
+   "state": "TN",
+   "district": "Dharmapuri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Dharmapuri(Uzhavar Sandhai )",
+    "Dharmapuri(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.069,
+   "weak": []
+  },
+  "tn-dindigul": {
+   "place": "tn-dindigul",
+   "name": "Dindigul",
+   "state": "TN",
+   "district": "Dindigul",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Dindigul(Uzhavar Sandhai )",
+    "Dindigul(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-edapadi": {
+   "place": "tn-edapadi",
+   "name": "Edapadi",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Edapadi (Uzhavar Sandhai )",
+    "Edapadi (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.111,
+   "weak": []
+  },
+  "tn-elampillai": {
+   "place": "tn-elampillai",
+   "name": "Elampillai",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Elampillai(Uzhavar Sandhai )",
+    "Elampillai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.105,
+   "weak": []
+  },
+  "tn-gandarvakottai": {
+   "place": "tn-gandarvakottai",
+   "name": "Gandarvakottai",
+   "state": "TN",
+   "district": "Pudukkottai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Gandarvakottai(Uzhavar Sandhai )",
+    "Gandarvakottai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-gandhigramam": {
+   "place": "tn-gandhigramam",
+   "name": "Gandhigramam",
+   "state": "TN",
+   "district": "Karur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Gandhigramam(Uzhavar Sandhai)"
+   ],
+   "days": 191,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-gingee": {
+   "place": "tn-gingee",
+   "name": "Gingee",
+   "state": "TN",
+   "district": "Viluppuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Gingee(Uzhavar Sandhai )",
+    "Gingee(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-02",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-gobichettipalayam": {
+   "place": "tn-gobichettipalayam",
+   "name": "Gobichettipalayam",
+   "state": "TN",
+   "district": "Erode",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Gobichettipalayam(Uzhavar Sandhai )",
+    "Gobichettipalayam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.09,
+   "weak": []
+  },
+  "tn-gudalur": {
+   "place": "tn-gudalur",
+   "name": "Gudalur",
+   "state": "TN",
+   "district": "Nilgiris",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Gudalur(Uzhavar Sandhai )",
+    "Gudalur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-gudiyatham": {
+   "place": "tn-gudiyatham",
+   "name": "Gudiyatham",
+   "state": "TN",
+   "district": "Vellore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Gudiyatham(Uzhavar Sandhai )",
+    "Gudiyatham(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-guduvancheri": {
+   "place": "tn-guduvancheri",
+   "name": "Guduvancheri",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Guduvancheri(Uzhavar Sandhai )",
+    "Guduvancheri(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-harur": {
+   "place": "tn-harur",
+   "name": "Harur",
+   "state": "TN",
+   "district": "Dharmapuri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Harur(Uzhavar Sandhai )",
+    "Harur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-hasthampatti": {
+   "place": "tn-hasthampatti",
+   "name": "Hasthampatti",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Hasthampatti(Uzhavar Sandhai )",
+    "Hasthampatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-hosur": {
+   "place": "tn-hosur",
+   "name": "Hosur",
+   "state": "TN",
+   "district": "Krishnagiri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Hosur(Uzhavar Sandhai )",
+    "Hosur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.095,
+   "weak": []
+  },
+  "tn-jalagandapuram": {
+   "place": "tn-jalagandapuram",
+   "name": "Jalagandapuram",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Jalagandapuram(Uzhavar Sandhai )",
+    "Jalagandapuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-jameenrayapettai": {
+   "place": "tn-jameenrayapettai",
+   "name": "Jameenrayapettai",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Jameenrayapettai(Uzhavar Sandhai )",
+    "Jameenrayapettai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-jeyankondam": {
+   "place": "tn-jeyankondam",
+   "name": "Jeyankondam",
+   "state": "TN",
+   "district": "Ariyalur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Jeyankondam (Uzhavar Sandhai )",
+    "Jeyankondam (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.143,
+   "weak": []
+  },
+  "tn-kahithapattarai": {
+   "place": "tn-kahithapattarai",
+   "name": "Kahithapattarai",
+   "state": "TN",
+   "district": "Vellore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kahithapattarai(Uzhavar Sandhai )",
+    "Kahithapattarai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-kallakurichi": {
+   "place": "tn-kallakurichi",
+   "name": "Kallakurichi",
+   "state": "TN",
+   "district": "Kallakurichi",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kallakurichi(Uzhavar Sandhai )",
+    "Kallakurichi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-kambam": {
+   "place": "tn-kambam",
+   "name": "Kambam",
+   "state": "TN",
+   "district": "Theni",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kambam(Uzhavar Sandhai )",
+    "Kambam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.041,
+   "weak": []
+  },
+  "tn-kancheepuram": {
+   "place": "tn-kancheepuram",
+   "name": "Kancheepuram",
+   "state": "TN",
+   "district": "Kancheepuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kancheepuram(Uzhavar Sandhai )",
+    "Kancheepuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-kangayam": {
+   "place": "tn-kangayam",
+   "name": "Kangayam",
+   "state": "TN",
+   "district": "Tiruppur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kangayam(Uzhavar Sandhai )",
+    "Kangayam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.105,
+   "weak": []
+  },
+  "tn-karaikudi": {
+   "place": "tn-karaikudi",
+   "name": "Karaikudi",
+   "state": "TN",
+   "district": "Sivaganga",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Karaikudi(Uzhavar Sandhai )",
+    "Karaikudi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.098,
+   "weak": []
+  },
+  "tn-karambakkudi": {
+   "place": "tn-karambakkudi",
+   "name": "Karambakkudi",
+   "state": "TN",
+   "district": "Pudukkottai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Karambakkudi(Uzhavar Sandhai )",
+    "Karambakkudi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-karimangalam": {
+   "place": "tn-karimangalam",
+   "name": "Karimangalam",
+   "state": "TN",
+   "district": "Dharmapuri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Karimangalam(Uzhavar Sandhai)"
+   ],
+   "days": 190,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-kariyapatti": {
+   "place": "tn-kariyapatti",
+   "name": "Kariyapatti",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kariyapatti(Uzhavar Sandhai )",
+    "Kariyapatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-karur": {
+   "place": "tn-karur",
+   "name": "Karur",
+   "state": "TN",
+   "district": "Karur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Karur(Uzhavar Sandhai )",
+    "Karur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-katpadi": {
+   "place": "tn-katpadi",
+   "name": "Katpadi",
+   "state": "TN",
+   "district": "Vellore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Katpadi (Uzhavar Sandhai )",
+    "Katpadi (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-kaveripattinam": {
+   "place": "tn-kaveripattinam",
+   "name": "Kaveripattinam",
+   "state": "TN",
+   "district": "Krishnagiri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kaveripattinam(Uzhavar Sandhai )",
+    "Kaveripattinam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-keelpennathur": {
+   "place": "tn-keelpennathur",
+   "name": "Keelpennathur",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Keelpennathur(Uzhavar Sandhai )",
+    "Keelpennathur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-kknagar": {
+   "place": "tn-kknagar",
+   "name": "KKNagar",
+   "state": "TN",
+   "district": "Tiruchirappalli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "KKNagar(Uzhavar Sandhai )",
+    "KKNagar(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 191,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.125,
+   "weak": []
+  },
+  "tn-kodaikkanal": {
+   "place": "tn-kodaikkanal",
+   "name": "Kodaikkanal",
+   "state": "TN",
+   "district": "Dindigul",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kodaikkanal(Uzhavar Sandhai)"
+   ],
+   "days": 1,
+   "first": "2026-10-15",
+   "last": "2026-10-15",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "tn-kovilpatti": {
+   "place": "tn-kovilpatti",
+   "name": "Kovilpatti",
+   "state": "TN",
+   "district": "Thoothukudi",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kovilpatti(Uzhavar Sandhai )",
+    "Kovilpatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-krishnagiri": {
+   "place": "tn-krishnagiri",
+   "name": "Krishnagiri",
+   "state": "TN",
+   "district": "Krishnagiri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Krishnagiri(Uzhavar Sandhai )",
+    "Krishnagiri(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-kulithalai": {
+   "place": "tn-kulithalai",
+   "name": "Kulithalai",
+   "state": "TN",
+   "district": "Karur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kulithalai(Uzhavar Sandhai )",
+    "Kulithalai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.141,
+   "weak": []
+  },
+  "tn-kumarapalayam": {
+   "place": "tn-kumarapalayam",
+   "name": "Kumarapalayam",
+   "state": "TN",
+   "district": "Namakkal",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kumarapalayam(Uzhavar Sandhai )",
+    "Kumarapalayam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 184,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.069,
+   "weak": []
+  },
+  "tn-kumbakonam": {
+   "place": "tn-kumbakonam",
+   "name": "Kumbakonam",
+   "state": "TN",
+   "district": "Thanjavur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kumbakonam (Uzhavar Sandhai )",
+    "Kumbakonam (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": []
+  },
+  "tn-kundrathur": {
+   "place": "tn-kundrathur",
+   "name": "Kundrathur",
+   "state": "TN",
+   "district": "Kancheepuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kundrathur(Uzhavar Sandhai )",
+    "Kundrathur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-kurichi": {
+   "place": "tn-kurichi",
+   "name": "Kurichi",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Kurichi(Uzhavar Sandhai )",
+    "Kurichi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.095,
+   "weak": []
+  },
+  "tn-lalgudi": {
+   "place": "tn-lalgudi",
+   "name": "Lalgudi",
+   "state": "TN",
+   "district": "Tiruchirappalli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Lalgudi(Uzhavar Sandhai )",
+    "Lalgudi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-madhuranthagam": {
+   "place": "tn-madhuranthagam",
+   "name": "Madhuranthagam",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Madhuranthagam(Uzhavar Sandhai )",
+    "Madhuranthagam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 184,
+   "first": "2026-01-20",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-manachanallur": {
+   "place": "tn-manachanallur",
+   "name": "Manachanallur",
+   "state": "TN",
+   "district": "Tiruchirappalli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Manachanallur(Uzhavar Sandhai )",
+    "Manachanallur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 202,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-manapparai": {
+   "place": "tn-manapparai",
+   "name": "Manapparai",
+   "state": "TN",
+   "district": "Tiruchirappalli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Manapparai(Uzhavar Sandhai )",
+    "Manapparai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-mannargudi-i": {
+   "place": "tn-mannargudi-i",
+   "name": "Mannargudi I",
+   "state": "TN",
+   "district": "Tiruvarur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Mannargudi I(Uzhavar Sandhai )",
+    "Mannargudi I(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.233,
+   "weak": []
+  },
+  "tn-mannargudi-ii": {
+   "place": "tn-mannargudi-ii",
+   "name": "Mannargudi II",
+   "state": "TN",
+   "district": "Tiruvarur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Mannargudi II(Uzhavar Sandhai )",
+    "Mannargudi II(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.162,
+   "weak": []
+  },
+  "tn-mayiladuthurai": {
+   "place": "tn-mayiladuthurai",
+   "name": "Mayiladuthurai",
+   "state": "TN",
+   "district": "Mayiladuthurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Mayiladuthurai(Uzhavar Sandhai )",
+    "Mayiladuthurai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 199,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-mecheri": {
+   "place": "tn-mecheri",
+   "name": "Mecheri",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Mecheri(Uzhavar Sandhai)"
+   ],
+   "days": 2,
+   "first": "2026-03-20",
+   "last": "2026-06-10",
+   "middleShare": 1.0,
+   "spread": 0.153,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "tn-medavakkam": {
+   "place": "tn-medavakkam",
+   "name": "Medavakkam",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Medavakkam(Uzhavar Sandhai )",
+    "Medavakkam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-melapalayam": {
+   "place": "tn-melapalayam",
+   "name": "Melapalayam",
+   "state": "TN",
+   "district": "Tirunelveli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Melapalayam(Uzhavar Sandhai )",
+    "Melapalayam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-melur": {
+   "place": "tn-melur",
+   "name": "Melur",
+   "state": "TN",
+   "district": "Madurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Melur(Uzhavar Sandhai )",
+    "Melur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-mettupalayam": {
+   "place": "tn-mettupalayam",
+   "name": "Mettupalayam",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Mettupalayam(Uzhavar Sandhai )",
+    "Mettupalayam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.111,
+   "weak": []
+  },
+  "tn-mettur": {
+   "place": "tn-mettur",
+   "name": "Mettur",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Mettur(Uzhavar Sandhai )",
+    "Mettur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.167,
+   "weak": []
+  },
+  "tn-mohanur": {
+   "place": "tn-mohanur",
+   "name": "Mohanur",
+   "state": "TN",
+   "district": "Namakkal",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Mohanur(Uzhavar Sandhai )",
+    "Mohanur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 202,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.149,
+   "weak": []
+  },
+  "tn-musiri": {
+   "place": "tn-musiri",
+   "name": "Musiri",
+   "state": "TN",
+   "district": "Tiruchirappalli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Musiri(Uzhavar Sandhai )",
+    "Musiri(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.25,
+   "weak": []
+  },
+  "tn-muthupettai": {
+   "place": "tn-muthupettai",
+   "name": "Muthupettai",
+   "state": "TN",
+   "district": "Tiruvarur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Muthupettai(Uzhavar Sandhai )",
+    "Muthupettai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-myladi": {
+   "place": "tn-myladi",
+   "name": "Myladi",
+   "state": "TN",
+   "district": "Kanniyakumari",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Myladi(Uzhavar Sandhai )",
+    "Myladi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 199,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.105,
+   "weak": []
+  },
+  "tn-nagapattinam": {
+   "place": "tn-nagapattinam",
+   "name": "Nagapattinam",
+   "state": "TN",
+   "district": "Nagapattinam",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Nagapattinam(Uzhavar Sandhai )",
+    "Nagapattinam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": []
+  },
+  "tn-namakkal": {
+   "place": "tn-namakkal",
+   "name": "Namakkal",
+   "state": "TN",
+   "district": "Namakkal",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Namakkal(Uzhavar Sandhai )",
+    "Namakkal(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.105,
+   "weak": []
+  },
+  "tn-nanganallur": {
+   "place": "tn-nanganallur",
+   "name": "Nanganallur",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Nanganallur(Uzhavar Sandhai )",
+    "Nanganallur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-naravarikuppam": {
+   "place": "tn-naravarikuppam",
+   "name": "Naravarikuppam",
+   "state": "TN",
+   "district": "Tiruvallur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Naravarikuppam(Uzhavar Sandhai )",
+    "Naravarikuppam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-natrampalli": {
+   "place": "tn-natrampalli",
+   "name": "Natrampalli",
+   "state": "TN",
+   "district": "Tirupathur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Natrampalli(Uzhavar Sandhai )",
+    "Natrampalli(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-needamangalam": {
+   "place": "tn-needamangalam",
+   "name": "Needamangalam",
+   "state": "TN",
+   "district": "Tiruvarur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Needamangalam(Uzhavar Sandhai )",
+    "Needamangalam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-ngo-colony": {
+   "place": "tn-ngo-colony",
+   "name": "NGO Colony",
+   "state": "TN",
+   "district": "Tirunelveli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "NGO Colony(Uzhavar Sandhai )",
+    "NGO Colony(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.175,
+   "weak": []
+  },
+  "tn-padappai": {
+   "place": "tn-padappai",
+   "name": "Padappai",
+   "state": "TN",
+   "district": "Kancheepuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Padappai(Uzhavar Sandhai )",
+    "Padappai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.235,
+   "weak": []
+  },
+  "tn-palacode": {
+   "place": "tn-palacode",
+   "name": "Palacode",
+   "state": "TN",
+   "district": "Dharmapuri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Palacode(Uzhavar Sandhai )",
+    "Palacode(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.054,
+   "weak": []
+  },
+  "tn-palanganatham": {
+   "place": "tn-palanganatham",
+   "name": "Palanganatham",
+   "state": "TN",
+   "district": "Madurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Palanganatham(Uzhavar Sandhai )",
+    "Palanganatham(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.333,
+   "weak": []
+  },
+  "tn-palani": {
+   "place": "tn-palani",
+   "name": "Palani",
+   "state": "TN",
+   "district": "Dindigul",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Palani(Uzhavar Sandhai )",
+    "Palani(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.261,
+   "weak": []
+  },
+  "tn-palayamkottai": {
+   "place": "tn-palayamkottai",
+   "name": "Palayamkottai",
+   "state": "TN",
+   "district": "Tirunelveli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Palayamkottai(Uzhavar Sandhai )",
+    "Palayamkottai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-pallavaram": {
+   "place": "tn-pallavaram",
+   "name": "Pallavaram",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Pallavaram(Uzhavar Sandhai )",
+    "Pallavaram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-pallikonda": {
+   "place": "tn-pallikonda",
+   "name": "Pallikonda",
+   "state": "TN",
+   "district": "Vellore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Pallikonda(Uzhavar Sandhai)"
+   ],
+   "days": 191,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-panruti": {
+   "place": "tn-panruti",
+   "name": "Panruti",
+   "state": "TN",
+   "district": "Cuddalore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Panruti(Uzhavar Sandhai )",
+    "Panruti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-papanasam": {
+   "place": "tn-papanasam",
+   "name": "Papanasam",
+   "state": "TN",
+   "district": "Thanjavur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Papanasam(Uzhavar Sandhai )",
+    "Papanasam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": []
+  },
+  "tn-paramakudi": {
+   "place": "tn-paramakudi",
+   "name": "Paramakudi",
+   "state": "TN",
+   "district": "Ramanathapuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Paramakudi(Uzhavar Sandhai )",
+    "Paramakudi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-paramathivelur": {
+   "place": "tn-paramathivelur",
+   "name": "Paramathivelur",
+   "state": "TN",
+   "district": "Namakkal",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Paramathivelur(Uzhavar Sandhai )",
+    "Paramathivelur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-paruthipattu": {
+   "place": "tn-paruthipattu",
+   "name": "Paruthipattu",
+   "state": "TN",
+   "district": "Tiruvallur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Paruthipattu(Uzhavar Sandhai )",
+    "Paruthipattu(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-pattukottai": {
+   "place": "tn-pattukottai",
+   "name": "Pattukottai",
+   "state": "TN",
+   "district": "Thanjavur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Pattukottai(Uzhavar Sandhai )",
+    "Pattukottai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.286,
+   "weak": []
+  },
+  "tn-pennagaram": {
+   "place": "tn-pennagaram",
+   "name": "Pennagaram",
+   "state": "TN",
+   "district": "Dharmapuri",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Pennagaram(Uzhavar Sandhai )",
+    "Pennagaram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.069,
+   "weak": []
+  },
+  "tn-perambakkam": {
+   "place": "tn-perambakkam",
+   "name": "Perambakkam",
+   "state": "TN",
+   "district": "Tiruvallur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Perambakkam(Uzhavar Sandhai )",
+    "Perambakkam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 202,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-perambalur": {
+   "place": "tn-perambalur",
+   "name": "Perambalur",
+   "state": "TN",
+   "district": "Perambalur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Perambalur(Uzhavar Sandhai )",
+    "Perambalur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.059,
+   "weak": []
+  },
+  "tn-perampet": {
+   "place": "tn-perampet",
+   "name": "Perampet",
+   "state": "TN",
+   "district": "Vellore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Perampet(Uzhavar Sandhai)"
+   ],
+   "days": 182,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.105,
+   "weak": []
+  },
+  "tn-peravurani": {
+   "place": "tn-peravurani",
+   "name": "Peravurani",
+   "state": "TN",
+   "district": "Thanjavur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Peravurani(Uzhavar Sandhai)"
+   ],
+   "days": 181,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.264,
+   "weak": []
+  },
+  "tn-periyakulam": {
+   "place": "tn-periyakulam",
+   "name": "Periyakulam",
+   "state": "TN",
+   "district": "Theni",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Periyakulam(Uzhavar Sandhai )",
+    "Periyakulam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.069,
+   "weak": []
+  },
+  "tn-perundurai": {
+   "place": "tn-perundurai",
+   "name": "Perundurai",
+   "state": "TN",
+   "district": "Erode",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Perundurai(Uzhavar Sandhai )",
+    "Perundurai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.082,
+   "weak": []
+  },
+  "tn-pollachi": {
+   "place": "tn-pollachi",
+   "name": "Pollachi",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Pollachi(Uzhavar Sandhai )",
+    "Pollachi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.111,
+   "weak": []
+  },
+  "tn-polur": {
+   "place": "tn-polur",
+   "name": "Polur",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Polur(Uzhavar Sandhai )",
+    "Polur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-ponnamaravathi": {
+   "place": "tn-ponnamaravathi",
+   "name": "Ponnamaravathi",
+   "state": "TN",
+   "district": "Pudukkottai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Ponnamaravathi(Uzhavar Sandhai)"
+   ],
+   "days": 191,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-pudukottai": {
+   "place": "tn-pudukottai",
+   "name": "Pudukottai",
+   "state": "TN",
+   "district": "Pudukkottai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Pudukottai(Uzhavar Sandhai )",
+    "Pudukottai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-rajapalayam": {
+   "place": "tn-rajapalayam",
+   "name": "Rajapalayam",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Rajapalayam(Uzhavar Sandhai )",
+    "Rajapalayam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-ramanathapuram": {
+   "place": "tn-ramanathapuram",
+   "name": "Ramanathapuram",
+   "state": "TN",
+   "district": "Ramanathapuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Ramanathapuram(Uzhavar Sandhai )",
+    "Ramanathapuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-ranipettai": {
+   "place": "tn-ranipettai",
+   "name": "Ranipettai",
+   "state": "TN",
+   "district": "Ranipet",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Ranipettai(Uzhavar Sandhai )",
+    "Ranipettai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-rasipuram": {
+   "place": "tn-rasipuram",
+   "name": "Rasipuram",
+   "state": "TN",
+   "district": "Namakkal",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Rasipuram(Uzhavar Sandhai )",
+    "Rasipuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-rspuram": {
+   "place": "tn-rspuram",
+   "name": "RSPuram",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "RSPuram(Uzhavar Sandhai )",
+    "RSPuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.071,
+   "weak": []
+  },
+  "tn-sampath-nagar": {
+   "place": "tn-sampath-nagar",
+   "name": "Sampath Nagar",
+   "state": "TN",
+   "district": "Erode",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sampath Nagar(Uzhavar Sandhai )",
+    "Sampath Nagar(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.061,
+   "weak": []
+  },
+  "tn-sankarankoil": {
+   "place": "tn-sankarankoil",
+   "name": "Sankarankoil",
+   "state": "TN",
+   "district": "Tenkasi",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sankarankoil(Uzhavar Sandhai )",
+    "Sankarankoil(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-sankarapuram": {
+   "place": "tn-sankarapuram",
+   "name": "Sankarapuram",
+   "state": "TN",
+   "district": "Kallakurichi",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sankarapuram(Uzhavar Sandhai )",
+    "Sankarapuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-sathiyamagalam": {
+   "place": "tn-sathiyamagalam",
+   "name": "Sathiyamagalam",
+   "state": "TN",
+   "district": "Erode",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sathiyamagalam(Uzhavar Sandhai )",
+    "Sathiyamagalam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.095,
+   "weak": []
+  },
+  "tn-sathur": {
+   "place": "tn-sathur",
+   "name": "Sathur",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sathur(Uzhavar Sandhai )",
+    "Sathur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-singampunari": {
+   "place": "tn-singampunari",
+   "name": "Singampunari",
+   "state": "TN",
+   "district": "Sivaganga",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Singampunari(Uzhavar Sandhai )",
+    "Singampunari(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.27,
+   "weak": []
+  },
+  "tn-singanallur": {
+   "place": "tn-singanallur",
+   "name": "Singanallur",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Singanallur(Uzhavar Sandhai )",
+    "Singanallur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.095,
+   "weak": []
+  },
+  "tn-sirkali": {
+   "place": "tn-sirkali",
+   "name": "Sirkali",
+   "state": "TN",
+   "district": "Mayiladuthurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sirkali(Uzhavar Sandhai )",
+    "Sirkali(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 199,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-sivagangai": {
+   "place": "tn-sivagangai",
+   "name": "Sivagangai",
+   "state": "TN",
+   "district": "Sivaganga",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sivagangai (Uzhavar Sandhai )",
+    "Sivagangai (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-sivakasi": {
+   "place": "tn-sivakasi",
+   "name": "Sivakasi",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sivakasi(Uzhavar Sandhai )",
+    "Sivakasi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-sooramangalam": {
+   "place": "tn-sooramangalam",
+   "name": "Sooramangalam",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sooramangalam(Uzhavar Sandhai )",
+    "Sooramangalam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.125,
+   "weak": []
+  },
+  "tn-srivilliputhur": {
+   "place": "tn-srivilliputhur",
+   "name": "Srivilliputhur",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Srivilliputhur(Uzhavar Sandhai )",
+    "Srivilliputhur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-sulur": {
+   "place": "tn-sulur",
+   "name": "Sulur",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sulur(Uzhavar Sandhai )",
+    "Sulur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.099,
+   "weak": []
+  },
+  "tn-sundarapuram": {
+   "place": "tn-sundarapuram",
+   "name": "Sundarapuram",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sundarapuram(Uzhavar Sandhai )",
+    "Sundarapuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.09,
+   "weak": []
+  },
+  "tn-sunguvarchatram": {
+   "place": "tn-sunguvarchatram",
+   "name": "Sunguvarchatram",
+   "state": "TN",
+   "district": "Kancheepuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Sunguvarchatram(Uzhavar Sandhai )",
+    "Sunguvarchatram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-tamarainagar": {
+   "place": "tn-tamarainagar",
+   "name": "Tamarainagar",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tamarainagar(Uzhavar Sandhai )"
+   ],
+   "days": 2,
+   "first": "2026-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.185,
+   "weak": []
+  },
+  "tn-tenkasi": {
+   "place": "tn-tenkasi",
+   "name": "Tenkasi",
+   "state": "TN",
+   "district": "Tenkasi",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tenkasi(Uzhavar Sandhai )",
+    "Tenkasi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-thalavadi": {
+   "place": "tn-thalavadi",
+   "name": "Thalavadi",
+   "state": "TN",
+   "district": "Erode",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thalavadi(Uzhavar Sandhai )",
+    "Thalavadi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-thalavaipuram": {
+   "place": "tn-thalavaipuram",
+   "name": "Thalavaipuram",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thalavaipuram(Uzhavar Sandhai )",
+    "Thalavaipuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": []
+  },
+  "tn-thammampatti": {
+   "place": "tn-thammampatti",
+   "name": "Thammampatti",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thammampatti (Uzhavar Sandhai )",
+    "Thammampatti (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.118,
+   "weak": []
+  },
+  "tn-thanjavur": {
+   "place": "tn-thanjavur",
+   "name": "Thanjavur",
+   "state": "TN",
+   "district": "Thanjavur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thanjavur(Uzhavar Sandhai )",
+    "Thanjavur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-thathakapatti": {
+   "place": "tn-thathakapatti",
+   "name": "Thathakapatti",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thathakapatti(Uzhavar Sandhai )",
+    "Thathakapatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.125,
+   "weak": []
+  },
+  "tn-theni": {
+   "place": "tn-theni",
+   "name": "Theni",
+   "state": "TN",
+   "district": "Theni",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Theni(Uzhavar Sandhai )",
+    "Theni(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.082,
+   "weak": []
+  },
+  "tn-thirukalukundram": {
+   "place": "tn-thirukalukundram",
+   "name": "Thirukalukundram",
+   "state": "TN",
+   "district": "Chengalpattu",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thirukalukundram(Uzhavar Sandhai )",
+    "Thirukalukundram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 155,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.095,
+   "weak": []
+  },
+  "tn-thirumangalam": {
+   "place": "tn-thirumangalam",
+   "name": "Thirumangalam",
+   "state": "TN",
+   "district": "Madurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thirumangalam(Uzhavar Sandhai )",
+    "Thirumangalam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-thirupathur": {
+   "place": "tn-thirupathur",
+   "name": "Thirupathur",
+   "state": "TN",
+   "district": "Tirupathur",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Thirupathur APMC",
+    "Thirupathur RM"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-thiruverumbur": {
+   "place": "tn-thiruverumbur",
+   "name": "Thiruverumbur",
+   "state": "TN",
+   "district": "Tiruchirappalli",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Thiruverumbur(Uzhavar Sandhai )",
+    "Thiruverumbur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.261,
+   "weak": []
+  },
+  "tn-thuraiyur": {
+   "place": "tn-thuraiyur",
+   "name": "Thuraiyur",
+   "state": "TN",
+   "district": "Tiruchirappalli",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Thuraiyur APMC",
+    "Thuraiyur RM"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-tindivanam": {
+   "place": "tn-tindivanam",
+   "name": "Tindivanam",
+   "state": "TN",
+   "district": "Viluppuram",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Tindivanam APMC",
+    "Tindivanam RM"
+   ],
+   "days": 191,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-tiruchengode": {
+   "place": "tn-tiruchengode",
+   "name": "Tiruchengode",
+   "state": "TN",
+   "district": "Namakkal",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Thiruchengodu RM",
+    "Tiruchengode APMC",
+    "Tiruchengode RM"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.114,
+   "weak": []
+  },
+  "tn-tirukattupalli": {
+   "place": "tn-tirukattupalli",
+   "name": "Tirukattupalli",
+   "state": "TN",
+   "district": "Thanjavur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tirukattupalli(Uzhavar Sandhai )",
+    "Tirukattupalli(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-tirupatthur": {
+   "place": "tn-tirupatthur",
+   "name": "Tirupatthur",
+   "state": "TN",
+   "district": "Sivaganga",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tirupatthur(Uzhavar Sandhai )",
+    "Tirupatthur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.185,
+   "weak": []
+  },
+  "tn-tiruppur-north": {
+   "place": "tn-tiruppur-north",
+   "name": "Tiruppur (North)",
+   "state": "TN",
+   "district": "Tiruppur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tiruppur (North) (Uzhavar Sandhai )",
+    "Tiruppur (North) (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-tiruppur-south": {
+   "place": "tn-tiruppur-south",
+   "name": "Tiruppur (South)",
+   "state": "TN",
+   "district": "Tiruppur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tiruppur (South) (Uzhavar Sandhai )",
+    "Tiruppur (South) (Uzhavar Sandhai ) APMC"
+   ],
+   "days": 173,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": []
+  },
+  "tn-tiruthani": {
+   "place": "tn-tiruthani",
+   "name": "Tiruthani",
+   "state": "TN",
+   "district": "Tiruvallur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tiruthani(Uzhavar Sandhai )",
+    "Tiruthani(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 199,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-tiruvallur": {
+   "place": "tn-tiruvallur",
+   "name": "Tiruvallur",
+   "state": "TN",
+   "district": "Tiruvallur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tiruvallur(Uzhavar Sandhai )",
+    "Tiruvallur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 202,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-tiruvannamalai": {
+   "place": "tn-tiruvannamalai",
+   "name": "Tiruvannamalai",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tiruvannamalai(Uzhavar Sandhai )",
+    "Tiruvannamalai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-tiruvarur": {
+   "place": "tn-tiruvarur",
+   "name": "Tiruvarur",
+   "state": "TN",
+   "district": "Tiruvarur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tiruvarur(Uzhavar Sandhai )",
+    "Tiruvarur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 33,
+   "first": "2025-12-10",
+   "last": "2026-06-23",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "tn-tuticorin": {
+   "place": "tn-tuticorin",
+   "name": "Tuticorin",
+   "state": "TN",
+   "district": "Thoothukudi",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Tuticorin(Uzhavar Sandhai )",
+    "Tuticorin(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 192,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-udhagamandalam": {
+   "place": "tn-udhagamandalam",
+   "name": "Udhagamandalam",
+   "state": "TN",
+   "district": "Nilgiris",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Udhagamandalam(Uzhavar Sandhai )",
+    "Udhagamandalam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.08,
+   "weak": []
+  },
+  "tn-udumalpettai": {
+   "place": "tn-udumalpettai",
+   "name": "Udumalpettai",
+   "state": "TN",
+   "district": "Tiruppur",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Udumalpet APMC",
+    "Udumalpettai RM"
+   ],
+   "days": 174,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.154,
+   "weak": []
+  },
+  "tn-ulundurpet": {
+   "place": "tn-ulundurpet",
+   "name": "Ulundurpet",
+   "state": "TN",
+   "district": "Kallakurichi",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Ulundurpet RM",
+    "Ulundurpettai APMC"
+   ],
+   "days": 154,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-usilampatti": {
+   "place": "tn-usilampatti",
+   "name": "Usilampatti",
+   "state": "TN",
+   "district": "Madurai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Usilampatti(Uzhavar Sandhai )",
+    "Usilampatti(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.087,
+   "weak": []
+  },
+  "tn-vadalur": {
+   "place": "tn-vadalur",
+   "name": "Vadalur",
+   "state": "TN",
+   "district": "Cuddalore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Vadalur(Uzhavar Sandhai )",
+    "Vadalur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 201,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": []
+  },
+  "tn-vadaseri": {
+   "place": "tn-vadaseri",
+   "name": "Vadaseri",
+   "state": "TN",
+   "district": "Kanniyakumari",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Vadaseri APMC",
+    "Vadaseri RM"
+   ],
+   "days": 136,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.105,
+   "weak": []
+  },
+  "tn-vadavalli": {
+   "place": "tn-vadavalli",
+   "name": "Vadavalli",
+   "state": "TN",
+   "district": "Coimbatore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Vadavalli(Uzhavar Sandhai )",
+    "Vadavalli(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.09,
+   "weak": []
+  },
+  "tn-vandavasi": {
+   "place": "tn-vandavasi",
+   "name": "Vandavasi",
+   "state": "TN",
+   "district": "Tiruvannamalai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Vandavasi(Uzhavar Sandhai )",
+    "Vandavasi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-vaniyampadi": {
+   "place": "tn-vaniyampadi",
+   "name": "Vaniyampadi",
+   "state": "TN",
+   "district": "Tirupathur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Vaniyampadi(Uzhavar Sandhai )",
+    "Vaniyampadi(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 193,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-vazhapadi": {
+   "place": "tn-vazhapadi",
+   "name": "Vazhapadi",
+   "state": "TN",
+   "district": "Salem",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Vazhapadi(Uzhavar Sandhai)"
+   ],
+   "days": 191,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.111,
+   "weak": []
+  },
+  "tn-vedaranyam": {
+   "place": "tn-vedaranyam",
+   "name": "Vedaranyam",
+   "state": "TN",
+   "district": "Nagapattinam",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Vedaranyam(Uzhavar Sandhai)"
+   ],
+   "days": 181,
+   "first": "2026-03-20",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.09,
+   "weak": []
+  },
+  "tn-vedasandur": {
+   "place": "tn-vedasandur",
+   "name": "Vedasandur",
+   "state": "TN",
+   "district": "Dindigul",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Vedasandur(Uzhavar Sandhai )",
+    "Vedasanthur(Uzhavar Sandhai )",
+    "Vedasanthur(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 67,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.182,
+   "weak": []
+  },
+  "tn-velayuthampalayam": {
+   "place": "tn-velayuthampalayam",
+   "name": "Velayuthampalayam",
+   "state": "TN",
+   "district": "Karur",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Velayuthampalayam(Uzhavar Sandhai )",
+    "Velayuthampalayam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 3,
+   "first": "2025-12-10",
+   "last": "2026-03-20",
+   "middleShare": 1.0,
+   "spread": 0.222,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "tn-vellore": {
+   "place": "tn-vellore",
+   "name": "Vellore",
+   "state": "TN",
+   "district": "Vellore",
+   "kind": "farmers",
+   "label": "Regulated market",
+   "onion": "big",
+   "sourceNames": [
+    "Vellore APMC",
+    "Vellore RM"
+   ],
+   "days": 136,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.054,
+   "weak": []
+  },
+  "tn-villupuram": {
+   "place": "tn-villupuram",
+   "name": "Villupuram",
+   "state": "TN",
+   "district": "Viluppuram",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Villupuram(Uzhavar Sandhai )",
+    "Villupuram(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 181,
+   "first": "2026-03-20",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "tn-viralimalai": {
+   "place": "tn-viralimalai",
+   "name": "Viralimalai",
+   "state": "TN",
+   "district": "Pudukkottai",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Viralimalai(Uzhavar Sandhai )",
+    "Viralimalai(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.133,
+   "weak": []
+  },
+  "tn-virudhunagar": {
+   "place": "tn-virudhunagar",
+   "name": "Virudhunagar",
+   "state": "TN",
+   "district": "Virudhunagar",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Virudhunagar(Uzhavar Sandhai )",
+    "Virudhunagar(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 194,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.09,
+   "weak": []
+  },
+  "tn-viruthachalam": {
+   "place": "tn-viruthachalam",
+   "name": "Viruthachalam",
+   "state": "TN",
+   "district": "Cuddalore",
+   "kind": "farmers",
+   "label": "Uzhavar Sandhai",
+   "onion": "big",
+   "sourceNames": [
+    "Viruthachalam(Uzhavar Sandhai )",
+    "Viruthachalam(Uzhavar Sandhai ) APMC"
+   ],
+   "days": 203,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-alwal": {
+   "place": "ts-alwal",
+   "name": "Alwal",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Alwal,RBZ"
+   ],
+   "days": 112,
+   "first": "2008-05-24",
+   "last": "2026-12-11",
+   "middleShare": 0.991,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-bowenpally": {
+   "place": "ts-bowenpally",
+   "name": "Bowenpally",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Bowenpally APMC"
+   ],
+   "days": 260,
+   "first": "2025-12-10",
+   "last": "2026-11-29",
+   "middleShare": 0.004,
+   "spread": 0.75,
+   "weak": []
+  },
+  "ts-devarakadra": {
+   "place": "ts-devarakadra",
+   "name": "Devarakadra",
+   "state": "TS",
+   "district": "Mahbubnagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Devarakadra APMC"
+   ],
+   "days": 28,
+   "first": "2025-12-24",
+   "last": "2026-10-07",
+   "middleShare": 0.929,
+   "spread": 0.493,
+   "weak": [
+    "middle",
+    "stopped"
+   ]
+  },
+  "ts-erragadda": {
+   "place": "ts-erragadda",
+   "name": "Erragadda",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "RYTHU BAZAR ERRAGADDA"
+   ],
+   "days": 109,
+   "first": "2026-07-27",
+   "last": "2026-12-12",
+   "middleShare": 0.995,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-excise-colony": {
+   "place": "ts-excise-colony",
+   "name": "Excise Colony",
+   "state": "TS",
+   "district": "Hanumakonda",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Excise Colony,RBZ"
+   ],
+   "days": 157,
+   "first": "2026-06-01",
+   "last": "2026-12-12",
+   "middleShare": 0.997,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-falaknuma": {
+   "place": "ts-falaknuma",
+   "name": "Falaknuma",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "RYTHU BAZAR FALAKNUMA"
+   ],
+   "days": 106,
+   "first": "2026-08-01",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-gudimalkapur": {
+   "place": "ts-gudimalkapur",
+   "name": "Gudimalkapur",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Gudimalkapur APMC"
+   ],
+   "days": 331,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.13,
+   "spread": 1.2,
+   "weak": []
+  },
+  "ts-hyderabad-f-v": {
+   "place": "ts-hyderabad-f-v",
+   "name": "Hyderabad (F&V)",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Hyderabad (F&V) APMC"
+   ],
+   "days": 104,
+   "first": "2025-12-08",
+   "last": "2026-05-05",
+   "middleShare": 0.548,
+   "spread": 0.188,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "ts-kukatpally": {
+   "place": "ts-kukatpally",
+   "name": "Kukatpally",
+   "state": "TS",
+   "district": "Medchal Malkajgiri",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Kukatpally,RBZ",
+    "Kukatpally,RBZ APMC"
+   ],
+   "days": 284,
+   "first": "2021-09-14",
+   "last": "2026-12-12",
+   "middleShare": 0.806,
+   "spread": 0.667,
+   "weak": []
+  },
+  "ts-l-b-nagar": {
+   "place": "ts-l-b-nagar",
+   "name": "L B Nagar",
+   "state": "TS",
+   "district": "Ranga Reddy",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "L B Nagar APMC"
+   ],
+   "days": 24,
+   "first": "2026-05-19",
+   "last": "2026-12-07",
+   "middleShare": 0.75,
+   "spread": 0.286,
+   "weak": []
+  },
+  "ts-mahboob-manison": {
+   "place": "ts-mahboob-manison",
+   "name": "Mahboob Mansion (Malakpet)",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Mahboob Manison APMC"
+   ],
+   "days": 189,
+   "first": "2026-04-01",
+   "last": "2026-12-05",
+   "middleShare": 0.0,
+   "spread": 0.767,
+   "weak": []
+  },
+  "ts-mehdipatnam": {
+   "place": "ts-mehdipatnam",
+   "name": "Mehdipatnam",
+   "state": "TS",
+   "district": "Hyderabad",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "RYTHU BAZAR MEHDIPATNAM"
+   ],
+   "days": 122,
+   "first": "2026-07-24",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-miryalguda": {
+   "place": "ts-miryalguda",
+   "name": "Miryalguda",
+   "state": "TS",
+   "district": "Nalgonda",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Miryalguda(Rythu Bazar)",
+    "Miryalguda(Rythu Bazar) APMC"
+   ],
+   "days": 191,
+   "first": "2026-05-22",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-patancheru": {
+   "place": "ts-patancheru",
+   "name": "Patancheru",
+   "state": "TS",
+   "district": "Sangareddy",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC PATANCHERU"
+   ],
+   "days": 61,
+   "first": "2026-06-09",
+   "last": "2026-10-30",
+   "middleShare": 0.131,
+   "spread": 0.5,
+   "weak": [
+    "stopped"
+   ]
+  },
+  "ts-sadasivpet": {
+   "place": "ts-sadasivpet",
+   "name": "Sadasivpet",
+   "state": "TS",
+   "district": "Sangareddy",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Sadasivpet APMC"
+   ],
+   "days": 223,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "middleShare": 0.022,
+   "spread": 0.751,
+   "weak": []
+  },
+  "ts-sangareddy": {
+   "place": "ts-sangareddy",
+   "name": "Sangareddy",
+   "state": "TS",
+   "district": "Sangareddy",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Sangareddy APMC"
+   ],
+   "days": 68,
+   "first": "2026-04-24",
+   "last": "2026-12-11",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-saroornagar": {
+   "place": "ts-saroornagar",
+   "name": "Saroornagar",
+   "state": "TS",
+   "district": "Ranga Reddy",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Saroornagar,RBZ"
+   ],
+   "days": 132,
+   "first": "2026-07-23",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-siddipet": {
+   "place": "ts-siddipet",
+   "name": "Siddipet",
+   "state": "TS",
+   "district": "Siddipet",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Siddipet(Rythu Bazar)",
+    "Siddipet(Rythu Bazar) APMC"
+   ],
+   "days": 220,
+   "first": "2026-04-21",
+   "last": "2026-12-12",
+   "middleShare": 0.686,
+   "spread": 0.286,
+   "weak": []
+  },
+  "ts-vanasthalipuram": {
+   "place": "ts-vanasthalipuram",
+   "name": "Vanasthalipuram",
+   "state": "TS",
+   "district": "Ranga Reddy",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Vanasthalipuram,RBZ"
+   ],
+   "days": 123,
+   "first": "2026-07-29",
+   "last": "2026-12-12",
+   "middleShare": 1.0,
+   "spread": 0.0,
+   "weak": []
+  },
+  "ts-weekly-market-area": {
+   "place": "ts-weekly-market-area",
+   "name": "Weekly Market Area",
+   "state": "TS",
+   "district": "Karimnagar",
+   "kind": "farmers",
+   "label": "Rythu Bazar",
+   "onion": "big",
+   "sourceNames": [
+    "Weekly Market Area,RBZ APMC"
+   ],
+   "days": 18,
+   "first": "2026-05-22",
+   "last": "2026-06-20",
+   "middleShare": 0.0,
+   "spread": 0.667,
+   "weak": [
+    "stopped"
+   ]
+  }
+ }
+}

@@ -9,3 +9,4 @@ __pycache__/
 .oxcode*/
 .venv/
 .dev.vars
+data/pages/
