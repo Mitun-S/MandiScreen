@@ -60,6 +60,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.937
 .alert { background: var(--look-bg); color: var(--look); border-radius: 6px; padding: 0.4rem 0.7rem; margin-top: 0.5rem; font-weight: 600; }
 .live { border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.7rem; margin-top: 0.5rem; }
 .good { background: var(--ok-bg); color: var(--ok); border-radius: 6px; padding: 0.4rem 0.7rem; margin-top: 0.5rem; font-weight: 600; }
+.share { font: inherit; justify-self: start; min-height: 44px; margin-top: 0.75rem; padding: 0 0.9rem; border: 1px solid #b9adb6; background: var(--card); color: inherit; border-radius: 8px; cursor: pointer; }
 .verdict h3 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--soft); }
 .verdict { padding: 1.5rem; display: grid; align-content: start; gap: 0.9rem; border-left: 1px solid var(--line); }
 .verdict ul { padding-left: 1.1rem; display: grid; gap: 0.5rem; }

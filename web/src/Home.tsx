@@ -79,6 +79,28 @@ function ForThisMandi({ mandi }: { mandi: Mandi }) {
   return <p className="per">That is in the usual range for this mandi. {usual}</p>
 }
 
+/** Shares the price as a short message, or copies it where the share sheet is missing. */
+function Share({ mandi }: { mandi: Mandi }) {
+  const [copied, setCopied] = useState(false)
+  const compare = mandi.gapPct == null ? '' : `, ${gapWords(mandi.gapPct).toLowerCase()} the typical Maharashtra price`
+  const text = `${mandi.name} onion price: ${rupees(mandi.price)} per quintal on ${day(mandi.date)}${compare}. https://mandiscreen.pages.dev/#/mandi/${mandi.id}`
+
+  const share = async () => {
+    try {
+      if (navigator.share) await navigator.share({ text })
+      else {
+        await navigator.clipboard.writeText(text)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+      }
+    } catch {
+      // The share sheet was closed, or the browser blocked the clipboard. Nothing to report.
+    }
+  }
+
+  return <button className="share" onClick={share}>{copied ? 'Copied' : 'Share this price'}</button>
+}
+
 export default function Home({ snap, id }: { snap: Snapshot; id?: string }) {
   const mandi = snap.mandis.find((m) => m.id === id)
   const shown = mandi ?? snap.mandis[0]
@@ -137,6 +159,7 @@ export default function Home({ snap, id }: { snap: Snapshot; id?: string }) {
             <p className="gap">Too few other mandis reported that day to compare.</p>
           )}
           <ForThisMandi mandi={shown} />
+          <Share mandi={shown} />
         </div>
         <div className={`verdict ${shown.flag}`}>
           <h3>Price pattern{shown.flag !== 'weak' && `, last ${snap.reportsPerBlock} reports`}</h3>
