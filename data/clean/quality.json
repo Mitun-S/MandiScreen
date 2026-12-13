@@ -1,0 +1,1607 @@
+{
+ "summary": {
+  "rawRows": 22546,
+  "duplicateRows": 0,
+  "rejectedRows": 1,
+  "rejectedByReason": {
+   "over 5x away from that day's typical price": 1
+  },
+  "goodRows": 22545,
+  "rawNames": 183,
+  "mandis": 89,
+  "firstDate": "2024-11-28",
+  "lastDate": "2026-12-12",
+  "rejectedExamples": [
+   {
+    "Market": "Pune",
+    "Arrival_Date": "14/07/2025",
+    "min_price": 5000,
+    "max_price": 17000,
+    "modal_price": 11000.0,
+    "reason": "over 5x away from that day's typical price"
+   }
+  ]
+ },
+ "mandis": {
+  "ahilyanagar": {
+   "name": "Ahilyanagar",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Ahilyanagar ",
+    "Ahilyanagar APMC",
+    "Ahmednagar",
+    "Ahmednagar APMC"
+   ],
+   "days": 182,
+   "first": "2025-03-20",
+   "last": "2026-12-10",
+   "longestGapDays": 21,
+   "midpointShare": 0.404,
+   "flatShare": 0.0,
+   "unchangedShare": 0.155,
+   "label": "ok",
+   "why": []
+  },
+  "akola": {
+   "name": "Akola",
+   "district": "Akola",
+   "sourceNames": [
+    "APMC Akola ",
+    "Akola APMC"
+   ],
+   "days": 277,
+   "first": "2025-12-01",
+   "last": "2026-12-12",
+   "longestGapDays": 6,
+   "midpointShare": 0.256,
+   "flatShare": 0.0,
+   "unchangedShare": 0.612,
+   "label": "ok",
+   "why": []
+  },
+  "akole": {
+   "name": "Akole",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Akole ",
+    "Akole APMC"
+   ],
+   "days": 114,
+   "first": "2025-11-04",
+   "last": "2026-12-06",
+   "longestGapDays": 56,
+   "midpointShare": 0.018,
+   "flatShare": 0.0,
+   "unchangedShare": 0.115,
+   "label": "ok",
+   "why": []
+  },
+  "amrawati-frui-veg-market": {
+   "name": "Amrawati (Frui & Veg. Market)",
+   "district": "Amarawati",
+   "sourceNames": [
+    "Amrawati(Frui & Veg. Market) ",
+    "Amrawati(Frui & Veg. Market) APMC"
+   ],
+   "days": 303,
+   "first": "2025-12-08",
+   "last": "2026-12-11",
+   "longestGapDays": 5,
+   "midpointShare": 0.983,
+   "flatShare": 0.0,
+   "unchangedShare": 0.142,
+   "label": "weak",
+   "why": [
+    "On 98% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "barshi": {
+   "name": "Barshi",
+   "district": "Solapur",
+   "sourceNames": [
+    "Barshi APMC"
+   ],
+   "days": 16,
+   "first": "2026-04-23",
+   "last": "2026-06-16",
+   "longestGapDays": 10,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.067,
+   "label": "weak",
+   "why": [
+    "Only 16 days of prices so far. We need 100."
+   ]
+  },
+  "bhusaval": {
+   "name": "Bhusaval",
+   "district": "Jalgaon",
+   "sourceNames": [
+    "APMC Bhusaval ",
+    "Bhusaval APMC"
+   ],
+   "days": 302,
+   "first": "2025-12-12",
+   "last": "2026-12-12",
+   "longestGapDays": 3,
+   "midpointShare": 0.156,
+   "flatShare": 0.136,
+   "unchangedShare": 0.628,
+   "label": "ok",
+   "why": []
+  },
+  "chandrapur-ganjwad": {
+   "name": "Chandrapur (Ganjwad)",
+   "district": "Chandrapur",
+   "sourceNames": [
+    "Chandrapur(Ganjwad) ",
+    "Chandrapur(Ganjwad) APMC"
+   ],
+   "days": 236,
+   "first": "2025-12-01",
+   "last": "2026-12-12",
+   "longestGapDays": 6,
+   "midpointShare": 0.237,
+   "flatShare": 0.0,
+   "unchangedShare": 0.413,
+   "label": "ok",
+   "why": []
+  },
+  "chandwad": {
+   "name": "Chandwad",
+   "district": "Nashik",
+   "sourceNames": [
+    "AGRICULTURE PRODUCE MARKET COMITEE CHANDWAD",
+    "APMC Chandwad ",
+    "Chandvad APMC"
+   ],
+   "days": 269,
+   "first": "2025-12-11",
+   "last": "2026-12-12",
+   "longestGapDays": 8,
+   "midpointShare": 0.006,
+   "flatShare": 0.0,
+   "unchangedShare": 0.041,
+   "label": "ok",
+   "why": []
+  },
+  "chattrapati-sambhajinagar": {
+   "name": "Chattrapati Sambhajinagar",
+   "district": "Chattrapati Sambhajinagar",
+   "sourceNames": [
+    "APMC Chattrapati Sambhajinagar ",
+    "Chattrapati Sambhajinagar APMC"
+   ],
+   "days": 305,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "longestGapDays": 3,
+   "midpointShare": 0.974,
+   "flatShare": 0.0,
+   "unchangedShare": 0.095,
+   "label": "weak",
+   "why": [
+    "On 97% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "devala": {
+   "name": "Devala",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Devala ",
+    "Devala APMC"
+   ],
+   "days": 217,
+   "first": "2025-12-12",
+   "last": "2026-12-11",
+   "longestGapDays": 11,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.125,
+   "label": "ok",
+   "why": []
+  },
+  "dharashiv": {
+   "name": "Dharashiv",
+   "district": "Dharashiv",
+   "sourceNames": [
+    "APMC Dharashiv",
+    "Dharashiv APMC"
+   ],
+   "days": 279,
+   "first": "2025-12-06",
+   "last": "2026-12-11",
+   "longestGapDays": 6,
+   "midpointShare": 0.964,
+   "flatShare": 0.011,
+   "unchangedShare": 0.083,
+   "label": "weak",
+   "why": [
+    "On 96% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "dhule": {
+   "name": "Dhule",
+   "district": "Dhule",
+   "sourceNames": [
+    "APMC Dhule ",
+    "Dhule APMC"
+   ],
+   "days": 190,
+   "first": "2025-12-03",
+   "last": "2026-12-12",
+   "longestGapDays": 12,
+   "midpointShare": 0.058,
+   "flatShare": 0.0,
+   "unchangedShare": 0.312,
+   "label": "ok",
+   "why": []
+  },
+  "dindori": {
+   "name": "Dindori",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Dindori ",
+    "Dindori APMC"
+   ],
+   "days": 109,
+   "first": "2026-03-24",
+   "last": "2026-10-03",
+   "longestGapDays": 7,
+   "midpointShare": 0.055,
+   "flatShare": 0.0,
+   "unchangedShare": 0.139,
+   "label": "ok",
+   "why": []
+  },
+  "dindori-vani": {
+   "name": "Dindori (Vani)",
+   "district": "Nashik",
+   "sourceNames": [
+    "Dindori(Vani) ",
+    "Dindori(Vani) APMC"
+   ],
+   "days": 181,
+   "first": "2025-12-03",
+   "last": "2026-12-10",
+   "longestGapDays": 15,
+   "midpointShare": 0.022,
+   "flatShare": 0.0,
+   "unchangedShare": 0.089,
+   "label": "ok",
+   "why": []
+  },
+  "gangapur": {
+   "name": "Gangapur",
+   "district": "Chattrapati Sambhajinagar",
+   "sourceNames": [
+    "APMC Gangapur ",
+    "Gangapur APMC"
+   ],
+   "days": 171,
+   "first": "2025-12-04",
+   "last": "2026-12-11",
+   "longestGapDays": 112,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.024,
+   "label": "ok",
+   "why": []
+  },
+  "hingna": {
+   "name": "Hingna",
+   "district": "Nagpur",
+   "sourceNames": [
+    "APMC Hingna",
+    "Agriculture Produce Market Committee Hingna",
+    "HINGNA - APMC",
+    "Hingna APMC"
+   ],
+   "days": 272,
+   "first": "2025-12-04",
+   "last": "2026-12-11",
+   "longestGapDays": 5,
+   "midpointShare": 0.292,
+   "flatShare": 0.281,
+   "unchangedShare": 0.074,
+   "label": "ok",
+   "why": []
+  },
+  "jalgaon": {
+   "name": "Jalgaon",
+   "district": "Jalgaon",
+   "sourceNames": [
+    "APMC Jalgaon",
+    "Jalgaon APMC"
+   ],
+   "days": 225,
+   "first": "2025-12-12",
+   "last": "2026-12-10",
+   "longestGapDays": 9,
+   "midpointShare": 0.227,
+   "flatShare": 0.0,
+   "unchangedShare": 0.071,
+   "label": "ok",
+   "why": []
+  },
+  "jamkhed": {
+   "name": "Jamkhed",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Jamkhed ",
+    "Jamkhed APMC"
+   ],
+   "days": 104,
+   "first": "2025-11-18",
+   "last": "2026-12-12",
+   "longestGapDays": 37,
+   "midpointShare": 0.981,
+   "flatShare": 0.0,
+   "unchangedShare": 0.194,
+   "label": "weak",
+   "why": [
+    "On 98% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "junnar": {
+   "name": "Junnar",
+   "district": "Pune",
+   "sourceNames": [
+    "APMC Junnar ",
+    "Junnar APMC"
+   ],
+   "days": 84,
+   "first": "2025-11-27",
+   "last": "2026-12-10",
+   "longestGapDays": 28,
+   "midpointShare": 0.071,
+   "flatShare": 0.0,
+   "unchangedShare": 0.181,
+   "label": "weak",
+   "why": [
+    "Only 84 days of prices so far. We need 100."
+   ]
+  },
+  "junnar-alephata": {
+   "name": "Junnar (Alephata)",
+   "district": "Pune",
+   "sourceNames": [
+    "Junnar(Alephata) ",
+    "Junnar(Alephata) APMC"
+   ],
+   "days": 133,
+   "first": "2025-11-28",
+   "last": "2026-12-08",
+   "longestGapDays": 9,
+   "midpointShare": 0.098,
+   "flatShare": 0.0,
+   "unchangedShare": 0.197,
+   "label": "ok",
+   "why": []
+  },
+  "junnar-narayangaon": {
+   "name": "Junnar (Narayangaon)",
+   "district": "Pune",
+   "sourceNames": [
+    "Junnar(Narayangaon) ",
+    "Junnar(Narayangaon) APMC"
+   ],
+   "days": 237,
+   "first": "2025-12-07",
+   "last": "2026-12-12",
+   "longestGapDays": 8,
+   "midpointShare": 0.46,
+   "flatShare": 0.0,
+   "unchangedShare": 0.246,
+   "label": "ok",
+   "why": []
+  },
+  "junnar-otur": {
+   "name": "Junnar (Otur)",
+   "district": "Pune",
+   "sourceNames": [
+    "Junnar(Otur) ",
+    "Junnar(Otur) APMC"
+   ],
+   "days": 93,
+   "first": "2025-12-04",
+   "last": "2026-12-10",
+   "longestGapDays": 11,
+   "midpointShare": 0.161,
+   "flatShare": 0.0,
+   "unchangedShare": 0.141,
+   "label": "weak",
+   "why": [
+    "Only 93 days of prices so far. We need 100."
+   ]
+  },
+  "kalvan": {
+   "name": "Kalvan",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Kalvan ",
+    "Kalvan APMC"
+   ],
+   "days": 209,
+   "first": "2025-12-08",
+   "last": "2026-12-04",
+   "longestGapDays": 13,
+   "midpointShare": 0.041,
+   "flatShare": 0.0,
+   "unchangedShare": 0.087,
+   "label": "ok",
+   "why": []
+  },
+  "kalyan": {
+   "name": "Kalyan",
+   "district": "Thane",
+   "sourceNames": [
+    "APMC Kalyan ",
+    "Kalyan APMC"
+   ],
+   "days": 229,
+   "first": "2025-12-11",
+   "last": "2026-12-11",
+   "longestGapDays": 8,
+   "midpointShare": 0.948,
+   "flatShare": 0.0,
+   "unchangedShare": 0.364,
+   "label": "weak",
+   "why": [
+    "On 95% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "kamthi": {
+   "name": "Kamthi",
+   "district": "Nagpur",
+   "sourceNames": [
+    "APMC Kamthi ",
+    "Kamthi APMC"
+   ],
+   "days": 223,
+   "first": "2025-12-08",
+   "last": "2026-12-11",
+   "longestGapDays": 17,
+   "midpointShare": 0.709,
+   "flatShare": 0.0,
+   "unchangedShare": 0.392,
+   "label": "weak",
+   "why": [
+    "On 71% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "karad": {
+   "name": "Karad",
+   "district": "Satara",
+   "sourceNames": [
+    "APMC Karad ",
+    "Karad APMC"
+   ],
+   "days": 242,
+   "first": "2025-11-17",
+   "last": "2026-12-12",
+   "longestGapDays": 9,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.27,
+   "label": "ok",
+   "why": []
+  },
+  "karjat": {
+   "name": "Karjat",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Karjat ",
+    "Karjat APMC"
+   ],
+   "days": 91,
+   "first": "2025-11-01",
+   "last": "2026-12-11",
+   "longestGapDays": 33,
+   "midpointShare": 0.132,
+   "flatShare": 0.11,
+   "unchangedShare": 0.367,
+   "label": "weak",
+   "why": [
+    "Only 91 days of prices so far. We need 100."
+   ]
+  },
+  "khed": {
+   "name": "Khed",
+   "district": "Pune",
+   "sourceNames": [
+    "APMC Khed ",
+    "Khed APMC"
+   ],
+   "days": 132,
+   "first": "2026-06-29",
+   "last": "2026-12-10",
+   "longestGapDays": 3,
+   "midpointShare": 0.205,
+   "flatShare": 0.0,
+   "unchangedShare": 0.435,
+   "label": "ok",
+   "why": []
+  },
+  "khed-chakan": {
+   "name": "Khed (Chakan)",
+   "district": "Pune",
+   "sourceNames": [
+    "Khed(Chakan) ",
+    "Khed(Chakan) APMC"
+   ],
+   "days": 269,
+   "first": "2025-11-25",
+   "last": "2026-12-12",
+   "longestGapDays": 11,
+   "midpointShare": 0.249,
+   "flatShare": 0.0,
+   "unchangedShare": 0.414,
+   "label": "ok",
+   "why": []
+  },
+  "kolhapur": {
+   "name": "Kolhapur",
+   "district": "Kolhapur",
+   "sourceNames": [
+    "APMC Kolhapur",
+    "Kolhapur",
+    "Kolhapur APMC"
+   ],
+   "days": 382,
+   "first": "2025-07-21",
+   "last": "2026-12-12",
+   "longestGapDays": 30,
+   "midpointShare": 0.128,
+   "flatShare": 0.0,
+   "unchangedShare": 0.496,
+   "label": "ok",
+   "why": []
+  },
+  "kopargaon": {
+   "name": "Kopargaon",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Kopargaon ",
+    "Kopargaon APMC"
+   ],
+   "days": 275,
+   "first": "2025-12-11",
+   "last": "2026-12-12",
+   "longestGapDays": 10,
+   "midpointShare": 0.0,
+   "flatShare": 0.004,
+   "unchangedShare": 0.091,
+   "label": "ok",
+   "why": []
+  },
+  "kurdwadi-modnimb": {
+   "name": "Kurdwadi (Modnimb)",
+   "district": "Solapur",
+   "sourceNames": [
+    "Kurdwadi(Modnimb) ",
+    "Kurdwadi(Modnimb) APMC"
+   ],
+   "days": 85,
+   "first": "2025-11-03",
+   "last": "2026-12-10",
+   "longestGapDays": 31,
+   "midpointShare": 0.047,
+   "flatShare": 0.024,
+   "unchangedShare": 0.131,
+   "label": "weak",
+   "why": [
+    "Only 85 days of prices so far. We need 100."
+   ]
+  },
+  "lasalgaon": {
+   "name": "Lasalgaon",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Lasalgaon ",
+    "Lasalgaon",
+    "Lasalgaon APMC"
+   ],
+   "days": 464,
+   "first": "2025-02-04",
+   "last": "2026-12-12",
+   "longestGapDays": 39,
+   "midpointShare": 0.006,
+   "flatShare": 0.0,
+   "unchangedShare": 0.078,
+   "label": "ok",
+   "why": []
+  },
+  "lasalgaon-niphad": {
+   "name": "Lasalgaon (Niphad)",
+   "district": "Nashik",
+   "sourceNames": [
+    "Lasalgaon(Niphad) ",
+    "Lasalgaon(Niphad) APMC"
+   ],
+   "days": 284,
+   "first": "2025-12-04",
+   "last": "2026-12-11",
+   "longestGapDays": 12,
+   "midpointShare": 0.0,
+   "flatShare": 0.005,
+   "unchangedShare": 0.184,
+   "label": "ok",
+   "why": []
+  },
+  "lasalgaon-vinchur": {
+   "name": "Lasalgaon (Vinchur)",
+   "district": "Nashik",
+   "sourceNames": [
+    "Lasalgaon(Vinchur) ",
+    "Lasalgaon(Vinchur) APMC"
+   ],
+   "days": 289,
+   "first": "2025-12-08",
+   "last": "2026-12-12",
+   "longestGapDays": 6,
+   "midpointShare": 0.009,
+   "flatShare": 0.0,
+   "unchangedShare": 0.222,
+   "label": "ok",
+   "why": []
+  },
+  "lasur-station": {
+   "name": "Lasur Station",
+   "district": "Chattrapati Sambhajinagar",
+   "sourceNames": [
+    "APMC Lasur Station ",
+    "Lasur Station APMC"
+   ],
+   "days": 241,
+   "first": "2025-12-09",
+   "last": "2026-12-11",
+   "longestGapDays": 10,
+   "midpointShare": 0.012,
+   "flatShare": 0.0,
+   "unchangedShare": 0.175,
+   "label": "ok",
+   "why": []
+  },
+  "laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
+   "name": "Laxmi-Sopan Agriculture Produce Marketing Co Ltd, Barshi, Dist Solapur",
+   "district": "Solapur",
+   "sourceNames": [
+    "Laxmi-Sopan Agriculture Produce Marketing Co Ltd, Barshi, Dist Solapur"
+   ],
+   "days": 166,
+   "first": "2026-04-02",
+   "last": "2026-12-11",
+   "longestGapDays": 11,
+   "midpointShare": 0.036,
+   "flatShare": 0.0,
+   "unchangedShare": 0.218,
+   "label": "ok",
+   "why": []
+  },
+  "lonand": {
+   "name": "Lonand",
+   "district": "Satara",
+   "sourceNames": [
+    "APMC Lonand ",
+    "Lonand APMC"
+   ],
+   "days": 87,
+   "first": "2025-12-04",
+   "last": "2026-12-10",
+   "longestGapDays": 17,
+   "midpointShare": 0.029,
+   "flatShare": 0.0,
+   "unchangedShare": 0.081,
+   "label": "weak",
+   "why": [
+    "Only 87 days of prices so far. We need 100."
+   ]
+  },
+  "malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik": {
+   "name": "Malharshree Khajgi Krushi Utpann Bajar, Chandanpuri Tal Malegaon, Nashik",
+   "district": "Nashik",
+   "sourceNames": [
+    "Malharshree Khajgi Krushi Utpann Bajar, Chandanpuri Tal Malegaon, Nashik"
+   ],
+   "days": 125,
+   "first": "2026-04-06",
+   "last": "2026-12-11",
+   "longestGapDays": 12,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.016,
+   "label": "ok",
+   "why": []
+  },
+  "malkapur": {
+   "name": "Malkapur",
+   "district": "Buldhana",
+   "sourceNames": [
+    "APMC Malkapur ",
+    "Malkapur APMC"
+   ],
+   "days": 77,
+   "first": "2025-11-13",
+   "last": "2026-12-10",
+   "longestGapDays": 33,
+   "midpointShare": 0.117,
+   "flatShare": 0.0,
+   "unchangedShare": 0.026,
+   "label": "weak",
+   "why": [
+    "Only 77 days of prices so far. We need 100."
+   ]
+  },
+  "manchar": {
+   "name": "Manchar",
+   "district": "Pune",
+   "sourceNames": [
+    "APMC Manchar ",
+    "Manchar APMC"
+   ],
+   "days": 133,
+   "first": "2025-11-02",
+   "last": "2026-12-10",
+   "longestGapDays": 42,
+   "midpointShare": 0.301,
+   "flatShare": 0.0,
+   "unchangedShare": 0.068,
+   "label": "ok",
+   "why": []
+  },
+  "mangal-wedha": {
+   "name": "Mangal Wedha",
+   "district": "Solapur",
+   "sourceNames": [
+    "APMC Mangal Wedha ",
+    "Mangal Wedha APMC"
+   ],
+   "days": 281,
+   "first": "2025-12-12",
+   "last": "2026-12-12",
+   "longestGapDays": 6,
+   "midpointShare": 0.014,
+   "flatShare": 0.014,
+   "unchangedShare": 0.168,
+   "label": "ok",
+   "why": []
+  },
+  "manmad": {
+   "name": "Manmad",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Manmad ",
+    "Manmad",
+    "Manmad APMC"
+   ],
+   "days": 291,
+   "first": "2025-10-29",
+   "last": "2026-12-12",
+   "longestGapDays": 32,
+   "midpointShare": 0.004,
+   "flatShare": 0.01,
+   "unchangedShare": 0.076,
+   "label": "ok",
+   "why": []
+  },
+  "mumbai-onion-potato-market": {
+   "name": "Mumbai-Onion & Potato Market",
+   "district": "Mumbai",
+   "sourceNames": [
+    "Mumbai-Onion & Potato Market ",
+    "Mumbai-Onion & Potato Market APMC"
+   ],
+   "days": 205,
+   "first": "2026-04-01",
+   "last": "2026-12-12",
+   "longestGapDays": 3,
+   "midpointShare": 0.995,
+   "flatShare": 0.0,
+   "unchangedShare": 0.201,
+   "label": "weak",
+   "why": [
+    "On 100% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "nagpur": {
+   "name": "Nagpur",
+   "district": "Nagpur",
+   "sourceNames": [
+    "APMC Nagpur ",
+    "Nagpur APMC"
+   ],
+   "days": 244,
+   "first": "2025-12-06",
+   "last": "2026-12-12",
+   "longestGapDays": 6,
+   "midpointShare": 0.01,
+   "flatShare": 0.0,
+   "unchangedShare": 0.506,
+   "label": "ok",
+   "why": []
+  },
+  "nampur": {
+   "name": "Nampur",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Nampur",
+    "Nampur APMC"
+   ],
+   "days": 199,
+   "first": "2025-11-27",
+   "last": "2026-12-11",
+   "longestGapDays": 12,
+   "midpointShare": 0.015,
+   "flatShare": 0.0,
+   "unchangedShare": 0.232,
+   "label": "ok",
+   "why": []
+  },
+  "nandgaon": {
+   "name": "Nandgaon",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Nandgaon ",
+    "Nandgaon APMC"
+   ],
+   "days": 172,
+   "first": "2025-12-11",
+   "last": "2026-12-11",
+   "longestGapDays": 13,
+   "midpointShare": 0.012,
+   "flatShare": 0.0,
+   "unchangedShare": 0.257,
+   "label": "ok",
+   "why": []
+  },
+  "nasik": {
+   "name": "Nasik",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Nasik ",
+    "Nasik APMC"
+   ],
+   "days": 274,
+   "first": "2025-12-10",
+   "last": "2026-12-12",
+   "longestGapDays": 10,
+   "midpointShare": 0.029,
+   "flatShare": 0.0,
+   "unchangedShare": 0.059,
+   "label": "ok",
+   "why": []
+  },
+  "newasa": {
+   "name": "Newasa",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Newasa ",
+    "Newasa APMC"
+   ],
+   "days": 78,
+   "first": "2026-05-14",
+   "last": "2026-12-10",
+   "longestGapDays": 12,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.338,
+   "label": "weak",
+   "why": [
+    "Only 78 days of prices so far. We need 100."
+   ]
+  },
+  "newasa-ghodegaon": {
+   "name": "Newasa (Ghodegaon)",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "Newasa(Ghodegaon) ",
+    "Newasa(Ghodegaon) APMC"
+   ],
+   "days": 151,
+   "first": "2025-12-03",
+   "last": "2026-12-12",
+   "longestGapDays": 10,
+   "midpointShare": 0.033,
+   "flatShare": 0.0,
+   "unchangedShare": 0.467,
+   "label": "ok",
+   "why": []
+  },
+  "om-chaitanya-multistate-agro-purpose-coop-society": {
+   "name": "Om Chaitanya Multistate Agro Purpose CoOp Society",
+   "district": "Ahmednagar",
+   "sourceNames": [
+    "Om Chaitanya Multistate Agro Purpose CoOp Society ",
+    "Om Chaitanya Multistate Agro Purpose CoOp Society  APMC"
+   ],
+   "days": 70,
+   "first": "2025-09-30",
+   "last": "2026-05-12",
+   "longestGapDays": 35,
+   "midpointShare": 0.057,
+   "flatShare": 0.0,
+   "unchangedShare": 0.203,
+   "label": "weak",
+   "why": [
+    "Only 70 days of prices so far. We need 100."
+   ]
+  },
+  "omchatinya-multi-state-agro-purpose-co-op-society-dist-ahilyanagar": {
+   "name": "Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar"
+   ],
+   "days": 107,
+   "first": "2026-04-03",
+   "last": "2026-12-11",
+   "longestGapDays": 5,
+   "midpointShare": 0.056,
+   "flatShare": 0.0,
+   "unchangedShare": 0.283,
+   "label": "ok",
+   "why": []
+  },
+  "paithan": {
+   "name": "Paithan",
+   "district": "Chattrapati Sambhajinagar",
+   "sourceNames": [
+    "APMC Paithan ",
+    "Paithan APMC"
+   ],
+   "days": 154,
+   "first": "2025-11-03",
+   "last": "2026-12-12",
+   "longestGapDays": 60,
+   "midpointShare": 0.019,
+   "flatShare": 0.0,
+   "unchangedShare": 0.065,
+   "label": "ok",
+   "why": []
+  },
+  "paranda": {
+   "name": "Paranda",
+   "district": "Dharashiv",
+   "sourceNames": [
+    "APMC Paranda ",
+    "Paranda APMC"
+   ],
+   "days": 141,
+   "first": "2025-11-01",
+   "last": "2026-12-11",
+   "longestGapDays": 92,
+   "midpointShare": 0.113,
+   "flatShare": 0.0,
+   "unchangedShare": 0.214,
+   "label": "ok",
+   "why": []
+  },
+  "parner": {
+   "name": "Parner",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Parner ",
+    "Parner APMC"
+   ],
+   "days": 138,
+   "first": "2025-12-03",
+   "last": "2026-12-10",
+   "longestGapDays": 7,
+   "midpointShare": 0.029,
+   "flatShare": 0.0,
+   "unchangedShare": 0.146,
+   "label": "ok",
+   "why": []
+  },
+  "pathardi": {
+   "name": "Pathardi",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Pathardi ",
+    "Pathardi APMC"
+   ],
+   "days": 113,
+   "first": "2025-11-02",
+   "last": "2026-12-09",
+   "longestGapDays": 18,
+   "midpointShare": 0.451,
+   "flatShare": 0.0,
+   "unchangedShare": 0.116,
+   "label": "ok",
+   "why": []
+  },
+  "phaltan": {
+   "name": "Phaltan",
+   "district": "Satara",
+   "sourceNames": [
+    "APMC Phaltan ",
+    "Phaltan APMC"
+   ],
+   "days": 37,
+   "first": "2025-11-11",
+   "last": "2026-12-08",
+   "longestGapDays": 42,
+   "midpointShare": 0.135,
+   "flatShare": 0.0,
+   "unchangedShare": 0.167,
+   "label": "weak",
+   "why": [
+    "Only 37 days of prices so far. We need 100."
+   ]
+  },
+  "pimpalgaon": {
+   "name": "Pimpalgaon",
+   "district": "Nashik",
+   "sourceNames": [
+    "Pimpalgaon",
+    "Pimpalgaon APMC"
+   ],
+   "days": 341,
+   "first": "2025-03-10",
+   "last": "2026-06-18",
+   "longestGapDays": 35,
+   "midpointShare": 0.018,
+   "flatShare": 0.0,
+   "unchangedShare": 0.197,
+   "label": "ok",
+   "why": []
+  },
+  "pimpalgaon-baswant": {
+   "name": "Pimpalgaon Baswant",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Pimpalgaon Baswant ",
+    "Pimpalgaon Baswant APMC"
+   ],
+   "days": 180,
+   "first": "2026-05-02",
+   "last": "2026-12-12",
+   "longestGapDays": 7,
+   "midpointShare": 0.006,
+   "flatShare": 0.0,
+   "unchangedShare": 0.123,
+   "label": "ok",
+   "why": []
+  },
+  "pimpalgaon-baswant-saykheda": {
+   "name": "Pimpalgaon Baswant (Saykheda)",
+   "district": "Nashik",
+   "sourceNames": [
+    "Pimpalgaon Baswant(Saykheda) ",
+    "Pimpalgaon Baswant(Saykheda) APMC"
+   ],
+   "days": 269,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "longestGapDays": 9,
+   "midpointShare": 0.003,
+   "flatShare": 0.002,
+   "unchangedShare": 0.011,
+   "label": "ok",
+   "why": []
+  },
+  "pune": {
+   "name": "Pune",
+   "district": "Pune",
+   "sourceNames": [
+    "APMC Pune ",
+    "Pune",
+    "Pune APMC"
+   ],
+   "days": 426,
+   "first": "2025-04-18",
+   "last": "2026-12-11",
+   "longestGapDays": 33,
+   "midpointShare": 0.974,
+   "flatShare": 0.0,
+   "unchangedShare": 0.372,
+   "label": "weak",
+   "why": [
+    "On 97% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "pune-khadiki": {
+   "name": "Pune (Khadiki)",
+   "district": "Pune",
+   "sourceNames": [
+    "Pune(Khadiki) ",
+    "Pune(Khadiki) APMC"
+   ],
+   "days": 292,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "longestGapDays": 5,
+   "midpointShare": 0.938,
+   "flatShare": 0.003,
+   "unchangedShare": 0.368,
+   "label": "weak",
+   "why": [
+    "On 94% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "pune-manjri": {
+   "name": "Pune (Manjri)",
+   "district": "Pune",
+   "sourceNames": [
+    "Pune(Manjri) ",
+    "Pune(Manjri) APMC"
+   ],
+   "days": 359,
+   "first": "2025-12-06",
+   "last": "2026-12-12",
+   "longestGapDays": 3,
+   "midpointShare": 0.423,
+   "flatShare": 0.0,
+   "unchangedShare": 0.372,
+   "label": "ok",
+   "why": []
+  },
+  "pune-moshi": {
+   "name": "Pune (Moshi)",
+   "district": "Pune",
+   "sourceNames": [
+    "Pune(Moshi) ",
+    "Pune(Moshi) APMC"
+   ],
+   "days": 305,
+   "first": "2025-12-07",
+   "last": "2026-12-12",
+   "longestGapDays": 4,
+   "midpointShare": 0.983,
+   "flatShare": 0.003,
+   "unchangedShare": 0.286,
+   "label": "weak",
+   "why": [
+    "On 98% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "pune-pimpri": {
+   "name": "Pune (Pimpri)",
+   "district": "Pune",
+   "sourceNames": [
+    "Pune(Pimpri) ",
+    "Pune(Pimpri) APMC"
+   ],
+   "days": 353,
+   "first": "2025-12-09",
+   "last": "2026-12-12",
+   "longestGapDays": 3,
+   "midpointShare": 0.887,
+   "flatShare": 0.088,
+   "unchangedShare": 0.082,
+   "label": "weak",
+   "why": [
+    "On 89% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "rahata": {
+   "name": "Rahata",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Rahata ",
+    "Rahata APMC"
+   ],
+   "days": 115,
+   "first": "2025-11-04",
+   "last": "2026-12-11",
+   "longestGapDays": 35,
+   "midpointShare": 0.061,
+   "flatShare": 0.0,
+   "unchangedShare": 0.219,
+   "label": "ok",
+   "why": []
+  },
+  "rahuri": {
+   "name": "Rahuri",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Rahuri ",
+    "Rahuri APMC"
+   ],
+   "days": 132,
+   "first": "2025-12-09",
+   "last": "2026-12-04",
+   "longestGapDays": 9,
+   "midpointShare": 0.674,
+   "flatShare": 0.0,
+   "unchangedShare": 0.107,
+   "label": "weak",
+   "why": [
+    "On 67% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "rahuri-vambori": {
+   "name": "Rahuri (Vambori)",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "Rahuri(Vambori) ",
+    "Rahuri(Vambori) APMC"
+   ],
+   "days": 154,
+   "first": "2025-12-04",
+   "last": "2026-12-12",
+   "longestGapDays": 7,
+   "midpointShare": 0.055,
+   "flatShare": 0.0,
+   "unchangedShare": 0.359,
+   "label": "ok",
+   "why": []
+  },
+  "ramtek": {
+   "name": "Ramtek",
+   "district": "Nagpur",
+   "sourceNames": [
+    "APMC Ramtek ",
+    "Ramtek APMC"
+   ],
+   "days": 207,
+   "first": "2025-12-04",
+   "last": "2026-12-10",
+   "longestGapDays": 21,
+   "midpointShare": 0.807,
+   "flatShare": 0.0,
+   "unchangedShare": 0.646,
+   "label": "weak",
+   "why": [
+    "On 81% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "sakri": {
+   "name": "Sakri",
+   "district": "Dhule",
+   "sourceNames": [
+    "APMC Sakri ",
+    "Sakri APMC"
+   ],
+   "days": 137,
+   "first": "2025-11-26",
+   "last": "2026-11-02",
+   "longestGapDays": 93,
+   "midpointShare": 0.109,
+   "flatShare": 0.007,
+   "unchangedShare": 0.228,
+   "label": "ok",
+   "why": []
+  },
+  "sangamner": {
+   "name": "Sangamner",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Sangamner ",
+    "Sangamner APMC"
+   ],
+   "days": 250,
+   "first": "2025-12-10",
+   "last": "2026-12-11",
+   "longestGapDays": 9,
+   "midpointShare": 0.914,
+   "flatShare": 0.0,
+   "unchangedShare": 0.088,
+   "label": "weak",
+   "why": [
+    "On 91% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "sangli-phale-bhajipala-market": {
+   "name": "Sangli (Phale, Bhajipala Market)",
+   "district": "Sangli",
+   "sourceNames": [
+    "Sangli(Phale, Bhajipala Market) ",
+    "Sangli(Phale, Bhajipala Market) APMC",
+    "Sangli(Phale, Bhajipura Market) APMC"
+   ],
+   "days": 290,
+   "first": "2025-11-29",
+   "last": "2026-12-12",
+   "longestGapDays": 4,
+   "midpointShare": 0.986,
+   "flatShare": 0.0,
+   "unchangedShare": 0.156,
+   "label": "weak",
+   "why": [
+    "On 99% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "satana": {
+   "name": "Satana",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Satana ",
+    "Satana",
+    "Satana APMC"
+   ],
+   "days": 202,
+   "first": "2025-10-14",
+   "last": "2026-12-11",
+   "longestGapDays": 29,
+   "midpointShare": 0.007,
+   "flatShare": 0.0,
+   "unchangedShare": 0.015,
+   "label": "ok",
+   "why": []
+  },
+  "satara": {
+   "name": "Satara",
+   "district": "Satara",
+   "sourceNames": [
+    "APMC Satara ",
+    "Satara APMC"
+   ],
+   "days": 301,
+   "first": "2025-12-07",
+   "last": "2026-12-10",
+   "longestGapDays": 4,
+   "midpointShare": 0.767,
+   "flatShare": 0.0,
+   "unchangedShare": 0.573,
+   "label": "weak",
+   "why": [
+    "On 77% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "shevgaon": {
+   "name": "Shevgaon",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Shevgaon ",
+    "Shevgaon APMC"
+   ],
+   "days": 141,
+   "first": "2025-11-27",
+   "last": "2026-12-12",
+   "longestGapDays": 11,
+   "midpointShare": 0.246,
+   "flatShare": 0.0,
+   "unchangedShare": 0.129,
+   "label": "ok",
+   "why": []
+  },
+  "shirpur": {
+   "name": "Shirpur",
+   "district": "Dhule",
+   "sourceNames": [
+    "APMC Shirpur ",
+    "Shirpur APMC"
+   ],
+   "days": 79,
+   "first": "2025-11-01",
+   "last": "2026-12-09",
+   "longestGapDays": 14,
+   "midpointShare": 0.006,
+   "flatShare": 0.025,
+   "unchangedShare": 0.115,
+   "label": "weak",
+   "why": [
+    "Only 79 days of prices so far. We need 100."
+   ]
+  },
+  "shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krush-utpann-bajar-samati-nashik": {
+   "name": "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krush Utpann Bajar, Samati-Nashik",
+   "district": "Nashik",
+   "sourceNames": [
+    "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krush Utpann Bajar, Samati-Nashik"
+   ],
+   "days": 84,
+   "first": "2026-04-02",
+   "last": "2026-08-05",
+   "longestGapDays": 4,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.096,
+   "label": "weak",
+   "why": [
+    "Only 84 days of prices so far. We need 100."
+   ]
+  },
+  "shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
+   "name": "Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik",
+   "district": "Nashik",
+   "sourceNames": [
+    "Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik"
+   ],
+   "days": 66,
+   "first": "2026-04-16",
+   "last": "2026-12-10",
+   "longestGapDays": 57,
+   "midpointShare": 0.0,
+   "flatShare": 0.038,
+   "unchangedShare": 0.0,
+   "label": "weak",
+   "why": [
+    "Only 66 days of prices so far. We need 100."
+   ]
+  },
+  "shri-siddheshwar": {
+   "name": "SHRI.SIDDHESHWAR",
+   "district": "Solapur",
+   "sourceNames": [
+    "SHRI.SIDDHESHWAR  APMC"
+   ],
+   "days": 100,
+   "first": "2026-05-02",
+   "last": "2026-09-02",
+   "longestGapDays": 3,
+   "midpointShare": 0.14,
+   "flatShare": 0.0,
+   "unchangedShare": 0.313,
+   "label": "ok",
+   "why": []
+  },
+  "shrirampur": {
+   "name": "Shrirampur",
+   "district": "Ahilyanagar",
+   "sourceNames": [
+    "APMC Shrirampur ",
+    "Shrirampur APMC"
+   ],
+   "days": 78,
+   "first": "2025-11-10",
+   "last": "2026-11-30",
+   "longestGapDays": 95,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.221,
+   "label": "weak",
+   "why": [
+    "Only 78 days of prices so far. We need 100."
+   ]
+  },
+  "sinner": {
+   "name": "Sinner",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Sinner ",
+    "Sinner APMC"
+   ],
+   "days": 221,
+   "first": "2025-12-11",
+   "last": "2026-12-11",
+   "longestGapDays": 12,
+   "midpointShare": 0.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.205,
+   "label": "ok",
+   "why": []
+  },
+  "solapur": {
+   "name": "Solapur",
+   "district": "Solapur",
+   "sourceNames": [
+    "APMC Solapur ",
+    "Solapur",
+    "Solapur APMC"
+   ],
+   "days": 520,
+   "first": "2024-11-28",
+   "last": "2026-12-12",
+   "longestGapDays": 44,
+   "midpointShare": 0.065,
+   "flatShare": 0.0,
+   "unchangedShare": 0.341,
+   "label": "ok",
+   "why": []
+  },
+  "umrane": {
+   "name": "Umrane",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Umrane",
+    "Umrane APMC"
+   ],
+   "days": 148,
+   "first": "2025-12-05",
+   "last": "2026-12-11",
+   "longestGapDays": 59,
+   "midpointShare": 0.03,
+   "flatShare": 0.0,
+   "unchangedShare": 0.293,
+   "label": "ok",
+   "why": []
+  },
+  "vadgaonpeth": {
+   "name": "Vadgaonpeth",
+   "district": "Kolhapur",
+   "sourceNames": [
+    "APMC Vadgaonpeth ",
+    "Vadgaonpeth APMC"
+   ],
+   "days": 191,
+   "first": "2025-12-07",
+   "last": "2026-12-12",
+   "longestGapDays": 13,
+   "midpointShare": 0.173,
+   "flatShare": 0.0,
+   "unchangedShare": 0.3,
+   "label": "ok",
+   "why": []
+  },
+  "vaduj": {
+   "name": "Vaduj",
+   "district": "Satara",
+   "sourceNames": [
+    "APMC Vaduj ",
+    "Vaduj APMC"
+   ],
+   "days": 273,
+   "first": "2025-11-22",
+   "last": "2026-12-12",
+   "longestGapDays": 7,
+   "midpointShare": 0.37,
+   "flatShare": 0.0,
+   "unchangedShare": 0.415,
+   "label": "ok",
+   "why": []
+  },
+  "vai": {
+   "name": "Vai",
+   "district": "Satara",
+   "sourceNames": [
+    "APMC Vai ",
+    "Vai APMC"
+   ],
+   "days": 191,
+   "first": "2025-12-10",
+   "last": "2026-12-10",
+   "longestGapDays": 10,
+   "midpointShare": 0.319,
+   "flatShare": 0.0,
+   "unchangedShare": 0.363,
+   "label": "ok",
+   "why": []
+  },
+  "vaijpur": {
+   "name": "Vaijpur",
+   "district": "Chattrapati Sambhajinagar",
+   "sourceNames": [
+    "APMC Vaijpur ",
+    "Vaijpur APMC"
+   ],
+   "days": 232,
+   "first": "2025-12-09",
+   "last": "2026-12-11",
+   "longestGapDays": 12,
+   "midpointShare": 0.004,
+   "flatShare": 0.0,
+   "unchangedShare": 0.221,
+   "label": "ok",
+   "why": []
+  },
+  "vashi-new-mumbai": {
+   "name": "Vashi New Mumbai",
+   "district": "Mumbai",
+   "sourceNames": [
+    "Vashi New Mumbai APMC"
+   ],
+   "days": 110,
+   "first": "2025-12-10",
+   "last": "2026-05-13",
+   "longestGapDays": 4,
+   "midpointShare": 1.0,
+   "flatShare": 0.0,
+   "unchangedShare": 0.22,
+   "label": "weak",
+   "why": [
+    "On 100% of days the \"most common\" price is just the halfway point between the lowest and highest, so it may not be a real price."
+   ]
+  },
+  "yeola": {
+   "name": "Yeola",
+   "district": "Nashik",
+   "sourceNames": [
+    "APMC Yeola ",
+    "Yeola",
+    "Yeola APMC"
+   ],
+   "days": 375,
+   "first": "2025-03-22",
+   "last": "2026-12-12",
+   "longestGapDays": 10,
+   "midpointShare": 0.003,
+   "flatShare": 0.0,
+   "unchangedShare": 0.193,
+   "label": "ok",
+   "why": []
+  }
+ }
+}

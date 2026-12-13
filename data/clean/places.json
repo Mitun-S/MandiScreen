@@ -1,0 +1,447 @@
+{
+ "ahilyanagar": {
+  "lat": 19.0946,
+  "lon": 74.7384,
+  "exact": true
+ },
+ "akola": {
+  "lat": 20.7096,
+  "lon": 76.9981,
+  "exact": true
+ },
+ "akole": null,
+ "barshi": {
+  "lat": 17.6715,
+  "lon": 75.9104,
+  "exact": false
+ },
+ "bhusaval": {
+  "lat": 21.0436,
+  "lon": 75.7851,
+  "exact": true
+ },
+ "agriculture-produce-market-committee-hingna": {
+  "lat": 21.1463,
+  "lon": 79.0849,
+  "exact": false
+ },
+ "chandvad": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "chandrapur-ganjwad": {
+  "lat": 19.9508,
+  "lon": 79.2952,
+  "exact": true
+ },
+ "agriculture-produce-market-comitee-chandwad": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "devala": {
+  "lat": 20.6309,
+  "lon": 74.3065,
+  "exact": true
+ },
+ "chattrapati-sambhajinagar": {
+  "lat": 19.8776,
+  "lon": 75.3423,
+  "exact": false
+ },
+ "dharashiv": {
+  "lat": 18.1816,
+  "lon": 76.0389,
+  "exact": true
+ },
+ "dhule": {
+  "lat": 20.9013,
+  "lon": 74.7774,
+  "exact": true
+ },
+ "chandwad": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "dindori": {
+  "lat": 20.2017,
+  "lon": 73.8349,
+  "exact": true
+ },
+ "dindori-vani": {
+  "lat": 20.3316,
+  "lon": 73.8943,
+  "exact": true
+ },
+ "gangapur": {
+  "lat": 19.6972,
+  "lon": 75.0105,
+  "exact": true
+ },
+ "jalgaon": {
+  "lat": 21.0029,
+  "lon": 75.566,
+  "exact": true
+ },
+ "jamkhed": {
+  "lat": 18.7352,
+  "lon": 75.3134,
+  "exact": true
+ },
+ "junnar": {
+  "lat": 19.2081,
+  "lon": 73.8752,
+  "exact": true
+ },
+ "junnar-alephata": {
+  "lat": 19.2081,
+  "lon": 73.8752,
+  "exact": true
+ },
+ "amrawati-frui-veg-market": {
+  "lat": 20.9333,
+  "lon": 77.75,
+  "exact": false
+ },
+ "junnar-otur": {
+  "lat": 19.2651,
+  "lon": 73.9812,
+  "exact": true
+ },
+ "kalyan": {
+  "lat": 19.2437,
+  "lon": 73.1355,
+  "exact": true
+ },
+ "kamthi": {
+  "lat": 21.2161,
+  "lon": 79.1973,
+  "exact": true
+ },
+ "hingna": {
+  "lat": 21.0745,
+  "lon": 78.9634,
+  "exact": true
+ },
+ "karjat": {
+  "lat": 18.5512,
+  "lon": 75.0105,
+  "exact": true
+ },
+ "junnar-narayangaon": {
+  "lat": 19.1192,
+  "lon": 73.9715,
+  "exact": true
+ },
+ "khed-chakan": {
+  "lat": 18.7606,
+  "lon": 73.8635,
+  "exact": true
+ },
+ "kolhapur": {
+  "lat": 16.6956,
+  "lon": 74.2317,
+  "exact": true
+ },
+ "karad": {
+  "lat": 17.2894,
+  "lon": 74.1818,
+  "exact": true
+ },
+ "kalvan": {
+  "lat": 20.4904,
+  "lon": 74.0254,
+  "exact": true
+ },
+ "kopargaon": {
+  "lat": 19.8824,
+  "lon": 74.4761,
+  "exact": true
+ },
+ "lasalgaon-niphad": {
+  "lat": 20.0794,
+  "lon": 74.1093,
+  "exact": true
+ },
+ "lasalgaon-vinchur": {
+  "lat": 20.1041,
+  "lon": 74.2261,
+  "exact": true
+ },
+ "lasalgaon": {
+  "lat": 20.1427,
+  "lon": 74.2395,
+  "exact": true
+ },
+ "lasur-station": {
+  "lat": 19.8776,
+  "lon": 75.3423,
+  "exact": false
+ },
+ "kurdwadi-modnimb": {
+  "lat": 17.6715,
+  "lon": 75.9104,
+  "exact": false
+ },
+ "laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
+  "lat": 17.6715,
+  "lon": 75.9104,
+  "exact": false
+ },
+ "khed": {
+  "lat": 18.3381,
+  "lon": 73.8468,
+  "exact": true
+ },
+ "lonand": {
+  "lat": 18.0404,
+  "lon": 74.1872,
+  "exact": true
+ },
+ "malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "malkapur": {
+  "lat": 20.8855,
+  "lon": 76.1993,
+  "exact": true
+ },
+ "manmad": {
+  "lat": 20.2533,
+  "lon": 74.4376,
+  "exact": true
+ },
+ "nagpur": {
+  "lat": 21.1463,
+  "lon": 79.0849,
+  "exact": true
+ },
+ "nampur": {
+  "lat": 20.7286,
+  "lon": 74.3113,
+  "exact": true
+ },
+ "nandgaon": {
+  "lat": 20.3068,
+  "lon": 74.655,
+  "exact": true
+ },
+ "manchar": {
+  "lat": 19.0044,
+  "lon": 73.9435,
+  "exact": true
+ },
+ "mangal-wedha": {
+  "lat": 17.6715,
+  "lon": 75.9104,
+  "exact": false
+ },
+ "mumbai-onion-potato-market": {
+  "lat": 19.0368,
+  "lon": 73.0158,
+  "exact": false
+ },
+ "om-chaitanya-multistate-agro-purpose-coop-society": null,
+ "nasik": {
+  "lat": 20.3316,
+  "lon": 73.8943,
+  "exact": true
+ },
+ "newasa": null,
+ "newasa-ghodegaon": null,
+ "paranda": {
+  "lat": 18.2632,
+  "lon": 75.4632,
+  "exact": true
+ },
+ "parner": {
+  "lat": 19.0028,
+  "lon": 74.4384,
+  "exact": true
+ },
+ "pathardi": {
+  "lat": 19.1728,
+  "lon": 75.1743,
+  "exact": true
+ },
+ "omchatinya-multi-state-agro-purpose-co-op-society-dist-ahilyanagar": null,
+ "phaltan": {
+  "lat": 17.9911,
+  "lon": 74.4318,
+  "exact": true
+ },
+ "pimpalgaon": {
+  "lat": 20.1452,
+  "lon": 74.2408,
+  "exact": true
+ },
+ "pimpalgaon-baswant": {
+  "lat": 20.1704,
+  "lon": 73.9924,
+  "exact": true
+ },
+ "pune": {
+  "lat": 18.5196,
+  "lon": 73.8554,
+  "exact": true
+ },
+ "paithan": {
+  "lat": 19.4751,
+  "lon": 75.3856,
+  "exact": true
+ },
+ "pune-khadiki": {
+  "lat": 18.5196,
+  "lon": 73.8554,
+  "exact": true
+ },
+ "pune-manjri": {
+  "lat": 18.5285,
+  "lon": 73.992,
+  "exact": true
+ },
+ "pune-moshi": {
+  "lat": 18.5196,
+  "lon": 73.8554,
+  "exact": true
+ },
+ "rahata": {
+  "lat": 19.7166,
+  "lon": 74.4811,
+  "exact": true
+ },
+ "rahuri": {
+  "lat": 19.3907,
+  "lon": 74.6498,
+  "exact": true
+ },
+ "rahuri-vambori": {
+  "lat": 19.2833,
+  "lon": 74.7333,
+  "exact": true
+ },
+ "ramtek": {
+  "lat": 21.3956,
+  "lon": 79.3273,
+  "exact": true
+ },
+ "sakri": {
+  "lat": 20.991,
+  "lon": 74.3148,
+  "exact": true
+ },
+ "pune-pimpri": {
+  "lat": 18.6229,
+  "lon": 73.807,
+  "exact": true
+ },
+ "sangli-phale-bhajipala-market": {
+  "lat": 16.8544,
+  "lon": 74.5642,
+  "exact": true
+ },
+ "pimpalgaon-baswant-saykheda": {
+  "lat": 20.1704,
+  "lon": 73.9924,
+  "exact": true
+ },
+ "satana": {
+  "lat": 20.5948,
+  "lon": 74.203,
+  "exact": true
+ },
+ "shevgaon": {
+  "lat": 19.3533,
+  "lon": 75.22,
+  "exact": true
+ },
+ "shirpur": {
+  "lat": 21.3482,
+  "lon": 74.8804,
+  "exact": true
+ },
+ "sangli-phale-bhajipura-market": {
+  "lat": 16.8544,
+  "lon": 74.5642,
+  "exact": true
+ },
+ "shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krush-utpann-bajar-samati-nashik": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "sangamner": {
+  "lat": 19.5678,
+  "lon": 74.2115,
+  "exact": true
+ },
+ "shrirampur": {
+  "lat": 19.622,
+  "lon": 74.657,
+  "exact": true
+ },
+ "shri-siddheshwar": {
+  "lat": 17.6715,
+  "lon": 75.9104,
+  "exact": false
+ },
+ "solapur": {
+  "lat": 17.6715,
+  "lon": 75.9104,
+  "exact": true
+ },
+ "umrane": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "vaduj": {
+  "lat": 17.594,
+  "lon": 74.4518,
+  "exact": true
+ },
+ "satara": {
+  "lat": 17.6859,
+  "lon": 73.9933,
+  "exact": true
+ },
+ "vadgaonpeth": {
+  "lat": 16.6956,
+  "lon": 74.2317,
+  "exact": false
+ },
+ "vaijpur": {
+  "lat": 19.8776,
+  "lon": 75.3423,
+  "exact": false
+ },
+ "yeola": {
+  "lat": 20.0424,
+  "lon": 74.4894,
+  "exact": true
+ },
+ "sinner": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "vashi-new-mumbai": {
+  "lat": 19.0368,
+  "lon": 73.0158,
+  "exact": false
+ },
+ "vai": {
+  "lat": 17.6859,
+  "lon": 73.9933,
+  "exact": false
+ }
+}
