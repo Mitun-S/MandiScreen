@@ -2,7 +2,9 @@
 
 **Is this onion price fair?** Pick a mandi and see its price next to the rest of Maharashtra, and whether its prices are behaving oddly.
 
-**Live:** https://mandiscreen.pages.dev
+**Live:** https://mandiscreen.pages.dev (also at https://mandiscreen.vercel.app)
+
+**Demo video (2 min):** https://mandiscreen.vercel.app/demo.mp4
 
 **The idea in one line:** when buyers secretly agree, a price sits low and goes quiet. MandiScreen looks for that.
 
