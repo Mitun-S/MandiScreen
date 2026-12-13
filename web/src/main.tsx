@@ -1,13 +1,20 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/mukta/400.css'
-import '@fontsource/mukta/600.css'
-import '@fontsource/mukta/800.css'
+// Each file only declares fonts for its own script, so a browser downloads Tamil, Telugu and so on only when a page uses them.
+import '@fontsource-variable/anek-latin'
+import '@fontsource-variable/anek-tamil'
+import '@fontsource-variable/anek-devanagari'
+import '@fontsource-variable/anek-telugu'
+import '@fontsource-variable/anek-kannada'
+import '@fontsource-variable/anek-malayalam'
 import './index.css'
-import App from './App.tsx'
+import App from './App'
+import { LanguageProvider } from './LanguageProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 )

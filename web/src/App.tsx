@@ -1,65 +1,75 @@
 import { useEffect, useState } from 'react'
-import Home from './Home'
-import List from './List'
-import Method from './Method'
-import { day, load, type Snapshot } from './data'
+import { Check } from './Check'
+import { How } from './How'
+import { MapPage } from './MapPage'
+import { load, type Index, type Role } from './data'
+import { LANGUAGES, useWords, type Key, type Lang } from './i18n'
 
-const readHash = () => location.hash.replace(/^#\/?/, '').split('/')
+type Page = 'check' | 'map' | 'how'
 
-/** A hash can hold broken escapes like %E0. Show it as it is instead of letting it blank the page. */
-const decode = (text: string) => {
+/** Reads the address. Links shared before tonight's version (#/mandi/yeola, #/all, #/test) still work. */
+function readRoute(): { page: Page; id?: string } {
+  const [page, raw = ''] = location.hash.replace(/^#\/?/, '').split('/')
+  let id = raw
   try {
-    return decodeURIComponent(text)
+    id = decodeURIComponent(raw)
   } catch {
-    return text
+    // A broken address like %E0 simply matches no market.
   }
+  if (page === 'map' || page === 'all') return { page: 'map' }
+  if (page === 'how' || page === 'test') return { page: 'how' }
+  return { page: 'check', id: page === 'mandi' ? `mh-${id}` : id }
 }
 
 export default function App() {
-  const [route, setRoute] = useState(readHash)
-  const [snap, setSnap] = useState<Snapshot | null>(null)
-  const [failed, setFailed] = useState(false)
+  const { t, lang, setLang, day } = useWords()
+  const [route, setRoute] = useState(readRoute)
+  const [role, setRole] = useState<Role>('sell')
+  const [index, setIndex] = useState<Index | 'failed' | null>(null)
 
   useEffect(() => {
     const go = () => {
-      setRoute(readHash())
-      scrollTo(0, 0)
+      const next = readRoute()
+      setRoute((was) => {
+        if (was.page !== next.page) scrollTo(0, 0)
+        return next
+      })
     }
     addEventListener('hashchange', go)
-    load<Snapshot>('/data/mandis.json').then(setSnap).catch(() => setFailed(true))
+    load<Index>('/data/index.json').then(setIndex, () => setIndex('failed'))
     return () => removeEventListener('hashchange', go)
   }, [])
 
-  const [page, id] = route
-  const tab = page === 'all' || page === 'test' ? page : 'check'
-  const link = (to: string, name: string, label: string) => (
-    <a href={to} aria-current={tab === name ? 'page' : undefined}>{label}</a>
-  )
+  const tab = (page: Page, href: string, label: Key) => <a href={href} aria-current={route.page === page ? 'page' : undefined}>{t(label)}</a>
+  const ready = index && index !== 'failed' ? index : null
 
   return (
-    <>
-      <header>
-        <a className="logo" href="#/"><img src="/favicon.svg" alt="" width="28" height="28" />MandiScreen</a>
-        <nav aria-label="Pages">
-          {link('#/', 'check', 'Check a mandi')}
-          {link('#/all', 'all', 'All mandis')}
-          {link('#/test', 'test', 'How it works')}
+    <div className="app">
+      <header className="masthead">
+        <a className="logo" href="#/"><img src="/favicon.svg" alt="" width="30" height="30" />MandiScreen</a>
+        <nav>
+          {tab('check', '#/', 'nav.check')}
+          {tab('map', '#/map', 'nav.map')}
+          {tab('how', '#/how', 'nav.how')}
         </nav>
+        <select className="language" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+          {Object.entries(LANGUAGES).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+        </select>
       </header>
-      {!snap ? (
-        <main><p className="plot-wait" role="status">{failed ? 'Prices could not be loaded. Check your connection and reload the page.' : 'Loading prices'}</p></main>
-      ) : tab === 'all' ? (
-        <List snap={snap} />
-      ) : tab === 'test' ? (
-        <Method snap={snap} />
+      {!ready ? (
+        <main><p className="wait" role="status">{index === 'failed' && t('error.load')}</p></main>
+      ) : route.page === 'map' ? (
+        <MapPage index={ready} />
+      ) : route.page === 'how' ? (
+        <How index={ready} />
       ) : (
-        <Home snap={snap} id={page === 'mandi' && id ? decode(id) : undefined} />
+        <Check index={ready} id={route.id} role={role} setRole={setRole} />
       )}
-      {snap && (
-        <footer>
-          Prices: <a href={snap.source.url}>{snap.source.name}</a>, data.gov.in, under the {snap.source.licence}. Saved on {day(snap.asOf)}. Not affiliated with the Government of India.
+      {ready && (
+        <footer className="foot">
+          <a href="https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity">{t('foot.source')}</a> · {t('foot.saved', { date: day(ready.asOf) })} · {t('foot.notgov')}
         </footer>
       )}
-    </>
+    </div>
   )
 }

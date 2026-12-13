@@ -1,70 +1,93 @@
-export type Flag = 'look' | 'normal' | 'weak'
+export type Role = 'sell' | 'buy'
+/** look and repeat: wholesale markets. stale: a farmers' market whose price board has not moved. */
+export type Flag = 'look' | 'repeat' | 'stale' | 'normal' | 'weak'
+export type Why = 'steady' | 'still' | 'low' | 'high' | 'normal' | 'repeat' | 'same' | 'up' | 'down' | 'updated' | 'days' | 'middle' | 'stopped'
+export type Verdict = 'low' | 'fair' | 'high' | 'unknown'
+export type Span = { from: string; to: string }
 
-export type Mandi = {
+/** See docs/data-format.md for what each field means. Prices are rupees per 100 kg. */
+export type Market = {
   id: string
+  place: string
   name: string
+  local?: string
+  state: string
   district: string
-  place: { lat: number; lon: number; exact: boolean } | null
+  /** The district in the language of its state. */
+  districtLocal?: string
+  kind: 'wholesale' | 'farmers'
+  label?: string
+  onion: 'big' | 'small'
+  lat?: number
+  lon?: number
+  exact?: boolean
   price: number
   low: number
   high: number
   date: string
   daysOld: number
-  typical: number | null
-  gapPct: number | null
-  /** This mandi's usual gap, and the share of earlier days when it compared better than today. */
+  near?: number
+  nearCount?: number
+  nearKm?: number
+  gapPct?: number
   usualGapPct?: number
-  betterDays?: number
+  rank?: number
   flag: Flag
-  score: number | null
-  reasons: string[]
-  block?: { from: string; to: string }
-  past?: { from: string; to: string; level: number; moves: number; usualMoves: number; repeats: number; why: 'steady' | 'still' }[]
-  quality: {
-    label: 'ok' | 'weak'
-    days: number
-    first: string
-    last: string
-    longestGapDays: number
-    midpointShare: number
-    flatShare: number
-    unchangedShare: number
-    sourceNames: string[]
-  }
+  quiet?: number
+  why: Why[]
+  repeats?: number
+  /** Farmers' markets: reports in a row with the same price, and how far nearby boards have moved since, in percent.
+   *  No drift means the board changed within its last 3 reports, or its neighbours moved without leaving it behind. */
+  sameFor?: number
+  drift?: number
+  rain14?: number
+  /** Official arrivals that day in tonnes, and what is usual for the month. Published for some states only. */
+  arrivals?: { t: number; date: string; usual?: number }
+  days: number
+  /** Days of prices needed before we judge. Only on weak markets. */
+  need?: number
+  first: string
+  block?: Span
+  past?: Span[]
 }
 
-export type Snapshot = {
+export type StateInfo = { id: string; name: string; lang: string; markets: number; judged: number; thin: boolean }
+export type Index = {
   asOf: string
-  state: string
-  crop: string
-  cutOff: number
-  reportsPerBlock: number
-  source: { name: string; url: string; licence: string }
-  data: {
-    rawRows: number
-    goodRows: number
-    duplicateRows: number
-    rejectedRows: number
-    rejectedByReason: Record<string, number>
-    rawNames: number
-    mandis: number
-    firstDate: string
-    lastDate: string
-  }
-  mandis: Mandi[]
+  totals: { rows: number; names: number; markets: number; firstDate: string; lastDate: string; rejected: number }
+  states: StateInfo[]
+  quietLimit: number
+  /** Percent of movement nearby after which an unchanged price board counts as out of date. */
+  boardLimit: number
+  markets: Market[]
 }
+export type Series = { d: string[]; p: number[]; n: (number | null)[] }
+export type Outline = { id: string; name: string; rings: [number, number][][] }
 
-export type Series = { d: string[]; p: number[]; t: (number | null)[] }
+export type Case = { p: number[]; quiet: number; old: number; flag: Flag }
+export type CaseId = 'real' | 'ring1' | 'ring2' | 'resent'
+export type Example = { market: string; state: string; d: string[]; near: number[]; oldLimit: number; cases: Record<CaseId, Case> }
 
-type Cell = { rate: number; low: number; high: number }
+export type Rate = { v: number; lo: number; hi: number }
+export type Rings = { ring1: Rate; ring2: Rate }
 export type Validation = {
-  note: string
-  mandis: number
-  unseen: boolean
   blocks: number
-  reportsPerBlock: number
-  priceDrop: number
-  screens: { id: string; name: string; trend: Record<string, Cell>; fixed: Record<string, Cell>; lazy: Cell; real: Cell }[]
+  markets: number
+  states: number
+  limit: number
+  trained: { blocks: number; markets: number; from: number; to: number }
+  methods: ({ id: 'old' | 'rule' | 'ai'; innocent: Rate; real: Rate } & Rings)[]
+  byState: ({ state: string; blocks: number; markets: number; innocent: Rate } & Rings)[]
+  strength: Record<'weak' | 'medium' | 'strong', Rings>
+  clues: { k: string; share: number }[]
+  /** Looking back at price boards: how often a stale one fell in line when it was finally changed. */
+  boards?: { markets: number; reports: number; episodes: number; right: Rate; ordinary: number; now: number }
+  /** How well the AI spots a kind of ring that was left out of its training. */
+  newRing?: Rings
+  /** Which label caught what: the share marked "look" and the share marked "repeat", with rings planted and on untouched prices. */
+  labels?: Record<'real' | 'ring1' | 'ring2', { look: number; repeat: number }>
+  /** Our prices against a second official source. `same` is 0-1. */
+  crossCheck?: { compared: number; same: number; sources: string[] }
 }
 
 const cache = new Map<string, Promise<unknown>>()
@@ -83,46 +106,69 @@ export function load<T>(path: string): Promise<T> {
   return hit
 }
 
-export const FLAG_TEXT: Record<Flag, string> = {
-  look: 'Worth a closer look',
-  normal: 'Normal',
-  weak: 'Data too weak to judge',
+export const rupees = (n: number) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
+/** Price per kilo: 2400 becomes ₹24, 2151 becomes ₹21.5. */
+export const kilo = (per100: number) => `₹${(per100 / 100).toLocaleString('en-IN', { maximumFractionDigits: 1 })}`
+
+/** Is today's price low or high? It must be unusual for this market AND really differ from the nearby price. Without a history, the plain gap decides. */
+export function verdictOf(m: Market): Verdict {
+  if (m.gapPct == null) return 'unknown'
+  if (m.rank != null) return m.rank >= 0.9 && m.gapPct <= -3 ? 'low' : m.rank <= 0.1 && m.gapPct >= 3 ? 'high' : 'fair'
+  return m.gapPct <= -15 ? 'low' : m.gapPct >= 15 ? 'high' : 'fair'
 }
 
-export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
-
-export function day(iso: string, withYear = true) {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    ...(withYear ? { year: 'numeric' } : {}),
-  })
+/** A low price is bad news for a seller and good news for a buyer. */
+export function toneOf(v: Verdict, role: Role): 'good' | 'bad' | 'plain' {
+  if (v === 'low') return role === 'sell' ? 'bad' : 'good'
+  if (v === 'high') return role === 'sell' ? 'good' : 'bad'
+  return 'plain'
 }
 
-/** "12% below" / "4% above" / "about the same as" */
-export function gapWords(pct: number) {
-  const n = Math.round(Math.abs(pct))
-  return n === 0 ? 'About the same as' : `${n}% ${pct > 0 ? 'above' : 'below'}`
-}
+export const isFlagged = (m: Market) => m.flag === 'look' || m.flag === 'repeat' || m.flag === 'stale'
+/** How unusual a market's pattern is, for sorting: quietness for wholesale, distance from nearby boards for farmers' markets. */
+export const patternOf = (m: Market) => m.quiet ?? Math.abs(m.drift ?? 0)
+export const FRESH_DAYS = 7
+/** How far it makes sense to travel. Farmers' markets serve one neighbourhood, wholesale loads go further. */
+export const REACH_KM = { farmers: 60, wholesale: 200 }
 
-function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
+type Spot = { lat: number; lon: number }
+export const spotOf = (m: Market): Spot | null => (m.lat != null && m.lon != null ? { lat: m.lat, lon: m.lon } : null)
+
+export function kmBetween(a: Spot, b: Spot) {
   const rad = Math.PI / 180
-  const h =
-    Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 +
-    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2
+  const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2
   return 12742 * Math.asin(Math.sqrt(h))
 }
 
-export const REACH_KM = 150
-export const FRESH_DAYS = 7
+export type Trip = { bags: number; perKm: number }
+export type Better = { market: Market; km: number; gain: number }
 
-/** Mandis within reach that reported a higher price in the last week. */
-export function betterNearby(from: Mandi, all: Mandi[]) {
-  if (!from.place) return []
+/** Nearby markets of the same kind and onion with a better price, best after paying for a return trip. */
+export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip): Better[] {
+  const here = spotOf(from)
+  if (!here) return []
   return all
-    .filter((m) => m.id !== from.id && m.place && m.daysOld <= FRESH_DAYS && m.price > from.price)
-    .map((m) => ({ mandi: m, km: Math.round(km(from.place!, m.place!)) }))
-    .filter((x) => x.km <= REACH_KM)
-    .sort((a, b) => b.mandi.price - a.mandi.price)
-    .slice(0, 3)
+    .flatMap((m) => {
+      const there = spotOf(m)
+      const diff = (m.price - from.price) * (role === 'sell' ? 1 : -1)
+      if (!there || diff <= 0 || m.place === from.place || m.kind !== from.kind || m.onion !== from.onion || m.daysOld > FRESH_DAYS) return []
+      const km = Math.round(kmBetween(here, there))
+      return km > REACH_KM[from.kind] ? [] : [{ market: m, km, gain: diff * trip.bags - 2 * km * trip.perKm }]
+    })
+    .sort((a, b) => b.gain - a.gain)
+}
+
+/** The market to open first: fresh, with something to say. Tamil Nadu first, because most of our markets are there. */
+export function storyMarket(index: Index, state?: string) {
+  const trip = { bags: 10, perKm: 25 }
+  const points = (m: Market) =>
+    (m.daysOld <= 3 ? 5 : m.daysOld <= FRESH_DAYS ? 2 : 0) +
+    (m.flag === 'look' ? 4 : m.flag === 'repeat' || m.flag === 'stale' ? 3 : m.flag === 'normal' ? 1 : 0) +
+    (verdictOf(m) === 'low' ? 3 : 0) +
+    (m.onion === 'big' ? 1 : 0) +
+    (!state && m.state === 'TN' ? 4 : 0)
+  const unusual = (m: Market) => Math.abs((m.gapPct ?? 0) - (m.usualGapPct ?? 0))
+  const pool = index.markets.filter((m) => !state || m.state === state)
+  const top = pool.map((m) => ({ m, p: points(m) })).sort((a, b) => b.p - a.p || unusual(b.m) - unusual(a.m)).slice(0, 25)
+  return (top.find((x) => x.p === top[0].p && (betterNearby(x.m, index.markets, 'sell', trip)[0]?.gain ?? 0) > 0) ?? top[0])?.m
 }

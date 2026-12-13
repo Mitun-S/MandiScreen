@@ -1,0 +1,133 @@
+import type { ReactNode } from 'react'
+import { Icon, type IconName } from './Icon'
+import { Lines } from './Lines'
+import { Meter } from './Meter'
+import { betterNearby, isFlagged, kilo, rupees, toneOf, verdictOf, type Flag, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { useWords, type Key } from './i18n'
+import { flagKey, questionKey, useGapText, useNames, usePatternText, useReasons, VERDICT } from './sentences'
+
+const FLAG_TONE: Record<Flag, string> = { look: 'bad', repeat: 'bad', stale: 'bad', normal: 'good', weak: 'plain' }
+
+export function Badge({ tone, icon, children }: { tone: string; icon: IconName; children: ReactNode }) {
+  return <span className={`badge ${tone}`}><Icon name={icon} />{children}</span>
+}
+
+export function VerdictBadge({ market, role }: { market: Market; role: Role }) {
+  const { t } = useWords()
+  const v = verdictOf(market)
+  return <Badge tone={toneOf(v, role)} icon={v}>{t(VERDICT[v])}</Badge>
+}
+
+export function FlagBadge({ flag, kind = 'wholesale' }: { flag: Flag; kind?: Market['kind'] }) {
+  const { t } = useWords()
+  return <Badge tone={FLAG_TONE[flag]} icon={flag}>{t(flagKey(kind, flag))}</Badge>
+}
+
+function Card({ n, question, children }: { n: number; question: string; children: ReactNode }) {
+  return (
+    <section className="card">
+      <h3><i>{n}</i>{question}</h3>
+      {children}
+    </section>
+  )
+}
+
+export function PriceCard({ market: m, role, live }: { market: Market; role: Role; live: number | null }) {
+  const { t, rich, day } = useWords()
+  const gapText = useGapText()
+  const usual = Math.round(Math.abs(m.usualGapPct ?? 0))
+  const widest = Math.max(m.price, m.near ?? 0)
+  // 4rem stays free for the number, so both bars shrink by the same share and their lengths compare honestly.
+  const bar = (price: number) => ({ width: `calc((100% - 4rem) * ${(price / widest).toFixed(3)})` })
+  return (
+    <Card n={1} question={t(role === 'sell' ? 'q1.sell' : 'q1.buy')}>
+      <VerdictBadge market={m} role={role} />
+      <p className="big">{rich('price.kilo', { price: <b key="p">{kilo(m.price)}</b> })}</p>
+      {m.near != null && (
+        <>
+          <p className="gap">
+            {gapText(m)}
+            {m.usualGapPct != null && <small>{usual ? t(m.usualGapPct < 0 ? 'usual.below' : 'usual.above', { n: usual }) : t('usual.same')}</small>}
+          </p>
+          <dl className="pair">
+            <dt>{t('chart.this')}</dt>
+            <dd><i className="this" style={bar(m.price)} /><span>{kilo(m.price)}</span></dd>
+            <dt>{t('chart.near')}</dt>
+            <dd><i className="near" style={bar(m.near)} /><span>{kilo(m.near)}</span></dd>
+          </dl>
+        </>
+      )}
+      <p className="soft">
+        {t('price.quintal', { price: rupees(m.price) })}. {t('price.date', { date: day(m.date) })}.
+      </p>
+      {live != null && <p className="fresh">{t('price.today', { price: t('price.kilo', { price: kilo(live) }) })}</p>}
+      {live != null && live !== m.price && <p className="soft">{t('price.basis', { date: day(m.date, false) })}</p>}
+      {m.daysOld > 7 && <p className="stale">{t('price.old', { n: m.daysOld })}</p>}
+    </Card>
+  )
+}
+
+/** Wholesale: has the price gone quiet, as it would with a ring? Farmers' market: is the posted price up to date? */
+export function PatternCard({ market: m, index, recent }: { market: Market; index: Index; recent: Pick<Series, 'p' | 'n'> | null }) {
+  const { t } = useWords()
+  const reasons = useReasons()(m)
+  const says = usePatternText()(m)
+  const name = t(questionKey(m))
+  const board = m.kind === 'farmers'
+  return (
+    <Card n={2} question={name}>
+      <FlagBadge flag={m.flag} kind={m.kind} />
+      {/* A repeated price is judged by counting repeats, so the meter would only confuse. */}
+      {says && m.flag !== 'repeat' && (
+        <>
+          {board ? (
+            <Meter value={Math.abs(m.drift ?? 0)} limit={index.boardLimit} limitAt={50} max={index.boardLimit * 2} over={isFlagged(m)} name={name} says={says} ends={[t('board.ok'), t('board.far')]} />
+          ) : (
+            <Meter value={m.quiet!} limit={index.quietLimit} name={name} says={says} ends={[t('quiet.usual'), t('quiet.unusual')]} />
+          )}
+          <p className="gap">{says}</p>
+        </>
+      )}
+      <div className="recent">
+        {recent && recent.p.length > 4 && <Lines price={recent.p} near={recent.n} label={`${t('chart.judged')}: ${t('chart.this')}, ${t('chart.near')}`} />}
+      </div>
+      {reasons.slice(0, 2).map((r) => <p key={r}>{r}</p>)}
+      {board ? !isFlagged(m) && <p className="soft">{t('board.explain')}</p> : isFlagged(m) && <p className="soft">{t('why.notproof')}</p>}
+    </Card>
+  )
+}
+
+export function BetterCard({ market, index, role, trip, setTrip }: { market: Market; index: Index; role: Role; trip: Trip; setTrip: (t: Trip) => void }) {
+  const { t } = useWords()
+  const namesOf = useNames()
+  const found = betterNearby(market, index.markets, role, trip)
+  // A better price that transport eats up is not a better price.
+  const better = found.filter((x) => x.gain > 0).slice(0, 3)
+  const number = (key: keyof Trip, label: Key, max: number) => (
+    <label>
+      {t(label)}
+      <input type="number" inputMode="numeric" min={1} max={max} value={trip[key] || ''} onChange={(e) => setTrip({ ...trip, [key]: Math.min(max, Math.max(0, Number(e.target.value))) })} />
+    </label>
+  )
+  return (
+    <Card n={3} question={t('q3')}>
+      {better.length > 0 && (
+        <>
+          <p className="soft">{t(role === 'sell' ? 'better.sell' : 'better.buy')}</p>
+          <ul className="better">
+            {better.map(({ market: m, km, gain }) => (
+              <li key={m.id}>
+                <a href={`#/market/${m.id}`}>{namesOf(m).main}</a>
+                <b>{kilo(m.price)}</b>
+                <p><span>{t('better.km', { n: km })}</span><strong>{t(role === 'sell' ? 'better.gain' : 'better.save', { price: rupees(gain) })}</strong></p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {!better.length && <p>{t(found.length ? 'better.loss' : 'better.none')}</p>}
+      {better.length > 0 && market.kind === 'farmers' && role === 'sell' && <p className="soft">{t('better.card')}</p>}
+      {found.length > 0 && <div className="trip"><Icon name="truck" />{number('bags', 'better.load', 500)}{number('perKm', 'better.cost', 500)}</div>}
+    </Card>
+  )
+}

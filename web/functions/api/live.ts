@@ -1,40 +1,58 @@
-// GET /api/live?mandi=yeola -> today's onion price for one mandi, if it has been reported yet.
-// The page works without this. It only adds a "reported today" line when there is something newer than the saved data.
-import { mandiId } from '../../src/names'
+// GET /api/live?market=tn-vadavalli -> today's onion price for one market, if it has been reported yet.
+// The page works without this. It only adds a "new today" line when there is something newer than the saved data.
+import { marketKey, otherSpellings } from '../../src/names.ts'
 
-type Row = { market: string; commodity: string; arrival_date: string; min_price: number; max_price: number; modal_price: number }
+type Row = { market: string; commodity: string; variety: string; arrival_date: string; modal_price: number | string }
+type Market = { id: string; place: string; name: string; state: string; onion: 'big' | 'small'; price: number }
 type Context = { request: Request; env: { DATA_GOV_KEY?: string }; waitUntil(work: Promise<unknown>): void }
 
 const FEED = 'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070'
 // The shared sample key published in data.gov.in's API docs. Set DATA_GOV_KEY to use your own.
 const SAMPLE_KEY = '579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b'
+// The feed's own name for a state, where it differs from ours.
+const FEED_STATE: Record<string, string> = { KL: 'Keralam' }
 
 const reply = (body: object, seconds: number, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': `public, max-age=${seconds}` } })
 
+/** Is this row about our market and our type of onion, with a price that can be right? */
+function belongs(row: Row, market: Market) {
+  const price = Number(row.modal_price)
+  return (
+    // The feed matches loosely: "Onion" also returns "Onion Green", and a name can match other markets.
+    row.commodity === 'Onion' &&
+    `${market.state.toLowerCase()}-${marketKey(row.market, market.state)}` === market.place &&
+    (market.state !== 'KL' || (row.variety === 'Small') === (market.onion === 'small')) &&
+    // A jump this big overnight is a typing error, or the other type of onion.
+    price > market.price / 2 &&
+    price < market.price * 2
+  )
+}
+
 export async function onRequestGet({ request, env, waitUntil }: Context) {
   const url = new URL(request.url)
-  const id = url.searchParams.get('mandi') ?? ''
-  if (!/^[a-z0-9-]{2,90}$/.test(id)) return reply({ error: 'Unknown mandi' }, 0, 400)
+  const id = url.searchParams.get('market') ?? url.searchParams.get('mandi') ?? ''
+  if (!/^[a-z0-9-]{2,120}$/.test(id)) return reply({ error: 'Unknown market' }, 0, 400)
 
   const saved = (await caches.open('live')) as Cache
-  const key = new Request(`${url.origin}/api/live?mandi=${id}`)
+  const key = new Request(`${url.origin}/api/live?market=${id}`)
   const hit = await saved.match(key)
   if (hit) return hit
 
-  // Only look up mandis we publish, so this cannot be used as an open proxy.
-  const list = (await (await fetch(`${url.origin}/data/mandis.json`)).json()) as { mandis: { id: string; name: string }[] }
-  const mandi = list.mandis.find((m) => m.id === id)
-  if (!mandi) return reply({ error: 'Unknown mandi' }, 300, 404)
+  // Only look up markets we publish, so this cannot be used as an open proxy.
+  const index = (await (await fetch(`${url.origin}/data/index.json`)).json()) as { states: { id: string; name: string }[]; markets: Market[] }
+  const market = index.markets.find((m) => m.id === id)
+  const state = market && (FEED_STATE[market.state] ?? index.states.find((s) => s.id === market.state)?.name)
+  if (!market || !state) return reply({ error: 'Unknown market' }, 300, 404)
 
   const ask = new URL(FEED)
   ask.search = new URLSearchParams({
     'api-key': env.DATA_GOV_KEY || SAMPLE_KEY,
     format: 'json',
     limit: '10',
-    'filters[state.keyword]': 'Maharashtra',
+    'filters[state.keyword]': state,
     'filters[commodity]': 'Onion',
-    'filters[market]': mandi.name.replace(/[()]/g, ' ').trim(),
+    'filters[market]': [market.name, ...otherSpellings(market.place.slice(3), market.state)].join(' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(),
   }).toString()
 
   let out: Response
@@ -42,8 +60,7 @@ export async function onRequestGet({ request, env, waitUntil }: Context) {
     const feed = await fetch(ask, { signal: AbortSignal.timeout(4000) })
     const rows = ((await feed.json()) as { records?: Row[] }).records
     if (!rows) throw new Error('no records')
-    // The feed matches loosely: "Onion" also returns "Onion Green", and a name can match other mandis.
-    const mine = rows.filter((r) => r.commodity === 'Onion' && mandiId(r.market) === id && r.modal_price > 0)
+    const mine = rows.filter((r) => belongs(r, market))
     if (!mine.length) out = reply({ price: null }, 900)
     else {
       // Rows can come from several days, so keep only the newest one and report its date.

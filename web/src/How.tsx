@@ -1,0 +1,174 @@
+import { useEffect, useState } from 'react'
+import { FlagBadge } from './Cards'
+import { Lines } from './Lines'
+import { Meter } from './Meter'
+import { PlantRing } from './PlantRing'
+import { load, type Example, type Index, type Market, type Rate, type Rings, type Validation } from './data'
+import { LANGUAGES, useWords } from './i18n'
+
+const pc = (r: Rate) => `${Math.round(r.v * 100)}%`
+const METHOD = { old: 'Old method', rule: 'Our first rule', ai: 'MandiScreen AI' }
+const ABOUT = { old: 'Looks only at how much a price swings', rule: 'Asks three fixed questions', ai: 'Learned to tell rings from harmless changes' }
+
+function Bars({ name, about, rings, strong }: { name: string; about: string; rings: Rings; strong?: boolean }) {
+  return (
+    <div className={strong ? 'row strong' : 'row'}>
+      <div><b>{name}</b><span>{about}</span></div>
+      <div className="bars">
+        {(['ring1', 'ring2'] as const).map((r) => (
+          <div key={r} title={`${Math.round(rings[r].lo * 100)}% to ${Math.round(rings[r].hi * 100)}%, 95 times out of 100`}>
+            <i className={r} style={{ width: `${rings[r].v * 80}%` }} /><span>{pc(rings[r])}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function How({ index }: { index: Index }) {
+  const { t, lang } = useWords()
+  const [got, setGot] = useState<{ example: Example; test: Validation } | 'failed' | null>(null)
+  useEffect(() => {
+    Promise.all([load<Example>('/data/example.json'), load<Validation>('/data/validation.json')]).then(([example, test]) => setGot({ example, test }), () => setGot('failed'))
+  }, [])
+  if (!got || got === 'failed') return <main><p className="wait" role="status">{got && t('error.load')}</p></main>
+
+  const { example: x, test } = got
+  const n = (v: number) => v.toLocaleString('en-IN')
+  const method = (id: 'old' | 'rule' | 'ai') => test.methods.find((m) => m.id === id)!
+  // Markets, not price lists: a market that sells big and small onions has two lists.
+  const count = (kind: Market['kind']) => new Set(index.markets.filter((m) => m.kind === kind).map((m) => m.place)).size
+  const kinds = [
+    { name: t('kind.wholesale'), markets: count('wholesale'), how: t('kinds.bid'), check: t('kinds.ai') },
+    { name: t('kind.farmers'), markets: count('farmers'), how: t('kinds.board'), check: t('kinds.check') },
+  ]
+  const steps = [
+    ['Collect', `${n(index.totals.rows)} real prices`, 'from data.gov.in'],
+    ['Clean', `${n(index.totals.names)} spellings`, `joined into ${n(index.totals.markets)} markets`],
+    ['Compare', 'The nearest markets', 'of the same kind, every day'],
+    ['Rule out', 'Rain, supply, old prices', 'the harmless reasons'],
+    ['Judge', 'AI looks for rings', 'and boards that went stale'],
+    ['Explain', 'Plain words', `in ${Object.keys(LANGUAGES).length} languages, read aloud`],
+  ]
+  const supply = index.states.filter((s) => index.markets.some((m) => m.state === s.id && m.arrivals)).map((s) => s.name)
+  const tested = test.byState.map((s) => ({ ...s, name: index.states.find((x) => x.id === s.state)?.name ?? s.state }))
+
+  const { boards, newRing, crossCheck, labels } = test
+  const share = (v: number) => `${Math.round(v * 100)}%`
+  const proofs = [
+    crossCheck && { number: `${(crossCheck.same * 100).toFixed(1)}%`, says: 'of our prices matched a second official source', detail: `${n(crossCheck.compared)} prices compared: ${crossCheck.sources.join(', ')}` },
+    boards && { number: pc(boards.right), says: `of out-of-date price boards later moved the way nearby boards had gone. For ordinary changes it is ${Math.round(boards.ordinary * 100)}%.`, detail: `${n(boards.episodes)} cases from ${n(boards.markets)} farmers' markets` },
+  ].filter((p) => !!p)
+
+  return (
+    <main className="how">
+      <section className="idea">
+        <h1>{t('idea.title')}</h1>
+        <ol>
+          <li><div><Lines price={x.cases.real.p} near={x.near} label={t('idea.1')} /></div><p>{t('idea.1')}</p></li>
+          <li><div><Lines price={x.cases.ring2.p} near={x.near} label={t('idea.2')} /></div><p>{t('idea.2')}</p></li>
+          <li><div className="found"><FlagBadge flag={x.cases.ring2.flag} /><Meter value={x.cases.ring2.quiet} limit={test.limit} name={t('idea.3')} ends={[t('quiet.usual'), t('quiet.unusual')]} /></div><p>{t('idea.3')}</p></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>{t('kinds.title')}</h2>
+        <div className="kinds">
+          {kinds.filter((k) => k.markets).map((k) => (
+            <article key={k.name} className="panel">
+              <h3>{k.name} <small>{t('list.count', { n: k.markets })}</small></h3>
+              <p><b>{k.how}</b></p>
+              <p>{k.check}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {lang !== 'en' && <p className="soft">{t('how.english')}</p>}
+      <PlantRing example={x} limit={test.limit} />
+
+      <section>
+        <h2>From price to answer</h2>
+        <ol className="flow">
+          {steps.map(([name, what, how]) => <li key={name}><b>{name}</b><span>{what}</span><small>{how}</small></li>)}
+        </ol>
+      </section>
+
+      <section className="panel">
+        <h2>Does it work? We hid rings in {n(test.blocks)} stretches of real prices</h2>
+        <p className="soft">The AI first learned from {n(test.trained.blocks)} older stretches, {test.trained.from} to {test.trained.to}. These are from 2025 and 2026, and it had never seen them.</p>
+        <p className="legend"><span><i className="box ring1" />Ring 1: copies the market, pays less</span><span><i className="box ring2" />Ring 2: holds one price</span></p>
+        {(['old', 'ai'] as const).map((id) => <Bars key={id} name={METHOD[id]} about={ABOUT[id]} rings={method(id)} strong={id === 'ai'} />)}
+        <p className="fact"><b>{pc(method('ai').innocent)}</b> of harmless changes were wrongly marked "Worth a closer look".</p>
+        {labels && (
+          <p className="soft">
+            Spotted means marked "Worth a closer look" or "Price not updated". For ring 2 that is {share(labels.ring2.look)} and {share(labels.ring2.repeat)}. "Price not updated" is also right for {share(labels.real.repeat)} of real periods, because many markets do send the same price again.
+          </p>
+        )}
+      </section>
+
+      <section className="panel">
+        <h2>Tested on states it had never seen</h2>
+        <p className="soft">For each row, the AI learned from the other states only, then judged all of that state's prices since 2014. Tamil Nadu isn't here because its markets are all farmers' markets, which get the price board check instead.</p>
+        {tested.map((s) => <Bars key={s.state} name={s.name} about={`${n(s.markets)} markets, ${n(s.blocks)} stretches`} rings={s} />)}
+        <p className="callout">We planted these rings ourselves. This shows what MandiScreen can notice, not that any real market is cheating.</p>
+      </section>
+
+      {proofs.length > 0 && (
+        <section>
+          <h2>More checks</h2>
+          <div className="proofs">
+            {proofs.map((p) => (
+              <article key={p.says} className="panel">
+                <b>{p.number}</b>
+                <p>{p.says}</p>
+                <small>{p.detail}</small>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="limits">
+        <h2>What it can't do</h2>
+        <ul>
+          <li><b>Prove anything.</b> A flag means "ask first".</li>
+          <li><b>Catch weak rings well.</b> It spots {[...new Set([pc(test.strength.weak.ring1), pc(test.strength.weak.ring2)])].join(' and ')} of them.</li>
+          {newRing && <li><b>Catch every new kind of ring.</b> Without being taught, it finds {pc(newRing.ring2)} of rings that hold a price, but only {pc(newRing.ring1)} of rings that copy the market.</li>}
+          <li><b>See a ring that covers a whole region, or never stops.</b> There is nothing normal to compare it with.</li>
+          <li><b>Know the supply everywhere.</b> {supply.length ? `Only ${supply.join(', ')} publish daily arrivals openly.` : "The open feed doesn't say how many onions arrived."}</li>
+        </ul>
+        <details>
+          <summary>All test results</summary>
+          <div className="scroll">
+            <table>
+              <thead><tr><th>Method</th><th className="num">Ring 1</th><th className="num">Ring 2</th><th className="num">Harmless changes flagged</th><th className="num">Real prices flagged</th></tr></thead>
+              <tbody>
+                {test.methods.map((m) => <tr key={m.id}><td>{METHOD[m.id]}</td>{[m.ring1, m.ring2, m.innocent, m.real].map((r, i) => <td key={i} className="num">{pc(r)}<small>{Math.round(r.lo * 100)} to {Math.round(r.hi * 100)}%</small></td>)}</tr>)}
+                {(['weak', 'medium', 'strong'] as const).map((s) => <tr key={s}><td>AI, {s} rings</td><td className="num">{pc(test.strength[s].ring1)}</td><td className="num">{pc(test.strength[s].ring2)}</td><td /><td /></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p className="soft">Weak, medium and strong rings cut price movement by 50%, 70% and 90%. Small figures show the range we would expect 95 times out of 100.</p>
+        </details>
+        <details>
+          <summary>Problems we fixed in the data</summary>
+          <ul>
+            <li>Markets and even a state change names. We joined {n(index.totals.names)} spellings into {n(index.totals.markets)} markets.</li>
+            <li>Big and small onions sell at very different prices, so we never mix them.</li>
+            <li>Farmers' markets post an official price above the wholesale rate, so we compare them only with each other.</li>
+            <li>{n(index.totals.rejected)} impossible prices were removed.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Research behind it</summary>
+          <ul>
+            <li><a href="https://www.ftc.gov/reports/variance-screen-collusion">A variance screen for collusion</a>: when a ring of fish sellers broke up, prices fell 16% and began to swing far more.</li>
+            <li><a href="https://econpapers.repec.org/RePEc:eee:indorg:v:65:y:2019:i:c:p:277-301">Huber and Imhof, 2019</a>: machine learning on such screens can flag bid-rigging.</li>
+            <li><a href="https://ideas.repec.org/a/oup/ajagec/v86y2004i1p236-253.html">Banerji and Meenakshi, 2004</a>: found buyer rings in North Indian wheat mandis.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+  )
+}

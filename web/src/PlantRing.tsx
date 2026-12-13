@@ -1,82 +1,66 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { Badge } from './Cards'
+import { Lines } from './Lines'
 import { Meter } from './Meter'
-import { day, load } from './data'
+import { kilo, type CaseId, type Example } from './data'
+import { useWords } from './i18n'
 
-type Case = { p: number[]; full: number; raw: number }
-type Example = { mandi: string; d: string[]; typical: number[]; limit: { full: number; raw: number }; cases: Record<'real' | 'trend' | 'fixed', Case> }
-
-const BUTTONS = [
-  ['real', 'Real prices'],
-  ['trend', 'Plant ring 1'],
-  ['fixed', 'Plant ring 2'],
-] as const
-const SAYS = {
-  real: ['Real prices at Lasalgaon.', 'The gap between the lines keeps changing.'],
-  trend: ['Fake ring 1: buyers copy the market, but pay 5% less.', 'The gap stops changing.'],
-  fixed: ['Fake ring 2: buyers hold one price.', 'The market falls, but theirs hardly moves.'],
+const BUTTONS: Record<CaseId, [label: string, says: string]> = {
+  real: ['Real prices', 'Nothing added. The gap between the lines keeps changing.'],
+  ring1: ['Plant ring 1', 'Buyers copy the market but pay 5% less. The gap stops changing.'],
+  ring2: ['Plant ring 2', 'Buyers hold one price. The market moves, theirs hardly does.'],
+  resent: ['Re-send old prices', 'Nobody cheats. An office just sends each price three times.'],
 }
-const H = 250
 
-export function PlantRing() {
-  const [x, setX] = useState<Example | null>(null)
-  const [on, setOn] = useState<'real' | 'trend' | 'fixed'>('real')
-  const box = useRef<HTMLDivElement>(null)
-  const [w, setW] = useState(0)
-  useEffect(() => {
-    load<Example>('/data/example.json').then(setX).catch(() => {})
-  }, [])
-  useEffect(() => {
-    if (!box.current) return
-    const watch = new ResizeObserver(([e]) => setW(e.contentRect.width))
-    watch.observe(box.current)
-    return () => watch.disconnect()
-  }, [x])
-  if (!x) return null
+type Call = [right: boolean, text: string]
+/** What each method made of the prices, in words. */
+const aiSays = (id: CaseId, flag: string): Call => {
+  if (id === 'real') return flag === 'normal' ? [true, 'Not flagged'] : [false, 'Flagged by mistake']
+  if (id === 'resent') return flag === 'repeat' ? [true, 'Old prices spotted'] : flag === 'look' ? [false, 'Mistaken for a ring'] : [false, 'Not noticed']
+  return flag === 'look' ? [true, 'Ring spotted'] : flag === 'repeat' ? [true, 'Held price spotted'] : [false, 'Ring missed']
+}
+const oldSays = (id: CaseId, over: boolean): Call => {
+  if (id === 'real') return over ? [false, 'Flagged by mistake'] : [true, 'Not flagged']
+  if (id === 'resent') return over ? [false, 'Mistaken for a ring'] : [false, 'Not noticed']
+  return over ? [true, 'Ring spotted'] : [false, 'Ring missed']
+}
 
-  const px = (i: number) => 46 + (i / (x.d.length - 1)) * (w - 58)
-  const py = (v: number) => 12 + (1 - (v - 1500) / 3500) * (H - 40)
-  const line = (v: number[]) => v.map((p, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${py(p).toFixed(1)}`).join('')
-  const now = x.cases[on]
-  const verdict = (hit: boolean) =>
-    on === 'real' ? (hit ? 'Flagged' : 'Not flagged, correct') : hit ? 'Ring spotted' : 'Ring missed'
-
+export function PlantRing({ example: x, limit }: { example: Example; limit: number }) {
+  const { t, day } = useWords()
+  const [id, setId] = useState<CaseId>('real')
+  const now = x.cases[id]
+  const shown = [...now.p, ...x.near, ...x.cases.real.p]
+  const methods: [string, number, number, Call][] = [
+    ['MandiScreen AI', now.quiet, limit, aiSays(id, now.flag)],
+    ['Old method: price swings only', now.old, x.oldLimit, oldSays(id, now.old >= x.oldLimit)],
+  ]
   return (
-    <section className="panel plant">
+    <section className="panel plant" id="plant">
       <h2>Try it: plant a fake ring</h2>
-      <div className="filters" role="group" aria-label="Choose prices">
-        {BUTTONS.map(([k, label]) => <button key={k} aria-pressed={on === k} onClick={() => setOn(k)}>{label}</button>)}
+      <div className="chips" role="group" aria-label="Choose prices">
+        {(Object.keys(BUTTONS) as CaseId[]).map((k) => <button key={k} aria-pressed={id === k} onClick={() => setId(k)}>{BUTTONS[k][0]}</button>)}
       </div>
-      <p className="says" aria-live="polite"><b>{SAYS[on][0]}</b> {SAYS[on][1]}</p>
-      <div ref={box} style={{ minHeight: H }}>
-        {w > 0 && <svg width={w} height={H} role="img" aria-label={`${SAYS[on].join(' ')} Chart of 25 prices.`}>
-          {[2000, 3000, 4000].map((v) => (
-            <g key={v}><line className="grid" x1="46" x2={w - 12} y1={py(v)} y2={py(v)} /><text x="40" y={py(v) + 4} textAnchor="end">{v.toLocaleString('en-IN')}</text></g>
-          ))}
-          <text x="46" y={H - 4}>{day(x.d[0], false)}</text>
-          <text x={w - 12} y={H - 4} textAnchor="end">{day(x.d[x.d.length - 1], false)}</text>
-          {on !== 'real' && <path className="line ghost" d={line(x.cases.real.p)} />}
-          <path className="line typical" d={line(x.typical)} />
-          <path className="line mandi" style={{ d: `path("${line(now.p)}")` } as React.CSSProperties} d={line(now.p)} />
-        </svg>}
+      <p className="says" aria-live="polite">{BUTTONS[id][1]}</p>
+      <div className="plant-chart">
+        <span className="top">{kilo(Math.max(...shown))}</span>
+        <span className="bottom">{kilo(Math.min(...shown))}</span>
+        <Lines price={now.p} near={x.near} before={x.cases.real.p} label={`${x.market}: 25 prices against nearby markets. ${BUTTONS[id][1]}`} />
+        <span className="from">{day(x.d[0], false)}</span>
+        <span className="to">{day(x.d[x.d.length - 1], false)}</span>
       </div>
       <p className="legend">
-        <span><i className="key key-mandi" /> {on === 'real' ? 'Lasalgaon, real' : 'With the fake ring'}</span>
-        <span><i className="key key-typical" /> Market price</span>
-        {on !== 'real' && <span><i className="key key-ghost" /> Real price before</span>}
+        <span><i className="key this" />{id === 'real' ? x.market : `${x.market}, changed by us`}</span>
+        <span><i className="key near" />Nearby markets</span>
+        {id !== 'real' && <span><i className="key before" />The real price</span>}
       </p>
       <div className="versus">
-        {([['MandiScreen', now.full, x.limit.full], ['Old method: price swings only', now.raw, x.limit.raw]] as const).map(([name, score, limit]) => {
-          const hit = score > limit
-          const good = on === 'real' ? !hit : hit
-          return (
-            <div key={name}>
-              <p><b>{name}</b> <span className={`badge ${good ? 'normal' : 'look'}`}>{verdict(hit)}</span></p>
-              <Meter score={score} limit={limit} label={name} />
-            </div>
-          )
-        })}
+        {methods.map(([name, value, top, [right, text]]) => (
+          <div key={name}>
+            <p><b>{name}</b><Badge tone={right ? 'good' : 'bad'} icon={right ? 'normal' : 'look'}>{text}</Badge></p>
+            <Meter value={value} limit={top} name={name} ends={[t('quiet.usual'), t('quiet.unusual')]} />
+          </div>
+        ))}
       </div>
-      <p className="limits">Real Lasalgaon prices, 14 Nov to 12 Dec 2026. Only the rings are fake.</p>
     </section>
   )
 }
