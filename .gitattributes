@@ -1,0 +1,7 @@
+# Same line endings on every computer. The saved AI model cannot be read with Windows ones.
+* text=auto eol=lf
+data/model/quiet.txt -text
+*.gz binary
+*.png binary
+*.mp4 binary
+*.woff2 binary
