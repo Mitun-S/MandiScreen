@@ -22,7 +22,7 @@ Farmers get about [36% of what shoppers pay for onions](https://rbi.org.in/Scrip
 
 1. Shows a mandi's latest price, how far it is from the typical Maharashtra price that day, and whether that is low even for this mandi.
 2. Checks the pattern of its last 25 price reports: **Normal**, **Worth a closer look** or **Data too weak to judge**, with reasons in plain words.
-3. Lists better prices within 150 km, and any price reported today.
+3. Lists better prices within 150 km, shows any price reported today, and shares the result in one tap.
 4. Marks earlier stretches when the mandi's prices stood out.
 
 ## How it decides
@@ -118,5 +118,5 @@ Prices come from [Variety-wise Daily Market Prices Data of Commodity](https://ww
 
 ## AI tools used
 
-- **Claude Code** wrote the data pipeline, the screen, the tests and the website, directed by the team.
-- **OxCode** reviewed the changes, committed them and pushed them to GitHub.
+- **Claude Code** wrote the data pipeline, the screen, the tests and the first version of the website, directed by the team.
+- **OxCode** reviewed the code, fixed the bugs it found, added the share button, and made the commits.
