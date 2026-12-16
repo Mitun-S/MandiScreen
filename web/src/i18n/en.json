@@ -159,5 +159,18 @@
   "map.only": "Only markets to check",
   "map.share": "Share this list",
   "map.list": "Markets to check today, from MandiScreen",
-  "offline.note": "You are offline. These are the last saved prices."
+  "offline.note": "You are offline. These are the last saved prices.",
+  "crop.pick": "Crop",
+  "crop.onion": "Onion",
+  "crop.tomato": "Tomato",
+  "crop.potato": "Potato",
+  "crop.carrot": "Carrot",
+  "onion.tomato": "Tomato",
+  "onion.potato": "Potato",
+  "onion.carrot": "Carrot",
+  "hero.crop": "Is today's {crop} price fair?",
+  "crop.note": "New: only a few days of {crop} prices so far. You get the price check, where it is better, and the price history. The other checks need more weeks of prices.",
+  "map.title.crop": "Latest {crop} prices",
+  "share.text.crop": "{market} {crop} price: {price} a kilo on {date}. {gap}.",
+  "slip.title.crop": "{crop} price slip"
 }

@@ -1,9 +1,10 @@
 // GET /api/live?market=tn-vadavalli -> today's onion price for one market, if it has been reported yet.
+// GET /api/live?market=tomato-tn-kurichi -> the same for tomato, potato or carrot.
 // The page works without this. It only adds a "new today" line when there is something newer than the saved data.
 import { marketKey, otherSpellings } from '../../src/names.ts'
 
 type Row = { market: string; commodity: string; variety: string; arrival_date: string; modal_price: number | string }
-type Market = { id: string; place: string; name: string; state: string; onion: 'big' | 'small'; price: number }
+type Market = { id: string; place: string; name: string; state: string; onion: string; price: number }
 type Context = { request: Request; env: { DATA_GOV_KEY?: string }; waitUntil(work: Promise<unknown>): void }
 
 const FEED = 'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070'
@@ -11,18 +12,20 @@ const FEED = 'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0
 const SAMPLE_KEY = '579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b'
 // The feed's own name for a state, where it differs from ours.
 const FEED_STATE: Record<string, string> = { KL: 'Keralam' }
+// The other crops: their market ids start with the crop, and the feed spells the crop like this.
+const CROPS: Record<string, string> = { tomato: 'Tomato', potato: 'Potato', carrot: 'Carrot' }
 
 const reply = (body: object, seconds: number, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': `public, max-age=${seconds}` } })
 
-/** Is this row about our market and our type of onion, with a price that can be right? */
-function belongs(row: Row, market: Market) {
+/** Is this row about our market and our crop (and type of onion), with a price that can be right? */
+function belongs(row: Row, market: Market, commodity: string) {
   const price = Number(row.modal_price)
   return (
     // The feed matches loosely: "Onion" also returns "Onion Green", and a name can match other markets.
-    row.commodity === 'Onion' &&
+    row.commodity === commodity &&
     `${market.state.toLowerCase()}-${marketKey(row.market, market.state)}` === market.place &&
-    (market.state !== 'KL' || (row.variety === 'Small') === (market.onion === 'small')) &&
+    (commodity !== 'Onion' || market.state !== 'KL' || (row.variety === 'Small') === (market.onion === 'small')) &&
     // A jump this big overnight is a typing error, or the other type of onion.
     price > market.price / 2 &&
     price < market.price * 2
@@ -40,7 +43,9 @@ export async function onRequestGet({ request, env, waitUntil }: Context) {
   if (hit) return hit
 
   // Only look up markets we publish, so this cannot be used as an open proxy.
-  const index = (await (await fetch(`${url.origin}/data/index.json`)).json()) as { states: { id: string; name: string }[]; markets: Market[] }
+  const crop = Object.keys(CROPS).find((c) => id.startsWith(`${c}-`))
+  const commodity = crop ? CROPS[crop] : 'Onion'
+  const index = (await (await fetch(`${url.origin}/data/${crop ? `crops/${crop}` : 'index'}.json`)).json()) as { states: { id: string; name: string }[]; markets: Market[] }
   const market = index.markets.find((m) => m.id === id)
   const state = market && (FEED_STATE[market.state] ?? index.states.find((s) => s.id === market.state)?.name)
   if (!market || !state) return reply({ error: 'Unknown market' }, 300, 404)
@@ -51,7 +56,7 @@ export async function onRequestGet({ request, env, waitUntil }: Context) {
     format: 'json',
     limit: '10',
     'filters[state.keyword]': state,
-    'filters[commodity]': 'Onion',
+    'filters[commodity]': commodity,
     'filters[market]': [market.name, ...otherSpellings(market.place.slice(3), market.state)].join(' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(),
   }).toString()
 
@@ -60,7 +65,7 @@ export async function onRequestGet({ request, env, waitUntil }: Context) {
     const feed = await fetch(ask, { signal: AbortSignal.timeout(4000) })
     const rows = ((await feed.json()) as { records?: Row[] }).records
     if (!rows) throw new Error('no records')
-    const mine = rows.filter((r) => belongs(r, market))
+    const mine = rows.filter((r) => belongs(r, market, commodity))
     if (!mine.length) out = reply({ price: null }, 900)
     else {
       // Rows can come from several days, so keep only the newest one and report its date.

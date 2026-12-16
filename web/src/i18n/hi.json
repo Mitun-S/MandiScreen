@@ -159,5 +159,18 @@
   "map.only": "सिर्फ जाँचने लायक मंडियाँ",
   "map.share": "यह सूची भेजें",
   "map.list": "आज जाँचने लायक मंडियाँ, MandiScreen से",
-  "offline.note": "इंटरनेट नहीं है। ये आखिरी बार सहेजे गए भाव हैं।"
+  "offline.note": "इंटरनेट नहीं है। ये आखिरी बार सहेजे गए भाव हैं।",
+  "crop.pick": "फसल",
+  "crop.onion": "प्याज",
+  "crop.tomato": "टमाटर",
+  "crop.potato": "आलू",
+  "crop.carrot": "गाजर",
+  "onion.tomato": "टमाटर",
+  "onion.potato": "आलू",
+  "onion.carrot": "गाजर",
+  "hero.crop": "आज {crop} का भाव सही है?",
+  "crop.note": "नया: {crop} के अभी कुछ ही दिनों के भाव हैं। भाव की तुलना, बेहतर मंडी और भाव का इतिहास दिखता है। बाकी जाँचों के लिए कुछ और हफ्तों के भाव चाहिए।",
+  "map.title.crop": "{crop} के ताजा भाव",
+  "share.text.crop": "{market} में {crop} का भाव: {date} को {price} प्रति किलो। {gap}।",
+  "slip.title.crop": "{crop} के भाव की पर्ची"
 }

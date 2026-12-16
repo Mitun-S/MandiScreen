@@ -159,5 +159,18 @@
   "map.only": "फक्त तपासायचे बाजार",
   "map.share": "ही यादी पाठवा",
   "map.list": "आज तपासायचे बाजार, MandiScreen कडून",
-  "offline.note": "इंटरनेट नाही. हे शेवटचे साठवलेले भाव आहेत."
+  "offline.note": "इंटरनेट नाही. हे शेवटचे साठवलेले भाव आहेत.",
+  "crop.pick": "पीक",
+  "crop.onion": "कांदा",
+  "crop.tomato": "टोमॅटो",
+  "crop.potato": "बटाटा",
+  "crop.carrot": "गाजर",
+  "onion.tomato": "टोमॅटो",
+  "onion.potato": "बटाटा",
+  "onion.carrot": "गाजर",
+  "hero.crop": "आजचा {crop} भाव योग्य आहे का?",
+  "crop.note": "नवीन: {crop} चे फक्त काही दिवसांचे भाव आहेत. भावाची तुलना, चांगला बाजार आणि भावांचा इतिहास दिसतो. बाकीच्या तपासण्यांसाठी आणखी काही आठवड्यांचे भाव लागतात.",
+  "map.title.crop": "{crop} चे ताजे भाव",
+  "share.text.crop": "{market} येथे {crop} भाव: {date} रोजी किलोला {price}. {gap}.",
+  "slip.title.crop": "{crop} भावाची चिठ्ठी"
 }

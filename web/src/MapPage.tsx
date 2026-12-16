@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FlagBadge } from './Cards'
 import { Icon } from './Icon'
-import { FRESH_DAYS, isFlagged, kilo, load, patternOf, spotOf, type Index, type Market, type Outline } from './data'
+import { FRESH_DAYS, isFlagged, kilo, load, patternOf, spotOf, type Crop, type Index, type Market, type Outline } from './data'
 import { useWords, type Key } from './i18n'
 import { flagKey, useGapText, useNames, useWhere } from './sentences'
 
@@ -43,14 +43,15 @@ function project(outlines: Outline[], markets: Market[]) {
 
 type SortKey = 'name' | 'price' | 'gapPct' | 'quiet'
 
-export function MapPage({ index }: { index: Index }) {
-  const { t, day } = useWords()
+export function MapPage({ index, crop }: { index: Index; crop: Crop }) {
+  const { t, day, lang } = useWords()
   const gapText = useGapText()
   const names = useNames()
   const where = useWhere()
   const [outlines, setOutlines] = useState<Outline[]>([])
   const [state, setState] = useState('')
-  const [onion, setOnion] = useState<Market['onion']>('big')
+  // For tomato, potato and carrot every market holds the crop's name here, so start there.
+  const [onion, setOnion] = useState<Market['onion']>(crop === 'onion' ? 'big' : crop)
   const [active, setActive] = useState<Market | null>(null)
   const [sort, setSort] = useState<{ key: SortKey; up: boolean }>({ key: 'quiet', up: false })
   const [all, setAll] = useState(false)
@@ -114,7 +115,7 @@ export function MapPage({ index }: { index: Index }) {
   return (
     <main className="map-page">
       <div className="title">
-        <h1>{t('map.title')}</h1>
+        <h1>{crop === 'onion' ? t('map.title') : t('map.title.crop', { crop: lang === 'en' ? t(`crop.${crop}` as Key).toLowerCase() : t(`crop.${crop}` as Key) })}</h1>
         {inState.some((m) => m.onion === 'small') && (
           <div className="switch plain" role="group">
             {(['big', 'small'] as const).map((o) => <button key={o} aria-pressed={onion === o} onClick={() => setOnion(o)}>{t(`onion.${o}`)}</button>)}

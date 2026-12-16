@@ -106,7 +106,8 @@ export function PatternCard({ market: m, index, recent }: { market: Market; inde
         </>
       )}
       <div className="recent">
-        {recent && recent.p.length > 4 && <Lines price={recent.p} near={recent.n} label={`${t('chart.judged')}: ${t('chart.this')}, ${t('chart.near')}`} />}
+        {/* The new crops have only a few days: their full history is in the chart below, so no second chart here. */}
+        {recent && recent.p.length > 4 && (m.onion === 'big' || m.onion === 'small') && <Lines price={recent.p} near={recent.n} label={`${t('chart.judged')}: ${t('chart.this')}, ${t('chart.near')}`} />}
       </div>
       {reasons.slice(0, 2).map((r) => <p key={r}>{r}</p>)}
       {board ? !isFlagged(m) && <p className="soft">{t('board.explain')}</p> : isFlagged(m) && <p className="soft">{t('why.notproof')}</p>}

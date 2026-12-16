@@ -3,7 +3,7 @@ import { FlagBadge, VerdictBadge } from './Cards'
 import { Legend, Plot } from './History'
 import { kilo, rupees, type Market, type Role, type Series } from './data'
 import { HELPLINE } from './help'
-import { useWords } from './i18n'
+import { useWords, type Key } from './i18n'
 import { questionKey, rainKey, useGapText, usePatternText, useReasons, useWhere } from './sentences'
 
 /** A one-page evidence sheet. Hidden on screen, and the only thing that prints. */
@@ -15,7 +15,7 @@ export function Slip({ market: m, asOf, role, series }: { market: Market; asOf: 
   const where = useWhere()
   return createPortal(
     <article className="slip">
-      <header><b>MandiScreen</b><span>{t('slip.title')}</span><span>{day(asOf)}</span></header>
+      <header><b>MandiScreen</b><span>{m.onion === 'big' || m.onion === 'small' ? t('slip.title') : t('slip.title.crop', { crop: t(`crop.${m.onion}` as Key) })}</span><span>{day(asOf)}</span></header>
       <h1>{m.name}{m.local && `, ${m.local}`}</h1>
       <p>{where.kind(m)} · {where.full(m)} · {t(`onion.${m.onion}`)}</p>
       <table>

@@ -87,6 +87,14 @@ Every rate is `{ "v": 0.93, "lo": 0.89, "hi": 0.97 }` (0-1, with the 95% range).
 }
 ```
 
+## crops/&lt;crop&gt;.json and crops/available.json
+
+Tomato, potato and carrot, written by `pipeline/crops.py build`. Each file has the same shape as index.json, plus `"crop"`.
+Market ids start with the crop (`tomato-tn-kurichi`), `onion` holds the crop's name, and every market is `flag: "weak"`
+with `why: ["days"]`: these crops have only a few days of prices, so only the price, the nearby price and the history are shown.
+Their price series are `series/<crop>-<place>.json`. `available.json` lists the crops that have a file:
+`{ "crops": [ { "id": "tomato", "markets": 260, "rows": 1097, "asOf": "2026-12-15" } ] }`.
+
 ## states.json
 
 State outlines from Natural Earth (public domain): `{ "states": [ { "id": "TN", "name": "Tamil Nadu", "rings": [ [[lon, lat], ...] ] } ] }`

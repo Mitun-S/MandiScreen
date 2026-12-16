@@ -1,4 +1,9 @@
 export type Role = 'sell' | 'buy'
+/** Onion has the full checks. The other crops have only a few days of prices so far: price check, nearby markets and history. */
+export const CROPS = ['onion', 'tomato', 'potato', 'carrot'] as const
+export type Crop = (typeof CROPS)[number]
+/** Crop markets have ids like tomato-tn-kangayam. Onion ids have no prefix. */
+export const cropOf = (id?: string): Crop => CROPS.find((c) => c !== 'onion' && id?.startsWith(`${c}-`)) ?? 'onion'
 /** look and repeat: wholesale markets. stale: a farmers' market whose price board has not moved. */
 export type Flag = 'look' | 'repeat' | 'stale' | 'normal' | 'weak'
 export type Why = 'steady' | 'still' | 'low' | 'high' | 'normal' | 'repeat' | 'same' | 'up' | 'down' | 'updated' | 'days' | 'middle' | 'stopped'
@@ -17,7 +22,8 @@ export type Market = {
   districtLocal?: string
   kind: 'wholesale' | 'farmers'
   label?: string
-  onion: 'big' | 'small'
+  /** big or small for onions; the crop's name for the other crops */
+  onion: 'big' | 'small' | Exclude<Crop, 'onion'>
   lat?: number
   lon?: number
   exact?: boolean
@@ -56,6 +62,8 @@ export type Market = {
 export type StateInfo = { id: string; name: string; lang: string; markets: number; judged: number; thin: boolean }
 export type Index = {
   asOf: string
+  /** Missing for onion. */
+  crop?: Crop
   totals: { rows: number; names: number; markets: number; firstDate: string; lastDate: string; rejected: number }
   states: StateInfo[]
   quietLimit: number

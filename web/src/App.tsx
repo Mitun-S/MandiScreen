@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check } from './Check'
 import { How } from './How'
 import { MapPage } from './MapPage'
-import { load, type Index, type Role } from './data'
+import { cropOf, load, type Crop, type Index, type Role } from './data'
 import { LANGUAGES, useWords, type Key, type Lang } from './i18n'
 
 type Page = 'check' | 'map' | 'how'
@@ -25,12 +25,16 @@ export default function App() {
   const { t, lang, setLang, day } = useWords()
   const [route, setRoute] = useState(readRoute)
   const [role, setRole] = useState<Role>('sell')
-  const [index, setIndex] = useState<Index | 'failed' | null>(null)
+  const [crop, setCrop] = useState<Crop>(() => cropOf(readRoute().id))
+  const [indexes, setIndexes] = useState<Partial<Record<Crop, Index | 'failed'>>>({})
+  const [crops, setCrops] = useState<Crop[]>(['onion'])
   const [online, setOnline] = useState(navigator.onLine)
 
   useEffect(() => {
     const go = () => {
       const next = readRoute()
+      // A link to a tomato market opens the tomato screens.
+      if (next.page === 'check' && next.id) setCrop(cropOf(next.id))
       setRoute((was) => {
         if (was.page !== next.page) scrollTo(0, 0)
         return next
@@ -40,7 +44,9 @@ export default function App() {
     const net = () => setOnline(navigator.onLine)
     addEventListener('online', net)
     addEventListener('offline', net)
-    load<Index>('/data/index.json').then(setIndex, () => setIndex('failed'))
+    load<Index>('/data/index.json').then((i) => setIndexes((x) => ({ ...x, onion: i })), () => setIndexes((x) => ({ ...x, onion: 'failed' })))
+    // Only crops with prices get a button.
+    load<{ crops: { id: Crop }[] }>('/data/crops/available.json').then((a) => setCrops(['onion', ...a.crops.map((c) => c.id)]), () => {})
     return () => {
       removeEventListener('hashchange', go)
       removeEventListener('online', net)
@@ -49,7 +55,16 @@ export default function App() {
   }, [])
 
   const tab = (page: Page, href: string, label: Key) => <a href={href} aria-current={route.page === page ? 'page' : undefined}>{t(label)}</a>
+  useEffect(() => {
+    if (crop !== 'onion') load<Index>(`/data/crops/${crop}.json`).then((i) => setIndexes((x) => ({ ...x, [crop]: i })), () => setIndexes((x) => ({ ...x, [crop]: 'failed' })))
+  }, [crop])
+  const pickCrop = (c: Crop) => {
+    setCrop(c)
+    if (location.hash !== '#/') location.hash = '#/'
+  }
+  const index = indexes[crop] ?? null
   const ready = index && index !== 'failed' ? index : null
+  const onion = indexes.onion && indexes.onion !== 'failed' ? indexes.onion : null
 
   return (
     <div className="app">
@@ -68,11 +83,11 @@ export default function App() {
       {!ready ? (
         <main><p className="wait" role="status">{index === 'failed' && t('error.load')}</p></main>
       ) : route.page === 'map' ? (
-        <MapPage index={ready} />
+        <MapPage key={crop} index={ready} crop={crop} />
       ) : route.page === 'how' ? (
-        <How index={ready} />
+        onion ? <How index={onion} /> : <main><p className="wait" role="status" /></main>
       ) : (
-        <Check index={ready} id={route.id} role={role} setRole={setRole} />
+        <Check key={crop} index={ready} id={route.id} role={role} setRole={setRole} crop={crop} crops={crops} setCrop={pickCrop} />
       )}
       {ready && (
         <footer className="foot">

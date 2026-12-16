@@ -4,8 +4,8 @@ import { Actions, OtherReasons } from './Extra'
 import { Finder, RoleSwitch } from './Finder'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
-import { load, storyMarket, type Index, type Market, type Role, type Series, type Trip } from './data'
-import { useWords } from './i18n'
+import { CROPS, load, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
 /** Loads something for one market and forgets it when the market changes. */
@@ -32,9 +32,10 @@ function recentOf(m: Market, s: Series) {
   return { p: s.p.slice(start, end), n: s.n.slice(start, end) }
 }
 
-export function Check({ index, id, role, setRole }: { index: Index; id?: string; role: Role; setRole: (r: Role) => void }) {
-  const { t } = useWords()
+export function Check({ index, id, role, setRole, crop, crops, setCrop }: { index: Index; id?: string; role: Role; setRole: (r: Role) => void; crop: Crop; crops: Crop[]; setCrop: (c: Crop) => void }) {
+  const { t, lang } = useWords()
   const [start] = useState(() => storyMarket(index))
+  const word = (c: Crop) => (lang === 'en' ? t(`crop.${c}` as Key).toLowerCase() : t(`crop.${c}` as Key))
   const [chosen, setTrip] = useState<Trip | null>(null)
   const m = index.markets.find((x) => x.id === id) ?? start
   // A farmer at an Uzhavar Sandhai brings a small load; wholesale loads are bigger. Either can be changed.
@@ -49,10 +50,13 @@ export function Check({ index, id, role, setRole }: { index: Index; id?: string;
     <main className="check">
       <section className="hero">
         <div>
-          <h1>{t('hero.title')}</h1>
+          <h1>{crop === 'onion' ? t('hero.title') : t('hero.crop', { crop: word(crop) })}</h1>
           <p>{t('hero.sub', { n: index.totals.markets })}</p>
         </div>
         <RoleSwitch role={role} setRole={setRole} />
+        {crops.length > 1 && <div className="switch crops" role="group" aria-label={t('crop.pick')}>
+          {CROPS.filter((c) => crops.includes(c)).map((c) => <button key={c} aria-pressed={c === crop} onClick={() => setCrop(c)}>{t(`crop.${c}` as Key)}</button>)}
+        </div>}
         <Finder index={index} current={m} />
       </section>
 
@@ -68,6 +72,7 @@ export function Check({ index, id, role, setRole }: { index: Index; id?: string;
         )}
       </section>
 
+      {crop !== 'onion' && <p className="crop-note">{t('crop.note', { crop: word(crop) })}</p>}
       <div className="cards">
         <PriceCard market={m} role={role} live={live?.price && live.date && live.date > m.date ? live.price : null} />
         <PatternCard market={m} index={index} recent={series.value && recentOf(m, series.value)} />
