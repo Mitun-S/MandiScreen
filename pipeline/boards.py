@@ -54,27 +54,35 @@ def episodes(g):
     return out
 
 
+def ordinary_changes(boards):
+    """The same question for changes that followed no warning: how often does a board move the way nearby boards went?"""
+    out = []
+    for g in boards.values():
+        c = g[(g.same == 1) & (g.index > 0)]
+        prev = g.loc[c.index - 1]
+        counts = prev.near.notna().to_numpy() & c.near.notna().to_numpy() & ~prev.old.to_numpy() & (prev.drift.abs() > 1).to_numpy()
+        out.append((np.sign(c.lp.to_numpy() - prev.lp.to_numpy()) == np.sign(prev.drift.to_numpy()))[counts])
+    return np.concatenate(out) if out else np.array([])
+
+
+def judge_all(full, markets):
+    full = full[full.id.map(lambda i: markets[i]["kind"] == "farmers")]
+    return {i: runs(g) for i, g in full.groupby("id") if len(g) >= MIN_REPORTS and g.near.notna().mean() > 0.5}
+
+
 def main():
     from model import rate
     places = json.loads((ROOT / "data/clean/places.json").read_text(encoding="utf-8"))
     markets = json.loads((ROOT / "data/clean/markets.json").read_text(encoding="utf-8"))["markets"]
     full = s.add_nearby(pd.read_csv(ROOT / "data/clean/daily.csv.gz", parse_dates=["date"]), markets, places)
-    full = full[full.id.map(lambda i: markets[i]["kind"] == "farmers")]
-    boards = {i: runs(g) for i, g in full.groupby("id") if len(g) >= MIN_REPORTS and g.near.notna().mean() > 0.5}
+    boards = judge_all(full, markets)
     newest = full.date.max()
     e = pd.DataFrame([x for g in boards.values() for x in episodes(g)])
     now = {i: g.iloc[-1] for i, g in boards.items() if (newest - g.date.iloc[-1]).days <= 7}
     old_days = np.concatenate([g.old.to_numpy() for g in boards.values()])
     result = {"markets": len(boards), "reports": int(sum(map(len, boards.values()))), "episodes": len(e), "right": rate(e, "right", np.random.default_rng(1)),
               "shareOfReports": round(float(old_days.mean()), 4), "now": int(sum(r.old for r in now.values())), "checkedNow": len(now)}
-    # How often would plain habit be right? The same question for ordinary changes, which followed no warning.
-    ordinary = []
-    for g in boards.values():
-        c = g[(g.same == 1) & (g.index > 0)]
-        prev = g.loc[c.index - 1]
-        counts = prev.near.notna().to_numpy() & c.near.notna().to_numpy() & ~prev.old.to_numpy() & (prev.drift.abs() > 1).to_numpy()
-        ordinary.append((np.sign(c.lp.to_numpy() - prev.lp.to_numpy()) == np.sign(prev.drift.to_numpy()))[counts])
-    ordinary = np.concatenate(ordinary)
+    ordinary = ordinary_changes(boards)
     result["ordinary"], result["ordinaryChanges"] = round(float(ordinary.mean()), 4), len(ordinary)
     (ROOT / "data/model").mkdir(parents=True, exist_ok=True)
     (ROOT / "data/model/boards.json").write_text(json.dumps(result, indent=1), encoding="utf-8")

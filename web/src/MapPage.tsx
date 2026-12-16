@@ -54,6 +54,7 @@ export function MapPage({ index }: { index: Index }) {
   const [active, setActive] = useState<Market | null>(null)
   const [sort, setSort] = useState<{ key: SortKey; up: boolean }>({ key: 'quiet', up: false })
   const [all, setAll] = useState(false)
+  const [only, setOnly] = useState(false)
   const svg = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
@@ -61,7 +62,9 @@ export function MapPage({ index }: { index: Index }) {
   }, [])
 
   const inState = useMemo(() => index.markets.filter((m) => !state || m.state === state), [index, state])
-  const markets = useMemo(() => inState.filter((m) => m.onion === onion), [inState, onion])
+  const markets = useMemo(() => inState.filter((m) => m.onion === onion && (!only || isFlagged(m))), [inState, onion, only])
+  const toCheck = inState.filter((m) => isFlagged(m) && m.daysOld <= FRESH_DAYS)
+  const listText = [`${t('map.list')} (${day(index.asOf)}):`, ...toCheck.slice(0, 20).map((m) => `• ${names(m).main}, ${where.district(m)}: ${t(flagKey(m.kind, m.flag))}`), `${location.origin}/#/map`].join('\n')
   const map = useMemo(() => {
     const shown = outlines.filter((o) => !state || o.id === state)
     return shown.length ? project(shown, markets) : null
@@ -121,6 +124,10 @@ export function MapPage({ index }: { index: Index }) {
       <div className="chips" role="group" aria-label={t('find.state')}>
         <button aria-pressed={!state} onClick={() => choose('')}>{t('find.all')} <b>{index.markets.filter((m) => m.onion === onion).length}</b></button>
         {index.states.filter((s) => s.markets > 0).map((s) => <button key={s.id} aria-pressed={state === s.id} onClick={() => choose(s.id)}>{t(`state.${s.id}` as Key)} <b>{index.markets.filter((m) => m.state === s.id && m.onion === onion).length}</b></button>)}
+      </div>
+      <div className="chips">
+        <button className="only" aria-pressed={only} onClick={() => setOnly(!only)}><Icon name="look" />{t('map.only')} <b>{toCheck.length}</b></button>
+        {only && toCheck.length > 0 && <a className="button share-list" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(listText)}`}><Icon name="share" />{t('map.share')}</a>}
       </div>
       {index.states.filter((s) => s.id === state && s.thin).map((s) => <p key={s.id} className="stale">{t('state.thin', { n: s.markets })}</p>)}
 

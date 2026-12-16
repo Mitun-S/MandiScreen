@@ -147,5 +147,17 @@
   "kinds.check": "We check that the board is up to date.",
   "how.english": "The details below are in English.",
   "price.basis": "The answers here use the {date} price.",
-  "board.inline": "No sign that this price is old"
+  "board.inline": "No sign that this price is old",
+  "next.title.sell": "Sell today or wait?",
+  "next.title.buy": "Buy today or wait?",
+  "next.low": "The last {n} times this market was this low, the price was higher 3 to 10 days later {k} times.",
+  "next.high": "The last {n} times this market was this high, the price was lower 3 to 10 days later {k} times.",
+  "next.low.state": "This market has few past cases. In this state's markets of the same kind, after a price this low, it was higher 3 to 10 days later {k} times out of {n}.",
+  "next.high.state": "This market has few past cases. In this state's markets of the same kind, after a price this high, it was lower 3 to 10 days later {k} times out of {n}.",
+  "next.median": "Middle change: {n}%",
+  "next.note": "This is what happened before, not a promise. Stored onions lose weight.",
+  "map.only": "Only markets to check",
+  "map.share": "Share this list",
+  "map.list": "Markets to check today, from MandiScreen",
+  "offline.note": "You are offline. These are the last saved prices."
 }

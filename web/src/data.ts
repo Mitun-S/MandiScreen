@@ -43,6 +43,8 @@ export type Market = {
   rain14?: number
   /** Official arrivals that day in tonnes, and what is usual for the month. Published for some states only. */
   arrivals?: { t: number; date: string; usual?: number }
+  /** The last times this market's price was this unusual: how many cases, how many moved in the seller's (low) or buyer's (high) favour 3 to 10 days later, and the middle change in percent. `from: state` = too few cases here, so markets of the same kind in this state. */
+  next?: { kind: 'low' | 'high'; n: number; better: number; median: number; from: 'market' | 'state' }
   days: number
   /** Days of prices needed before we judge. Only on weak markets. */
   need?: number
@@ -84,6 +86,8 @@ export type Validation = {
   boards?: { markets: number; reports: number; episodes: number; right: Rate; ordinary: number; now: number }
   /** How well the AI spots a kind of ring that was left out of its training. */
   newRing?: Rings
+  /** All markets: after an unusually low (high) price, the share that was higher (lower) 3 to 10 days later, next to ordinary days. */
+  next?: Record<'low' | 'high', { n: number; better: number; median: number; ordinary: number }>
   /** Which label caught what: the share marked "look" and the share marked "repeat", with rings planted and on untouched prices. */
   labels?: Record<'real' | 'ring1' | 'ring2', { look: number; repeat: number }>
   /** Our prices against a second official source. `same` is 0-1. */
@@ -160,11 +164,13 @@ export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip
 
 /** The market to open first: fresh, with something to say. Tamil Nadu first, because most of our markets are there. */
 export function storyMarket(index: Index, state?: string) {
-  const trip = { bags: 10, perKm: 25 }
+  const trip = { bags: 2, perKm: 25 }
   const points = (m: Market) =>
     (m.daysOld <= 3 ? 5 : m.daysOld <= FRESH_DAYS ? 2 : 0) +
     (m.flag === 'look' ? 4 : m.flag === 'repeat' || m.flag === 'stale' ? 3 : m.flag === 'normal' ? 1 : 0) +
     (verdictOf(m) === 'low' ? 3 : 0) +
+    // A market whose own past says something clear about waiting makes the best first example.
+    (m.next?.kind === 'low' && m.next.from === 'market' && m.next.n >= 8 && m.next.better / m.next.n >= 0.6 && (m.gapPct ?? 0) <= -15 ? 3 : 0) +
     (m.onion === 'big' ? 1 : 0) +
     (!state && m.state === 'TN' ? 4 : 0)
   const unusual = (m: Market) => Math.abs((m.gapPct ?? 0) - (m.usualGapPct ?? 0))

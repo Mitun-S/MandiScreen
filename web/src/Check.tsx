@@ -35,8 +35,10 @@ function recentOf(m: Market, s: Series) {
 export function Check({ index, id, role, setRole }: { index: Index; id?: string; role: Role; setRole: (r: Role) => void }) {
   const { t } = useWords()
   const [start] = useState(() => storyMarket(index))
-  const [trip, setTrip] = useState<Trip>({ bags: 10, perKm: 25 })
+  const [chosen, setTrip] = useState<Trip | null>(null)
   const m = index.markets.find((x) => x.id === id) ?? start
+  // A farmer at an Uzhavar Sandhai brings a small load; wholesale loads are bigger. Either can be changed.
+  const trip = chosen ?? { bags: m.kind === 'farmers' ? 2 : 10, perKm: 25 }
   const series = useFor(m.id, getSeries)
   const live = useFor(m.id, getLive).value
   const names = useNames()(m)

@@ -32,6 +32,22 @@ function Card({ n, question, children }: { n: number; question: string; children
   )
 }
 
+/** What happened the last times this market's price was this unusual. The past, not a forecast. */
+function NextTime({ market: m, role }: { market: Market; role: Role }) {
+  const { t } = useWords()
+  const x = m.next
+  if (!x) return null
+  const change = `${x.median > 0 ? '+' : ''}${Math.round(x.median)}`
+  return (
+    <div className="next">
+      <b>{t(role === 'sell' ? 'next.title.sell' : 'next.title.buy')}</b>
+      <p>{t(`next.${x.kind}${x.from === 'state' ? '.state' : ''}`, { n: x.n, k: x.better })}</p>
+      <div className="dots" role="img" aria-label={`${x.better} / ${x.n}`}>{Array.from({ length: Math.min(x.n, 40) }, (_, i) => <i key={i} className={i < Math.round((x.better / x.n) * Math.min(x.n, 40)) ? 'on' : ''} />)}</div>
+      <small>{t('next.median', { n: change })}. {t('next.note')}</small>
+    </div>
+  )
+}
+
 export function PriceCard({ market: m, role, live }: { market: Market; role: Role; live: number | null }) {
   const { t, rich, day } = useWords()
   const gapText = useGapText()
@@ -63,6 +79,7 @@ export function PriceCard({ market: m, role, live }: { market: Market; role: Rol
       {live != null && <p className="fresh">{t('price.today', { price: t('price.kilo', { price: kilo(live) }) })}</p>}
       {live != null && live !== m.price && <p className="soft">{t('price.basis', { date: day(m.date, false) })}</p>}
       {m.daysOld > 7 && <p className="stale">{t('price.old', { n: m.daysOld })}</p>}
+      <NextTime market={m} role={role} />
     </Card>
   )
 }

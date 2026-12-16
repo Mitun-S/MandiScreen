@@ -26,6 +26,7 @@ export default function App() {
   const [route, setRoute] = useState(readRoute)
   const [role, setRole] = useState<Role>('sell')
   const [index, setIndex] = useState<Index | 'failed' | null>(null)
+  const [online, setOnline] = useState(navigator.onLine)
 
   useEffect(() => {
     const go = () => {
@@ -36,8 +37,15 @@ export default function App() {
       })
     }
     addEventListener('hashchange', go)
+    const net = () => setOnline(navigator.onLine)
+    addEventListener('online', net)
+    addEventListener('offline', net)
     load<Index>('/data/index.json').then(setIndex, () => setIndex('failed'))
-    return () => removeEventListener('hashchange', go)
+    return () => {
+      removeEventListener('hashchange', go)
+      removeEventListener('online', net)
+      removeEventListener('offline', net)
+    }
   }, [])
 
   const tab = (page: Page, href: string, label: Key) => <a href={href} aria-current={route.page === page ? 'page' : undefined}>{t(label)}</a>
@@ -56,6 +64,7 @@ export default function App() {
           {Object.entries(LANGUAGES).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
         </select>
       </header>
+      {!online && <p className="offline" role="status">{t('offline.note')}</p>}
       {!ready ? (
         <main><p className="wait" role="status">{index === 'failed' && t('error.load')}</p></main>
       ) : route.page === 'map' ? (

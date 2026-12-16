@@ -53,11 +53,12 @@ export function How({ index }: { index: Index }) {
   const supply = index.states.filter((s) => index.markets.some((m) => m.state === s.id && m.arrivals)).map((s) => s.name)
   const tested = test.byState.map((s) => ({ ...s, name: index.states.find((x) => x.id === s.state)?.name ?? s.state }))
 
-  const { boards, newRing, crossCheck, labels } = test
+  const { boards, newRing, crossCheck, labels, next } = test
   const share = (v: number) => `${Math.round(v * 100)}%`
   const proofs = [
     crossCheck && { number: `${(crossCheck.same * 100).toFixed(1)}%`, says: 'of our prices matched a second official source', detail: `${n(crossCheck.compared)} prices compared: ${crossCheck.sources.join(', ')}` },
     boards && { number: pc(boards.right), says: `of out-of-date price boards later moved the way nearby boards had gone. For ordinary changes it is ${Math.round(boards.ordinary * 100)}%.`, detail: `${n(boards.episodes)} cases from ${n(boards.markets)} farmers' markets` },
+    next && { number: pc({ v: next.low.better / next.low.n, lo: 0, hi: 0 }), says: `of unusually low prices were higher 3 to 10 days later. On ordinary days it is ${Math.round(next.low.ordinary * 100)}%.`, detail: `${n(next.low.n)} cases, judged only with what was known on each day. This is what "Sell today or wait?" shows.` },
   ].filter((p) => !!p)
 
   return (

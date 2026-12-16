@@ -8,6 +8,7 @@ import pandas as pd
 
 import boards
 import model as ai
+import next as ahead
 import names as N
 import screen as s
 
@@ -157,6 +158,7 @@ def main():
     newest = full.date.max()
     new, quiet = ai.make_blocks(full, markets), Quiet()
     scored = {i: list(zip(*quiet.look([b.clues() for b in bs]))) for i, bs in new.items()}
+    after, after_check = ahead.build(full, markets)
     supply = read("data/arrivals/summary.json") if (ROOT / "data/arrivals/summary.json").exists() else {"markets": {}, "crossCheck": None}
 
     series = OUT / "series"
@@ -171,6 +173,10 @@ def main():
             judge_wholesale(item, m, new.get(ident, []), quiet, scored)
         else:
             judge_board(item, m, g)
+        # Unusually low or high today (the app's own rule): what happened the last times it was like this.
+        unusual = item.get("rank") is not None and item.get("gapPct") is not None and ("low" if item["rank"] >= 0.9 and item["gapPct"] <= -3 else "high" if item["rank"] <= 0.1 and item["gapPct"] >= 3 else None)
+        if unusual and after.get((ident, unusual), {}).get("n", 0) >= ahead.MIN_CASES:
+            item["next"] = {"kind": unusual, **after[(ident, unusual)]}
         if m["place"] in supply["markets"] and m["onion"] == "big":
             item["arrivals"] = supply["markets"][m["place"]]
         items.append({k: v for k, v in item.items() if v is not None})
@@ -189,6 +195,7 @@ def main():
     (OUT / "example.json").write_text(json.dumps(example(new, quiet), separators=(",", ":")), encoding="utf-8")
     check = read("data/model/validation.json")
     check["boards"] = read("data/model/boards.json")
+    check["next"] = after_check
     if supply["crossCheck"]:
         check["crossCheck"] = supply["crossCheck"]
     (OUT / "validation.json").write_text(json.dumps(check, separators=(",", ":")), encoding="utf-8")

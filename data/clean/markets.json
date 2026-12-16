@@ -1,26 +1,26 @@
 {
  "summary": {
-  "rawRows": 79311,
-  "duplicateRows": 4942,
-  "unclearType": 577,
+  "rawRows": 80228,
+  "duplicateRows": 4943,
+  "unclearType": 584,
   "rejectedRows": 67,
   "rejectedByReason": {
    "over 5 times away from that day's price": 51,
    "missing or zero price": 14,
    "price outside its own range": 2
   },
-  "goodRows": 73725,
-  "rawNames": 718,
-  "markets": 386,
+  "goodRows": 74634,
+  "rawNames": 727,
+  "markets": 393,
   "firstDate": "2008-05-14",
-  "lastDate": "2026-12-12",
+  "lastDate": "2026-12-15",
   "rowsByState": {
-   "TN": 33910,
-   "MH": 20399,
-   "KL": 10805,
-   "KA": 5061,
-   "TS": 3212,
-   "AP": 338
+   "TN": 34423,
+   "MH": 20552,
+   "KL": 10952,
+   "KA": 5112,
+   "TS": 3251,
+   "AP": 344
   },
   "rejectedExamples": [
    {
@@ -117,11 +117,11 @@
    "sourceNames": [
     "Kurnool APMC"
    ],
-   "days": 200,
+   "days": 202,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.045,
-   "spread": 0.821,
+   "spread": 0.825,
    "weak": []
   },
   "ap-yerraguntla": {
@@ -135,9 +135,9 @@
    "sourceNames": [
     "Yerraguntla APMC"
    ],
-   "days": 138,
+   "days": 142,
    "first": "2026-07-23",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.986,
    "spread": 0.129,
    "weak": []
@@ -178,6 +178,24 @@
    "spread": 0.0,
    "weak": []
   },
+  "ka-bagalkot": {
+   "place": "ka-bagalkot",
+   "name": "Bagalkot",
+   "state": "KA",
+   "district": "Bagalkot",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Bagalkot APMC"
+   ],
+   "days": 2,
+   "first": "2026-12-12",
+   "last": "2026-12-15",
+   "middleShare": 0.0,
+   "spread": 1.151,
+   "weak": []
+  },
   "ka-bangarpet": {
    "place": "ka-bangarpet",
    "name": "Bangarpet",
@@ -189,11 +207,11 @@
    "sourceNames": [
     "Bangarpet APMC"
    ],
-   "days": 280,
+   "days": 282,
    "first": "2025-12-09",
-   "last": "2026-12-11",
-   "middleShare": 0.293,
-   "spread": 0.388,
+   "last": "2026-12-14",
+   "middleShare": 0.291,
+   "spread": 0.375,
    "weak": []
   },
   "ka-belagavi": {
@@ -226,10 +244,10 @@
     "Bangalore APMC",
     "Bengaluru APMC"
    ],
-   "days": 291,
+   "days": 293,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.464,
+   "last": "2026-12-15",
+   "middleShare": 0.461,
    "spread": 0.4,
    "weak": []
   },
@@ -262,10 +280,10 @@
    "sourceNames": [
     "Chickkaballapura APMC"
    ],
-   "days": 255,
+   "days": 259,
    "first": "2025-11-01",
-   "last": "2026-12-08",
-   "middleShare": 0.718,
+   "last": "2026-12-14",
+   "middleShare": 0.71,
    "spread": 0.105,
    "weak": []
   },
@@ -281,11 +299,11 @@
     "Chikkamagalore APMC",
     "Chikkamagaluru APMC"
    ],
-   "days": 270,
+   "days": 273,
    "first": "2025-11-28",
-   "last": "2026-12-11",
-   "middleShare": 0.944,
-   "spread": 0.068,
+   "last": "2026-12-14",
+   "middleShare": 0.945,
+   "spread": 0.065,
    "weak": []
   },
   "ka-chintamani": {
@@ -299,11 +317,11 @@
    "sourceNames": [
     "Chintamani APMC"
    ],
-   "days": 33,
+   "days": 37,
    "first": "2025-11-28",
-   "last": "2026-12-11",
-   "middleShare": 0.515,
-   "spread": 0.286,
+   "last": "2026-12-15",
+   "middleShare": 0.459,
+   "spread": 0.364,
    "weak": []
   },
   "ka-davangere": {
@@ -317,10 +335,10 @@
    "sourceNames": [
     "Davangere APMC"
    ],
-   "days": 261,
+   "days": 263,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.199,
+   "last": "2026-12-15",
+   "middleShare": 0.198,
    "spread": 0.55,
    "weak": []
   },
@@ -336,10 +354,10 @@
     "Doddaballa Pur APMC",
     "Doddaballapur APMC"
    ],
-   "days": 243,
+   "days": 245,
    "first": "2025-12-04",
-   "last": "2026-12-11",
-   "middleShare": 0.453,
+   "last": "2026-12-15",
+   "middleShare": 0.449,
    "spread": 0.286,
    "weak": []
   },
@@ -354,11 +372,11 @@
    "sourceNames": [
     "Gadag APMC"
    ],
-   "days": 68,
+   "days": 70,
    "first": "2025-12-05",
-   "last": "2026-12-12",
-   "middleShare": 0.037,
-   "spread": 1.304,
+   "last": "2026-12-15",
+   "middleShare": 0.036,
+   "spread": 1.286,
    "weak": []
   },
   "ka-gauribidanur": {
@@ -373,9 +391,9 @@
     "Gauribidanur APMC",
     "Gowribidanoor APMC"
    ],
-   "days": 283,
+   "days": 286,
    "first": "2025-11-17",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.678,
    "spread": 0.4,
    "weak": []
@@ -409,10 +427,10 @@
    "sourceNames": [
     "Hospet APMC"
    ],
-   "days": 215,
+   "days": 217,
    "first": "2025-11-25",
-   "last": "2026-12-09",
-   "middleShare": 0.358,
+   "last": "2026-12-15",
+   "middleShare": 0.355,
    "spread": 0.143,
    "weak": []
   },
@@ -429,11 +447,11 @@
     "Hubballi APMC",
     "Hubli (Amaragol) APMC"
    ],
-   "days": 264,
+   "days": 266,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.03,
-   "spread": 0.889,
+   "spread": 0.888,
    "weak": []
   },
   "ka-jamakhandi": {
@@ -472,7 +490,9 @@
    "last": "2026-11-12",
    "middleShare": 0.958,
    "spread": 0.0,
-   "weak": []
+   "weak": [
+    "stopped"
+   ]
   },
   "ka-kadur": {
    "place": "ka-kadur",
@@ -485,10 +505,10 @@
    "sourceNames": [
     "Kadur APMC"
    ],
-   "days": 165,
+   "days": 166,
    "first": "2025-12-15",
-   "last": "2026-12-11",
-   "middleShare": 0.467,
+   "last": "2026-12-14",
+   "middleShare": 0.47,
    "spread": 0.092,
    "weak": []
   },
@@ -504,9 +524,9 @@
     "Kalaburagi APMC",
     "Kalburgi APMC"
    ],
-   "days": 88,
+   "days": 89,
    "first": "2025-11-12",
-   "last": "2026-12-09",
+   "last": "2026-12-12",
    "middleShare": 0.955,
    "spread": 1.6,
    "weak": [
@@ -542,10 +562,10 @@
    "sourceNames": [
     "Mysuru APMC"
    ],
-   "days": 129,
+   "days": 132,
    "first": "2026-04-01",
-   "last": "2026-12-09",
-   "middleShare": 0.163,
+   "last": "2026-12-14",
+   "middleShare": 0.159,
    "spread": 0.6,
    "weak": []
   },
@@ -616,11 +636,11 @@
    "sourceNames": [
     "Shimoga APMC"
    ],
-   "days": 232,
+   "days": 234,
    "first": "2025-12-08",
-   "last": "2026-12-11",
-   "middleShare": 0.565,
-   "spread": 0.525,
+   "last": "2026-12-15",
+   "middleShare": 0.56,
+   "spread": 0.597,
    "weak": [
     "middle"
    ]
@@ -672,10 +692,10 @@
    "sourceNames": [
     "Udupi APMC"
    ],
-   "days": 239,
+   "days": 242,
    "first": "2025-11-03",
-   "last": "2026-12-10",
-   "middleShare": 0.142,
+   "last": "2026-12-15",
+   "middleShare": 0.153,
    "spread": 0.062,
    "weak": []
   },
@@ -691,10 +711,10 @@
     "Bijapur APMC",
     "Vijayapura APMC"
    ],
-   "days": 132,
+   "days": 133,
    "first": "2025-11-03",
-   "last": "2026-12-10",
-   "middleShare": 0.106,
+   "last": "2026-12-14",
+   "middleShare": 0.105,
    "spread": 1.333,
    "weak": []
   },
@@ -709,11 +729,11 @@
    "sourceNames": [
     "Alappuzha Market"
    ],
-   "days": 25,
+   "days": 28,
    "first": "2026-11-12",
-   "last": "2026-12-12",
-   "middleShare": 0.56,
-   "spread": 0.065,
+   "last": "2026-12-15",
+   "middleShare": 0.536,
+   "spread": 0.084,
    "weak": []
   },
   "kl-alappuzha-small": {
@@ -732,7 +752,9 @@
    "last": "2026-11-12",
    "middleShare": 1.0,
    "spread": 0.015,
-   "weak": []
+   "weak": [
+    "stopped"
+   ]
   },
   "kl-aluva": {
    "place": "kl-aluva",
@@ -746,10 +768,10 @@
     "Aluva APMC",
     "Aluva Market"
    ],
-   "days": 141,
+   "days": 143,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.546,
+   "last": "2026-12-15",
+   "middleShare": 0.545,
    "spread": 0.164,
    "weak": []
   },
@@ -765,10 +787,10 @@
     "Anchal APMC",
     "Anchal Market"
    ],
-   "days": 156,
+   "days": 159,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.997,
+   "last": "2026-12-14",
+   "middleShare": 0.991,
    "spread": 0.0,
    "weak": []
   },
@@ -784,9 +806,9 @@
     "Anchal APMC",
     "Anchal Market"
    ],
-   "days": 150,
+   "days": 153,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.967,
    "spread": 0.0,
    "weak": []
@@ -803,10 +825,10 @@
     "Angamaly APMC",
     "Angamaly Market"
    ],
-   "days": 150,
+   "days": 153,
    "first": "2026-03-20",
-   "last": "2026-12-11",
-   "middleShare": 0.653,
+   "last": "2026-12-15",
+   "middleShare": 0.647,
    "spread": 0.113,
    "weak": []
   },
@@ -842,10 +864,10 @@
     "Aralamoodu APMC",
     "Aralamoodu Market"
    ],
-   "days": 165,
+   "days": 168,
    "first": "2026-01-20",
-   "last": "2026-12-11",
-   "middleShare": 0.127,
+   "last": "2026-12-15",
+   "middleShare": 0.137,
    "spread": 0.111,
    "weak": []
   },
@@ -860,10 +882,10 @@
    "sourceNames": [
     "Aralamoodu Market"
    ],
-   "days": 87,
+   "days": 90,
    "first": "2026-08-27",
-   "last": "2026-12-11",
-   "middleShare": 0.322,
+   "last": "2026-12-15",
+   "middleShare": 0.333,
    "spread": 0.071,
    "weak": []
   },
@@ -879,9 +901,9 @@
     "Aroor APMC",
     "Aroor Market"
    ],
-   "days": 116,
+   "days": 117,
    "first": "2026-01-20",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 1.0,
    "spread": 0.038,
    "weak": []
@@ -917,9 +939,9 @@
     "Athirampuzha APMC",
     "Athirampuzha Market"
    ],
-   "days": 123,
+   "days": 125,
    "first": "2025-12-10",
-   "last": "2026-12-10",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.043,
    "weak": []
@@ -936,9 +958,9 @@
     "Athirampuzha APMC",
     "Athirampuzha Market"
    ],
-   "days": 122,
+   "days": 124,
    "first": "2025-12-10",
-   "last": "2026-12-10",
+   "last": "2026-12-15",
    "middleShare": 0.984,
    "spread": 0.028,
    "weak": []
@@ -955,10 +977,10 @@
     "Balarampuram APMC",
     "Balarampuram Market"
    ],
-   "days": 144,
+   "days": 146,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.826,
+   "last": "2026-12-14",
+   "middleShare": 0.829,
    "spread": 0.0,
    "weak": []
   },
@@ -974,9 +996,9 @@
     "Broadway market APMC",
     "Broadway market Market"
    ],
-   "days": 132,
+   "days": 133,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.008,
    "spread": 0.185,
    "weak": []
@@ -1031,9 +1053,9 @@
     "Chalakudy APMC",
     "Chalakudy Market"
    ],
-   "days": 100,
+   "days": 101,
    "first": "2026-01-20",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.02,
    "spread": 0.108,
    "weak": []
@@ -1050,9 +1072,9 @@
     "Chathanoor APMC",
     "Chathanoor Market"
    ],
-   "days": 162,
+   "days": 164,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -1069,9 +1091,9 @@
     "Chavakkad APMC",
     "Chavakkad Market"
    ],
-   "days": 139,
+   "days": 141,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.0,
    "spread": 0.152,
    "weak": []
@@ -1088,10 +1110,10 @@
     "Chelakkara APMC",
     "Chelakkara Market"
    ],
-   "days": 152,
+   "days": 156,
    "first": "2025-12-10",
-   "last": "2026-12-09",
-   "middleShare": 0.447,
+   "last": "2026-12-15",
+   "middleShare": 0.455,
    "spread": 0.069,
    "weak": []
   },
@@ -1107,11 +1129,11 @@
     "Chengannur APMC",
     "Chengannur Market"
    ],
-   "days": 142,
+   "days": 144,
    "first": "2025-12-10",
-   "last": "2026-12-12",
-   "middleShare": 0.039,
-   "spread": 0.083,
+   "last": "2026-12-15",
+   "middleShare": 0.038,
+   "spread": 0.08,
    "weak": []
   },
   "kl-chengannur-small": {
@@ -1126,10 +1148,10 @@
     "Chengannur APMC",
     "Chengannur Market"
    ],
-   "days": 135,
+   "days": 136,
    "first": "2025-12-10",
-   "last": "2026-12-12",
-   "middleShare": 0.052,
+   "last": "2026-12-15",
+   "middleShare": 0.051,
    "spread": 0.047,
    "weak": []
   },
@@ -1145,10 +1167,10 @@
     "Cherthala APMC",
     "Cherthala Market"
    ],
-   "days": 101,
+   "days": 103,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.713,
+   "last": "2026-12-15",
+   "middleShare": 0.699,
    "spread": 0.059,
    "weak": []
   },
@@ -1164,10 +1186,10 @@
     "Ettumanoor APMC",
     "Ettumanoor Market"
    ],
-   "days": 145,
+   "days": 146,
    "first": "2025-12-10",
-   "last": "2026-12-10",
-   "middleShare": 0.724,
+   "last": "2026-12-14",
+   "middleShare": 0.726,
    "spread": 0.088,
    "weak": []
   },
@@ -1183,14 +1205,12 @@
     "Harippad APMC",
     "Harippad Market"
    ],
-   "days": 33,
+   "days": 34,
    "first": "2025-12-10",
-   "last": "2026-11-09",
+   "last": "2026-12-15",
    "middleShare": 0.0,
-   "spread": 0.167,
-   "weak": [
-    "stopped"
-   ]
+   "spread": 0.164,
+   "weak": []
   },
   "kl-harippad-small": {
    "place": "kl-harippad",
@@ -1204,14 +1224,12 @@
     "Harippad APMC",
     "Harippad Market"
    ],
-   "days": 33,
+   "days": 34,
    "first": "2025-12-10",
-   "last": "2026-11-09",
+   "last": "2026-12-15",
    "middleShare": 0.0,
-   "spread": 0.077,
-   "weak": [
-    "stopped"
-   ]
+   "spread": 0.074,
+   "weak": []
   },
   "kl-irinjalakkuda": {
    "place": "kl-irinjalakkuda",
@@ -1224,11 +1242,11 @@
    "sourceNames": [
     "Irinjalakkuda Market"
    ],
-   "days": 70,
+   "days": 71,
    "first": "2026-06-10",
-   "last": "2026-12-11",
-   "middleShare": 0.214,
-   "spread": 0.049,
+   "last": "2026-12-12",
+   "middleShare": 0.211,
+   "spread": 0.05,
    "weak": []
   },
   "kl-kallachi": {
@@ -1243,10 +1261,10 @@
     "Kallachi APMC",
     "Kallachi Market"
    ],
-   "days": 172,
+   "days": 175,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.988,
+   "last": "2026-12-15",
+   "middleShare": 0.989,
    "spread": 0.083,
    "weak": []
   },
@@ -1262,10 +1280,10 @@
     "Kanjangadu APMC",
     "Kanjangadu Market"
    ],
-   "days": 142,
+   "days": 144,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.211,
+   "last": "2026-12-14",
+   "middleShare": 0.208,
    "spread": 0.125,
    "weak": []
   },
@@ -1281,9 +1299,9 @@
     "Kanjirappally APMC",
     "Kanjirappally Market"
    ],
-   "days": 143,
+   "days": 145,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.014,
    "spread": 0.104,
    "weak": []
@@ -1300,9 +1318,9 @@
     "Kannur APMC",
     "Kannur Market"
    ],
-   "days": 163,
+   "days": 165,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.982,
    "spread": 0.038,
    "weak": []
@@ -1319,11 +1337,11 @@
     "Kattappana APMC",
     "Kattappana Market"
    ],
-   "days": 39,
+   "days": 40,
    "first": "2025-12-10",
-   "last": "2026-12-06",
-   "middleShare": 0.205,
-   "spread": 0.083,
+   "last": "2026-12-14",
+   "middleShare": 0.2,
+   "spread": 0.082,
    "weak": []
   },
   "kl-kattappana-small": {
@@ -1338,11 +1356,11 @@
     "Kattappana APMC",
     "Kattappana Market"
    ],
-   "days": 32,
+   "days": 33,
    "first": "2025-12-10",
-   "last": "2026-11-25",
-   "middleShare": 0.156,
-   "spread": 0.069,
+   "last": "2026-12-14",
+   "middleShare": 0.152,
+   "spread": 0.071,
    "weak": []
   },
   "kl-kayamkulam": {
@@ -1357,9 +1375,9 @@
     "Kayamkulam APMC",
     "Kayamkulam Market"
    ],
-   "days": 184,
+   "days": 187,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.042,
    "weak": []
@@ -1376,9 +1394,9 @@
     "Kayamkulam APMC",
     "Kayamkulam Market"
    ],
-   "days": 182,
+   "days": 185,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.029,
    "weak": []
@@ -1415,11 +1433,11 @@
     "Koduvayoor APMC",
     "Koduvayoor Market"
    ],
-   "days": 168,
+   "days": 171,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 1.0,
-   "spread": 0.084,
+   "spread": 0.085,
    "weak": []
   },
   "kl-koduvayoor-small": {
@@ -1434,11 +1452,11 @@
     "Koduvayoor APMC",
     "Koduvayoor Market"
    ],
-   "days": 169,
+   "days": 172,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.988,
-   "spread": 0.047,
+   "spread": 0.046,
    "weak": []
   },
   "kl-kollengode": {
@@ -1453,9 +1471,9 @@
     "Kollengode APMC",
     "Kollengode Market"
    ],
-   "days": 146,
+   "days": 147,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.993,
    "spread": 0.095,
    "weak": []
@@ -1472,10 +1490,10 @@
     "Kollengode APMC",
     "Kollengode Market"
    ],
-   "days": 148,
+   "days": 149,
    "first": "2025-12-10",
-   "last": "2026-12-12",
-   "middleShare": 0.986,
+   "last": "2026-12-14",
+   "middleShare": 0.987,
    "spread": 0.06,
    "weak": []
   },
@@ -1490,10 +1508,10 @@
    "sourceNames": [
     "Kondotty Market"
    ],
-   "days": 124,
+   "days": 126,
    "first": "2026-06-10",
-   "last": "2026-12-09",
-   "middleShare": 0.315,
+   "last": "2026-12-14",
+   "middleShare": 0.317,
    "spread": 0.098,
    "weak": []
   },
@@ -1508,10 +1526,10 @@
    "sourceNames": [
     "Kondotty Market"
    ],
-   "days": 126,
+   "days": 128,
    "first": "2026-06-09",
-   "last": "2026-12-09",
-   "middleShare": 0.294,
+   "last": "2026-12-14",
+   "middleShare": 0.305,
    "spread": 0.05,
    "weak": []
   },
@@ -1546,9 +1564,9 @@
     "Kottakkal APMC",
     "Kottakkal Market"
    ],
-   "days": 101,
+   "days": 102,
    "first": "2026-03-20",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "middleShare": 0.99,
    "spread": 0.057,
    "weak": []
@@ -1586,9 +1604,9 @@
     "Kottayam APMC",
     "Kottayam Market"
    ],
-   "days": 112,
+   "days": 113,
    "first": "2025-12-10",
-   "last": "2026-12-10",
+   "last": "2026-12-14",
    "middleShare": 1.0,
    "spread": 0.082,
    "weak": []
@@ -1605,9 +1623,9 @@
     "Kottayam APMC",
     "Kottayam Market"
    ],
-   "days": 104,
+   "days": 105,
    "first": "2025-12-10",
-   "last": "2026-12-10",
+   "last": "2026-12-14",
    "middleShare": 1.0,
    "spread": 0.052,
    "weak": []
@@ -1624,10 +1642,10 @@
     "Kuruppanthura APMC",
     "Kuruppanthura Market"
    ],
-   "days": 113,
+   "days": 115,
    "first": "2025-12-10",
-   "last": "2026-12-10",
-   "middleShare": 0.195,
+   "last": "2026-12-14",
+   "middleShare": 0.191,
    "spread": 0.067,
    "weak": []
   },
@@ -1663,11 +1681,11 @@
     "Madhavapuram APMC",
     "Madhavapuram Market"
    ],
-   "days": 114,
+   "days": 116,
    "first": "2025-12-10",
-   "last": "2026-12-07",
-   "middleShare": 0.588,
-   "spread": 0.094,
+   "last": "2026-12-15",
+   "middleShare": 0.595,
+   "spread": 0.093,
    "weak": []
   },
   "kl-madhavapuram-small": {
@@ -1682,11 +1700,11 @@
     "Madhavapuram APMC",
     "Madhavapuram Market"
    ],
-   "days": 112,
+   "days": 114,
    "first": "2025-12-10",
-   "last": "2026-12-07",
-   "middleShare": 0.562,
-   "spread": 0.057,
+   "last": "2026-12-15",
+   "middleShare": 0.561,
+   "spread": 0.056,
    "weak": []
   },
   "kl-manjeri": {
@@ -1701,11 +1719,11 @@
     "Manjeri APMC",
     "Manjeri Market"
    ],
-   "days": 182,
+   "days": 185,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.989,
-   "spread": 0.021,
+   "spread": 0.022,
    "weak": []
   },
   "kl-mannar": {
@@ -1756,11 +1774,11 @@
     "Mukkom APMC",
     "Mukkom Market"
    ],
-   "days": 153,
+   "days": 155,
    "first": "2025-12-10",
-   "last": "2026-12-10",
-   "middleShare": 0.725,
-   "spread": 0.083,
+   "last": "2026-12-14",
+   "middleShare": 0.716,
+   "spread": 0.087,
    "weak": []
   },
   "kl-munnar": {
@@ -1813,10 +1831,10 @@
     "Neeleswaram APMC",
     "Neeleswaram Market"
    ],
-   "days": 123,
+   "days": 124,
    "first": "2025-12-10",
-   "last": "2026-12-10",
-   "middleShare": 0.976,
+   "last": "2026-12-14",
+   "middleShare": 0.968,
    "spread": 0.071,
    "weak": []
   },
@@ -1831,10 +1849,10 @@
    "sourceNames": [
     "Pala Market"
    ],
-   "days": 139,
+   "days": 141,
    "first": "2026-06-04",
-   "last": "2026-12-12",
-   "middleShare": 0.367,
+   "last": "2026-12-15",
+   "middleShare": 0.362,
    "spread": 0.125,
    "weak": []
   },
@@ -1849,10 +1867,10 @@
    "sourceNames": [
     "Pala Market"
    ],
-   "days": 137,
+   "days": 139,
    "first": "2026-06-08",
-   "last": "2026-12-12",
-   "middleShare": 0.292,
+   "last": "2026-12-15",
+   "middleShare": 0.302,
    "spread": 0.07,
    "weak": []
   },
@@ -1868,9 +1886,9 @@
     "Palakkad APMC",
     "Palakkad Market"
    ],
-   "days": 153,
+   "days": 155,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.0,
    "spread": 0.135,
    "weak": []
@@ -1887,9 +1905,9 @@
     "Palakkad APMC",
     "Palakkad Market"
    ],
-   "days": 151,
+   "days": 153,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.0,
    "spread": 0.104,
    "weak": []
@@ -1945,10 +1963,10 @@
     "Parappanangadi APMC",
     "Parappanangadi Market"
    ],
-   "days": 144,
+   "days": 145,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.958,
+   "last": "2026-12-14",
+   "middleShare": 0.959,
    "spread": 0.042,
    "weak": []
   },
@@ -1964,9 +1982,9 @@
     "Parappanangadi APMC",
     "Parappanangadi Market"
    ],
-   "days": 141,
+   "days": 142,
    "first": "2026-01-20",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.993,
    "spread": 0.023,
    "weak": []
@@ -1982,10 +2000,10 @@
    "sourceNames": [
     "Parassala Market"
    ],
-   "days": 54,
+   "days": 57,
    "first": "2026-08-22",
-   "last": "2026-12-12",
-   "middleShare": 0.963,
+   "last": "2026-12-15",
+   "middleShare": 0.965,
    "spread": 0.059,
    "weak": []
   },
@@ -2001,10 +2019,10 @@
     "Pattambi APMC",
     "Pattambi Market"
    ],
-   "days": 157,
+   "days": 160,
    "first": "2025-12-10",
-   "last": "2026-12-09",
-   "middleShare": 0.42,
+   "last": "2026-12-15",
+   "middleShare": 0.412,
    "spread": 0.083,
    "weak": []
   },
@@ -2020,11 +2038,11 @@
     "Pattambi APMC",
     "Pattambi Market"
    ],
-   "days": 153,
+   "days": 156,
    "first": "2025-12-10",
-   "last": "2026-12-12",
-   "middleShare": 0.405,
-   "spread": 0.081,
+   "last": "2026-12-15",
+   "middleShare": 0.417,
+   "spread": 0.074,
    "weak": []
   },
   "kl-perambra": {
@@ -2039,10 +2057,10 @@
     "Perambra APMC",
     "Perambra Market"
    ],
-   "days": 112,
+   "days": 113,
    "first": "2025-12-10",
-   "last": "2026-12-09",
-   "middleShare": 0.473,
+   "last": "2026-12-14",
+   "middleShare": 0.469,
    "spread": 0.087,
    "weak": []
   },
@@ -2058,10 +2076,10 @@
     "Perinthalmanna APMC",
     "Perinthalmanna Market"
    ],
-   "days": 136,
+   "days": 137,
    "first": "2026-01-20",
-   "last": "2026-12-11",
-   "middleShare": 0.294,
+   "last": "2026-12-14",
+   "middleShare": 0.292,
    "spread": 0.182,
    "weak": []
   },
@@ -2077,10 +2095,10 @@
     "Perumbavoor APMC",
     "Perumbavoor Market"
    ],
-   "days": 151,
+   "days": 153,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.662,
+   "last": "2026-12-15",
+   "middleShare": 0.667,
    "spread": 0.2,
    "weak": []
   },
@@ -2096,10 +2114,10 @@
     "Piravam APMC",
     "Piravam Market"
    ],
-   "days": 89,
+   "days": 91,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.506,
+   "last": "2026-12-14",
+   "middleShare": 0.516,
    "spread": 0.286,
    "weak": []
   },
@@ -2119,7 +2137,9 @@
    "last": "2026-11-12",
    "middleShare": 0.667,
    "spread": 0.143,
-   "weak": []
+   "weak": [
+    "stopped"
+   ]
   },
   "kl-pothencode": {
    "place": "kl-pothencode",
@@ -2133,9 +2153,9 @@
     "Pothencode APMC",
     "Pothencode Market"
    ],
-   "days": 162,
+   "days": 164,
    "first": "2026-01-20",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.012,
    "spread": 0.077,
    "weak": []
@@ -2151,10 +2171,10 @@
    "sourceNames": [
     "Punalur Market"
    ],
-   "days": 154,
+   "days": 155,
    "first": "2026-06-05",
-   "last": "2026-12-10",
-   "middleShare": 0.247,
+   "last": "2026-12-12",
+   "middleShare": 0.245,
    "spread": 0.111,
    "weak": []
   },
@@ -2167,16 +2187,15 @@
    "label": null,
    "onion": "big",
    "sourceNames": [
-    "Quilandy APMC"
+    "Quilandy APMC",
+    "Quilandy Market"
    ],
-   "days": 11,
+   "days": 12,
    "first": "2026-01-20",
-   "last": "2026-05-21",
+   "last": "2026-12-14",
    "middleShare": 0.0,
    "spread": 0.045,
-   "weak": [
-    "stopped"
-   ]
+   "weak": []
   },
   "kl-taliparamba": {
    "place": "kl-taliparamba",
@@ -2190,9 +2209,9 @@
     "Taliparamba APMC",
     "Taliparamba Market"
    ],
-   "days": 182,
+   "days": 185,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.962,
    "spread": 0.04,
    "weak": []
@@ -2209,10 +2228,10 @@
     "Thalasserry APMC",
     "Thalasserry Market"
    ],
-   "days": 183,
+   "days": 187,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.541,
+   "last": "2026-12-15",
+   "middleShare": 0.551,
    "spread": 0.2,
    "weak": []
   },
@@ -2228,11 +2247,11 @@
     "Thalayolaparambu APMC",
     "Thalayolaparambu Market"
    ],
-   "days": 133,
+   "days": 136,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.195,
-   "spread": 0.073,
+   "last": "2026-12-15",
+   "middleShare": 0.191,
+   "spread": 0.072,
    "weak": []
   },
   "kl-thalayolaparambu-small": {
@@ -2247,10 +2266,10 @@
     "Thalayolaparambu APMC",
     "Thalayolaparambu Market"
    ],
-   "days": 132,
+   "days": 134,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.439,
+   "last": "2026-12-15",
+   "middleShare": 0.433,
    "spread": 0.047,
    "weak": []
   },
@@ -2266,10 +2285,10 @@
     "Thamarassery APMC",
     "Thamarassery Market"
    ],
-   "days": 141,
+   "days": 143,
    "first": "2026-01-20",
-   "last": "2026-12-11",
-   "middleShare": 0.255,
+   "last": "2026-12-15",
+   "middleShare": 0.252,
    "spread": 0.053,
    "weak": []
   },
@@ -2323,9 +2342,9 @@
     "Thodupuzha APMC",
     "Thodupuzha Market"
    ],
-   "days": 36,
+   "days": 37,
    "first": "2025-12-10",
-   "last": "2026-12-10",
+   "last": "2026-12-14",
    "middleShare": 0.0,
    "spread": 0.025,
    "weak": []
@@ -2342,11 +2361,11 @@
     "Thrippunithura APMC",
     "Thrippunithura Market"
    ],
-   "days": 162,
+   "days": 164,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.16,
-   "spread": 0.056,
+   "last": "2026-12-15",
+   "middleShare": 0.159,
+   "spread": 0.061,
    "weak": []
   },
   "kl-thrissur": {
@@ -2420,9 +2439,9 @@
     "Vadakkenchery APMC",
     "Vadakkenchery Market"
    ],
-   "days": 152,
+   "days": 155,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.026,
    "spread": 0.125,
    "weak": []
@@ -2439,11 +2458,11 @@
     "Vadakkenchery APMC",
     "Vadakkenchery Market"
    ],
-   "days": 152,
+   "days": 155,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.013,
-   "spread": 0.074,
+   "spread": 0.071,
    "weak": []
   },
   "kl-vamanapuram": {
@@ -2458,11 +2477,11 @@
     "Vamanapuram APMC",
     "Vamanapuram Market"
    ],
-   "days": 139,
+   "days": 140,
    "first": "2026-05-05",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.0,
-   "spread": 0.143,
+   "spread": 0.134,
    "weak": []
   },
   "kl-vandiperiyar": {
@@ -2477,11 +2496,11 @@
     "Vandiperiyar APMC",
     "Vandiperiyar Market"
    ],
-   "days": 147,
+   "days": 149,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.279,
-   "spread": 0.028,
+   "last": "2026-12-14",
+   "middleShare": 0.275,
+   "spread": 0.029,
    "weak": []
   },
   "kl-vandiperiyar-small": {
@@ -2535,11 +2554,29 @@
     "Ahmednagar",
     "Ahmednagar APMC"
    ],
-   "days": 182,
+   "days": 183,
    "first": "2025-03-20",
-   "last": "2026-12-10",
-   "middleShare": 0.404,
+   "last": "2026-12-14",
+   "middleShare": 0.407,
    "spread": 1.462,
+   "weak": []
+  },
+  "mh-akluj": {
+   "place": "mh-akluj",
+   "name": "Akluj",
+   "state": "MH",
+   "district": "Solapur",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Akluj"
+   ],
+   "days": 2,
+   "first": "2026-12-11",
+   "last": "2026-12-13",
+   "middleShare": 0.0,
+   "spread": 0.962,
    "weak": []
   },
   "mh-akola": {
@@ -2554,10 +2591,10 @@
     "APMC Akola",
     "Akola APMC"
    ],
-   "days": 277,
+   "days": 279,
    "first": "2025-12-01",
-   "last": "2026-12-12",
-   "middleShare": 0.256,
+   "last": "2026-12-15",
+   "middleShare": 0.258,
    "spread": 0.933,
    "weak": []
   },
@@ -2573,10 +2610,10 @@
     "APMC Akole",
     "Akole APMC"
    ],
-   "days": 114,
+   "days": 116,
    "first": "2025-11-04",
-   "last": "2026-12-06",
-   "middleShare": 0.018,
+   "last": "2026-12-15",
+   "middleShare": 0.017,
    "spread": 1.048,
    "weak": []
   },
@@ -2592,11 +2629,11 @@
     "Amrawati(Frui & Veg. Market)",
     "Amrawati(Frui & Veg. Market) APMC"
    ],
-   "days": 303,
+   "days": 306,
    "first": "2025-12-08",
-   "last": "2026-12-11",
-   "middleShare": 0.983,
-   "spread": 0.963,
+   "last": "2026-12-15",
+   "middleShare": 0.984,
+   "spread": 0.967,
    "weak": [
     "middle"
    ]
@@ -2633,10 +2670,10 @@
     "APMC Bhusaval",
     "Bhusaval APMC"
    ],
-   "days": 302,
+   "days": 304,
    "first": "2025-12-12",
-   "last": "2026-12-12",
-   "middleShare": 0.291,
+   "last": "2026-12-15",
+   "middleShare": 0.293,
    "spread": 0.4,
    "weak": []
   },
@@ -2652,10 +2689,10 @@
     "Chandrapur(Ganjwad)",
     "Chandrapur(Ganjwad) APMC"
    ],
-   "days": 236,
+   "days": 238,
    "first": "2025-12-01",
-   "last": "2026-12-12",
-   "middleShare": 0.237,
+   "last": "2026-12-15",
+   "middleShare": 0.235,
    "spread": 0.286,
    "weak": []
   },
@@ -2672,9 +2709,9 @@
     "APMC Chandwad",
     "Chandvad APMC"
    ],
-   "days": 269,
+   "days": 271,
    "first": "2025-12-11",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.006,
    "spread": 1.061,
    "weak": []
@@ -2691,11 +2728,11 @@
     "APMC Chattrapati Sambhajinagar",
     "Chattrapati Sambhajinagar APMC"
    ],
-   "days": 305,
+   "days": 308,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.974,
-   "spread": 0.933,
+   "spread": 0.931,
    "weak": [
     "middle"
    ]
@@ -2712,11 +2749,11 @@
     "APMC Devala",
     "Devala APMC"
    ],
-   "days": 217,
+   "days": 219,
    "first": "2025-12-12",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.0,
-   "spread": 0.907,
+   "spread": 0.906,
    "weak": []
   },
   "mh-dharashiv": {
@@ -2731,11 +2768,11 @@
     "APMC Dharashiv",
     "Dharashiv APMC"
    ],
-   "days": 278,
+   "days": 280,
    "first": "2025-12-06",
-   "last": "2026-12-11",
+   "last": "2026-12-13",
    "middleShare": 0.975,
-   "spread": 0.824,
+   "spread": 0.828,
    "weak": [
     "middle"
    ]
@@ -2752,9 +2789,9 @@
     "APMC Dhule",
     "Dhule APMC"
    ],
-   "days": 189,
+   "days": 191,
    "first": "2025-12-03",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.058,
    "spread": 0.882,
    "weak": []
@@ -2792,11 +2829,11 @@
     "Dindori(Vani)",
     "Dindori(Vani) APMC"
    ],
-   "days": 181,
+   "days": 182,
    "first": "2025-12-03",
-   "last": "2026-12-10",
+   "last": "2026-12-14",
    "middleShare": 0.022,
-   "spread": 0.404,
+   "spread": 0.412,
    "weak": []
   },
   "mh-gangapur": {
@@ -2811,9 +2848,9 @@
     "APMC Gangapur",
     "Gangapur APMC"
    ],
-   "days": 143,
+   "days": 144,
    "first": "2026-05-05",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.0,
    "spread": 1.075,
    "weak": []
@@ -2832,10 +2869,10 @@
     "HINGNA - APMC",
     "Hingna APMC"
    ],
-   "days": 272,
+   "days": 274,
    "first": "2025-12-04",
-   "last": "2026-12-11",
-   "middleShare": 0.559,
+   "last": "2026-12-14",
+   "middleShare": 0.558,
    "spread": 0.217,
    "weak": []
   },
@@ -2851,11 +2888,11 @@
     "APMC Jalgaon",
     "Jalgaon APMC"
    ],
-   "days": 223,
+   "days": 224,
    "first": "2025-12-13",
-   "last": "2026-12-10",
-   "middleShare": 0.229,
-   "spread": 1.073,
+   "last": "2026-12-14",
+   "middleShare": 0.228,
+   "spread": 1.07,
    "weak": []
   },
   "mh-jamkhed": {
@@ -2891,11 +2928,11 @@
     "APMC Junnar",
     "Junnar APMC"
    ],
-   "days": 84,
+   "days": 85,
    "first": "2025-11-27",
-   "last": "2026-12-10",
+   "last": "2026-12-13",
    "middleShare": 0.071,
-   "spread": 0.851,
+   "spread": 0.85,
    "weak": []
   },
   "mh-junnar-alephata": {
@@ -2929,10 +2966,10 @@
     "Junnar(Narayangaon)",
     "Junnar(Narayangaon) APMC"
    ],
-   "days": 237,
+   "days": 239,
    "first": "2025-12-07",
-   "last": "2026-12-12",
-   "middleShare": 0.46,
+   "last": "2026-12-14",
+   "middleShare": 0.456,
    "spread": 1.412,
    "weak": []
   },
@@ -2948,11 +2985,29 @@
     "Junnar(Otur)",
     "Junnar(Otur) APMC"
    ],
-   "days": 93,
+   "days": 94,
    "first": "2025-12-04",
-   "last": "2026-12-10",
-   "middleShare": 0.161,
-   "spread": 0.773,
+   "last": "2026-12-13",
+   "middleShare": 0.17,
+   "spread": 0.775,
+   "weak": []
+  },
+  "mh-kada": {
+   "place": "mh-kada",
+   "name": "Kada",
+   "state": "MH",
+   "district": "Beed",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Kada"
+   ],
+   "days": 1,
+   "first": "2026-12-13",
+   "last": "2026-12-13",
+   "middleShare": 0.0,
+   "spread": 0.926,
    "weak": []
   },
   "mh-kalvan": {
@@ -3005,10 +3060,10 @@
     "APMC Kamthi",
     "Kamthi APMC"
    ],
-   "days": 223,
+   "days": 224,
    "first": "2025-12-08",
-   "last": "2026-12-11",
-   "middleShare": 0.709,
+   "last": "2026-12-14",
+   "middleShare": 0.71,
    "spread": 0.216,
    "weak": []
   },
@@ -3024,11 +3079,11 @@
     "APMC Karad",
     "Karad APMC"
    ],
-   "days": 242,
+   "days": 245,
    "first": "2025-11-17",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.0,
-   "spread": 0.592,
+   "spread": 0.583,
    "weak": []
   },
   "mh-karjat": {
@@ -3043,11 +3098,11 @@
     "APMC Karjat",
     "Karjat APMC"
    ],
-   "days": 91,
+   "days": 93,
    "first": "2025-11-01",
-   "last": "2026-12-11",
-   "middleShare": 0.242,
-   "spread": 1.056,
+   "last": "2026-12-15",
+   "middleShare": 0.237,
+   "spread": 1.067,
    "weak": []
   },
   "mh-khed": {
@@ -3062,11 +3117,11 @@
     "APMC Khed",
     "Khed APMC"
    ],
-   "days": 132,
+   "days": 135,
    "first": "2026-06-29",
-   "last": "2026-12-10",
-   "middleShare": 0.205,
-   "spread": 0.683,
+   "last": "2026-12-15",
+   "middleShare": 0.2,
+   "spread": 0.682,
    "weak": []
   },
   "mh-khed-chakan": {
@@ -3081,10 +3136,10 @@
     "Khed(Chakan)",
     "Khed(Chakan) APMC"
    ],
-   "days": 269,
+   "days": 270,
    "first": "2025-11-25",
-   "last": "2026-12-12",
-   "middleShare": 0.249,
+   "last": "2026-12-13",
+   "middleShare": 0.248,
    "spread": 0.667,
    "weak": []
   },
@@ -3101,9 +3156,9 @@
     "Kolhapur",
     "Kolhapur APMC"
    ],
-   "days": 382,
+   "days": 384,
    "first": "2025-07-21",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.128,
    "spread": 1.3,
    "weak": []
@@ -3120,9 +3175,9 @@
     "APMC Kopargaon",
     "Kopargaon APMC"
    ],
-   "days": 275,
+   "days": 277,
    "first": "2025-12-11",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.004,
    "spread": 0.881,
    "weak": []
@@ -3139,11 +3194,11 @@
     "Kurdwadi(Modnimb)",
     "Kurdwadi(Modnimb) APMC"
    ],
-   "days": 84,
+   "days": 85,
    "first": "2025-11-03",
-   "last": "2026-12-10",
-   "middleShare": 0.06,
-   "spread": 1.176,
+   "last": "2026-12-14",
+   "middleShare": 0.059,
+   "spread": 1.182,
    "weak": []
   },
   "mh-lasalgaon": {
@@ -3159,9 +3214,9 @@
     "Lasalgaon",
     "Lasalgaon APMC"
    ],
-   "days": 464,
+   "days": 465,
    "first": "2025-02-04",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.006,
    "spread": 0.909,
    "weak": []
@@ -3178,10 +3233,10 @@
     "Lasalgaon(Niphad)",
     "Lasalgaon(Niphad) APMC"
    ],
-   "days": 284,
+   "days": 286,
    "first": "2025-12-04",
-   "last": "2026-12-11",
-   "middleShare": 0.005,
+   "last": "2026-12-15",
+   "middleShare": 0.007,
    "spread": 0.725,
    "weak": []
   },
@@ -3197,9 +3252,9 @@
     "Lasalgaon(Vinchur)",
     "Lasalgaon(Vinchur) APMC"
    ],
-   "days": 289,
+   "days": 291,
    "first": "2025-12-08",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.009,
    "spread": 0.864,
    "weak": []
@@ -3216,11 +3271,11 @@
     "APMC Lasur Station",
     "Lasur Station APMC"
    ],
-   "days": 241,
+   "days": 242,
    "first": "2025-12-09",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.012,
-   "spread": 1.254,
+   "spread": 1.252,
    "weak": []
   },
   "mh-laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
@@ -3253,10 +3308,10 @@
     "APMC Lonand",
     "Lonand APMC"
    ],
-   "days": 87,
+   "days": 88,
    "first": "2025-12-04",
-   "last": "2026-12-10",
-   "middleShare": 0.029,
+   "last": "2026-12-14",
+   "middleShare": 0.028,
    "spread": 1.0,
    "weak": []
   },
@@ -3309,11 +3364,11 @@
     "APMC Manchar",
     "Manchar APMC"
    ],
-   "days": 132,
+   "days": 133,
    "first": "2025-11-02",
-   "last": "2026-12-10",
-   "middleShare": 0.295,
-   "spread": 0.437,
+   "last": "2026-12-13",
+   "middleShare": 0.293,
+   "spread": 0.442,
    "weak": []
   },
   "mh-mangal-wedha": {
@@ -3328,11 +3383,11 @@
     "APMC Mangal Wedha",
     "Mangal Wedha APMC"
    ],
-   "days": 281,
+   "days": 283,
    "first": "2025-12-12",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.028,
-   "spread": 0.976,
+   "spread": 0.978,
    "weak": []
   },
   "mh-manmad": {
@@ -3348,9 +3403,9 @@
     "Manmad",
     "Manmad APMC"
    ],
-   "days": 291,
+   "days": 293,
    "first": "2025-10-29",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.012,
    "spread": 0.985,
    "weak": []
@@ -3367,9 +3422,9 @@
     "Mumbai-Onion & Potato Market",
     "Mumbai-Onion & Potato Market APMC"
    ],
-   "days": 205,
+   "days": 207,
    "first": "2026-04-01",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.995,
    "spread": 0.571,
    "weak": [
@@ -3388,9 +3443,9 @@
     "APMC Nagpur",
     "Nagpur APMC"
    ],
-   "days": 242,
+   "days": 244,
    "first": "2025-12-06",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.008,
    "spread": 0.267,
    "weak": []
@@ -3407,11 +3462,11 @@
     "APMC Nampur",
     "Nampur APMC"
    ],
-   "days": 199,
+   "days": 201,
    "first": "2025-11-27",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.015,
-   "spread": 1.075,
+   "spread": 1.074,
    "weak": []
   },
   "mh-nandgaon": {
@@ -3426,11 +3481,11 @@
     "APMC Nandgaon",
     "Nandgaon APMC"
    ],
-   "days": 172,
+   "days": 173,
    "first": "2025-12-11",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.012,
-   "spread": 1.127,
+   "spread": 1.126,
    "weak": []
   },
   "mh-nasik": {
@@ -3445,11 +3500,29 @@
     "APMC Nasik",
     "Nasik APMC"
    ],
-   "days": 274,
+   "days": 275,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.029,
    "spread": 0.92,
+   "weak": []
+  },
+  "mh-navapur": {
+   "place": "mh-navapur",
+   "name": "Navapur",
+   "state": "MH",
+   "district": "Nandurbar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Navapur"
+   ],
+   "days": 2,
+   "first": "2026-12-13",
+   "last": "2026-12-14",
+   "middleShare": 0.0,
+   "spread": 0.647,
    "weak": []
   },
   "mh-newasa": {
@@ -3483,9 +3556,9 @@
     "Newasa(Ghodegaon)",
     "Newasa(Ghodegaon) APMC"
    ],
-   "days": 151,
+   "days": 152,
    "first": "2025-12-03",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.033,
    "spread": 1.111,
    "weak": []
@@ -3522,11 +3595,11 @@
    "sourceNames": [
     "Omchatinya Multi State Agro Purpose Co-Op Society, Dist Ahilyanagar"
    ],
-   "days": 107,
+   "days": 108,
    "first": "2026-04-03",
-   "last": "2026-12-11",
+   "last": "2026-12-13",
    "middleShare": 0.056,
-   "spread": 1.227,
+   "spread": 1.225,
    "weak": []
   },
   "mh-paithan": {
@@ -3560,11 +3633,11 @@
     "APMC Paranda",
     "Paranda APMC"
    ],
-   "days": 115,
+   "days": 116,
    "first": "2025-11-01",
-   "last": "2026-12-11",
-   "middleShare": 0.13,
-   "spread": 1.04,
+   "last": "2026-12-13",
+   "middleShare": 0.129,
+   "spread": 1.051,
    "weak": []
   },
   "mh-parner": {
@@ -3579,11 +3652,11 @@
     "APMC Parner",
     "Parner APMC"
    ],
-   "days": 138,
+   "days": 139,
    "first": "2025-12-03",
-   "last": "2026-12-10",
+   "last": "2026-12-13",
    "middleShare": 0.029,
-   "spread": 1.236,
+   "spread": 1.231,
    "weak": []
   },
   "mh-pathardi": {
@@ -3598,10 +3671,10 @@
     "APMC Pathardi",
     "Pathardi APMC"
    ],
-   "days": 113,
+   "days": 114,
    "first": "2025-11-02",
-   "last": "2026-12-09",
-   "middleShare": 0.451,
+   "last": "2026-12-13",
+   "middleShare": 0.447,
    "spread": 1.533,
    "weak": []
   },
@@ -3657,11 +3730,11 @@
     "APMC Pimpalgaon Baswant",
     "Pimpalgaon Baswant APMC"
    ],
-   "days": 177,
+   "days": 179,
    "first": "2026-05-05",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.006,
-   "spread": 1.068,
+   "spread": 1.065,
    "weak": []
   },
   "mh-pimpalgaon-baswant-saykheda": {
@@ -3676,11 +3749,29 @@
     "Pimpalgaon Baswant(Saykheda)",
     "Pimpalgaon Baswant(Saykheda) APMC"
    ],
-   "days": 269,
+   "days": 271,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.005,
-   "spread": 0.666,
+   "spread": 0.66,
+   "weak": []
+  },
+  "mh-prasanna-krushi-market-tal-parnet-dist-ahilyanagar": {
+   "place": "mh-prasanna-krushi-market-tal-parnet-dist-ahilyanagar",
+   "name": "Prasanna Krushi Market, Tal Parnet, Dist Ahilyanagar",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Prasanna Krushi Market, Tal Parnet, Dist Ahilyanagar"
+   ],
+   "days": 2,
+   "first": "2026-12-12",
+   "last": "2026-12-14",
+   "middleShare": 0.5,
+   "spread": 1.216,
    "weak": []
   },
   "mh-pune": {
@@ -3696,9 +3787,9 @@
     "Pune",
     "Pune APMC"
    ],
-   "days": 426,
+   "days": 428,
    "first": "2025-04-18",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.974,
    "spread": 1.111,
    "weak": [
@@ -3717,11 +3808,11 @@
     "Pune(Khadiki)",
     "Pune(Khadiki) APMC"
    ],
-   "days": 292,
+   "days": 296,
    "first": "2025-12-10",
-   "last": "2026-12-11",
-   "middleShare": 0.942,
-   "spread": 0.571,
+   "last": "2026-12-15",
+   "middleShare": 0.943,
+   "spread": 0.58,
    "weak": [
     "middle"
    ]
@@ -3738,10 +3829,10 @@
     "Pune(Manjri)",
     "Pune(Manjri) APMC"
    ],
-   "days": 359,
+   "days": 362,
    "first": "2025-12-06",
-   "last": "2026-12-12",
-   "middleShare": 0.423,
+   "last": "2026-12-15",
+   "middleShare": 0.428,
    "spread": 0.583,
    "weak": []
   },
@@ -3757,9 +3848,9 @@
     "Pune(Moshi)",
     "Pune(Moshi) APMC"
    ],
-   "days": 305,
+   "days": 308,
    "first": "2025-12-07",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.985,
    "spread": 0.824,
    "weak": [
@@ -3778,11 +3869,11 @@
     "Pune(Pimpri)",
     "Pune(Pimpri) APMC"
    ],
-   "days": 353,
+   "days": 356,
    "first": "2025-12-09",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.975,
-   "spread": 0.37,
+   "spread": 0.369,
    "weak": []
   },
   "mh-rahata": {
@@ -3797,11 +3888,11 @@
     "APMC Rahata",
     "Rahata APMC"
    ],
-   "days": 115,
+   "days": 116,
    "first": "2025-11-04",
-   "last": "2026-12-11",
-   "middleShare": 0.061,
-   "spread": 1.169,
+   "last": "2026-12-15",
+   "middleShare": 0.06,
+   "spread": 1.168,
    "weak": []
   },
   "mh-rahuri": {
@@ -3816,11 +3907,11 @@
     "APMC Rahuri",
     "Rahuri APMC"
    ],
-   "days": 129,
+   "days": 130,
    "first": "2025-12-09",
-   "last": "2026-12-04",
-   "middleShare": 0.682,
-   "spread": 1.724,
+   "last": "2026-12-13",
+   "middleShare": 0.677,
+   "spread": 1.726,
    "weak": [
     "middle"
    ]
@@ -3837,9 +3928,9 @@
     "Rahuri(Vambori)",
     "Rahuri(Vambori) APMC"
    ],
-   "days": 154,
+   "days": 155,
    "first": "2025-12-04",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.055,
    "spread": 1.4,
    "weak": []
@@ -3856,10 +3947,10 @@
     "APMC Ramtek",
     "Ramtek APMC"
    ],
-   "days": 207,
+   "days": 210,
    "first": "2025-12-04",
-   "last": "2026-12-10",
-   "middleShare": 0.807,
+   "last": "2026-12-15",
+   "middleShare": 0.81,
    "spread": 0.308,
    "weak": []
   },
@@ -3896,11 +3987,11 @@
     "APMC Sangamner",
     "Sangamner APMC"
    ],
-   "days": 250,
+   "days": 251,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.914,
-   "spread": 1.521,
+   "spread": 1.519,
    "weak": [
     "middle"
    ]
@@ -3918,11 +4009,11 @@
     "Sangli(Phale, Bhajipala Market) APMC",
     "Sangli(Phale, Bhajipura Market) APMC"
    ],
-   "days": 290,
+   "days": 292,
    "first": "2025-11-29",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.986,
-   "spread": 1.077,
+   "spread": 1.07,
    "weak": [
     "middle"
    ]
@@ -3940,11 +4031,11 @@
     "Satana",
     "Satana APMC"
    ],
-   "days": 202,
+   "days": 204,
    "first": "2025-10-14",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.007,
-   "spread": 1.12,
+   "spread": 1.118,
    "weak": []
   },
   "mh-satara": {
@@ -3959,10 +4050,10 @@
     "APMC Satara",
     "Satara APMC"
    ],
-   "days": 301,
+   "days": 305,
    "first": "2025-12-07",
-   "last": "2026-12-10",
-   "middleShare": 0.767,
+   "last": "2026-12-15",
+   "middleShare": 0.77,
    "spread": 0.781,
    "weak": [
     "middle"
@@ -4026,6 +4117,24 @@
     "stopped"
    ]
   },
+  "mh-shree-sairaj-krushi-market-dist-ahilyanagar": {
+   "place": "mh-shree-sairaj-krushi-market-dist-ahilyanagar",
+   "name": "Shree Sairaj Krushi Market, Dist Ahilyanagar",
+   "state": "MH",
+   "district": "Ahilyanagar",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "Shree Sairaj Krushi Market, Dist Ahilyanagar"
+   ],
+   "days": 2,
+   "first": "2026-12-12",
+   "last": "2026-12-14",
+   "middleShare": 0.5,
+   "spread": 1.286,
+   "weak": []
+  },
   "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
    "place": "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik",
    "name": "Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik",
@@ -4037,11 +4146,11 @@
    "sourceNames": [
     "Shri Rameshwar Krushi Market, M.Nagar, Tal Deola, Dist Nashik"
    ],
-   "days": 66,
+   "days": 67,
    "first": "2026-04-16",
-   "last": "2026-12-10",
+   "last": "2026-12-14",
    "middleShare": 0.0,
-   "spread": 1.13,
+   "spread": 1.127,
    "weak": []
   },
   "mh-shri-siddheshwar": {
@@ -4095,9 +4204,9 @@
     "APMC Sinner",
     "Sinner APMC"
    ],
-   "days": 221,
+   "days": 223,
    "first": "2025-12-11",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.0,
    "spread": 0.803,
    "weak": []
@@ -4115,9 +4224,9 @@
     "Solapur",
     "Solapur APMC"
    ],
-   "days": 477,
+   "days": 479,
    "first": "2025-01-27",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 0.067,
    "spread": 2.0,
    "weak": []
@@ -4134,11 +4243,11 @@
     "APMC Umrane",
     "Umrane APMC"
    ],
-   "days": 148,
+   "days": 149,
    "first": "2025-12-05",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.03,
-   "spread": 0.895,
+   "spread": 0.9,
    "weak": []
   },
   "mh-vadgaonpeth": {
@@ -4153,10 +4262,10 @@
     "APMC Vadgaonpeth",
     "Vadgaonpeth APMC"
    ],
-   "days": 191,
+   "days": 192,
    "first": "2025-12-07",
-   "last": "2026-12-12",
-   "middleShare": 0.173,
+   "last": "2026-12-15",
+   "middleShare": 0.172,
    "spread": 0.5,
    "weak": []
   },
@@ -4172,10 +4281,10 @@
     "APMC Vaduj",
     "Vaduj APMC"
    ],
-   "days": 266,
+   "days": 268,
    "first": "2025-12-20",
-   "last": "2026-12-12",
-   "middleShare": 0.365,
+   "last": "2026-12-15",
+   "middleShare": 0.366,
    "spread": 0.667,
    "weak": []
   },
@@ -4191,10 +4300,10 @@
     "APMC Vai",
     "Vai APMC"
    ],
-   "days": 191,
+   "days": 192,
    "first": "2025-12-10",
-   "last": "2026-12-10",
-   "middleShare": 0.319,
+   "last": "2026-12-15",
+   "middleShare": 0.318,
    "spread": 0.7,
    "weak": []
   },
@@ -4210,9 +4319,9 @@
     "APMC Vaijpur",
     "Vaijpur APMC"
    ],
-   "days": 232,
+   "days": 234,
    "first": "2025-12-09",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 0.004,
    "spread": 0.972,
    "weak": []
@@ -4238,6 +4347,24 @@
     "stopped"
    ]
   },
+  "mh-vita": {
+   "place": "mh-vita",
+   "name": "Vita",
+   "state": "MH",
+   "district": "Sangli",
+   "kind": "wholesale",
+   "label": null,
+   "onion": "big",
+   "sourceNames": [
+    "APMC Vita"
+   ],
+   "days": 2,
+   "first": "2026-12-11",
+   "last": "2026-12-14",
+   "middleShare": 0.0,
+   "spread": 0.385,
+   "weak": []
+  },
   "mh-yeola": {
    "place": "mh-yeola",
    "name": "Yeola",
@@ -4251,9 +4378,9 @@
     "Yeola",
     "Yeola APMC"
    ],
-   "days": 375,
+   "days": 376,
    "first": "2025-03-22",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.003,
    "spread": 1.088,
    "weak": []
@@ -4271,9 +4398,9 @@
     "AJattihalli(Uzhavar Sandhai )",
     "AJattihalli(Uzhavar Sandhai ) APMC"
    ],
-   "days": 200,
+   "days": 203,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -4290,9 +4417,9 @@
     "Alangudi(Uzhavar Sandhai )",
     "Alangudi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 198,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -4309,9 +4436,9 @@
     "Ambattur(Uzhavar Sandhai )",
     "Ambattur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 195,
+   "days": 198,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -4328,9 +4455,9 @@
     "Ammapet(Uzhavar Sandhai )",
     "Ammapet(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -4347,9 +4474,9 @@
     "Anaiyur(Uzhavar Sandhai )",
     "Anaiyur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -4366,9 +4493,9 @@
     "Andipatti(Uzhavar Sandhai )",
     "Andipatti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.054,
    "weak": []
@@ -4385,9 +4512,9 @@
     "Anna nagar(Uzhavar Sandhai )",
     "Anna nagar(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -4404,9 +4531,9 @@
     "Arani(Uzhavar Sandhai )",
     "Arani(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -4423,9 +4550,9 @@
     "Aranthangi(Uzhavar Sandhai )",
     "Aranthangi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -4442,9 +4569,9 @@
     "Arcot(Uzhavar Sandhai )",
     "Arcot(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -4461,9 +4588,9 @@
     "Ariyalur(Uzhavar Sandhai)",
     "Ariyalur(Uzhavar Sandhai) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -4480,9 +4607,9 @@
     "Aruppukottai(Uzhavar Sandhai )",
     "Aruppukottai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -4499,11 +4626,11 @@
     "Athur(Uzhavar Sandhai )",
     "Athur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.154,
+   "spread": 0.141,
    "weak": []
   },
   "tn-attayampatti": {
@@ -4539,9 +4666,9 @@
     "Avallapalli(Uzhavar Sandhai )",
     "Avallapalli(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -4558,9 +4685,9 @@
     "Bodinayakanur(Uzhavar Sandhai )",
     "Bodinayakanur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -4577,11 +4704,11 @@
     "Chengalpet(Uzhavar Sandhai )",
     "Chengalpet(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.168,
+   "spread": 0.154,
    "weak": []
   },
   "tn-chengam": {
@@ -4596,9 +4723,9 @@
     "Chengam(Uzhavar Sandhai )",
     "Chengam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -4615,9 +4742,9 @@
     "Cheyyar(Uzhavar Sandhai )",
     "Cheyyar(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.222,
    "weak": []
@@ -4634,9 +4761,9 @@
     "Chidambaram(Uzhavar Sandhai )",
     "Chidambaram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -4653,9 +4780,9 @@
     "Chinnalapatti(Uzhavar Sandhai )",
     "Chinnalapatti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -4672,9 +4799,9 @@
     "Chinnamanur(Uzhavar Sandhai )",
     "Chinnamanur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -4691,11 +4818,11 @@
     "Chokkikulam(Uzhavar Sandhai )",
     "Chokkikulam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.253,
+   "spread": 0.235,
    "weak": []
   },
   "tn-coonoor": {
@@ -4710,9 +4837,9 @@
     "Coonoor(Uzhavar Sandhai )",
     "Coonoor(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -4729,11 +4856,11 @@
     "Cuddalore(Uzhavar Sandhai )",
     "Cuddalore(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.143,
+   "spread": 0.154,
    "weak": []
   },
   "tn-denkanikottai": {
@@ -4748,9 +4875,9 @@
     "Denkanikottai(Uzhavar Sandhai )",
     "Denkanikottai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.095,
    "weak": []
@@ -4767,11 +4894,11 @@
     "Devakottai (Uzhavar Sandhai )",
     "Devakottai (Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.185,
+   "spread": 0.182,
    "weak": []
   },
   "tn-devaram": {
@@ -4786,9 +4913,9 @@
     "Devaram(Uzhavar Sandhai )",
     "Devaram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -4805,9 +4932,9 @@
     "Dharapuram(Uzhavar Sandhai )",
     "Dharapuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.105,
    "weak": []
@@ -4824,9 +4951,9 @@
     "Dharmapuri(Uzhavar Sandhai )",
     "Dharmapuri(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.069,
    "weak": []
@@ -4843,9 +4970,9 @@
     "Dindigul(Uzhavar Sandhai )",
     "Dindigul(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -4862,9 +4989,9 @@
     "Edapadi (Uzhavar Sandhai )",
     "Edapadi (Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.111,
    "weak": []
@@ -4881,11 +5008,11 @@
     "Elampillai(Uzhavar Sandhai )",
     "Elampillai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.105,
+   "spread": 0.108,
    "weak": []
   },
   "tn-gandarvakottai": {
@@ -4900,9 +5027,9 @@
     "Gandarvakottai(Uzhavar Sandhai )",
     "Gandarvakottai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -4918,9 +5045,9 @@
    "sourceNames": [
     "Gandhigramam(Uzhavar Sandhai)"
    ],
-   "days": 191,
+   "days": 194,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -4956,9 +5083,9 @@
     "Gobichettipalayam(Uzhavar Sandhai )",
     "Gobichettipalayam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.09,
    "weak": []
@@ -4975,9 +5102,9 @@
     "Gudalur(Uzhavar Sandhai )",
     "Gudalur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 205,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -4994,9 +5121,9 @@
     "Gudiyatham(Uzhavar Sandhai )",
     "Gudiyatham(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5013,9 +5140,9 @@
     "Guduvancheri(Uzhavar Sandhai )",
     "Guduvancheri(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 194,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -5032,9 +5159,9 @@
     "Harur(Uzhavar Sandhai )",
     "Harur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -5051,9 +5178,9 @@
     "Hasthampatti(Uzhavar Sandhai )",
     "Hasthampatti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -5070,11 +5197,11 @@
     "Hosur(Uzhavar Sandhai )",
     "Hosur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.095,
+   "spread": 0.1,
    "weak": []
   },
   "tn-jalagandapuram": {
@@ -5089,9 +5216,9 @@
     "Jalagandapuram(Uzhavar Sandhai )",
     "Jalagandapuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -5108,9 +5235,9 @@
     "Jameenrayapettai(Uzhavar Sandhai )",
     "Jameenrayapettai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -5127,9 +5254,9 @@
     "Jeyankondam (Uzhavar Sandhai )",
     "Jeyankondam (Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.143,
    "weak": []
@@ -5146,9 +5273,9 @@
     "Kahithapattarai(Uzhavar Sandhai )",
     "Kahithapattarai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5165,9 +5292,9 @@
     "Kallakurichi(Uzhavar Sandhai )",
     "Kallakurichi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 193,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5184,9 +5311,9 @@
     "Kambam(Uzhavar Sandhai )",
     "Kambam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.041,
    "weak": []
@@ -5203,9 +5330,9 @@
     "Kancheepuram(Uzhavar Sandhai )",
     "Kancheepuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -5222,9 +5349,9 @@
     "Kangayam(Uzhavar Sandhai )",
     "Kangayam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 203,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.105,
    "weak": []
@@ -5241,9 +5368,9 @@
     "Karaikudi(Uzhavar Sandhai )",
     "Karaikudi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.098,
    "weak": []
@@ -5260,9 +5387,9 @@
     "Karambakkudi(Uzhavar Sandhai )",
     "Karambakkudi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 207,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -5278,9 +5405,9 @@
    "sourceNames": [
     "Karimangalam(Uzhavar Sandhai)"
    ],
-   "days": 190,
+   "days": 193,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -5297,11 +5424,11 @@
     "Kariyapatti(Uzhavar Sandhai )",
     "Kariyapatti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.087,
+   "spread": 0.096,
    "weak": []
   },
   "tn-karur": {
@@ -5316,9 +5443,9 @@
     "Karur(Uzhavar Sandhai )",
     "Karur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -5335,9 +5462,9 @@
     "Katpadi (Uzhavar Sandhai )",
     "Katpadi (Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5354,9 +5481,9 @@
     "Kaveripattinam(Uzhavar Sandhai )",
     "Kaveripattinam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5373,9 +5500,9 @@
     "Keelpennathur(Uzhavar Sandhai )",
     "Keelpennathur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -5392,9 +5519,9 @@
     "KKNagar(Uzhavar Sandhai )",
     "KKNagar(Uzhavar Sandhai ) APMC"
    ],
-   "days": 191,
+   "days": 194,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.125,
    "weak": []
@@ -5431,9 +5558,9 @@
     "Kovilpatti(Uzhavar Sandhai )",
     "Kovilpatti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -5450,9 +5577,9 @@
     "Krishnagiri(Uzhavar Sandhai )",
     "Krishnagiri(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -5469,11 +5596,11 @@
     "Kulithalai(Uzhavar Sandhai )",
     "Kulithalai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.141,
+   "spread": 0.133,
    "weak": []
   },
   "tn-kumarapalayam": {
@@ -5488,9 +5615,9 @@
     "Kumarapalayam(Uzhavar Sandhai )",
     "Kumarapalayam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 184,
+   "days": 187,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.069,
    "weak": []
@@ -5507,9 +5634,9 @@
     "Kumbakonam (Uzhavar Sandhai )",
     "Kumbakonam (Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.222,
    "weak": []
@@ -5526,9 +5653,9 @@
     "Kundrathur(Uzhavar Sandhai )",
     "Kundrathur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -5545,9 +5672,9 @@
     "Kurichi(Uzhavar Sandhai )",
     "Kurichi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.095,
    "weak": []
@@ -5564,9 +5691,9 @@
     "Lalgudi(Uzhavar Sandhai )",
     "Lalgudi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -5583,9 +5710,9 @@
     "Madhuranthagam(Uzhavar Sandhai )",
     "Madhuranthagam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 184,
+   "days": 188,
    "first": "2026-01-20",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5602,9 +5729,9 @@
     "Manachanallur(Uzhavar Sandhai )",
     "Manachanallur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 202,
+   "days": 205,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5621,9 +5748,9 @@
     "Manapparai(Uzhavar Sandhai )",
     "Manapparai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -5640,9 +5767,9 @@
     "Mannargudi I(Uzhavar Sandhai )",
     "Mannargudi I(Uzhavar Sandhai ) APMC"
    ],
-   "days": 193,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.233,
    "weak": []
@@ -5659,9 +5786,9 @@
     "Mannargudi II(Uzhavar Sandhai )",
     "Mannargudi II(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.162,
    "weak": []
@@ -5678,9 +5805,9 @@
     "Mayiladuthurai(Uzhavar Sandhai )",
     "Mayiladuthurai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 199,
+   "days": 202,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -5717,9 +5844,9 @@
     "Medavakkam(Uzhavar Sandhai )",
     "Medavakkam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5736,9 +5863,9 @@
     "Melapalayam(Uzhavar Sandhai )",
     "Melapalayam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -5755,9 +5882,9 @@
     "Melur(Uzhavar Sandhai )",
     "Melur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -5774,11 +5901,11 @@
     "Mettupalayam(Uzhavar Sandhai )",
     "Mettupalayam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.111,
+   "spread": 0.112,
    "weak": []
   },
   "tn-mettur": {
@@ -5793,9 +5920,9 @@
     "Mettur(Uzhavar Sandhai )",
     "Mettur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.167,
    "weak": []
@@ -5812,9 +5939,9 @@
     "Mohanur(Uzhavar Sandhai )",
     "Mohanur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 202,
+   "days": 205,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.149,
    "weak": []
@@ -5831,9 +5958,9 @@
     "Musiri(Uzhavar Sandhai )",
     "Musiri(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.25,
    "weak": []
@@ -5850,9 +5977,9 @@
     "Muthupettai(Uzhavar Sandhai )",
     "Muthupettai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5869,9 +5996,9 @@
     "Myladi(Uzhavar Sandhai )",
     "Myladi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 199,
+   "days": 202,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.105,
    "weak": []
@@ -5888,9 +6015,9 @@
     "Nagapattinam(Uzhavar Sandhai )",
     "Nagapattinam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.222,
    "weak": []
@@ -5907,9 +6034,9 @@
     "Namakkal(Uzhavar Sandhai )",
     "Namakkal(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.105,
    "weak": []
@@ -5926,9 +6053,9 @@
     "Nanganallur(Uzhavar Sandhai )",
     "Nanganallur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -5945,9 +6072,9 @@
     "Naravarikuppam(Uzhavar Sandhai )",
     "Naravarikuppam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -5964,9 +6091,9 @@
     "Natrampalli(Uzhavar Sandhai )",
     "Natrampalli(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 198,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -5983,9 +6110,9 @@
     "Needamangalam(Uzhavar Sandhai )",
     "Needamangalam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -6002,11 +6129,11 @@
     "NGO Colony(Uzhavar Sandhai )",
     "NGO Colony(Uzhavar Sandhai ) APMC"
    ],
-   "days": 193,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.175,
+   "spread": 0.17,
    "weak": []
   },
   "tn-padappai": {
@@ -6021,9 +6148,9 @@
     "Padappai(Uzhavar Sandhai )",
     "Padappai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.235,
    "weak": []
@@ -6040,9 +6167,9 @@
     "Palacode(Uzhavar Sandhai )",
     "Palacode(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.054,
    "weak": []
@@ -6059,9 +6186,9 @@
     "Palanganatham(Uzhavar Sandhai )",
     "Palanganatham(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.333,
    "weak": []
@@ -6078,9 +6205,9 @@
     "Palani(Uzhavar Sandhai )",
     "Palani(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 198,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.261,
    "weak": []
@@ -6097,9 +6224,9 @@
     "Palayamkottai(Uzhavar Sandhai )",
     "Palayamkottai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -6116,9 +6243,9 @@
     "Pallavaram(Uzhavar Sandhai )",
     "Pallavaram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -6134,9 +6261,9 @@
    "sourceNames": [
     "Pallikonda(Uzhavar Sandhai)"
    ],
-   "days": 191,
+   "days": 194,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -6153,9 +6280,9 @@
     "Panruti(Uzhavar Sandhai )",
     "Panruti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -6172,9 +6299,9 @@
     "Papanasam(Uzhavar Sandhai )",
     "Papanasam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.222,
    "weak": []
@@ -6191,9 +6318,9 @@
     "Paramakudi(Uzhavar Sandhai )",
     "Paramakudi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -6210,9 +6337,9 @@
     "Paramathivelur(Uzhavar Sandhai )",
     "Paramathivelur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -6229,9 +6356,9 @@
     "Paruthipattu(Uzhavar Sandhai )",
     "Paruthipattu(Uzhavar Sandhai ) APMC"
    ],
-   "days": 193,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -6248,9 +6375,9 @@
     "Pattukottai(Uzhavar Sandhai )",
     "Pattukottai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.286,
    "weak": []
@@ -6267,9 +6394,9 @@
     "Pennagaram(Uzhavar Sandhai )",
     "Pennagaram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.069,
    "weak": []
@@ -6286,9 +6413,9 @@
     "Perambakkam(Uzhavar Sandhai )",
     "Perambakkam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 202,
+   "days": 205,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -6305,9 +6432,9 @@
     "Perambalur(Uzhavar Sandhai )",
     "Perambalur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.059,
    "weak": []
@@ -6323,9 +6450,9 @@
    "sourceNames": [
     "Perampet(Uzhavar Sandhai)"
    ],
-   "days": 182,
+   "days": 185,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.105,
    "weak": []
@@ -6360,9 +6487,9 @@
     "Periyakulam(Uzhavar Sandhai )",
     "Periyakulam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.069,
    "weak": []
@@ -6379,9 +6506,9 @@
     "Perundurai(Uzhavar Sandhai )",
     "Perundurai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.082,
    "weak": []
@@ -6398,9 +6525,9 @@
     "Pollachi(Uzhavar Sandhai )",
     "Pollachi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.111,
    "weak": []
@@ -6417,9 +6544,9 @@
     "Polur(Uzhavar Sandhai )",
     "Polur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -6435,9 +6562,9 @@
    "sourceNames": [
     "Ponnamaravathi(Uzhavar Sandhai)"
    ],
-   "days": 191,
+   "days": 194,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -6454,9 +6581,9 @@
     "Pudukottai(Uzhavar Sandhai )",
     "Pudukottai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -6473,9 +6600,9 @@
     "Rajapalayam(Uzhavar Sandhai )",
     "Rajapalayam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -6492,9 +6619,9 @@
     "Ramanathapuram(Uzhavar Sandhai )",
     "Ramanathapuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -6511,9 +6638,9 @@
     "Ranipettai(Uzhavar Sandhai )",
     "Ranipettai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -6530,9 +6657,9 @@
     "Rasipuram(Uzhavar Sandhai )",
     "Rasipuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -6549,9 +6676,9 @@
     "RSPuram(Uzhavar Sandhai )",
     "RSPuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.071,
    "weak": []
@@ -6568,11 +6695,11 @@
     "Sampath Nagar(Uzhavar Sandhai )",
     "Sampath Nagar(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.061,
+   "spread": 0.062,
    "weak": []
   },
   "tn-sankarankoil": {
@@ -6587,9 +6714,9 @@
     "Sankarankoil(Uzhavar Sandhai )",
     "Sankarankoil(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -6606,9 +6733,9 @@
     "Sankarapuram(Uzhavar Sandhai )",
     "Sankarapuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -6625,9 +6752,9 @@
     "Sathiyamagalam(Uzhavar Sandhai )",
     "Sathiyamagalam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.095,
    "weak": []
@@ -6644,9 +6771,9 @@
     "Sathur(Uzhavar Sandhai )",
     "Sathur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -6663,9 +6790,9 @@
     "Singampunari(Uzhavar Sandhai )",
     "Singampunari(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.27,
    "weak": []
@@ -6682,9 +6809,9 @@
     "Singanallur(Uzhavar Sandhai )",
     "Singanallur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.095,
    "weak": []
@@ -6701,9 +6828,9 @@
     "Sirkali(Uzhavar Sandhai )",
     "Sirkali(Uzhavar Sandhai ) APMC"
    ],
-   "days": 199,
+   "days": 202,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -6720,9 +6847,9 @@
     "Sivagangai (Uzhavar Sandhai )",
     "Sivagangai (Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -6739,9 +6866,9 @@
     "Sivakasi(Uzhavar Sandhai )",
     "Sivakasi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -6758,9 +6885,9 @@
     "Sooramangalam(Uzhavar Sandhai )",
     "Sooramangalam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.125,
    "weak": []
@@ -6777,9 +6904,9 @@
     "Srivilliputhur(Uzhavar Sandhai )",
     "Srivilliputhur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -6796,9 +6923,9 @@
     "Sulur(Uzhavar Sandhai )",
     "Sulur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 193,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.099,
    "weak": []
@@ -6815,11 +6942,11 @@
     "Sundarapuram(Uzhavar Sandhai )",
     "Sundarapuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.09,
+   "spread": 0.088,
    "weak": []
   },
   "tn-sunguvarchatram": {
@@ -6834,9 +6961,9 @@
     "Sunguvarchatram(Uzhavar Sandhai )",
     "Sunguvarchatram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -6852,11 +6979,11 @@
    "sourceNames": [
     "Tamarainagar(Uzhavar Sandhai )"
    ],
-   "days": 2,
+   "days": 5,
    "first": "2026-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 1.0,
-   "spread": 0.185,
+   "spread": 0.182,
    "weak": []
   },
   "tn-tenkasi": {
@@ -6871,9 +6998,9 @@
     "Tenkasi(Uzhavar Sandhai )",
     "Tenkasi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -6890,9 +7017,9 @@
     "Thalavadi(Uzhavar Sandhai )",
     "Thalavadi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -6909,11 +7036,11 @@
     "Thalavaipuram(Uzhavar Sandhai )",
     "Thalavaipuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.222,
+   "spread": 0.211,
    "weak": []
   },
   "tn-thammampatti": {
@@ -6928,11 +7055,11 @@
     "Thammampatti (Uzhavar Sandhai )",
     "Thammampatti (Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.118,
+   "spread": 0.115,
    "weak": []
   },
   "tn-thanjavur": {
@@ -6947,9 +7074,9 @@
     "Thanjavur(Uzhavar Sandhai )",
     "Thanjavur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 193,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -6966,9 +7093,9 @@
     "Thathakapatti(Uzhavar Sandhai )",
     "Thathakapatti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.125,
    "weak": []
@@ -6985,9 +7112,9 @@
     "Theni(Uzhavar Sandhai )",
     "Theni(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.082,
    "weak": []
@@ -7004,9 +7131,9 @@
     "Thirukalukundram(Uzhavar Sandhai )",
     "Thirukalukundram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 155,
+   "days": 158,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.095,
    "weak": []
@@ -7023,9 +7150,9 @@
     "Thirumangalam(Uzhavar Sandhai )",
     "Thirumangalam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -7042,9 +7169,9 @@
     "Thirupathur APMC",
     "Thirupathur RM"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7061,9 +7188,9 @@
     "Thiruverumbur(Uzhavar Sandhai )",
     "Thiruverumbur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 203,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.261,
    "weak": []
@@ -7080,9 +7207,9 @@
     "Thuraiyur APMC",
     "Thuraiyur RM"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -7099,9 +7226,9 @@
     "Tindivanam APMC",
     "Tindivanam RM"
    ],
-   "days": 191,
+   "days": 194,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7119,9 +7246,9 @@
     "Tiruchengode APMC",
     "Tiruchengode RM"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.114,
    "weak": []
@@ -7138,9 +7265,9 @@
     "Tirukattupalli(Uzhavar Sandhai )",
     "Tirukattupalli(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7157,9 +7284,9 @@
     "Tirupatthur(Uzhavar Sandhai )",
     "Tirupatthur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.185,
    "weak": []
@@ -7176,9 +7303,9 @@
     "Tiruppur (North) (Uzhavar Sandhai )",
     "Tiruppur (North) (Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -7195,9 +7322,9 @@
     "Tiruppur (South) (Uzhavar Sandhai )",
     "Tiruppur (South) (Uzhavar Sandhai ) APMC"
    ],
-   "days": 173,
+   "days": 176,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.222,
    "weak": []
@@ -7214,9 +7341,9 @@
     "Tiruthani(Uzhavar Sandhai )",
     "Tiruthani(Uzhavar Sandhai ) APMC"
    ],
-   "days": 199,
+   "days": 202,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7233,9 +7360,9 @@
     "Tiruvallur(Uzhavar Sandhai )",
     "Tiruvallur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 202,
+   "days": 205,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7252,9 +7379,9 @@
     "Tiruvannamalai(Uzhavar Sandhai )",
     "Tiruvannamalai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -7292,9 +7419,9 @@
     "Tuticorin(Uzhavar Sandhai )",
     "Tuticorin(Uzhavar Sandhai ) APMC"
    ],
-   "days": 192,
+   "days": 195,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -7311,9 +7438,9 @@
     "Udhagamandalam(Uzhavar Sandhai )",
     "Udhagamandalam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.08,
    "weak": []
@@ -7330,9 +7457,9 @@
     "Udumalpet APMC",
     "Udumalpettai RM"
    ],
-   "days": 174,
+   "days": 177,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.154,
    "weak": []
@@ -7349,9 +7476,9 @@
     "Ulundurpet RM",
     "Ulundurpettai APMC"
    ],
-   "days": 154,
+   "days": 157,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7368,9 +7495,9 @@
     "Usilampatti(Uzhavar Sandhai )",
     "Usilampatti(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.087,
    "weak": []
@@ -7387,9 +7514,9 @@
     "Vadalur(Uzhavar Sandhai )",
     "Vadalur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 201,
+   "days": 204,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.222,
    "weak": []
@@ -7406,9 +7533,9 @@
     "Vadaseri APMC",
     "Vadaseri RM"
    ],
-   "days": 136,
+   "days": 140,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.105,
    "weak": []
@@ -7425,9 +7552,9 @@
     "Vadavalli(Uzhavar Sandhai )",
     "Vadavalli(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.09,
    "weak": []
@@ -7444,9 +7571,9 @@
     "Vandavasi(Uzhavar Sandhai )",
     "Vandavasi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -7463,9 +7590,9 @@
     "Vaniyampadi(Uzhavar Sandhai )",
     "Vaniyampadi(Uzhavar Sandhai ) APMC"
    ],
-   "days": 193,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7481,11 +7608,11 @@
    "sourceNames": [
     "Vazhapadi(Uzhavar Sandhai)"
    ],
-   "days": 191,
+   "days": 194,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
-   "spread": 0.111,
+   "spread": 0.108,
    "weak": []
   },
   "tn-vedaranyam": {
@@ -7499,9 +7626,9 @@
    "sourceNames": [
     "Vedaranyam(Uzhavar Sandhai)"
    ],
-   "days": 181,
+   "days": 185,
    "first": "2026-03-20",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.09,
    "weak": []
@@ -7519,9 +7646,9 @@
     "Vedasanthur(Uzhavar Sandhai )",
     "Vedasanthur(Uzhavar Sandhai ) APMC"
    ],
-   "days": 67,
+   "days": 69,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.182,
    "weak": []
@@ -7559,9 +7686,9 @@
     "Vellore APMC",
     "Vellore RM"
    ],
-   "days": 136,
+   "days": 140,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.054,
    "weak": []
@@ -7578,9 +7705,9 @@
     "Villupuram(Uzhavar Sandhai )",
     "Villupuram(Uzhavar Sandhai ) APMC"
    ],
-   "days": 181,
+   "days": 182,
    "first": "2026-03-20",
-   "last": "2026-12-12",
+   "last": "2026-12-13",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7597,9 +7724,9 @@
     "Viralimalai(Uzhavar Sandhai )",
     "Viralimalai(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 197,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.133,
    "weak": []
@@ -7616,9 +7743,9 @@
     "Virudhunagar(Uzhavar Sandhai )",
     "Virudhunagar(Uzhavar Sandhai ) APMC"
    ],
-   "days": 194,
+   "days": 196,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.09,
    "weak": []
@@ -7635,9 +7762,9 @@
     "Viruthachalam(Uzhavar Sandhai )",
     "Viruthachalam(Uzhavar Sandhai ) APMC"
    ],
-   "days": 203,
+   "days": 206,
    "first": "2025-12-10",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7653,9 +7780,9 @@
    "sourceNames": [
     "Alwal,RBZ"
    ],
-   "days": 112,
+   "days": 116,
    "first": "2008-05-24",
-   "last": "2026-12-11",
+   "last": "2026-12-15",
    "middleShare": 0.991,
    "spread": 0.0,
    "weak": []
@@ -7710,10 +7837,10 @@
    "sourceNames": [
     "RYTHU BAZAR ERRAGADDA"
    ],
-   "days": 109,
+   "days": 112,
    "first": "2026-07-27",
-   "last": "2026-12-12",
-   "middleShare": 0.995,
+   "last": "2026-12-15",
+   "middleShare": 0.996,
    "spread": 0.0,
    "weak": []
   },
@@ -7728,9 +7855,9 @@
    "sourceNames": [
     "Excise Colony,RBZ"
    ],
-   "days": 157,
+   "days": 159,
    "first": "2026-06-01",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 0.997,
    "spread": 0.0,
    "weak": []
@@ -7746,9 +7873,9 @@
    "sourceNames": [
     "RYTHU BAZAR FALAKNUMA"
    ],
-   "days": 106,
+   "days": 109,
    "first": "2026-08-01",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7764,10 +7891,10 @@
    "sourceNames": [
     "Gudimalkapur APMC"
    ],
-   "days": 331,
+   "days": 334,
    "first": "2025-12-10",
-   "last": "2026-12-12",
-   "middleShare": 0.13,
+   "last": "2026-12-15",
+   "middleShare": 0.129,
    "spread": 1.2,
    "weak": []
   },
@@ -7803,10 +7930,10 @@
     "Kukatpally,RBZ",
     "Kukatpally,RBZ APMC"
    ],
-   "days": 284,
+   "days": 286,
    "first": "2021-09-14",
-   "last": "2026-12-12",
-   "middleShare": 0.806,
+   "last": "2026-12-14",
+   "middleShare": 0.808,
    "spread": 0.667,
    "weak": []
   },
@@ -7857,9 +7984,9 @@
    "sourceNames": [
     "RYTHU BAZAR MEHDIPATNAM"
    ],
-   "days": 122,
+   "days": 124,
    "first": "2026-07-24",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7876,9 +8003,9 @@
     "Miryalguda(Rythu Bazar)",
     "Miryalguda(Rythu Bazar) APMC"
    ],
-   "days": 191,
+   "days": 194,
    "first": "2026-05-22",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7914,11 +8041,11 @@
    "sourceNames": [
     "Sadasivpet APMC"
    ],
-   "days": 223,
+   "days": 225,
    "first": "2025-12-10",
-   "last": "2026-12-12",
-   "middleShare": 0.022,
-   "spread": 0.751,
+   "last": "2026-12-15",
+   "middleShare": 0.027,
+   "spread": 0.75,
    "weak": []
   },
   "ts-sangareddy": {
@@ -7932,9 +8059,9 @@
    "sourceNames": [
     "Sangareddy APMC"
    ],
-   "days": 68,
+   "days": 70,
    "first": "2026-04-24",
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7950,9 +8077,9 @@
    "sourceNames": [
     "Saroornagar,RBZ"
    ],
-   "days": 132,
+   "days": 135,
    "first": "2026-07-23",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []
@@ -7969,10 +8096,10 @@
     "Siddipet(Rythu Bazar)",
     "Siddipet(Rythu Bazar) APMC"
    ],
-   "days": 220,
+   "days": 223,
    "first": "2026-04-21",
-   "last": "2026-12-12",
-   "middleShare": 0.686,
+   "last": "2026-12-15",
+   "middleShare": 0.691,
    "spread": 0.286,
    "weak": []
   },
@@ -7987,9 +8114,9 @@
    "sourceNames": [
     "Vanasthalipuram,RBZ"
    ],
-   "days": 123,
+   "days": 126,
    "first": "2026-07-29",
-   "last": "2026-12-12",
+   "last": "2026-12-15",
    "middleShare": 1.0,
    "spread": 0.0,
    "weak": []

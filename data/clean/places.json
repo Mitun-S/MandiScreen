@@ -1933,5 +1933,40 @@
   "lat": 10.15,
   "lon": 76.23,
   "exact": true
+ },
+ "ka-bagalkot": {
+  "lat": 16.1867,
+  "lon": 75.6961,
+  "exact": true
+ },
+ "mh-kada": {
+  "lat": 18.8962,
+  "lon": 75.0785,
+  "exact": true
+ },
+ "mh-navapur": {
+  "lat": 21.1616,
+  "lon": 73.794,
+  "exact": true
+ },
+ "mh-shree-sairaj-krushi-market-dist-ahilyanagar": {
+  "lat": 19.0946,
+  "lon": 74.7384,
+  "exact": false
+ },
+ "mh-akluj": {
+  "lat": 17.6715,
+  "lon": 75.9104,
+  "exact": false
+ },
+ "mh-prasanna-krushi-market-tal-parnet-dist-ahilyanagar": {
+  "lat": 19.0946,
+  "lon": 74.7384,
+  "exact": false
+ },
+ "mh-vita": {
+  "lat": 17.2734,
+  "lon": 74.5379,
+  "exact": true
  }
 }
