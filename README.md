@@ -1,12 +1,12 @@
 # MandiScreen
 
-**Is today's onion price fair?** Pick any of 386 onion markets in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
+**Is today's onion price fair?** Pick any of 393 onion markets in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
 
 **Live:** https://mandiscreen.pages.dev (mirror: https://mandiscreen.vercel.app)
 
 **Demo video:** https://mandiscreen.pages.dev/demo.mp4
 
-![Needamangalam, a Tamil Nadu farmers' market, in MandiScreen: the price is low today, the board is up to date, and a market 12 km away pays far more](docs/screenshot.png)
+![Kangayam, a Tamil Nadu farmers' market, in MandiScreen: low today, what happened the last times it was this low, and better markets nearby](docs/screenshot.png)
 
 Built for Rack It Up 2026 by CodersNextDoor. Theme: Local Business & Commerce.
 
@@ -32,13 +32,29 @@ Price apps show the number. They don't say whether it is fair.
 2. **Can the price be trusted?** See the next section.
 3. **Where is it better?** Nearby markets, after paying for transport.
 
+4. **Sell today or wait?** What really happened the last times this market's price was this unusual.
+
 It also shows what else could explain the price (rain, supply, repeated reports), prices reported today, the price history, a map, a WhatsApp message, a one-page slip to print, and the free farmer helpline.
+
+## New in round 2
+
+| Feature | Why it matters |
+|---|---|
+| **Sell today or wait?** | At Kangayam today the price is 27% below nearby markets. The last 23 times it was this low, the price was higher 3 to 10 days later 17 times. Each market shows its own past, judged only with what was known on each day. |
+| **Watch list for officials** | One tap on the map lists the markets to check today: boards out of date, repeated prices, quiet prices. Another tap shares the list on WhatsApp. |
+| **Works offline, installs like an app** | Rural signal drops. The last prices stay on the phone, and the site can be added to the home screen. |
+| **Prices up to 15-12-2026** | A new updater adds the newest days in about 3 minutes (`pipeline/update.py`), instead of downloading whole histories again. |
+| **Realistic loads** | Farmers at an Uzhavar Sandhai bring small loads, so "extra after transport" starts at 200 kg there, and 1,000 kg at wholesale markets. Both can be changed. |
+
+**Does "Sell today or wait?" mean anything?** Across all markets, after an unusually low price, the price was higher 3 to 10 days later **64%** of the time (2,717 cases). On ordinary days it is 33%. This is the past, not a forecast: stored onions lose weight, and the app says so.
+
+**Why only onions?** Each crop needs its own months of history and its own test. Tomato rots in days, so "wait" means something else there. Tomato and potato come next: the same government feed has them, and the pipeline only needs the crop name.
 
 ## Two kinds of market, two fair checks
 
 | | Wholesale market | Farmers' market (Uzhavar Sandhai, Rythu Bazar) |
 |---|---|---|
-| In MandiScreen | 197 | 189 |
+| In MandiScreen | 204 | 189 |
 | How the price is made | Buyers bid | Officials and farmers [post a price each morning](https://agritech.tnau.ac.in/agricultural_marketing/agrimark_Farmers%20market.html), worked out from the wholesale rate |
 | What can go wrong | A few buyers secretly agree | The board is not changed |
 | What we check | Has the price gone **quiet**? (AI) | Is the board **up to date**? |
@@ -51,8 +67,8 @@ Looking for a buyers' ring where nobody bids would be wrong, so we don't.
 
 | Step | What happens | File |
 |---|---|---|
-| Collect | 79,311 price reports from data.gov.in. Arrivals from three state market boards. Rain from Open-Meteo | `fetch.py` `arrivals.py` `rain.py` |
-| Clean | 718 spellings joined into 386 markets. Big and small onions kept apart. 67 impossible rows removed | `clean.py` `names.py` `places.py` |
+| Collect | 80,228 price reports from data.gov.in. Arrivals from three state market boards. Rain from Open-Meteo | `fetch.py` `arrivals.py` `rain.py` |
+| Clean | 727 spellings joined into 393 markets. Big and small onions kept apart. 67 impossible rows removed | `clean.py` `names.py` `places.py` |
 | Compare | Each price against the 15 nearest markets of the same kind, inside the same state when it has enough of them | `screen.py` |
 | Rule out | Rain, unusual supply, and the same price sent again | `screen.py` `score.py` |
 | Judge | The AI for wholesale markets. The board check for farmers' markets | `model.py` `boards.py` |
@@ -88,9 +104,9 @@ Harmless changes are old prices sent again, a sudden drop, and a rain shock. The
 
 Tamil Nadu is not in this table. All its onion markets in the feed are farmers' markets, so they get the board check.
 
-**The board check:** a board is out of date when its price stood still for 4 reports or more while nearby boards moved 8% or more and left it behind. In 311 past cases, its next change went the way the others had gone **80%** of the time. For ordinary changes it is 59%.
+**The board check:** a board is out of date when its price stood still for 4 reports or more while nearby boards moved 8% or more and left it behind. In 316 past cases, its next change went the way the others had gone **80%** of the time. For ordinary changes it is 59%.
 
-**Are the prices right?** We compared 1,696 of them with a second official source, the state market boards of Karnataka, Maharashtra and Telangana. **98.5%** were the same.
+**Are the prices right?** We compared 1,714 of them with a second official source, the state market boards of Karnataka, Maharashtra and Telangana. **98.6%** were the same.
 
 **We planted these rings ourselves. This shows what MandiScreen can notice. It does not show that any real market is cheating.**
 
@@ -100,7 +116,7 @@ Tamil Nadu is not in this table. All its onion markets in the feed are farmers' 
 - **Catch every kind of ring.** When one kind is left out of training, the AI still finds 82% of rings that hold a price and 92% of price ceilings, but only 14% of rings that copy the market and 41% of those that follow it slowly.
 - **Catch weak rings well.** When a ring cuts price movement by only half, the AI finds 57% of them.
 - **See a ring that covers a whole region or never stops.** There is nothing normal to compare it with.
-- **Judge every market.** 114 of 415 price series are too short or too patchy, and the app says so.
+- **Judge every market.** 120 of 422 price series are too short or too patchy, and the app says so.
 - **Know the supply everywhere.** We found no open daily arrivals for Tamil Nadu, Kerala or Andhra Pradesh.
 
 ## Where it works
@@ -109,10 +125,10 @@ Tamil Nadu is not in this table. All its onion markets in the feed are farmers' 
 |---|---|---|
 | Tamil Nadu | 178 | 172 |
 | Kerala | 67 | 37 |
-| Karnataka | 30 | 15 |
+| Karnataka | 31 | 15 |
 | Andhra Pradesh | 2 | 2 |
 | Telangana | 20 | 13 |
-| Maharashtra | 89 | 51 |
+| Maharashtra | 95 | 51 |
 
 The government feed has onion prices from only two markets in Andhra Pradesh. Most of our Tamil Nadu and Kerala history starts between April and June 2026, because the shared key gives only 10 rows a call.
 
@@ -152,7 +168,7 @@ python -m unittest discover tests
 node --test tests/names.test.mjs
 ```
 
-For newer prices, run `python pipeline/fetch.py`, then `python pipeline/pack.py`. It uses data.gov.in's shared sample key at one call a second. Your own free key in `.env` is much faster. `pipeline/refresh.sh` does the whole rebuild, runs the tests and checks, and publishes only if they pass.
+For the newest prices, run `python pipeline/update.py` (a few minutes), then `bash pipeline/refresh.sh`. For whole histories, `python pipeline/fetch.py`, then `python pipeline/pack.py`. It uses data.gov.in's shared sample key at one call a second. Your own free key in `.env` is much faster. `pipeline/refresh.sh` does the whole rebuild, runs the tests and checks, and publishes only if they pass.
 
 ## How it's built
 
@@ -181,15 +197,14 @@ data.gov.in (today) --------------------------------------> /api/live, a Cloudfl
 
 MandiScreen is not a government website.
 
+## Team CodersNextDoor
+
+- Mitun (team leader)
+- Arjhun V K
+- Darshan Seenivasakumar
+- Gururajan Giridharan
+
 ## AI tools used
 
 - **Claude Code** wrote the pipeline, the AI model, the tests and the website, directed by the team. The six translations were also made with it and checked by translating them back. No native speaker has signed them off yet.
 - **OxCode** reviewed our first version, fixed the bugs it found, added the share button, and made those commits.
-
-
-
-
-arjhun
-darshan
-mitun
-guru
