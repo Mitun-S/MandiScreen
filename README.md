@@ -44,11 +44,12 @@ It also shows what else could explain the price (rain, supply, repeated reports)
 | **Watch list for officials** | One tap on the map lists the markets to check today: boards out of date, repeated prices, quiet prices. Another tap shares the list on WhatsApp. |
 | **Works offline, installs like an app** | Rural signal drops. The last prices stay on the phone, and the site can be added to the home screen. |
 | **Prices up to 15-12-2026** | A new updater adds the newest days in about 3 minutes (`pipeline/update.py`), instead of downloading whole histories again. |
+| **Tomato, potato and carrot (first version)** | Tomato: 275 markets, Potato: 225 markets, Carrot: 217 markets, from 2,285 real price reports of the last few days. They get the price check, where it is better after transport and the price history. They do not get the ring check, the board check or "Sell today or wait?" yet, because those need months of each crop's own history, and the onion AI must not be reused for other crops. The app says this on every such screen. |
 | **Realistic loads** | Farmers at an Uzhavar Sandhai bring small loads, so "extra after transport" starts at 200 kg there, and 1,000 kg at wholesale markets. Both can be changed. |
 
 **Does "Sell today or wait?" mean anything?** Across all markets, after an unusually low price, the price was higher 3 to 10 days later **64%** of the time (2,717 cases). On ordinary days it is 33%. This is the past, not a forecast: stored onions lose weight, and the app says so.
 
-**Why only onions?** Each crop needs its own months of history and its own test. Tomato rots in days, so "wait" means something else there. Tomato and potato come next: the same government feed has them, and the pipeline only needs the crop name.
+**Why do the new crops get fewer checks?** Each crop needs its own months of history and its own test. Tomato rots in days, so "wait" means something else there. `pipeline/crops.py` downloads the newest days (`fetch`) and builds the files (`build`); with a few more weeks of prices, the board check can be switched on for them.
 
 ## Two kinds of market, two fair checks
 
