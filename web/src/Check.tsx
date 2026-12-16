@@ -51,7 +51,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
       <section className="hero">
         <div>
           <h1>{crop === 'onion' ? t('hero.title') : t('hero.crop', { crop: word(crop) })}</h1>
-          <p>{t('hero.sub', { n: index.totals.markets })}</p>
+          <p>{crop === 'onion' ? t('hero.sub', { n: index.totals.markets }) : t('hero.sub.crop', { n: index.totals.markets, s: index.states.filter((x) => x.markets > 0).length })}</p>
         </div>
         <RoleSwitch role={role} setRole={setRole} />
         {crops.length > 1 && <div className="switch crops" role="group" aria-label={t('crop.pick')}>

@@ -172,5 +172,6 @@
   "crop.note": "New: only a few days of {crop} prices so far. You get the price check, where it is better, and the price history. The other checks need more weeks of prices.",
   "map.title.crop": "Latest {crop} prices",
   "share.text.crop": "{market} {crop} price: {price} a kilo on {date}. {gap}.",
-  "slip.title.crop": "{crop} price slip"
+  "slip.title.crop": "{crop} price slip",
+  "hero.sub.crop": "Real government prices from {n} markets in {s} states"
 }
