@@ -83,17 +83,35 @@ Every rate is `{ "v": 0.93, "lo": 0.89, "hi": 0.97 }` (0-1, with the 95% range).
   // our prices against a second official source
   "crossCheck": { "compared": 1696, "same": 0.985, "markets": 99, "sources": [...] },
   // what the AI relies on, shares add to 1
-  "clues": [ { "k": "steady" | "still" | "low" | "follow" | "other", "share": 0.38 } ]
+  "clues": [ { "k": "steady" | "still" | "low" | "follow" | "other", "share": 0.38 } ],
+  // "Sell today or wait?": n unusual days; better = how often the first price 3-10 days later moved the expected way
+  // (higher after a low day, lower after a high day); median = the median change in %; ordinary = that share on ordinary days
+  "next": { "low": { "n": 2717, "better": 1727, "median": 7.5, "ordinary": 0.33 }, "high": {...}, "ahead": [3, 10] },
+  // a real-world test (pipeline/case_kurnool.py): a public claim, and what the AI said about that market and time
+  // when trained without the market's state. block = the 25-report stretch containing the claim date, score 0-100.
+  "case": { "market": "Kurnool", "claim": { "date": "2021-08-11", "source": "Deccan Chronicle", "url": "..." },
+            "trainedWithout": "AP", "flagged": false, "block": { "from": "2021-07-26", "to": "2021-09-14", "score": 48.3, "label": "normal" } }
 }
 ```
 
 ## crops/&lt;crop&gt;.json and crops/available.json
 
 Tomato, potato and carrot, written by `pipeline/crops.py build`. Each file has the same shape as index.json, plus `"crop"`.
-Market ids start with the crop (`tomato-tn-kurichi`), `onion` holds the crop's name, and every market is `flag: "weak"`
-with `why: ["days"]`: these crops have only a few days of prices, so only the price, the nearby price and the history are shown.
+Market ids start with the crop (`tomato-tn-kurichi`) and `onion` holds the crop's name. The onion AI is never used for them:
+wholesale markets are `flag: "weak"` with `why: ["crop"]`. Each other check switches on by itself once a market has the history
+it needs: the usual gap (`rank`) after 30 earlier days, the price-board check for farmers' markets after 40 reports (until then
+`why: ["days"]`), and "Sell today or wait?" (`next`) after 5 past cases. Each market keeps only its own recent unbroken run of
+days, and a market whose newest price is more than 7 days older than the crop's newest day is left out. The file's
+`check` holds that crop's own board and sell-or-wait validation.
 Their price series are `series/<crop>-<place>.json`. `available.json` lists the crops that have a file:
 `{ "crops": [ { "id": "tomato", "markets": 260, "rows": 1097, "asOf": "2026-12-15" } ] }`.
+
+## /api/feedback
+
+The anonymous "Was this useful?" answers (`web/functions/api/feedback.ts`, Cloudflare KV).
+`POST {"market": "tn-kangayam", "useful": true}` stores one vote: only the day, yes or no, and the market. A market we do not
+publish gets 404. One vote per person, market and day counts: a one-way hash of the address is kept for two days, then deleted.
+`GET` answers `{"yes": 12, "no": 3, "markets": 9, "since": "2026-12-17"}`, kept for five minutes.
 
 ## states.json
 

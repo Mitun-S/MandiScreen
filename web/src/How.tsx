@@ -32,6 +32,11 @@ export function How({ index }: { index: Index }) {
   useEffect(() => {
     Promise.all([load<Example>('/data/example.json'), load<Validation>('/data/validation.json')]).then(([example, test]) => setGot({ example, test }), () => setGot('failed'))
   }, [])
+  // The same checks, run again on other crops once they have enough history (written by pipeline/crops.py).
+  const [again, setAgain] = useState<{ id: string; check?: { boards?: Validation['boards']; next?: Validation['next'] } }[]>([])
+  useEffect(() => {
+    load<{ crops: typeof again }>('/data/crops/available.json').then((x) => setAgain(x.crops ?? []), () => {})
+  }, [])
   useEffect(() => {
     fetch('/api/feedback').then((r) => r.json()).then(setSaid, () => {})
   }, [])
@@ -59,10 +64,12 @@ export function How({ index }: { index: Index }) {
 
   const { boards, newRing, crossCheck, labels, next } = test
   const share = (v: number) => `${Math.round(v * 100)}%`
+  const boardsAgain = again.flatMap((c) => (c.check?.boards && c.check.boards.episodes >= 30 && c.check.boards.right ? [` Tested again on ${c.id}: ${pc(c.check.boards.right)} against ${share(c.check.boards.ordinary)} (${n(c.check.boards.episodes)} cases).`] : []))
+  const nextAgain = again.flatMap((c) => (c.check?.next?.low && c.check.next.low.n >= 100 ? [` Tested again on ${c.id}: ${share(c.check.next.low.better / c.check.next.low.n)} against ${share(c.check.next.low.ordinary)} (${n(c.check.next.low.n)} cases).`] : []))
   const proofs = [
     crossCheck && { number: `${(crossCheck.same * 100).toFixed(1)}%`, says: 'of our prices matched a second official source', detail: `${n(crossCheck.compared)} prices compared: ${crossCheck.sources.join(', ')}` },
-    boards && { number: pc(boards.right), says: `of out-of-date price boards later moved the way nearby boards had gone. For ordinary changes it is ${Math.round(boards.ordinary * 100)}%.`, detail: `${n(boards.episodes)} cases from ${n(boards.markets)} farmers' markets` },
-    next && { number: pc({ v: next.low.better / next.low.n, lo: 0, hi: 0 }), says: `of unusually low prices were higher 3 to 10 days later. On ordinary days it is ${Math.round(next.low.ordinary * 100)}%.`, detail: `${n(next.low.n)} cases, judged only with what was known on each day. This is what "Sell today or wait?" shows.` },
+    boards && { number: pc(boards.right), says: `of out-of-date price boards later moved the way nearby boards had gone. For ordinary changes it is ${Math.round(boards.ordinary * 100)}%.`, detail: `${n(boards.episodes)} cases from ${n(boards.markets)} farmers' markets.${boardsAgain.join('')}` },
+    next && { number: pc({ v: next.low.better / next.low.n, lo: 0, hi: 0 }), says: `of unusually low prices were higher 3 to 10 days later. On ordinary days it is ${Math.round(next.low.ordinary * 100)}%.`, detail: `${n(next.low.n)} cases, judged only with what was known on each day. This is what "Sell today or wait?" shows.${nextAgain.join('')}` },
     said && said.yes + said.no >= 10 && { number: `${Math.round((100 * said.yes) / (said.yes + said.no))}%`, says: `of ${n(said.yes + said.no)} people who answered "Was this useful?" said yes.`, detail: `Anonymous answers in the app since ${said.since}, about ${n(said.markets)} markets` },
   ].filter((p) => !!p)
 

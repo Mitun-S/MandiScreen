@@ -161,7 +161,8 @@ def build():
                  "totals": {"rows": rows, "names": names, "markets": len(items), "firstDate": str(full.date.min().date()), "lastDate": str(newest.date()), "rejected": rejected},
                  "states": states, "quietLimit": 95, "boardLimit": boards.LIMIT, "needDays": 125, "check": {"boards": board_check, "next": after_check}, "markets": items}
         (OUT / "crops" / f"{crop}.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        built.append({"id": crop, "markets": len(items), "rows": rows, "asOf": str(newest.date()), "judged": int((t.flag != "weak").sum()), "first": str(full.date.min().date())})
+        built.append({"id": crop, "markets": len(items), "rows": rows, "asOf": str(newest.date()), "judged": int((t.flag != "weak").sum()), "first": str(full.date.min().date()),
+                      "check": {"boards": board_check, "next": after_check}})
         compared = t.gapPct.notna().sum() if "gapPct" in t else 0
         print(f"{crop}: {rows} rows, {len(items)} markets, {compared} compared with nearby, {rejected} impossible removed, as of {newest.date()}",
               {st["id"]: st["markets"] for st in states}, "| no position:", int(t.lat.isna().sum()) if "lat" in t else len(t),
