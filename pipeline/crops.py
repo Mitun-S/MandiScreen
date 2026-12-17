@@ -100,14 +100,11 @@ def build():
         good = (df.modal > 0) & (df.low <= df.modal * 1.001) & (df.modal <= df.high * 1.001) & (df.modal < mid * 5) & (df.modal > mid / 5)
         rejected = int((~good).sum())
         df = df[good]
-        # Only the recent, unbroken run of days: an island of older days would draw a false straight line in the history chart.
-        days = sorted(df.date.unique())
-        start = days[-1]
-        for d in reversed(days[:-1]):
-            if (start - d).days > 3:
-                break
-            start = d
-        df = df[df.date >= start]
+        # Each market keeps only its recent, unbroken run of days: an island of older days would draw a false straight line
+        # in the history chart and give too much history to the checks.
+        df = df.sort_values("date")
+        gap_after = df.groupby(["state", "market"]).date.diff().dt.days.fillna(0) > 4
+        df = df[gap_after.groupby([df.state, df.market]).cumsum() == gap_after.groupby([df.state, df.market]).transform("sum")]
         # Several varieties on one day: the middle of their prices, as for onions.
         day = df.groupby(["place", "date"]).agg(price=("modal", "median"), low=("low", "min"), high=("high", "max"), state=("state", "first"),
                                                  market=("market", "first"), district=("district", "first")).reset_index()
@@ -132,8 +129,8 @@ def build():
         for ident, g in full.groupby("id"):
             g, m = g.sort_values("date"), markets[ident]
             last, place = g.iloc[-1], places.get(m["place"])
-            if (newest - last.date).days > 14:
-                continue                              # only old days were downloaded for it, so its newest price is unknown
+            if (newest - last.date).days > 7:
+                continue                              # its newest days were not downloaded, so today's price is unknown
             item = {"id": ident, "place": m["place"], "name": m["name"], "local": local.get(m["place"]) or None, "state": m["state"], "district": m["district"],
                     "districtLocal": districts.get(m["state"], {}).get(m["district"]), "kind": m["kind"], "label": m["label"], "onion": crop,
                     "price": round(float(last.price)), "low": round(float(last.low)), "high": round(float(last.high)), "date": str(last.date.date()),
