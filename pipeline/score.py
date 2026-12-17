@@ -196,6 +196,11 @@ def main():
     check = read("data/model/validation.json")
     check["boards"] = read("data/model/boards.json")
     check["next"] = after_check
+    case = ROOT / "data/model/case_kurnool.json"
+    if case.exists():
+        c = read("data/model/case_kurnool.json")
+        spans = [b for b in c["around"]["blocks"] if b["from"] <= c["claim"]["date"] <= b["to"]]
+        check["case"] = {"market": c["market"], "claim": c["claim"], "trainedWithout": c["trainedWithout"], "flagged": c["around"]["anyFlag"], "block": spans[0] if spans else None}
     if supply["crossCheck"]:
         check["crossCheck"] = supply["crossCheck"]
     (OUT / "validation.json").write_text(json.dumps(check, separators=(",", ":")), encoding="utf-8")

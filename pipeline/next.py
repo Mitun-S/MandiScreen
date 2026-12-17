@@ -42,6 +42,8 @@ def summary(t, kind):
 def build(full, markets):
     """Per-market answers for today's unusual prices, and the overall check for validation.json."""
     every = pd.concat([cases(g) for _, g in full.groupby("id")], ignore_index=True)
+    if every.empty:                                   # no market has 30 earlier days yet
+        return {}, {"low": None, "high": None, "ahead": list(AHEAD)}
     every["state"] = every.id.map(lambda i: markets[i]["state"])
     every["kindOfMarket"] = every.id.map(lambda i: markets[i]["kind"])
     ordinary = every[every.change.notna()]

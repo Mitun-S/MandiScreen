@@ -20,7 +20,8 @@ export const WordingContext = createContext<Wording | null>(null)
 export const useWords = () => use(WordingContext)!
 
 export function wordingFor(lang: Lang, words: Words, setLang: (l: Lang) => void): Wording {
-  const raw = (key: Key) => words[key] || en[key]
+  // A missing sentence shows its key instead of breaking the page.
+  const raw = (key: Key) => words[key] || en[key] || key
   return {
     lang,
     setLang,

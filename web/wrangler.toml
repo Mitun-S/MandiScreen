@@ -1,0 +1,9 @@
+# Cloudflare Pages settings, read by "wrangler pages deploy".
+name = "mandiscreen"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-09-23"
+
+# "Was this useful?": one anonymous yes or no per vote, with the market. No names, phone numbers, addresses or IP addresses.
+[[kv_namespaces]]
+binding = "FEEDBACK"
+id = "34593448a6a846ae8b9e9ff60e2f5172"

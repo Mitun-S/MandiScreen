@@ -44,6 +44,41 @@ function useVoice(lang: string) {
   return voice
 }
 
+/** "Was this useful?": one anonymous yes or no, once per market on this phone. */
+function Feedback({ market }: { market: Market }) {
+  const { t } = useWords()
+  const key = `voted:${market.id}`
+  const [sent, setSent] = useState(() => {
+    try {
+      return !!localStorage.getItem(key)
+    } catch {
+      return false
+    }
+  })
+  const vote = (useful: boolean) => {
+    setSent(true)
+    // Remember the vote only once it is really saved; if sending fails, the buttons come back.
+    fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ market: market.id, useful }) })
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status))
+        try {
+          localStorage.setItem(key, '1')
+        } catch {
+          // Private browsing: nothing to remember, the server still counts the vote once.
+        }
+      })
+      .catch(() => setSent(false))
+  }
+  if (sent) return <p className="feedback" role="status">{t('fb.thanks')}</p>
+  return (
+    <div className="feedback">
+      <span>{t('fb.ask')}</span>
+      <button className="button" onClick={() => vote(true)}>{t('fb.yes')}</button>
+      <button className="button" onClick={() => vote(false)}>{t('fb.no')}</button>
+    </div>
+  )
+}
+
 export function Actions({ market: m }: { market: Market }) {
   const { t, day, lang } = useWords()
   const gap = useGapText()(m)
@@ -75,6 +110,7 @@ export function Actions({ market: m }: { market: Market }) {
         {voice && <button className="button" onClick={speak}><Icon name={talking ? 'stop' : 'listen'} />{t(talking ? 'act.stop' : 'act.listen')}</button>}
         <button className="button" onClick={() => print()}><Icon name="print" />{t('act.print')}</button>
       </div>
+      <Feedback key={m.id} market={m} />
       <ul className="rows">
         <li><Icon name="ask" />{t(m.kind === 'farmers' ? 'act.ask.board' : 'act.ask')}</li>
         <li><Icon name="call" /><div><a href={HELPLINE.dial}>{t('act.call', { phone: HELPLINE.phone })}</a><small>{t('act.call.hours')}</small></div></li>

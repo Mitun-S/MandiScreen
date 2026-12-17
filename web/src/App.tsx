@@ -83,7 +83,7 @@ export default function App() {
       {!ready ? (
         <main><p className="wait" role="status">{index === 'failed' && t('error.load')}</p></main>
       ) : route.page === 'map' ? (
-        <MapPage key={crop} index={ready} crop={crop} />
+        <MapPage key={crop} index={ready} crop={crop} crops={crops} setCrop={setCrop} />
       ) : route.page === 'how' ? (
         onion ? <How index={onion} /> : <main><p className="wait" role="status" /></main>
       ) : (

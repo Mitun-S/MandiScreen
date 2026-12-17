@@ -28,8 +28,12 @@ function Bars({ name, about, rings, strong }: { name: string; about: string; rin
 export function How({ index }: { index: Index }) {
   const { t, lang } = useWords()
   const [got, setGot] = useState<{ example: Example; test: Validation } | 'failed' | null>(null)
+  const [said, setSaid] = useState<{ yes: number; no: number; markets: number; since: string | null } | null>(null)
   useEffect(() => {
     Promise.all([load<Example>('/data/example.json'), load<Validation>('/data/validation.json')]).then(([example, test]) => setGot({ example, test }), () => setGot('failed'))
+  }, [])
+  useEffect(() => {
+    fetch('/api/feedback').then((r) => r.json()).then(setSaid, () => {})
   }, [])
   if (!got || got === 'failed') return <main><p className="wait" role="status">{got && t('error.load')}</p></main>
 
@@ -59,6 +63,7 @@ export function How({ index }: { index: Index }) {
     crossCheck && { number: `${(crossCheck.same * 100).toFixed(1)}%`, says: 'of our prices matched a second official source', detail: `${n(crossCheck.compared)} prices compared: ${crossCheck.sources.join(', ')}` },
     boards && { number: pc(boards.right), says: `of out-of-date price boards later moved the way nearby boards had gone. For ordinary changes it is ${Math.round(boards.ordinary * 100)}%.`, detail: `${n(boards.episodes)} cases from ${n(boards.markets)} farmers' markets` },
     next && { number: pc({ v: next.low.better / next.low.n, lo: 0, hi: 0 }), says: `of unusually low prices were higher 3 to 10 days later. On ordinary days it is ${Math.round(next.low.ordinary * 100)}%.`, detail: `${n(next.low.n)} cases, judged only with what was known on each day. This is what "Sell today or wait?" shows.` },
+    said && said.yes + said.no >= 10 && { number: `${Math.round((100 * said.yes) / (said.yes + said.no))}%`, says: `of ${n(said.yes + said.no)} people who answered "Was this useful?" said yes.`, detail: `Anonymous answers in the app since ${said.since}, about ${n(said.markets)} markets` },
   ].filter((p) => !!p)
 
   return (
@@ -134,6 +139,11 @@ export function How({ index }: { index: Index }) {
         <h2>What it can't do</h2>
         <ul>
           <li><b>Prove anything.</b> A flag means "ask first".</li>
+          {test.case && (
+            <li>
+              <b>Catch a long habit.</b> A real-world test: on {new Date(`${test.case.claim.date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} the secretary of {test.case.market}'s market yard told <a href={test.case.claim.url} target="_blank" rel="noreferrer">{test.case.claim.source}</a> that traders usually collude to keep onion prices low. Our AI, retrained without any market in {index.states.find((s) => s.id === test.case!.trainedWithout)?.name ?? test.case.trainedWithout}, {test.case.flagged ? 'flagged' : 'did not flag'} {test.case.market} then{test.case.block ? `: the stretch around that date was quieter than only ${Math.round(test.case.block.score)} of 100 normal periods` : ''}. Each market is compared with its own past, so a long habit leaves little mark. A flag means "ask first"; no flag does not mean "all clear".
+            </li>
+          )}
           <li><b>Catch weak rings well.</b> It spots {[...new Set([pc(test.strength.weak.ring1), pc(test.strength.weak.ring2)])].join(' and ')} of them.</li>
           {newRing && <li><b>Catch every new kind of ring.</b> Without being taught, it finds {pc(newRing.ring2)} of rings that hold a price, but only {pc(newRing.ring1)} of rings that copy the market.</li>}
           <li><b>See a ring that covers a whole region, or never stops.</b> There is nothing normal to compare it with.</li>

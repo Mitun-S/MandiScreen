@@ -44,7 +44,9 @@ It also shows what else could explain the price (rain, supply, repeated reports)
 | **Watch list for officials** | One tap on the map lists the markets to check today: boards out of date, repeated prices, quiet prices. Another tap shares the list on WhatsApp. |
 | **Works offline, installs like an app** | Rural signal drops. The last prices stay on the phone, and the site can be added to the home screen. |
 | **Prices up to 15-12-2026** | A new updater adds the newest days in about 3 minutes (`pipeline/update.py`), instead of downloading whole histories again. |
-| **Tomato, potato and carrot (first version)** | Tomato: 275 markets, Potato: 225 markets, Carrot: 217 markets, from 2,285 real price reports of the last few days. They get the price check, where it is better after transport and the price history. They do not get the ring check, the board check or "Sell today or wait?" yet, because those need months of each crop's own history, and the onion AI must not be reused for other crops. The app says this on every such screen. |
+| **Tomato, potato and carrot (first version)** | Tomato: 275 markets, Potato: 225 markets, Carrot: 217 markets, from 4,535 real price reports of the last few days. They get the price check, where it is better after transport and the price history. They do not get the ring check, the board check or "Sell today or wait?" yet, because those need months of each crop's own history, and the onion AI must not be reused for other crops. The app says this on every such screen. |
+| **Map for every crop** | The map has its own Onion, Tomato, Potato and Carrot switch, and lists the cheapest markets first for the new crops. |
+| **Was this useful?** | Two buttons on every market. Each answer is stored as an anonymous yes or no with the market, and nothing about the person. The "How it works" page shows the share once at least 10 people have answered. |
 | **Realistic loads** | Farmers at an Uzhavar Sandhai bring small loads, so "extra after transport" starts at 200 kg there, and 1,000 kg at wholesale markets. Both can be changed. |
 
 **Does "Sell today or wait?" mean anything?** Across all markets, after an unusually low price, the price was higher 3 to 10 days later **64%** of the time (2,717 cases). On ordinary days it is 33%. This is the past, not a forecast: stored onions lose weight, and the app says so.
@@ -110,6 +112,8 @@ Tamil Nadu is not in this table. All its onion markets in the feed are farmers' 
 **Are the prices right?** We compared 1,714 of them with a second official source, the state market boards of Karnataka, Maharashtra and Telangana. **98.6%** were the same.
 
 **We planted these rings ourselves. This shows what MandiScreen can notice. It does not show that any real market is cheating.**
+
+**A real-world test.** On 11 August 2021 the secretary of Kurnool's market yard told [Deccan Chronicle](https://www.deccanchronicle.com/nation/in-other-news/100821/onion-traders-make-farmers-cry-in-kurnool.html) that traders usually collude to keep onion prices low. We retrained the AI without any Andhra Pradesh market and asked it about Kurnool. It did **not** flag Kurnool then: the stretch around that date was about as quiet as a typical period (48 of 100). An independent check confirmed this holds however the 25-report stretches are cut. Each market is compared with its own past, so a long-standing habit leaves little mark. That is why a flag means "ask first", and no flag does not mean "all clear". Script: `pipeline/case_kurnool.py`.
 
 ## What it can't do
 

@@ -23,10 +23,10 @@ export function FlagBadge({ flag, kind = 'wholesale' }: { flag: Flag; kind?: Mar
   return <Badge tone={FLAG_TONE[flag]} icon={flag}>{t(flagKey(kind, flag))}</Badge>
 }
 
-function Card({ n, question, children }: { n: number; question: string; children: ReactNode }) {
+function Card({ n, question, hint, children }: { n: number; question: string; hint: string; children: ReactNode }) {
   return (
     <section className="card">
-      <h3><i>{n}</i>{question}</h3>
+      <h3><i>{n}</i><span>{question}<small>{hint}</small></span></h3>
       {children}
     </section>
   )
@@ -56,7 +56,7 @@ export function PriceCard({ market: m, role, live }: { market: Market; role: Rol
   // 4rem stays free for the number, so both bars shrink by the same share and their lengths compare honestly.
   const bar = (price: number) => ({ width: `calc((100% - 4rem) * ${(price / widest).toFixed(3)})` })
   return (
-    <Card n={1} question={t(role === 'sell' ? 'q1.sell' : 'q1.buy')}>
+    <Card n={1} question={t(role === 'sell' ? 'q1.sell' : 'q1.buy')} hint={t('q1.hint')}>
       <VerdictBadge market={m} role={role} />
       <p className="big">{rich('price.kilo', { price: <b key="p">{kilo(m.price)}</b> })}</p>
       {m.near != null && (
@@ -92,7 +92,7 @@ export function PatternCard({ market: m, index, recent }: { market: Market; inde
   const name = t(questionKey(m))
   const board = m.kind === 'farmers'
   return (
-    <Card n={2} question={name}>
+    <Card n={2} question={name} hint={t(board ? 'q2.board.hint' : 'q2.hint')}>
       <FlagBadge flag={m.flag} kind={m.kind} />
       {/* A repeated price is judged by counting repeats, so the meter would only confuse. */}
       {says && m.flag !== 'repeat' && (
@@ -128,7 +128,7 @@ export function BetterCard({ market, index, role, trip, setTrip }: { market: Mar
     </label>
   )
   return (
-    <Card n={3} question={t('q3')}>
+    <Card n={3} question={t('q3')} hint={t('q3.hint')}>
       {better.length > 0 && (
         <>
           <p className="soft">{t(role === 'sell' ? 'better.sell' : 'better.buy')}</p>

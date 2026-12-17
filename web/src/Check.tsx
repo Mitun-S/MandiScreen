@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { BetterCard, PatternCard, PriceCard } from './Cards'
 import { Actions, OtherReasons } from './Extra'
+import { CropSwitch } from './Crops'
 import { Finder, RoleSwitch } from './Finder'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
-import { CROPS, load, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { load, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
@@ -54,9 +55,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
           <p>{crop === 'onion' ? t('hero.sub', { n: index.totals.markets }) : t('hero.sub.crop', { n: index.totals.markets, s: index.states.filter((x) => x.markets > 0).length })}</p>
         </div>
         <RoleSwitch role={role} setRole={setRole} />
-        {crops.length > 1 && <div className="switch crops" role="group" aria-label={t('crop.pick')}>
-          {CROPS.filter((c) => crops.includes(c)).map((c) => <button key={c} aria-pressed={c === crop} onClick={() => setCrop(c)}>{t(`crop.${c}` as Key)}</button>)}
-        </div>}
+        <CropSwitch crop={crop} crops={crops} setCrop={setCrop} />
         <Finder index={index} current={m} />
       </section>
 

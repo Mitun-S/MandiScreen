@@ -6,7 +6,7 @@ export type Crop = (typeof CROPS)[number]
 export const cropOf = (id?: string): Crop => CROPS.find((c) => c !== 'onion' && id?.startsWith(`${c}-`)) ?? 'onion'
 /** look and repeat: wholesale markets. stale: a farmers' market whose price board has not moved. */
 export type Flag = 'look' | 'repeat' | 'stale' | 'normal' | 'weak'
-export type Why = 'steady' | 'still' | 'low' | 'high' | 'normal' | 'repeat' | 'same' | 'up' | 'down' | 'updated' | 'days' | 'middle' | 'stopped'
+export type Why = 'steady' | 'still' | 'low' | 'high' | 'normal' | 'repeat' | 'same' | 'up' | 'down' | 'updated' | 'days' | 'middle' | 'stopped' | 'crop'
 export type Verdict = 'low' | 'fair' | 'high' | 'unknown'
 export type Span = { from: string; to: string }
 
@@ -96,6 +96,8 @@ export type Validation = {
   newRing?: Rings
   /** All markets: after an unusually low (high) price, the share that was higher (lower) 3 to 10 days later, next to ordinary days. */
   next?: Record<'low' | 'high', { n: number; better: number; median: number; ordinary: number }>
+  /** A real-world test: what the AI said about a market around a public statement that traders collude there. */
+  case?: { market: string; claim: { date: string; source: string; url: string }; trainedWithout: string; flagged: boolean; block: { from: string; to: string; score: number; label: string } | null }
   /** Which label caught what: the share marked "look" and the share marked "repeat", with rings planted and on untouched prices. */
   labels?: Record<'real' | 'ring1' | 'ring2', { look: number; repeat: number }>
   /** Our prices against a second official source. `same` is 0-1. */

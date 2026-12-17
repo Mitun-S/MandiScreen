@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FlagBadge } from './Cards'
+import { CropSwitch } from './Crops'
 import { Icon } from './Icon'
 import { FRESH_DAYS, isFlagged, kilo, load, patternOf, spotOf, type Crop, type Index, type Market, type Outline } from './data'
 import { useWords, type Key } from './i18n'
@@ -43,7 +44,7 @@ function project(outlines: Outline[], markets: Market[]) {
 
 type SortKey = 'name' | 'price' | 'gapPct' | 'quiet'
 
-export function MapPage({ index, crop }: { index: Index; crop: Crop }) {
+export function MapPage({ index, crop, crops, setCrop }: { index: Index; crop: Crop; crops: Crop[]; setCrop: (c: Crop) => void }) {
   const { t, day, lang } = useWords()
   const gapText = useGapText()
   const names = useNames()
@@ -53,7 +54,8 @@ export function MapPage({ index, crop }: { index: Index; crop: Crop }) {
   // For tomato, potato and carrot every market holds the crop's name here, so start there.
   const [onion, setOnion] = useState<Market['onion']>(crop === 'onion' ? 'big' : crop)
   const [active, setActive] = useState<Market | null>(null)
-  const [sort, setSort] = useState<{ key: SortKey; up: boolean }>({ key: 'quiet', up: false })
+  // Onion: the most unusual first. The new crops have no pattern checks yet, so the cheapest against nearby markets first.
+  const [sort, setSort] = useState<{ key: SortKey; up: boolean }>(crop === 'onion' ? { key: 'quiet', up: false } : { key: 'gapPct', up: true })
   const [all, setAll] = useState(false)
   const [only, setOnly] = useState(false)
   const svg = useRef<SVGSVGElement>(null)
@@ -115,7 +117,8 @@ export function MapPage({ index, crop }: { index: Index; crop: Crop }) {
   return (
     <main className="map-page">
       <div className="title">
-        <h1>{crop === 'onion' ? t('map.title') : t('map.title.crop', { crop: lang === 'en' ? t(`crop.${crop}` as Key).toLowerCase() : t(`crop.${crop}` as Key) })}</h1>
+        <CropSwitch crop={crop} crops={crops} setCrop={setCrop} plain />
+        <h1 className="map-title">{crop === 'onion' ? t('map.title') : t('map.title.crop', { crop: lang === 'en' ? t(`crop.${crop}` as Key).toLowerCase() : t(`crop.${crop}` as Key) })}</h1>
         {inState.some((m) => m.onion === 'small') && (
           <div className="switch plain" role="group">
             {(['big', 'small'] as const).map((o) => <button key={o} aria-pressed={onion === o} onClick={() => setOnion(o)}>{t(`onion.${o}`)}</button>)}
@@ -127,7 +130,7 @@ export function MapPage({ index, crop }: { index: Index; crop: Crop }) {
         {index.states.filter((s) => s.markets > 0).map((s) => <button key={s.id} aria-pressed={state === s.id} onClick={() => choose(s.id)}>{t(`state.${s.id}` as Key)} <b>{index.markets.filter((m) => m.state === s.id && m.onion === onion).length}</b></button>)}
       </div>
       <div className="chips">
-        <button className="only" aria-pressed={only} onClick={() => setOnly(!only)}><Icon name="look" />{t('map.only')} <b>{toCheck.length}</b></button>
+        {toCheck.length > 0 && <button className="only" aria-pressed={only} onClick={() => setOnly(!only)}><Icon name="look" />{t('map.only')} <b>{toCheck.length}</b></button>}
         {only && toCheck.length > 0 && <a className="button share-list" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(listText)}`}><Icon name="share" />{t('map.share')}</a>}
       </div>
       {index.states.filter((s) => s.id === state && s.thin).map((s) => <p key={s.id} className="stale">{t('state.thin', { n: s.markets })}</p>)}

@@ -1,8 +1,9 @@
 """Tomato, potato and carrot from the same government feed as onions.
 
-So far there are only a few days of prices for these crops. They get the price check (today against the nearest markets
-of the same kind), where it is better after transport, and the price history. They do NOT get the ring check, the price
-board check or "Sell today or wait?": those need months of a crop's own history, and the onion AI must not be reused.
+Every crop market gets today's price against the nearest markets of the same kind, where it is better after transport, and
+its price history. With enough of the crop's OWN history, the same tested rules as for onions switch on by themselves: the
+usual price (30 earlier days), the price board check at farmers' markets (40 reports) and "Sell today or wait?" (5 past
+cases). The onion AI ring check is never used for other crops: it learned from ten years of onion prices only.
 
     python pipeline/crops.py fetch --days 5   # the newest days, one state and one day at a time
     python pipeline/crops.py build            # web/public/data/crops/<crop>.json and the price series
@@ -18,9 +19,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import boards
 import fetch
 import names as N
+import next as ahead
+import score as sc
 import screen as s
+from model import rate
 
 ROOT = Path(__file__).resolve().parent.parent
 CROPS = {"tomato": "Tomato", "potato": "Potato", "carrot": "Carrot"}
@@ -29,12 +34,13 @@ OUT = ROOT / "web" / "public" / "data"
 lock = threading.Lock()
 
 
-def fetch_days(days, minutes, crops=tuple(CROPS), states=tuple(fetch.STATES)):
+def fetch_days(days, minutes, crops=tuple(CROPS), states=tuple(fetch.STATES), skip=0):
     key = fetch.read_key()
     api = fetch.Api(key, 10 if key == fetch.SAMPLE_KEY else 1000, 15, 1)
     stop = time.time() + minutes * 60
     today = dt.date.today()
-    dates = [today - dt.timedelta(days=i) for i in range(days, -1, -1)]
+    # Newest first, so that a download cut short still leaves an unbroken run of recent days.
+    dates = [today - dt.timedelta(days=i) for i in range(skip, days + 1)]
     RAW.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(6) as pool:
         for crop in crops:
@@ -94,6 +100,14 @@ def build():
         good = (df.modal > 0) & (df.low <= df.modal * 1.001) & (df.modal <= df.high * 1.001) & (df.modal < mid * 5) & (df.modal > mid / 5)
         rejected = int((~good).sum())
         df = df[good]
+        # Only the recent, unbroken run of days: an island of older days would draw a false straight line in the history chart.
+        days = sorted(df.date.unique())
+        start = days[-1]
+        for d in reversed(days[:-1]):
+            if (start - d).days > 3:
+                break
+            start = d
+        df = df[df.date >= start]
         # Several varieties on one day: the middle of their prices, as for onions.
         day = df.groupby(["place", "date"]).agg(price=("modal", "median"), low=("low", "min"), high=("high", "max"), state=("state", "first"),
                                                  market=("market", "first"), district=("district", "first")).reset_index()
@@ -108,35 +122,53 @@ def build():
         full = s.add_nearby(day[["id", "date", "price"]].copy(), markets, places).merge(day[["id", "date", "low", "high"]], on=["id", "date"])
         newest = full.date.max()
         series = OUT / "series"
+        after, after_check = ahead.build(full, markets)
+        # The board check, tested on this crop's own history: when a board fell behind, which way did it move next?
+        judged_boards = boards.judge_all(full, markets)
+        episodes = pd.DataFrame([x for g in judged_boards.values() for x in boards.episodes(g)])
+        board_check = {"markets": len(judged_boards), "episodes": len(episodes), "right": rate(episodes, "right", np.random.default_rng(1)) if len(episodes) else None,
+                       "ordinary": round(float(boards.ordinary_changes(judged_boards).mean()), 4) if judged_boards else None}
         items = []
         for ident, g in full.groupby("id"):
             g, m = g.sort_values("date"), markets[ident]
             last, place = g.iloc[-1], places.get(m["place"])
+            if (newest - last.date).days > 14:
+                continue                              # only old days were downloaded for it, so its newest price is unknown
             item = {"id": ident, "place": m["place"], "name": m["name"], "local": local.get(m["place"]) or None, "state": m["state"], "district": m["district"],
                     "districtLocal": districts.get(m["state"], {}).get(m["district"]), "kind": m["kind"], "label": m["label"], "onion": crop,
                     "price": round(float(last.price)), "low": round(float(last.low)), "high": round(float(last.high)), "date": str(last.date.date()),
-                    "daysOld": int((newest - last.date).days), "days": int(len(g)), "first": str(g.date.iloc[0].date()),
-                    "flag": "weak", "why": ["days"], "need": 40}
+                    "daysOld": int((newest - last.date).days), "days": int(len(g)), "first": str(g.date.iloc[0].date())}
             # Rain is left out: its note in the app is about onions. A market without a known position is not compared at all,
             # because "nearby" would then mean nothing.
             if place:
                 item.update(lat=place["lat"], lon=place["lon"], exact=place["exact"])
             if place and not pd.isna(last.near):
                 item.update(near=round(float(np.exp(last.near))), nearCount=int(last.near_count), nearKm=round(float(last.near_km)), gapPct=round(float(np.expm1(last.gap) * 100), 1))
+                item["rank"], item["usualGapPct"] = sc.rank(g.gap)
+            if m["kind"] == "farmers" and place:
+                sc.judge_board(item, {**m, "weak": []}, g)
+            elif m["kind"] == "farmers":
+                item.update(flag="weak", why=["days"], need=boards.MIN_REPORTS)
+            else:
+                item.update(flag="weak", why=["crop"])          # the ring check is for onions only
+            unusual = item.get("rank") is not None and item.get("gapPct") is not None and ("low" if item["rank"] >= 0.9 and item["gapPct"] <= -3 else "high" if item["rank"] <= 0.1 and item["gapPct"] >= 3 else None)
+            if unusual and after.get((ident, unusual), {}).get("n", 0) >= ahead.MIN_CASES:
+                item["next"] = {"kind": unusual, **after[(ident, unusual)]}
             items.append({k: v for k, v in item.items() if v is not None})
             (series / f"{ident}.json").write_text(json.dumps({"d": [str(d.date()) for d in g.date], "p": [round(float(x)) for x in g.price],
                                                              "n": [None if pd.isna(x) or not place else round(float(np.exp(x))) for x in g.near]}, separators=(",", ":")), encoding="utf-8")
         t = pd.DataFrame(items)
-        states = [{"id": st, "name": N.STATE_NAMES[st], "lang": lang, "markets": int((t.state == st).sum()), "judged": 0, "thin": bool((t.state == st).sum() < 5)}
+        states = [{"id": st, "name": N.STATE_NAMES[st], "lang": lang, "markets": int((t.state == st).sum()), "judged": int(((t.state == st) & (t.flag != "weak")).sum()), "thin": bool((t.state == st).sum() < 5)}
                   for st, lang in (("TN", "ta"), ("KL", "ml"), ("KA", "kn"), ("AP", "te"), ("TS", "te"), ("MH", "mr"))]
         index = {"asOf": str(newest.date()), "crop": crop,
                  "totals": {"rows": rows, "names": names, "markets": len(items), "firstDate": str(full.date.min().date()), "lastDate": str(newest.date()), "rejected": rejected},
-                 "states": states, "quietLimit": 95, "boardLimit": 8, "needDays": 125, "markets": items}
+                 "states": states, "quietLimit": 95, "boardLimit": boards.LIMIT, "needDays": 125, "check": {"boards": board_check, "next": after_check}, "markets": items}
         (OUT / "crops" / f"{crop}.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        built.append({"id": crop, "markets": len(items), "rows": rows, "asOf": str(newest.date())})
+        built.append({"id": crop, "markets": len(items), "rows": rows, "asOf": str(newest.date()), "judged": int((t.flag != "weak").sum()), "first": str(full.date.min().date())})
         compared = t.gapPct.notna().sum() if "gapPct" in t else 0
         print(f"{crop}: {rows} rows, {len(items)} markets, {compared} compared with nearby, {rejected} impossible removed, as of {newest.date()}",
-              {st["id"]: st["markets"] for st in states}, "| no position:", int(t.lat.isna().sum()) if "lat" in t else len(t))
+              {st["id"]: st["markets"] for st in states}, "| no position:", int(t.lat.isna().sum()) if "lat" in t else len(t),
+              "| judged:", int((t.flag != "weak").sum()), "flags:", t.flag.value_counts().to_dict(), "| sell or wait:", int(t["next"].notna().sum()) if "next" in t else 0, "| boards:", board_check)
     # The app shows a button only for the crops listed here.
     (OUT / "crops" / "available.json").write_text(json.dumps({"crops": built}), encoding="utf-8")
 
@@ -147,9 +179,10 @@ if __name__ == "__main__":
     ap.add_argument("--days", type=int, default=5)
     ap.add_argument("--minutes", type=float, default=14)
     ap.add_argument("--crops", default=",".join(CROPS))
+    ap.add_argument("--skip", type=int, default=0, help="start this many days before today")
     ap.add_argument("--states", default=",".join(fetch.STATES))
     a = ap.parse_args()
     if a.what == "fetch":
-        fetch_days(a.days, a.minutes, a.crops.split(","), a.states.split(","))
+        fetch_days(a.days, a.minutes, a.crops.split(","), a.states.split(","), a.skip)
     else:
         build()

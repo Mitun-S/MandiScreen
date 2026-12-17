@@ -126,5 +126,20 @@ class Boards(unittest.TestCase):
         self.assertFalse(self.board([3500, 3500, 3500, 3300, 3100, 2900, 2800, 2800]).old.any())
 
 
+
+class SellOrWait(unittest.TestCase):
+    def test_a_crop_with_too_little_history_has_no_cases_and_no_error(self):
+        import next as ahead
+        daily, info, places = made_up_prices(days=20)
+        per, check = ahead.build(s.add_nearby(daily, info, places), info)
+        self.assertEqual(per, {})
+        self.assertIsNone(check["low"])
+
+    def test_only_the_past_decides_if_a_day_was_low(self):
+        import next as ahead
+        daily, info, places = made_up_prices(days=120)
+        t = ahead.cases(s.add_nearby(daily, info, places).query("id == 'm0'"))
+        self.assertTrue(len(t) > 0 and set(t.kind) <= {"low", "high", "usual"})
+
 if __name__ == "__main__":
     unittest.main()
