@@ -137,3 +137,22 @@ def test_enam_status_join_helper(tmp_path: Path) -> None:
     assert st_ok["matched_markets"] == 1
     assert bool(out_ok.loc[out_ok["id"] == "mh-lasalgaon", "enam_verified"].iloc[0]) is True
     assert bool(out_ok.loc[out_ok["id"] == "tn-kangayam", "enam_verified"].iloc[0]) is False
+
+
+def test_kaggle_multi_crop_panels_loaded() -> None:
+    kp = PARQUET_DIR / "market_panel_2023_2026.parquet"
+    sp = PARQUET_DIR / "state_supply_daily_2022_2026.parquet"
+    if not kp.exists() or not sp.exists():
+        pytest.skip("Kaggle multi-crop Parquets not built")
+    con = duckdb.connect(str(DUCKDB_PATH), read_only=True)
+    try:
+        m_cnt = con.execute("SELECT COUNT(*) FROM market_panel_2023_2026").fetchone()[0]
+        s_cnt = con.execute("SELECT COUNT(*) FROM state_supply_daily_2022_2026").fetchone()[0]
+        m_crops = {r[0] for r in con.execute("SELECT DISTINCT crop FROM market_panel_2023_2026").fetchall()}
+        s_crops = {r[0] for r in con.execute("SELECT DISTINCT crop FROM state_supply_daily_2022_2026").fetchall()}
+        assert m_cnt > 500_000
+        assert s_cnt > 20_000
+        assert {"onion", "tomato", "potato"} <= m_crops
+        assert {"onion", "tomato", "potato", "carrot"} <= s_crops
+    finally:
+        con.close()

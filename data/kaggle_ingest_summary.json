@@ -1,0 +1,68 @@
+{
+  "market_panel_2023_2026": {
+    "raw_rows": 852154,
+    "clean_daily_rows": 806770,
+    "rejected_or_merged": 45384,
+    "size_mb": 2.74,
+    "by_crop_state": {
+      "onion:AP": 1235,
+      "onion:KA": 13795,
+      "onion:KL": 69702,
+      "onion:MH": 62977,
+      "onion:TN": 141343,
+      "onion:TS": 9274,
+      "potato:AP": 845,
+      "potato:KA": 12772,
+      "potato:KL": 54024,
+      "potato:MH": 29526,
+      "potato:TN": 112064,
+      "potato:TS": 12982,
+      "tomato:AP": 7779,
+      "tomato:KA": 23311,
+      "tomato:KL": 61510,
+      "tomato:MH": 42176,
+      "tomato:TN": 132101,
+      "tomato:TS": 19354
+    },
+    "markets_by_crop": {
+      "onion": 519,
+      "potato": 407,
+      "tomato": 491
+    },
+    "date_min": "2023-01-01",
+    "date_max": "2026-12-03"
+  },
+  "state_supply_daily_2022_2026": {
+    "raw_rows": 29874,
+    "clean_state_days": 29874,
+    "size_mb": 0.31,
+    "by_crop_state": {
+      "carrot:AP": 30,
+      "carrot:KA": 1498,
+      "carrot:KL": 1521,
+      "carrot:MH": 1510,
+      "carrot:TN": 614,
+      "carrot:TS": 1520,
+      "onion:AP": 1131,
+      "onion:KA": 1434,
+      "onion:KL": 1521,
+      "onion:MH": 1514,
+      "onion:TN": 643,
+      "onion:TS": 1512,
+      "potato:AP": 667,
+      "potato:KA": 1450,
+      "potato:KL": 1521,
+      "potato:MH": 1511,
+      "potato:TN": 614,
+      "potato:TS": 1521,
+      "tomato:AP": 1466,
+      "tomato:KA": 1504,
+      "tomato:KL": 1521,
+      "tomato:MH": 1512,
+      "tomato:TN": 621,
+      "tomato:TS": 1518
+    },
+    "date_min": "2022-01-01",
+    "date_max": "2026-07-02"
+  }
+}

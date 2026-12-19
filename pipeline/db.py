@@ -515,6 +515,10 @@ def build_storage() -> dict[str, Any]:
     policy_df.to_parquet(policy_pq, index=False, compression="zstd")
     coverage_df.to_parquet(coverage_pq, index=False, compression="zstd")
 
+    # Optional verified Kaggle multi-crop Parquets (created by pipeline/ingest_kaggle_verified.py).
+    k_market_pq = PARQUET_DIR / "market_panel_2023_2026.parquet"
+    k_supply_pq = PARQUET_DIR / "state_supply_daily_2022_2026.parquet"
+
     # Build DuckDB analytical database from Parquet snapshots.
     if DUCKDB_PATH.exists():
         DUCKDB_PATH.unlink()
@@ -526,6 +530,12 @@ def build_storage() -> dict[str, Any]:
         con.execute(f"CREATE TABLE markets_meta AS SELECT * FROM read_parquet('{meta_pq.as_posix()}')")
         con.execute(f"CREATE TABLE policy_regimes AS SELECT * FROM read_parquet('{policy_pq.as_posix()}')")
         con.execute(f"CREATE TABLE crop_coverage AS SELECT * FROM read_parquet('{coverage_pq.as_posix()}')")
+        if k_market_pq.exists():
+            con.execute(f"CREATE TABLE market_panel_2023_2026 AS SELECT * FROM read_parquet('{k_market_pq.as_posix()}')")
+            con.execute("CREATE INDEX idx_k_market_crop_date ON market_panel_2023_2026(crop, state, date)")
+        if k_supply_pq.exists():
+            con.execute(f"CREATE TABLE state_supply_daily_2022_2026 AS SELECT * FROM read_parquet('{k_supply_pq.as_posix()}')")
+            con.execute("CREATE INDEX idx_k_supply_crop_state ON state_supply_daily_2022_2026(crop, state, date)")
         con.execute("CREATE INDEX idx_onion_daily_id_date ON onion_daily(id, date)")
         con.execute("CREATE INDEX idx_onion_history_id_date ON onion_history(id, date)")
         con.execute("CREATE INDEX idx_crop_daily_crop_date ON crop_daily(crop, date)")
@@ -574,6 +584,12 @@ def build_storage() -> dict[str, Any]:
         "crop_coverage_matrix": coverage_df.to_dict(orient="records"),
         "arrivals_join": arrival_stats,
         "enam_join": enam_stats,
+        "kaggle_panels": {
+            "market_panel_2023_2026_present": k_market_pq.exists(),
+            "market_panel_2023_2026_mb": round(k_market_pq.stat().st_size / 1e6, 2) if k_market_pq.exists() else 0.0,
+            "state_supply_daily_2022_2026_present": k_supply_pq.exists(),
+            "state_supply_daily_2022_2026_mb": round(k_supply_pq.stat().st_size / 1e6, 2) if k_supply_pq.exists() else 0.0,
+        },
         "quality_guards": {
             "overnight_spike_count": len(spikes),
             "overnight_spikes": sorted(spikes),

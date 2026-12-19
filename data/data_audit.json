@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0",
   "as_of": "2026-12-15",
-  "generated_at": "2026-12-19T13:50:06+00:00",
+  "generated_at": "2026-12-19T14:13:21+00:00",
   "counts": {
     "onion_daily_rows": 70744,
     "onion_daily_rain_present": 69438,
@@ -391,6 +391,12 @@
     "matched_markets": 0,
     "total_markets": 1257
   },
+  "kaggle_panels": {
+    "market_panel_2023_2026_present": true,
+    "market_panel_2023_2026_mb": 2.74,
+    "state_supply_daily_2022_2026_present": true,
+    "state_supply_daily_2022_2026_mb": 0.31
+  },
   "quality_guards": {
     "overnight_spike_count": 85,
     "overnight_spikes": [
@@ -529,7 +535,7 @@
     "onion_history_parquet": 3842.8,
     "crop_daily_parquet": 231.9,
     "markets_meta_parquet": 59.4,
-    "duckdb": 34828.0
+    "duckdb": 72460.0
   },
   "msp_note": "India has no statutory MSP for onion; verified DGFT/MoF export-duty/MEP/ban policy regimes stored in policy_regimes table.",
   "enam_note": "eNAM status kept NULL/unverified until linked to an official eNAM mandi directory."

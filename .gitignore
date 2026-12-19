@@ -15,6 +15,10 @@ data/*.sqlite-shm
 data/*.sqlite
 data/*.duckdb
 data/*.duckdb.wal
+data/bulk/kaggle_raw/
+data/bulk/*/*.csv
+data/bulk/*/*.jsonl
+data/bulk/*/*.zip
 .hypothesis/
 .pytest_cache/
 .ruff_cache/
