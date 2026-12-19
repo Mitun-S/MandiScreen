@@ -1,0 +1,32 @@
+name: MandiScreen v3 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONHASHSEED: "42"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Python dependencies
+        run: pip install -r requirements-v3.txt
+      - name: Run v3 unit & property tests
+        run: pytest tests/test_v3_pipeline.py -v
+      - name: Run JS name tests
+        run: node --test tests/names.test.mjs
+      - name: Build React PWA
+        working-directory: web
+        run: npm ci && npm run build
+      - name: Ruff lint check
+        run: ruff check pipeline/config.py pipeline/db.py pipeline/features.py pipeline/train_eval.py backend/app.py
