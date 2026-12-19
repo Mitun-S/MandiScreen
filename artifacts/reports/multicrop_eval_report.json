@@ -1,0 +1,1172 @@
+{
+  "schema_version": "3.0.0",
+  "seed": 42,
+  "crops": {
+    "tomato": {
+      "crop": "tomato",
+      "seed": 42,
+      "prediction_sha256_prefix": "5df97ba6403ef42d",
+      "data_summary": {
+        "source": "market_panel_2023_2026 (DuckDB / Kaggle Agmarknet)",
+        "total_rows": 285071,
+        "total_markets": 491,
+        "judged_markets": 383,
+        "wholesale_ai_scored": 185,
+        "farmers_boards_checked": 198,
+        "train_years": "2023-2024",
+        "train_blocks": 1935,
+        "holdout_years": "2025-2026 (locked)",
+        "holdout_blocks": 2792,
+        "feature_count": 34,
+        "dropped_shift_features": [
+          "arrivals_missing",
+          "policy_regime",
+          "rain_14d_mm",
+          "rain_missing"
+        ],
+        "calibrator": "isotonic",
+        "weights": {
+          "lgb": 0.7,
+          "extra_trees": 0.15,
+          "logistic": 0.1,
+          "isolation_forest": 0.05
+        }
+      },
+      "optuna": {
+        "trials": 20,
+        "best_auprc": 0.9541,
+        "best_params": {
+          "learning_rate": 0.03912720785647401,
+          "num_leaves": 30,
+          "min_child_samples": 111,
+          "subsample": 0.829597545259111,
+          "colsample_bytree": 0.6124074561769747,
+          "reg_alpha": 0.003775887545682684,
+          "reg_lambda": 0.6194745024628934,
+          "num_boost_round": 294,
+          "subsample_freq": 1
+        }
+      },
+      "cv_results": {
+        "oof_calibrated": {
+          "threshold": 0.705,
+          "accuracy": 0.8822,
+          "balanced_accuracy": 0.8729,
+          "macro_precision": 0.8928,
+          "critical_precision": 0.9353,
+          "macro_recall": 0.8729,
+          "critical_recall": 0.7895,
+          "macro_f1": 0.8782,
+          "weighted_f1": 0.8806,
+          "mcc": 0.7654,
+          "auprc": 0.9498,
+          "brier": 0.07664,
+          "ece": 0.00553
+        },
+        "timeseries_split_mean_auprc": 0.9482,
+        "timeseries_split_mean_macro_f1": 0.888
+      },
+      "locked_holdout_2025_2026": {
+        "operating_threshold_policy": "max Macro-F1 subject to OOF real-market FPR <= 6%",
+        "oof_real_fpr_at_threshold": 0.0568,
+        "ensemble_calibrated": {
+          "threshold": 0.705,
+          "accuracy": 0.8837,
+          "balanced_accuracy": 0.8953,
+          "macro_precision": 0.8651,
+          "critical_precision": 0.961,
+          "macro_recall": 0.8953,
+          "critical_recall": 0.8604,
+          "macro_f1": 0.875,
+          "weighted_f1": 0.886,
+          "mcc": 0.7598,
+          "auprc": 0.9749,
+          "brier": 0.06924,
+          "ece": 0.02048
+        },
+        "ensemble_calibrated_f1_ref": {
+          "threshold": 0.44,
+          "accuracy": 0.9076,
+          "balanced_accuracy": 0.8946,
+          "macro_precision": 0.8969,
+          "critical_precision": 0.9282,
+          "macro_recall": 0.8946,
+          "critical_recall": 0.9336,
+          "macro_f1": 0.8957,
+          "weighted_f1": 0.9075,
+          "mcc": 0.7915,
+          "auprc": 0.9749,
+          "brier": 0.06924,
+          "ece": 0.02048
+        },
+        "ensemble_raw": {
+          "threshold": 0.705,
+          "accuracy": 0.8847,
+          "balanced_accuracy": 0.8957,
+          "macro_precision": 0.8661,
+          "critical_precision": 0.9602,
+          "macro_recall": 0.8957,
+          "critical_recall": 0.8628,
+          "macro_f1": 0.876,
+          "weighted_f1": 0.887,
+          "mcc": 0.7612,
+          "auprc": 0.9762,
+          "brier": 0.07124,
+          "ece": 0.05304
+        },
+        "lightgbm_only": {
+          "threshold": 0.705,
+          "accuracy": 0.8903,
+          "balanced_accuracy": 0.8975,
+          "macro_precision": 0.8717,
+          "critical_precision": 0.9559,
+          "macro_recall": 0.8975,
+          "critical_recall": 0.8759,
+          "macro_f1": 0.8812,
+          "weighted_f1": 0.8922,
+          "mcc": 0.7688,
+          "auprc": 0.9791,
+          "brier": 0.06898,
+          "ece": 0.0165
+        },
+        "isolation_forest_unsupervised": {
+          "threshold": 0.5,
+          "accuracy": 0.7544,
+          "balanced_accuracy": 0.7037,
+          "macro_precision": 0.7246,
+          "critical_precision": 0.7924,
+          "macro_recall": 0.7037,
+          "critical_recall": 0.8558,
+          "macro_f1": 0.7113,
+          "weighted_f1": 0.7485,
+          "mcc": 0.4278,
+          "auprc": 0.847,
+          "brier": 0.17628,
+          "ece": 0.07087
+        }
+      },
+      "unsupervised_clustering": {
+        "silhouette_score_kmeans": 0.2375,
+        "davies_bouldin_index": 1.5752
+      },
+      "leave_one_state_out": [
+        {
+          "state": "AP",
+          "rows": 27,
+          "threshold": 0.705,
+          "accuracy": 0.963,
+          "balanced_accuracy": 0.9583,
+          "macro_precision": 0.9688,
+          "critical_precision": 1.0,
+          "macro_recall": 0.9583,
+          "critical_recall": 0.9167,
+          "macro_f1": 0.9621,
+          "weighted_f1": 0.9628,
+          "mcc": 0.927,
+          "auprc": 1.0,
+          "brier": 0.01975,
+          "ece": 0.05303
+        },
+        {
+          "state": "KA",
+          "rows": 2997,
+          "threshold": 0.705,
+          "accuracy": 0.8812,
+          "balanced_accuracy": 0.8744,
+          "macro_precision": 0.8861,
+          "critical_precision": 0.9101,
+          "macro_recall": 0.8744,
+          "critical_recall": 0.8131,
+          "macro_f1": 0.8782,
+          "weighted_f1": 0.8803,
+          "mcc": 0.7605,
+          "auprc": 0.9511,
+          "brier": 0.07952,
+          "ece": 0.01896
+        },
+        {
+          "state": "KL",
+          "rows": 7425,
+          "threshold": 0.705,
+          "accuracy": 0.8708,
+          "balanced_accuracy": 0.8655,
+          "macro_precision": 0.8727,
+          "critical_precision": 0.8831,
+          "macro_recall": 0.8655,
+          "critical_recall": 0.8176,
+          "macro_f1": 0.8681,
+          "weighted_f1": 0.8702,
+          "mcc": 0.7382,
+          "auprc": 0.934,
+          "brier": 0.09563,
+          "ece": 0.03883
+        },
+        {
+          "state": "MH",
+          "rows": 5382,
+          "threshold": 0.705,
+          "accuracy": 0.9106,
+          "balanced_accuracy": 0.9063,
+          "macro_precision": 0.9129,
+          "critical_precision": 0.9268,
+          "macro_recall": 0.9063,
+          "critical_recall": 0.8675,
+          "macro_f1": 0.9089,
+          "weighted_f1": 0.9103,
+          "mcc": 0.8192,
+          "auprc": 0.9631,
+          "brier": 0.06819,
+          "ece": 0.02496
+        },
+        {
+          "state": "TS",
+          "rows": 1584,
+          "threshold": 0.705,
+          "accuracy": 0.8712,
+          "balanced_accuracy": 0.8585,
+          "macro_precision": 0.8912,
+          "critical_precision": 0.9562,
+          "macro_recall": 0.8585,
+          "critical_recall": 0.7443,
+          "macro_f1": 0.8653,
+          "weighted_f1": 0.8684,
+          "mcc": 0.749,
+          "auprc": 0.9599,
+          "brier": 0.07789,
+          "ece": 0.03578
+        }
+      ],
+      "leave_one_ring_type_out": {
+        "ring1": {
+          "lgb_only_recall": 0.392,
+          "hybrid_with_unsupervised_recall": 0.4384,
+          "auprc": 0.6682,
+          "n_ring": 8376
+        },
+        "ring2": {
+          "lgb_only_recall": 0.8559,
+          "hybrid_with_unsupervised_recall": 0.8769,
+          "auprc": 0.9105,
+          "n_ring": 8376
+        },
+        "ring3": {
+          "lgb_only_recall": 0.7529,
+          "hybrid_with_unsupervised_recall": 0.8109,
+          "auprc": 0.7828,
+          "n_ring": 2792
+        },
+        "ring4": {
+          "lgb_only_recall": 0.8202,
+          "hybrid_with_unsupervised_recall": 0.8266,
+          "auprc": 0.6597,
+          "n_ring": 2792
+        }
+      },
+      "shap_by_group": {
+        "variance_compression": 0.5642,
+        "shape_rigidity": 0.2451,
+        "comovement": 0.0397,
+        "persistent_level": 0.0846,
+        "controls": 0.0664
+      },
+      "boards_check": {
+        "markets": 198,
+        "episodes": 2561,
+        "right": {
+          "v": 0.8485,
+          "lo": 0.8335,
+          "hi": 0.8606
+        },
+        "ordinary": 0.638
+      },
+      "next_sell_or_wait": {
+        "low": {
+          "n": 13447,
+          "better": 8280,
+          "median": 12.5,
+          "ordinary": 0.35
+        },
+        "high": {
+          "n": 15268,
+          "better": 9410,
+          "median": -9.1,
+          "ordinary": 0.355
+        },
+        "ahead": [
+          3,
+          10
+        ]
+      },
+      "onnx": {
+        "path": "D:\\Antigravity IDE\\Projects\\MandiScreen\\data\\model\\lightgbm_tomato_v3.onnx",
+        "size_kb": 634.3,
+        "max_abs_diff": 1e-07,
+        "parity_ok": true
+      },
+      "explicit_failure_cases": [
+        {
+          "case": "Weak variance compression miss (tomato-kl-anchal)",
+          "market_id": "tomato-kl-anchal",
+          "window": "ring1_weak (50% damping, 5% discount)",
+          "observed": "prob=0.000 < threshold=0.705",
+          "root_cause": "Mild damping in perishable tomato prices overlaps natural day-to-day supply noise."
+        },
+        {
+          "case": "Highest-scoring untouched real window (tomato-mh-chandrapur-ganjwad)",
+          "market_id": "tomato-mh-chandrapur-ganjwad",
+          "window": "2025-2026 holdout real",
+          "observed": "prob=0.995 (manual audit recommended)",
+          "root_cause": "Local wholesale boards occasionally hold flat prices during festival closures or thin arrivals, resembling price rigidity."
+        },
+        {
+          "case": "Thin state coverage & unverified variety (Tomato AP)",
+          "market_id": "tomato-ap",
+          "window": "2023-2026 Kaggle panel",
+          "observed": "AP markets=14",
+          "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
+        }
+      ],
+      "elapsed_seconds": 219.71,
+      "state_supply_summary": {
+        "available": true,
+        "crop": "tomato",
+        "granularity": "state_aggregate",
+        "source": "Kaggle CC BY 4.0 (manishchopraa/indian-agriculture-dataset-2022-2026)",
+        "note": "State-level daily aggregate (price + arrival tonnes). Never mixed into individual mandi series.",
+        "total_state_days": 8142,
+        "first_date": "2022-01-01",
+        "last_date": "2026-07-02",
+        "median_cross_state_spread_pct": 125.0,
+        "by_state": [
+          {
+            "state": "AP",
+            "name": "Andhra Pradesh",
+            "days": 1466,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1619.0,
+            "latest_price": 1600.0,
+            "mean_arrivals_t": 699.5,
+            "price_cv": 0.8688,
+            "log_arrival_price_corr": 0.2637,
+            "anomaly_days_3sigma": 61
+          },
+          {
+            "state": "KA",
+            "name": "Karnataka",
+            "days": 1504,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1186.0,
+            "latest_price": 1207.0,
+            "mean_arrivals_t": 1687.2,
+            "price_cv": 0.7501,
+            "log_arrival_price_corr": -0.0271,
+            "anomaly_days_3sigma": 58
+          },
+          {
+            "state": "KL",
+            "name": "Kerala",
+            "days": 1521,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 3064.0,
+            "latest_price": 3815.0,
+            "mean_arrivals_t": 322.5,
+            "price_cv": 0.711,
+            "log_arrival_price_corr": 0.2223,
+            "anomaly_days_3sigma": 44
+          },
+          {
+            "state": "MH",
+            "name": "Maharashtra",
+            "days": 1512,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1427.0,
+            "latest_price": 1750.0,
+            "mean_arrivals_t": 1961.0,
+            "price_cv": 0.7194,
+            "log_arrival_price_corr": -0.1284,
+            "anomaly_days_3sigma": 54
+          },
+          {
+            "state": "TN",
+            "name": "Tamil Nadu",
+            "days": 621,
+            "first_date": "2023-10-31",
+            "last_date": "2026-07-02",
+            "median_price": 2419.0,
+            "latest_price": 2160.0,
+            "mean_arrivals_t": 189.2,
+            "price_cv": 0.4766,
+            "log_arrival_price_corr": 0.0668,
+            "anomaly_days_3sigma": 26
+          },
+          {
+            "state": "TS",
+            "name": "Telangana",
+            "days": 1518,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1244.0,
+            "latest_price": 1513.0,
+            "mean_arrivals_t": 641.3,
+            "price_cv": 0.8682,
+            "log_arrival_price_corr": -0.3657,
+            "anomaly_days_3sigma": 57
+          }
+        ],
+        "recent_anomalies": [
+          {
+            "state": "TN",
+            "date": "2026-06-22",
+            "price": 2413.0,
+            "arrivals_t": 214.5,
+            "z_score": -3.16
+          },
+          {
+            "state": "KA",
+            "date": "2026-06-20",
+            "price": 1480.0,
+            "arrivals_t": 4872.3,
+            "z_score": -3.01
+          },
+          {
+            "state": "MH",
+            "date": "2026-06-10",
+            "price": 3327.0,
+            "arrivals_t": 1174.7,
+            "z_score": 4.54
+          },
+          {
+            "state": "MH",
+            "date": "2026-06-09",
+            "price": 2866.0,
+            "arrivals_t": 1214.4,
+            "z_score": 3.34
+          },
+          {
+            "state": "AP",
+            "date": "2026-06-08",
+            "price": 3517.0,
+            "arrivals_t": 3413.2,
+            "z_score": 3.15
+          },
+          {
+            "state": "MH",
+            "date": "2026-06-08",
+            "price": 2740.0,
+            "arrivals_t": 1902.5,
+            "z_score": 3.27
+          },
+          {
+            "state": "MH",
+            "date": "2026-05-30",
+            "price": 2647.0,
+            "arrivals_t": 702.8,
+            "z_score": 3.56
+          },
+          {
+            "state": "TS",
+            "date": "2026-05-16",
+            "price": 2776.0,
+            "arrivals_t": 52.8,
+            "z_score": 3.32
+          },
+          {
+            "state": "TS",
+            "date": "2026-05-01",
+            "price": 2591.0,
+            "arrivals_t": 48.0,
+            "z_score": 3.71
+          },
+          {
+            "state": "TN",
+            "date": "2026-04-26",
+            "price": 3963.0,
+            "arrivals_t": 232.0,
+            "z_score": 3.1
+          },
+          {
+            "state": "TN",
+            "date": "2026-04-25",
+            "price": 3665.0,
+            "arrivals_t": 219.9,
+            "z_score": 3.06
+          },
+          {
+            "state": "TS",
+            "date": "2026-04-24",
+            "price": 1826.0,
+            "arrivals_t": 517.7,
+            "z_score": 3.1
+          }
+        ]
+      }
+    },
+    "potato": {
+      "crop": "potato",
+      "seed": 42,
+      "prediction_sha256_prefix": "07446c1d467e97e0",
+      "data_summary": {
+        "source": "market_panel_2023_2026 (DuckDB / Kaggle Agmarknet)",
+        "total_rows": 221527,
+        "total_markets": 407,
+        "judged_markets": 304,
+        "wholesale_ai_scored": 129,
+        "farmers_boards_checked": 175,
+        "train_years": "2023-2024",
+        "train_blocks": 1357,
+        "holdout_years": "2025-2026 (locked)",
+        "holdout_blocks": 1959,
+        "feature_count": 34,
+        "dropped_shift_features": [
+          "arrivals_missing",
+          "policy_regime",
+          "rain_14d_mm",
+          "rain_missing"
+        ],
+        "calibrator": "isotonic",
+        "weights": {
+          "lgb": 0.7,
+          "extra_trees": 0.15,
+          "logistic": 0.1,
+          "isolation_forest": 0.05
+        }
+      },
+      "optuna": {
+        "trials": 20,
+        "best_auprc": 0.9004,
+        "best_params": {
+          "learning_rate": 0.03889646195162858,
+          "num_leaves": 31,
+          "min_child_samples": 116,
+          "subsample": 0.8408714333739165,
+          "colsample_bytree": 0.57300015460573,
+          "reg_alpha": 0.003476320502786704,
+          "reg_lambda": 1.667159631712128,
+          "num_boost_round": 318,
+          "subsample_freq": 1
+        }
+      },
+      "cv_results": {
+        "oof_calibrated": {
+          "threshold": 0.805,
+          "accuracy": 0.7625,
+          "balanced_accuracy": 0.7377,
+          "macro_precision": 0.813,
+          "critical_precision": 0.9139,
+          "macro_recall": 0.7377,
+          "critical_recall": 0.5142,
+          "macro_f1": 0.7381,
+          "weighted_f1": 0.747,
+          "mcc": 0.5455,
+          "auprc": 0.891,
+          "brier": 0.11577,
+          "ece": 0.00885
+        },
+        "timeseries_split_mean_auprc": 0.8929,
+        "timeseries_split_mean_macro_f1": 0.8224
+      },
+      "locked_holdout_2025_2026": {
+        "operating_threshold_policy": "max Macro-F1 subject to OOF real-market FPR <= 6%",
+        "oof_real_fpr_at_threshold": 0.059,
+        "ensemble_calibrated": {
+          "threshold": 0.805,
+          "accuracy": 0.7193,
+          "balanced_accuracy": 0.7792,
+          "macro_precision": 0.7559,
+          "critical_precision": 0.967,
+          "macro_recall": 0.7792,
+          "critical_recall": 0.5994,
+          "macro_f1": 0.7175,
+          "weighted_f1": 0.725,
+          "mcc": 0.5346,
+          "auprc": 0.9563,
+          "brier": 0.10176,
+          "ece": 0.05601
+        },
+        "ensemble_calibrated_f1_ref": {
+          "threshold": 0.46,
+          "accuracy": 0.865,
+          "balanced_accuracy": 0.8499,
+          "macro_precision": 0.8475,
+          "critical_precision": 0.9015,
+          "macro_recall": 0.8499,
+          "critical_recall": 0.8954,
+          "macro_f1": 0.8487,
+          "weighted_f1": 0.8653,
+          "mcc": 0.6974,
+          "auprc": 0.9563,
+          "brier": 0.10176,
+          "ece": 0.05601
+        },
+        "ensemble_raw": {
+          "threshold": 0.805,
+          "accuracy": 0.7305,
+          "balanced_accuracy": 0.7868,
+          "macro_precision": 0.7605,
+          "critical_precision": 0.9653,
+          "macro_recall": 0.7868,
+          "critical_recall": 0.6179,
+          "macro_f1": 0.7281,
+          "weighted_f1": 0.7366,
+          "mcc": 0.5466,
+          "auprc": 0.9592,
+          "brier": 0.10185,
+          "ece": 0.0644
+        },
+        "lightgbm_only": {
+          "threshold": 0.805,
+          "accuracy": 0.7618,
+          "balanced_accuracy": 0.8075,
+          "macro_precision": 0.7746,
+          "critical_precision": 0.9602,
+          "macro_recall": 0.8075,
+          "critical_recall": 0.6706,
+          "macro_f1": 0.7576,
+          "weighted_f1": 0.7683,
+          "mcc": 0.5811,
+          "auprc": 0.9605,
+          "brier": 0.10195,
+          "ece": 0.05233
+        },
+        "isolation_forest_unsupervised": {
+          "threshold": 0.5,
+          "accuracy": 0.6986,
+          "balanced_accuracy": 0.6465,
+          "macro_precision": 0.6566,
+          "critical_precision": 0.7591,
+          "macro_recall": 0.6465,
+          "critical_recall": 0.8026,
+          "macro_f1": 0.6503,
+          "weighted_f1": 0.6936,
+          "mcc": 0.3029,
+          "auprc": 0.8034,
+          "brier": 0.19927,
+          "ece": 0.06599
+        }
+      },
+      "unsupervised_clustering": {
+        "silhouette_score_kmeans": 0.2156,
+        "davies_bouldin_index": 1.6431
+      },
+      "leave_one_state_out": [
+        {
+          "state": "KA",
+          "rows": 1332,
+          "threshold": 0.805,
+          "accuracy": 0.8093,
+          "balanced_accuracy": 0.7931,
+          "macro_precision": 0.8318,
+          "critical_precision": 0.8949,
+          "macro_recall": 0.7931,
+          "critical_recall": 0.647,
+          "macro_f1": 0.7982,
+          "weighted_f1": 0.8035,
+          "mcc": 0.6237,
+          "auprc": 0.8977,
+          "brier": 0.11504,
+          "ece": 0.042
+        },
+        {
+          "state": "KL",
+          "rows": 6615,
+          "threshold": 0.805,
+          "accuracy": 0.7864,
+          "balanced_accuracy": 0.767,
+          "macro_precision": 0.8166,
+          "critical_precision": 0.8905,
+          "macro_recall": 0.767,
+          "critical_recall": 0.5922,
+          "macro_f1": 0.7709,
+          "weighted_f1": 0.7775,
+          "mcc": 0.5815,
+          "auprc": 0.8877,
+          "brier": 0.12212,
+          "ece": 0.04147
+        },
+        {
+          "state": "MH",
+          "rows": 3429,
+          "threshold": 0.805,
+          "accuracy": 0.7932,
+          "balanced_accuracy": 0.7751,
+          "macro_precision": 0.8196,
+          "critical_precision": 0.8877,
+          "macro_recall": 0.7751,
+          "critical_recall": 0.6122,
+          "macro_f1": 0.7796,
+          "weighted_f1": 0.7857,
+          "mcc": 0.5931,
+          "auprc": 0.895,
+          "brier": 0.11674,
+          "ece": 0.02511
+        },
+        {
+          "state": "TS",
+          "rows": 837,
+          "threshold": 0.805,
+          "accuracy": 0.7933,
+          "balanced_accuracy": 0.7707,
+          "macro_precision": 0.842,
+          "critical_precision": 0.9462,
+          "macro_recall": 0.7707,
+          "critical_recall": 0.5672,
+          "macro_f1": 0.7745,
+          "weighted_f1": 0.7817,
+          "mcc": 0.6085,
+          "auprc": 0.9184,
+          "brier": 0.11031,
+          "ece": 0.03616
+        }
+      ],
+      "leave_one_ring_type_out": {
+        "ring1": {
+          "lgb_only_recall": 0.3441,
+          "hybrid_with_unsupervised_recall": 0.4298,
+          "auprc": 0.5955,
+          "n_ring": 5877
+        },
+        "ring2": {
+          "lgb_only_recall": 0.7514,
+          "hybrid_with_unsupervised_recall": 0.7873,
+          "auprc": 0.8423,
+          "n_ring": 5877
+        },
+        "ring3": {
+          "lgb_only_recall": 0.5835,
+          "hybrid_with_unsupervised_recall": 0.681,
+          "auprc": 0.6333,
+          "n_ring": 1959
+        },
+        "ring4": {
+          "lgb_only_recall": 0.5911,
+          "hybrid_with_unsupervised_recall": 0.6023,
+          "auprc": 0.465,
+          "n_ring": 1959
+        }
+      },
+      "shap_by_group": {
+        "variance_compression": 0.5573,
+        "shape_rigidity": 0.2491,
+        "comovement": 0.0402,
+        "persistent_level": 0.0932,
+        "controls": 0.0602
+      },
+      "boards_check": {
+        "markets": 175,
+        "episodes": 1306,
+        "right": {
+          "v": 0.6853,
+          "lo": 0.6604,
+          "hi": 0.7125
+        },
+        "ordinary": 0.5226
+      },
+      "next_sell_or_wait": {
+        "low": {
+          "n": 10245,
+          "better": 5226,
+          "median": 2.3,
+          "ordinary": 0.249
+        },
+        "high": {
+          "n": 10238,
+          "better": 5240,
+          "median": -2.5,
+          "ordinary": 0.249
+        },
+        "ahead": [
+          3,
+          10
+        ]
+      },
+      "onnx": {
+        "path": "D:\\Antigravity IDE\\Projects\\MandiScreen\\data\\model\\lightgbm_potato_v3.onnx",
+        "size_kb": 710.1,
+        "max_abs_diff": 1e-07,
+        "parity_ok": true
+      },
+      "explicit_failure_cases": [
+        {
+          "case": "Weak variance compression miss (potato-ts-mahboob-manison)",
+          "market_id": "potato-ts-mahboob-manison",
+          "window": "ring1_weak (50% damping, 5% discount)",
+          "observed": "prob=0.008 < threshold=0.805",
+          "root_cause": "Mild damping in perishable potato prices overlaps natural day-to-day supply noise."
+        },
+        {
+          "case": "Highest-scoring untouched real window (potato-mh-nagpur)",
+          "market_id": "potato-mh-nagpur",
+          "window": "2025-2026 holdout real",
+          "observed": "prob=0.989 (manual audit recommended)",
+          "root_cause": "Local wholesale boards occasionally hold flat prices during festival closures or thin arrivals, resembling price rigidity."
+        },
+        {
+          "case": "Thin state coverage & unverified variety (Potato AP)",
+          "market_id": "potato-ap",
+          "window": "2023-2026 Kaggle panel",
+          "observed": "AP markets=1",
+          "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
+        }
+      ],
+      "elapsed_seconds": 168.65,
+      "state_supply_summary": {
+        "available": true,
+        "crop": "potato",
+        "granularity": "state_aggregate",
+        "source": "Kaggle CC BY 4.0 (manishchopraa/indian-agriculture-dataset-2022-2026)",
+        "note": "State-level daily aggregate (price + arrival tonnes). Never mixed into individual mandi series.",
+        "total_state_days": 7284,
+        "first_date": "2022-01-01",
+        "last_date": "2026-07-02",
+        "median_cross_state_spread_pct": 100.9,
+        "by_state": [
+          {
+            "state": "AP",
+            "name": "Andhra Pradesh",
+            "days": 667,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1800.0,
+            "latest_price": 1800.0,
+            "mean_arrivals_t": 1.2,
+            "price_cv": 0.2949,
+            "log_arrival_price_corr": -0.0726,
+            "anomaly_days_3sigma": 18
+          },
+          {
+            "state": "KA",
+            "name": "Karnataka",
+            "days": 1450,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1824.0,
+            "latest_price": 1521.0,
+            "mean_arrivals_t": 1076.7,
+            "price_cv": 0.2749,
+            "log_arrival_price_corr": -0.0578,
+            "anomaly_days_3sigma": 40
+          },
+          {
+            "state": "KL",
+            "name": "Kerala",
+            "days": 1521,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 3196.0,
+            "latest_price": 3113.0,
+            "mean_arrivals_t": 263.9,
+            "price_cv": 1.0022,
+            "log_arrival_price_corr": 0.3418,
+            "anomaly_days_3sigma": 31
+          },
+          {
+            "state": "MH",
+            "name": "Maharashtra",
+            "days": 1511,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1456.0,
+            "latest_price": 1030.0,
+            "mean_arrivals_t": 2144.8,
+            "price_cv": 0.343,
+            "log_arrival_price_corr": -0.0925,
+            "anomaly_days_3sigma": 30
+          },
+          {
+            "state": "TN",
+            "name": "Tamil Nadu",
+            "days": 614,
+            "first_date": "2024-06-18",
+            "last_date": "2026-07-02",
+            "median_price": 3785.0,
+            "latest_price": 3506.0,
+            "mean_arrivals_t": 47.0,
+            "price_cv": 0.2943,
+            "log_arrival_price_corr": 0.201,
+            "anomaly_days_3sigma": 19
+          },
+          {
+            "state": "TS",
+            "name": "Telangana",
+            "days": 1521,
+            "first_date": "2022-01-01",
+            "last_date": "2026-07-02",
+            "median_price": 1662.0,
+            "latest_price": 1186.0,
+            "mean_arrivals_t": 535.2,
+            "price_cv": 0.2986,
+            "log_arrival_price_corr": -0.1794,
+            "anomaly_days_3sigma": 46
+          }
+        ],
+        "recent_anomalies": [
+          {
+            "state": "TS",
+            "date": "2026-06-15",
+            "price": 2167.0,
+            "arrivals_t": 7.5,
+            "z_score": 9.88
+          },
+          {
+            "state": "MH",
+            "date": "2026-06-07",
+            "price": 1202.0,
+            "arrivals_t": 1487.3,
+            "z_score": 3.59
+          },
+          {
+            "state": "MH",
+            "date": "2026-06-03",
+            "price": 1164.0,
+            "arrivals_t": 2933.5,
+            "z_score": 3.47
+          },
+          {
+            "state": "MH",
+            "date": "2026-05-28",
+            "price": 1158.0,
+            "arrivals_t": 737.6,
+            "z_score": 5.74
+          },
+          {
+            "state": "TS",
+            "date": "2026-05-16",
+            "price": 1672.0,
+            "arrivals_t": 6.7,
+            "z_score": 3.54
+          },
+          {
+            "state": "AP",
+            "date": "2026-05-02",
+            "price": 2200.0,
+            "arrivals_t": 4.5,
+            "z_score": 3.82
+          },
+          {
+            "state": "KA",
+            "date": "2026-05-01",
+            "price": 1623.0,
+            "arrivals_t": 7.0,
+            "z_score": 3.27
+          },
+          {
+            "state": "TS",
+            "date": "2026-05-01",
+            "price": 1593.0,
+            "arrivals_t": 6.4,
+            "z_score": 3.25
+          },
+          {
+            "state": "AP",
+            "date": "2026-04-30",
+            "price": 2000.0,
+            "arrivals_t": 3.2,
+            "z_score": 4.37
+          },
+          {
+            "state": "KA",
+            "date": "2026-04-27",
+            "price": 1522.0,
+            "arrivals_t": 1312.5,
+            "z_score": 3.38
+          },
+          {
+            "state": "AP",
+            "date": "2026-04-23",
+            "price": 1750.0,
+            "arrivals_t": 1.3,
+            "z_score": 3.18
+          },
+          {
+            "state": "KA",
+            "date": "2026-04-19",
+            "price": 1555.0,
+            "arrivals_t": 25.4,
+            "z_score": 4.12
+          }
+        ]
+      }
+    },
+    "carrot_state_aggregate": {
+      "available": true,
+      "crop": "carrot",
+      "granularity": "state_aggregate",
+      "source": "Kaggle CC BY 4.0 (manishchopraa/indian-agriculture-dataset-2022-2026)",
+      "note": "State-level daily aggregate (price + arrival tonnes). Never mixed into individual mandi series.",
+      "total_state_days": 6693,
+      "first_date": "2022-01-01",
+      "last_date": "2026-07-02",
+      "median_cross_state_spread_pct": 115.4,
+      "by_state": [
+        {
+          "state": "AP",
+          "name": "Andhra Pradesh",
+          "days": 30,
+          "first_date": "2022-01-01",
+          "last_date": "2022-03-09",
+          "median_price": 4000.0,
+          "latest_price": 2500.0,
+          "mean_arrivals_t": 0.6,
+          "price_cv": 0.2516,
+          "log_arrival_price_corr": 0.2815,
+          "anomaly_days_3sigma": 0
+        },
+        {
+          "state": "KA",
+          "name": "Karnataka",
+          "days": 1498,
+          "first_date": "2022-01-01",
+          "last_date": "2026-07-02",
+          "median_price": 3269.0,
+          "latest_price": 4417.0,
+          "mean_arrivals_t": 78.1,
+          "price_cv": 0.3479,
+          "log_arrival_price_corr": 0.1502,
+          "anomaly_days_3sigma": 25
+        },
+        {
+          "state": "KL",
+          "name": "Kerala",
+          "days": 1521,
+          "first_date": "2022-01-01",
+          "last_date": "2026-07-02",
+          "median_price": 5606.0,
+          "latest_price": 6886.0,
+          "mean_arrivals_t": 263.7,
+          "price_cv": 0.7963,
+          "log_arrival_price_corr": 0.1102,
+          "anomaly_days_3sigma": 36
+        },
+        {
+          "state": "MH",
+          "name": "Maharashtra",
+          "days": 1510,
+          "first_date": "2022-01-01",
+          "last_date": "2026-07-02",
+          "median_price": 2044.0,
+          "latest_price": 2197.0,
+          "mean_arrivals_t": 300.7,
+          "price_cv": 0.2775,
+          "log_arrival_price_corr": -0.263,
+          "anomaly_days_3sigma": 31
+        },
+        {
+          "state": "TN",
+          "name": "Tamil Nadu",
+          "days": 614,
+          "first_date": "2024-06-18",
+          "last_date": "2026-07-02",
+          "median_price": 5550.0,
+          "latest_price": 6408.0,
+          "mean_arrivals_t": 32.8,
+          "price_cv": 0.3367,
+          "log_arrival_price_corr": 0.5194,
+          "anomaly_days_3sigma": 20
+        },
+        {
+          "state": "TS",
+          "name": "Telangana",
+          "days": 1520,
+          "first_date": "2022-01-01",
+          "last_date": "2026-07-02",
+          "median_price": 2327.0,
+          "latest_price": 2587.0,
+          "mean_arrivals_t": 256.4,
+          "price_cv": 0.4277,
+          "log_arrival_price_corr": -0.2856,
+          "anomaly_days_3sigma": 42
+        }
+      ],
+      "recent_anomalies": [
+        {
+          "state": "TS",
+          "date": "2026-06-20",
+          "price": 3618.0,
+          "arrivals_t": 124.1,
+          "z_score": 4.8
+        },
+        {
+          "state": "TN",
+          "date": "2026-05-30",
+          "price": 6922.0,
+          "arrivals_t": 34.2,
+          "z_score": 4.27
+        },
+        {
+          "state": "KL",
+          "date": "2026-05-26",
+          "price": 6730.0,
+          "arrivals_t": 1602.2,
+          "z_score": 3.93
+        },
+        {
+          "state": "TN",
+          "date": "2026-05-26",
+          "price": 6187.0,
+          "arrivals_t": 34.0,
+          "z_score": 3.89
+        },
+        {
+          "state": "TS",
+          "date": "2026-05-16",
+          "price": 3806.0,
+          "arrivals_t": 4.5,
+          "z_score": 3.43
+        },
+        {
+          "state": "MH",
+          "date": "2026-05-06",
+          "price": 3013.0,
+          "arrivals_t": 260.3,
+          "z_score": 5.78
+        },
+        {
+          "state": "MH",
+          "date": "2026-05-05",
+          "price": 2411.0,
+          "arrivals_t": 302.9,
+          "z_score": 4.36
+        },
+        {
+          "state": "MH",
+          "date": "2026-05-04",
+          "price": 2386.0,
+          "arrivals_t": 369.3,
+          "z_score": 7.22
+        },
+        {
+          "state": "TS",
+          "date": "2026-05-01",
+          "price": 3750.0,
+          "arrivals_t": 2.2,
+          "z_score": 5.72
+        },
+        {
+          "state": "TN",
+          "date": "2026-04-27",
+          "price": 4717.0,
+          "arrivals_t": 37.4,
+          "z_score": 3.92
+        },
+        {
+          "state": "TN",
+          "date": "2026-04-26",
+          "price": 4545.0,
+          "arrivals_t": 36.8,
+          "z_score": 4.38
+        },
+        {
+          "state": "TN",
+          "date": "2026-04-25",
+          "price": 4375.0,
+          "arrivals_t": 36.3,
+          "z_score": 5.05
+        }
+      ]
+    }
+  }
+}

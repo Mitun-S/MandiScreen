@@ -28,6 +28,7 @@ jobs:
         run: |
           python -m unittest discover tests -v
           if [ -f tests/test_phase2_db.py ]; then pytest tests/test_phase2_db.py -v; fi
+          if [ -f tests/test_phase3_ml.py ]; then pytest tests/test_phase3_ml.py -v; fi
           if [ -f tests/test_v3_pipeline.py ]; then pytest tests/test_v3_pipeline.py -v; fi
       - name: Run JS name tests
         run: node --test tests/names.test.mjs
@@ -37,7 +38,7 @@ jobs:
       - name: Ruff lint check
         run: |
           targets=""
-          for f in pipeline/config.py pipeline/db.py pipeline/features.py pipeline/train_eval.py backend/app.py; do
+          for f in pipeline/config.py pipeline/db.py pipeline/features.py pipeline/train_eval.py pipeline/train_multicrop.py tests/test_phase3_ml.py backend/app.py; do
             if [ -f "$f" ]; then targets="$targets $f"; fi
           done
           if [ -n "$targets" ]; then ruff check $targets; fi

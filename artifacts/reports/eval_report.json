@@ -1,0 +1,585 @@
+{
+  "schema_version": "3.0.0",
+  "seed": 42,
+  "deterministic_flags": {
+    "lightgbm_deterministic": true,
+    "lightgbm_force_row_wise": true,
+    "lightgbm_num_threads": 1,
+    "optuna_sampler": "TPESampler(seed=42)",
+    "optuna_pruner": "MedianPruner",
+    "cv_strategy": "GroupKFold(market) + TimeSeriesSplit + LeaveOneGroupOut(state)",
+    "causal_past_only_baseline": true,
+    "prediction_sha256_prefix": "2265edfc2e4e0b26"
+  },
+  "data_summary": {
+    "train_years": "2014-2024",
+    "train_markets": 134,
+    "train_blocks": 6457,
+    "train_rows_with_injections": 58113,
+    "holdout_years": "2025-2026 (locked)",
+    "holdout_markets": 134,
+    "holdout_blocks": 486,
+    "holdout_rows_with_injections": 5832,
+    "feature_count": 34,
+    "dropped_shift_features": [
+      "arrivals_missing",
+      "rain_14d_mm",
+      "rain_missing",
+      "raw_range_to_modal"
+    ],
+    "calibrator_selected": "isotonic",
+    "msp_note": "India has no statutory MSP for onion; verified DGFT/MoF export-duty/MEP/ban policy regimes used instead.",
+    "enam_note": "eNAM status left NULL/unverified until linked to official eNAM mandi directory."
+  },
+  "optuna": {
+    "trials": 24,
+    "metric": "GroupKFold AUPRC",
+    "best_auprc": 0.9308,
+    "best_params": {
+      "learning_rate": 0.058259643744180606,
+      "num_leaves": 31,
+      "min_child_samples": 123,
+      "subsample": 0.8705637431169055,
+      "colsample_bytree": 0.583762740236311,
+      "reg_alpha": 0.013871637675930545,
+      "reg_lambda": 1.9202050539257185,
+      "num_boost_round": 319,
+      "subsample_freq": 1
+    }
+  },
+  "cv_results": {
+    "oof_ensemble_raw": {
+      "threshold": 0.785,
+      "accuracy": 0.8062,
+      "balanced_accuracy": 0.7852,
+      "macro_precision": 0.8493,
+      "critical_precision": 0.9474,
+      "macro_recall": 0.7852,
+      "critical_recall": 0.597,
+      "macro_f1": 0.7902,
+      "weighted_f1": 0.7967,
+      "mcc": 0.6313,
+      "auprc": 0.9264,
+      "brier": 0.09941,
+      "ece": 0.04583
+    },
+    "oof_ensemble_calibrated": {
+      "threshold": 0.785,
+      "accuracy": 0.8235,
+      "balanced_accuracy": 0.806,
+      "macro_precision": 0.8544,
+      "critical_precision": 0.9349,
+      "macro_recall": 0.806,
+      "critical_recall": 0.6481,
+      "macro_f1": 0.812,
+      "weighted_f1": 0.8172,
+      "mcc": 0.6586,
+      "auprc": 0.9242,
+      "brier": 0.09721,
+      "ece": 0.00176
+    },
+    "timeseries_split_mean_auprc": 0.9295,
+    "timeseries_split_mean_macro_f1": 0.8628
+  },
+  "locked_holdout_2025_2026": {
+    "operating_threshold_policy": "max Macro-F1 subject to OOF real-market FPR <= 6%",
+    "oof_real_fpr_at_threshold": 0.0567,
+    "ensemble_raw": {
+      "threshold": 0.785,
+      "accuracy": 0.844,
+      "balanced_accuracy": 0.8687,
+      "macro_precision": 0.8309,
+      "critical_precision": 0.9653,
+      "macro_recall": 0.8687,
+      "critical_recall": 0.7945,
+      "macro_f1": 0.8364,
+      "weighted_f1": 0.8481,
+      "mcc": 0.6985,
+      "auprc": 0.9752,
+      "brier": 0.07909,
+      "ece": 0.06419
+    },
+    "ensemble_calibrated": {
+      "threshold": 0.785,
+      "accuracy": 0.8669,
+      "balanced_accuracy": 0.8807,
+      "macro_precision": 0.8486,
+      "critical_precision": 0.9555,
+      "macro_recall": 0.8807,
+      "critical_recall": 0.8395,
+      "macro_f1": 0.8579,
+      "weighted_f1": 0.8698,
+      "mcc": 0.7286,
+      "auprc": 0.9739,
+      "brier": 0.07531,
+      "ece": 0.02477
+    },
+    "ensemble_calibrated_f1_ref": {
+      "threshold": 0.5,
+      "accuracy": 0.8987,
+      "balanced_accuracy": 0.8682,
+      "macro_precision": 0.9008,
+      "critical_precision": 0.8958,
+      "macro_recall": 0.8682,
+      "critical_recall": 0.9596,
+      "macro_f1": 0.8815,
+      "weighted_f1": 0.8965,
+      "mcc": 0.7683,
+      "auprc": 0.9739,
+      "brier": 0.07531,
+      "ece": 0.02477
+    },
+    "lightgbm_only": {
+      "threshold": 0.785,
+      "accuracy": 0.8603,
+      "balanced_accuracy": 0.8751,
+      "macro_precision": 0.8423,
+      "critical_precision": 0.9539,
+      "macro_recall": 0.8751,
+      "critical_recall": 0.8305,
+      "macro_f1": 0.8512,
+      "weighted_f1": 0.8634,
+      "mcc": 0.7167,
+      "auprc": 0.9745,
+      "brier": 0.07515,
+      "ece": 0.0195
+    },
+    "isolation_forest_unsupervised": {
+      "threshold": 0.5,
+      "accuracy": 0.7447,
+      "balanced_accuracy": 0.7108,
+      "macro_precision": 0.7125,
+      "critical_precision": 0.8061,
+      "macro_recall": 0.7108,
+      "critical_recall": 0.8125,
+      "macro_f1": 0.7116,
+      "weighted_f1": 0.7442,
+      "mcc": 0.4233,
+      "auprc": 0.8616,
+      "brier": 0.1787,
+      "ece": 0.08077
+    },
+    "pattern_breakdown": {
+      "drop": {
+        "n": 486,
+        "ai_flag_rate": 0.1667,
+        "repeat_flag_rate": 0.179,
+        "mean_prob": 0.3889
+      },
+      "real": {
+        "n": 486,
+        "ai_flag_rate": 0.107,
+        "repeat_flag_rate": 0.1667,
+        "mean_prob": 0.3284
+      },
+      "resent": {
+        "n": 486,
+        "ai_flag_rate": 0.0267,
+        "repeat_flag_rate": 1.0,
+        "mean_prob": 0.1859
+      },
+      "ring1_medium": {
+        "n": 486,
+        "ai_flag_rate": 0.9733,
+        "repeat_flag_rate": 0.0103,
+        "mean_prob": 0.963
+      },
+      "ring1_strong": {
+        "n": 486,
+        "ai_flag_rate": 0.9959,
+        "repeat_flag_rate": 0.0103,
+        "mean_prob": 0.9897
+      },
+      "ring1_weak": {
+        "n": 486,
+        "ai_flag_rate": 0.716,
+        "repeat_flag_rate": 0.0288,
+        "mean_prob": 0.8246
+      },
+      "ring2_medium": {
+        "n": 486,
+        "ai_flag_rate": 0.893,
+        "repeat_flag_rate": 0.393,
+        "mean_prob": 0.9023
+      },
+      "ring2_strong": {
+        "n": 486,
+        "ai_flag_rate": 0.963,
+        "repeat_flag_rate": 0.6626,
+        "mean_prob": 0.9574
+      },
+      "ring2_weak": {
+        "n": 486,
+        "ai_flag_rate": 0.607,
+        "repeat_flag_rate": 0.2654,
+        "mean_prob": 0.7692
+      },
+      "ring3_medium": {
+        "n": 486,
+        "ai_flag_rate": 0.8251,
+        "repeat_flag_rate": 0.7366,
+        "mean_prob": 0.8846
+      },
+      "ring4_medium": {
+        "n": 486,
+        "ai_flag_rate": 0.7428,
+        "repeat_flag_rate": 0.1399,
+        "mean_prob": 0.8317
+      },
+      "shock": {
+        "n": 486,
+        "ai_flag_rate": 0.0123,
+        "repeat_flag_rate": 0.0658,
+        "mean_prob": 0.1655
+      }
+    }
+  },
+  "unsupervised_clustering": {
+    "algorithm": "KMeans(k=2, n_init=20, random_state=42)",
+    "features_used": [
+      "d_cv",
+      "d_steady",
+      "d_still",
+      "d_swing",
+      "raw_var_ratio_peers",
+      "d_skew",
+      "d_kurtosis",
+      "d_repeats",
+      "raw_lag1_autocorr",
+      "persistent_gap_mean"
+    ],
+    "silhouette_score_kmeans": 0.2177,
+    "silhouette_score_ground_truth": 0.059,
+    "davies_bouldin_index": 1.6267
+  },
+  "leave_one_state_out": [
+    {
+      "state": "AP",
+      "rows": 1197,
+      "threshold": 0.785,
+      "accuracy": 0.8154,
+      "balanced_accuracy": 0.7976,
+      "macro_precision": 0.8456,
+      "critical_precision": 0.9237,
+      "macro_recall": 0.7976,
+      "critical_recall": 0.6372,
+      "macro_f1": 0.8032,
+      "weighted_f1": 0.8086,
+      "mcc": 0.6413,
+      "auprc": 0.9182,
+      "brier": 0.11272,
+      "ece": 0.04245
+    },
+    {
+      "state": "KA",
+      "rows": 6057,
+      "threshold": 0.785,
+      "accuracy": 0.8088,
+      "balanced_accuracy": 0.7919,
+      "macro_precision": 0.8338,
+      "critical_precision": 0.9016,
+      "macro_recall": 0.7919,
+      "critical_recall": 0.6397,
+      "macro_f1": 0.7971,
+      "weighted_f1": 0.8025,
+      "mcc": 0.6243,
+      "auprc": 0.906,
+      "brier": 0.11258,
+      "ece": 0.02558
+    },
+    {
+      "state": "KL",
+      "rows": 25731,
+      "threshold": 0.785,
+      "accuracy": 0.8164,
+      "balanced_accuracy": 0.8006,
+      "macro_precision": 0.839,
+      "critical_precision": 0.903,
+      "macro_recall": 0.8006,
+      "critical_recall": 0.6577,
+      "macro_f1": 0.806,
+      "weighted_f1": 0.811,
+      "mcc": 0.6384,
+      "auprc": 0.9094,
+      "brier": 0.11051,
+      "ece": 0.0248
+    },
+    {
+      "state": "MH",
+      "rows": 21978,
+      "threshold": 0.785,
+      "accuracy": 0.8252,
+      "balanced_accuracy": 0.8064,
+      "macro_precision": 0.8627,
+      "critical_precision": 0.9547,
+      "macro_recall": 0.8064,
+      "critical_recall": 0.637,
+      "macro_f1": 0.8127,
+      "weighted_f1": 0.8181,
+      "mcc": 0.6667,
+      "auprc": 0.9403,
+      "brier": 0.08944,
+      "ece": 0.02144
+    },
+    {
+      "state": "TS",
+      "rows": 3150,
+      "threshold": 0.785,
+      "accuracy": 0.8187,
+      "balanced_accuracy": 0.7994,
+      "macro_precision": 0.8573,
+      "critical_precision": 0.9501,
+      "macro_recall": 0.7994,
+      "critical_recall": 0.625,
+      "macro_f1": 0.8052,
+      "weighted_f1": 0.8109,
+      "mcc": 0.6541,
+      "auprc": 0.9314,
+      "brier": 0.09484,
+      "ece": 0.02882
+    }
+  ],
+  "leave_one_ring_type_out": {
+    "ring1": {
+      "lgb_only_recall": 0.2435,
+      "hybrid_with_unsupervised_recall": 0.3128,
+      "auprc": 0.6399,
+      "n_ring": 1458
+    },
+    "ring2": {
+      "lgb_only_recall": 0.8861,
+      "hybrid_with_unsupervised_recall": 0.906,
+      "auprc": 0.9108,
+      "n_ring": 1458
+    },
+    "ring3": {
+      "lgb_only_recall": 0.8086,
+      "hybrid_with_unsupervised_recall": 0.8498,
+      "auprc": 0.7834,
+      "n_ring": 486
+    },
+    "ring4": {
+      "lgb_only_recall": 0.6934,
+      "hybrid_with_unsupervised_recall": 0.6934,
+      "auprc": 0.5391,
+      "n_ring": 486
+    }
+  },
+  "shap": {
+    "by_group": {
+      "variance_compression": 0.5345,
+      "shape_rigidity": 0.2787,
+      "comovement": 0.0361,
+      "persistent_level": 0.0905,
+      "controls": 0.0602
+    },
+    "top_features": [
+      {
+        "feature": "raw_var_ratio_peers",
+        "mean_abs_shap": 0.74447,
+        "share": 0.1482
+      },
+      {
+        "feature": "d_steady",
+        "mean_abs_shap": 0.46605,
+        "share": 0.0927
+      },
+      {
+        "feature": "d_still",
+        "mean_abs_shap": 0.44039,
+        "share": 0.0876
+      },
+      {
+        "feature": "raw_repeats",
+        "mean_abs_shap": 0.37908,
+        "share": 0.0754
+      },
+      {
+        "feature": "d_late_var_shift",
+        "mean_abs_shap": 0.33199,
+        "share": 0.0661
+      },
+      {
+        "feature": "raw_steady",
+        "mean_abs_shap": 0.29893,
+        "share": 0.0595
+      },
+      {
+        "feature": "d_run_ratio",
+        "mean_abs_shap": 0.24344,
+        "share": 0.0484
+      },
+      {
+        "feature": "raw_still",
+        "mean_abs_shap": 0.23502,
+        "share": 0.0468
+      },
+      {
+        "feature": "d_repeats",
+        "mean_abs_shap": 0.18833,
+        "share": 0.0375
+      },
+      {
+        "feature": "ks_vs_past",
+        "mean_abs_shap": 0.169,
+        "share": 0.0336
+      },
+      {
+        "feature": "raw_gap_level",
+        "mean_abs_shap": 0.12668,
+        "share": 0.0252
+      },
+      {
+        "feature": "d_level",
+        "mean_abs_shap": 0.12356,
+        "share": 0.0246
+      },
+      {
+        "feature": "d_late_level_shift",
+        "mean_abs_shap": 0.11556,
+        "share": 0.023
+      },
+      {
+        "feature": "season_sin",
+        "mean_abs_shap": 0.09689,
+        "share": 0.0193
+      },
+      {
+        "feature": "calm_peers",
+        "mean_abs_shap": 0.08772,
+        "share": 0.0175
+      }
+    ]
+  },
+  "kurnool_2021_real_world_test": {
+    "available": true,
+    "trained_without_state": "AP",
+    "around_2021_08_11": [
+      {
+        "from": "2021-05-18",
+        "to": "2021-06-19",
+        "prob": 0.0127,
+        "persistent_gap_mean": -0.0566,
+        "flag": "normal"
+      },
+      {
+        "from": "2021-06-21",
+        "to": "2021-07-24",
+        "prob": 0.0065,
+        "persistent_gap_mean": -0.0694,
+        "flag": "normal"
+      },
+      {
+        "from": "2021-07-26",
+        "to": "2021-09-14",
+        "prob": 0.3328,
+        "persistent_gap_mean": -0.1425,
+        "flag": "normal"
+      },
+      {
+        "from": "2021-09-15",
+        "to": "2021-11-13",
+        "prob": 0.0119,
+        "persistent_gap_mean": -0.1479,
+        "flag": "normal"
+      }
+    ],
+    "any_flagged_around_claim": false,
+    "peak_prob_around_claim": 0.3328,
+    "mean_persistent_gap_2021": -0.1041
+  },
+  "non_ml_verified_checks": {
+    "boards": {
+      "markets": 182,
+      "reports": 35669,
+      "episodes": 316,
+      "right": {
+        "v": 0.8038,
+        "lo": 0.7578,
+        "hi": 0.8485
+      },
+      "shareOfReports": 0.0472,
+      "now": 13,
+      "checkedNow": 180,
+      "ordinary": 0.5862,
+      "ordinaryChanges": 2719
+    },
+    "next_sell_or_wait": {
+      "low": {
+        "n": 2717,
+        "better": 1727,
+        "median": 7.5,
+        "ordinary": 0.332
+      },
+      "high": {
+        "n": 2656,
+        "better": 1405,
+        "median": -2.4,
+        "ordinary": 0.279
+      },
+      "ahead": [
+        3,
+        10
+      ]
+    },
+    "cross_check": {
+      "compared": 1714,
+      "same": 0.986,
+      "markets": 100,
+      "byState": {
+        "KA": {
+          "compared": 1139,
+          "same": 0.9991
+        },
+        "MH": {
+          "compared": 402,
+          "same": 0.9677
+        },
+        "TS": {
+          "compared": 173,
+          "same": 0.9422
+        }
+      },
+      "sources": [
+        "Maharashtra State Agricultural Marketing Board",
+        "Karnataka Krishi Marata Vahini",
+        "Telangana Department of Agricultural Marketing"
+      ]
+    }
+  },
+  "system_benchmarks": {
+    "python_inference_ms_per_item": 0.3864,
+    "tracemalloc_peak_mb": 254.2,
+    "process_rss_mb": 540.1,
+    "total_train_eval_seconds": 318.66,
+    "onnx": {
+      "path": "D:\\Antigravity IDE\\Projects\\MandiScreen\\data\\model\\lightgbm_screen.onnx",
+      "size_kb": 712.4,
+      "max_abs_diff": 1e-07,
+      "parity_ok": true
+    }
+  },
+  "explicit_failure_cases": [
+    {
+      "case": "Kurnool APMC (Aug 2021 \u2014 Chronic Low-Price Blind Spot)",
+      "market_id": "ap-kurnool",
+      "window": "2021-06 to 2021-10",
+      "observed": "peak_prob=0.3328, flagged=False",
+      "root_cause": "When traders collude persistently over years, a market's own trailing baseline already reflects suppressed dynamics. Cross-market persistent_gap_mean partially surfaces it, but without trade-lot auction bids, chronic level suppression remains hard to separate from quality/transport discounts."
+    },
+    {
+      "case": "Weak Variance-Compression Miss (ka-davangere, 2025-26 Holdout)",
+      "market_id": "ka-davangere",
+      "window": "50% damping, 5% discount (ring1_weak)",
+      "observed": "calibrated_prob=0.006 < threshold=0.785 (FN)",
+      "root_cause": "Subtle 50% variance compression stays within normal day-to-day volatility of thin wholesale mandis with small peer sets; raising sensitivity further creates excessive false alarms on normal markets."
+    },
+    {
+      "case": "Possible Variety/Grade Mismatch (Anchal, KL)",
+      "market_id": "kl-anchal-small",
+      "window": "2026-12-14",
+      "observed": "price=\u20b99800/qtl, variety_mismatch=True",
+      "root_cause": "Kerala Agmarknet feeds often label both shallots and medium onions ambiguously as 'Onion'. Without variety-grade standardization at mandi entry, cross-market gap checks can mistake product differences for suspicious discounting \u2014 now explicitly tagged with a variety_mismatch guard."
+    }
+  ]
+}
