@@ -32,6 +32,7 @@ def test_parquet_and_duckdb_exist_and_consistent() -> None:
         "crop_daily.parquet",
         "markets_meta.parquet",
         "policy_regimes.parquet",
+        "crop_coverage.parquet",
     ):
         p = PARQUET_DIR / name
         assert p.exists() and p.stat().st_size > 0, f"Missing or empty {name}"
@@ -39,7 +40,7 @@ def test_parquet_and_duckdb_exist_and_consistent() -> None:
     con = duckdb.connect(str(DUCKDB_PATH), read_only=True)
     try:
         tables = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
-        assert {"onion_daily", "onion_history", "crop_daily", "markets_meta", "policy_regimes"} <= tables
+        assert {"onion_daily", "onion_history", "crop_daily", "markets_meta", "policy_regimes", "crop_coverage"} <= tables
         assert con.execute("SELECT COUNT(*) FROM onion_daily WHERE price <= 0").fetchone()[0] == 0
         assert con.execute("SELECT COUNT(*) FROM onion_history WHERE price <= 0").fetchone()[0] == 0
         # Verify official daily arrivals actually joined (> 0 non-null rows)!
@@ -48,9 +49,10 @@ def test_parquet_and_duckdb_exist_and_consistent() -> None:
         # Verify 14-day rainfall joined!
         rain_cnt = con.execute("SELECT COUNT(*) FROM onion_daily WHERE rain_14d_mm IS NOT NULL").fetchone()[0]
         assert rain_cnt > 500, f"Expected >500 rain rows, got {rain_cnt}"
-        # Verify all 4 crops normalized in crop_daily!
+        # Verify all 4 crops normalized in crop_daily and 24 cells in crop_coverage!
         crops = {r[0] for r in con.execute("SELECT DISTINCT crop FROM crop_daily").fetchall()}
         assert {"onion", "tomato", "potato", "carrot"} <= crops
+        assert con.execute("SELECT COUNT(*) FROM crop_coverage").fetchone()[0] == 24
         # Verify geographic bounds inside India!
         bad_geo = con.execute(
             "SELECT COUNT(*) FROM markets_meta WHERE lat IS NOT NULL AND (lat < 6 OR lat > 38 OR lon < 68 OR lon > 98)"
@@ -93,3 +95,21 @@ def test_data_audit_report() -> None:
 def test_policy_regime_always_valid_code(year: int, month: int, day: int) -> None:
     code = policy_regime_for_date(f"{year:04d}-{month:02d}-{day:02d}")
     assert code in (0, 1, 2, 3)
+
+
+def test_bulk_csv_column_aliases_and_cleaning() -> None:
+    import ingest_bulk_csv as ibc
+    import pandas as pd
+
+    sample = pd.DataFrame(
+        [
+            {"state_name": "Tamil Nadu", "district_name": "Coimbatore", "market_name": "Coimbatore", "date": "15/12/2026", "min": 2000, "max": 3000, "modal": 2500},
+            {"state_name": "Keralam", "district_name": "Thrissur", "market_name": "Thrissur", "date": "15/12/2026", "min": 4000, "max": 2000, "modal": 3000},  # invalid low > high
+            {"state_name": "Gujarat", "district_name": "Rajkot", "market_name": "Rajkot", "date": "15/12/2026", "min": 1500, "max": 2000, "modal": 1800},  # outside 6 states
+        ]
+    )
+    cleaned, rejected = ibc._clean_frame(sample, "tomato")
+    assert len(cleaned) == 1
+    assert rejected == 1
+    assert cleaned.iloc[0]["State"] == "Tamil Nadu"
+    assert cleaned.iloc[0]["Modal_Price"] == 2500

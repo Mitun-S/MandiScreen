@@ -19,6 +19,7 @@ Key accuracy & bug fixes:
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
 import sqlite3
 import sys
@@ -160,19 +161,21 @@ def _join_official_arrivals(onion_full: pd.DataFrame, onion_markets: dict[str, d
     return tmp, stats
 
 
-def _attach_rain_14d(df: pd.DataFrame, markets: dict[str, dict[str, Any]], places: dict[str, dict[str, Any]], rain_map: dict[str, dict[str, float]]) -> pd.DataFrame:
-    """Attach strictly causal 14-day rainfall ending on each observation date (NaN if outside cache)."""
-    out = np.full(len(df), np.nan, dtype=np.float64)
-    # Pre-compute cumulative 14d rolling sums per grid coordinate for O(1) lookup.
-    rolling_rain: dict[str, dict[str, float]] = {}
-    for coord_key, day_map in rain_map.items():
-        if not day_map:
-            continue
-        s = pd.Series(day_map, dtype=np.float64).sort_index()
-        s.index = pd.to_datetime(s.index)
-        full_idx = pd.date_range(s.index.min(), s.index.max(), freq="D")
-        r14 = s.reindex(full_idx).rolling(14, min_periods=14).sum().dropna()
-        rolling_rain[coord_key] = {str(d.date()): float(v) for d, v in r14.items()}
+def _attach_weather_controls(
+    df: pd.DataFrame,
+    markets: dict[str, dict[str, Any]],
+    places: dict[str, dict[str, Any]],
+    rain_fallback: dict[str, dict[str, float]],
+) -> tuple[pd.DataFrame, str]:
+    """Attach strictly causal 14-day rainfall & 7-day temperature controls.
+
+    Prefers full 2025-2026 Open-Meteo Archive cache (`data/clean/weather_full.json.gz`),
+    falling back to `data/clean/rain.json` (32-day rain-only) if absent.
+    """
+    weather_full_path = DATA_DIR / "clean" / "weather_full.json.gz"
+    rain_out = np.full(len(df), np.nan, dtype=np.float64)
+    tmax_out = np.full(len(df), np.nan, dtype=np.float64)
+    trange_out = np.full(len(df), np.nan, dtype=np.float64)
 
     id_coord: dict[str, str] = {}
     for ident, m in markets.items():
@@ -182,15 +185,122 @@ def _attach_rain_14d(df: pd.DataFrame, markets: dict[str, dict[str, Any]], place
 
     date_strs = df["date"].dt.strftime("%Y-%m-%d").to_numpy()
     ids = df["id"].to_numpy()
-    for i in range(len(df)):
-        ck = id_coord.get(ids[i])
-        if ck and ck in rolling_rain:
-            val = rolling_rain[ck].get(date_strs[i])
-            if val is not None:
-                out[i] = val
+
+    if weather_full_path.exists():
+        with gzip.open(weather_full_path, "rt", encoding="utf-8") as fh:
+            wblob = json.load(fh)
+        w_dates = wblob.get("dates", [])
+        date_to_idx = {d: i for i, d in enumerate(w_dates)}
+        grid_map: dict[str, str] = wblob.get("grid_map", {})
+        coords_map: dict[str, dict[str, list[float | None]]] = wblob.get("coords", {})
+        # Pre-compute rolling arrays per coordinate for O(1) lookup.
+        rolling_cache: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+        for ck, vals in coords_map.items():
+            rain_s = pd.Series(vals.get("rain", []), dtype=np.float64)
+            tmax_s = pd.Series(vals.get("tmax", []), dtype=np.float64)
+            tmin_s = pd.Series(vals.get("tmin", []), dtype=np.float64)
+            r14 = rain_s.rolling(14, min_periods=10).sum().to_numpy()
+            tm7 = tmax_s.rolling(7, min_periods=4).mean().to_numpy()
+            tr7 = (tmax_s - tmin_s).rolling(7, min_periods=4).mean().to_numpy()
+            rolling_cache[ck] = (r14, tm7, tr7)
+
+        for i in range(len(df)):
+            raw_ck = id_coord.get(ids[i])
+            ck = grid_map.get(raw_ck, raw_ck) if raw_ck else None
+            di = date_to_idx.get(date_strs[i])
+            if ck in rolling_cache and di is not None:
+                r14, tm7, tr7 = rolling_cache[ck]
+                if di < len(r14) and np.isfinite(r14[di]):
+                    rain_out[i] = r14[di]
+                if di < len(tm7) and np.isfinite(tm7[di]):
+                    tmax_out[i] = tm7[di]
+                if di < len(tr7) and np.isfinite(tr7[di]):
+                    trange_out[i] = tr7[di]
+        source_label = "open_meteo_archive_2025_2026"
+    else:
+        rolling_rain: dict[str, dict[str, float]] = {}
+        for coord_key, day_map in rain_fallback.items():
+            if not day_map:
+                continue
+            s = pd.Series(day_map, dtype=np.float64).sort_index()
+            s.index = pd.to_datetime(s.index)
+            full_idx = pd.date_range(s.index.min(), s.index.max(), freq="D")
+            r14 = s.reindex(full_idx).rolling(14, min_periods=14).sum().dropna()
+            rolling_rain[coord_key] = {str(d.date()): float(v) for d, v in r14.items()}
+        for i in range(len(df)):
+            ck = id_coord.get(ids[i])
+            if ck and ck in rolling_rain:
+                val = rolling_rain[ck].get(date_strs[i])
+                if val is not None:
+                    rain_out[i] = val
+        source_label = "rain_json_32d_fallback"
+
     df = df.copy()
-    df["rain_14d_mm"] = out
-    return df
+    df["rain_14d_mm"] = rain_out
+    df["temp_max_7d_c"] = tmax_out
+    df["temp_range_7d_c"] = trange_out
+    return df, source_label
+
+
+def _build_crop_coverage_table(meta_df: pd.DataFrame, crop_daily_df: pd.DataFrame) -> pd.DataFrame:
+    """Explicit 6-state x 4-crop transparency matrix explaining every single coverage gap."""
+    states = ("TN", "KL", "KA", "AP", "TS", "MH")
+    daily_counts = crop_daily_df.groupby(["crop", "id"], as_index=False).size().rename(columns={"size": "n_days"})
+    merged = meta_df.merge(daily_counts, on=["crop", "id"], how="left")
+    merged["n_days"] = merged["n_days"].fillna(0).astype(int)
+
+    rows: list[dict[str, Any]] = []
+    for crop in CROPS:
+        for st in states:
+            sub = merged[(merged["crop"] == crop) & (merged["state"] == st)]
+            if sub.empty:
+                rows.append(
+                    {
+                        "crop": crop,
+                        "state": st,
+                        "markets": 0,
+                        "wholesale": 0,
+                        "farmers": 0,
+                        "judged": 0,
+                        "total_rows": 0,
+                        "median_days": 0,
+                        "first_date": "",
+                        "last_date": "",
+                        "status": "missing_feed",
+                        "reason": f"No {crop} rows in downloaded data.gov.in sample for {st}; add DATA_GOV_KEY or bulk CSV to data/bulk/{crop}/.",
+                    }
+                )
+                continue
+            ws = int((sub["kind"] == "wholesale").sum())
+            fm = int((sub["kind"] == "farmers").sum())
+            jd = int((sub["legacy_flag"] != "weak").sum())
+            med_d = int(sub["days"].median())
+            if crop == "onion":
+                status = "full_ai_and_boards" if (ws > 0 and jd > 0) else ("boards_only" if fm > 0 else "limited")
+                reason = "Full onion checks active." if status == "full_ai_and_boards" else "Farmers' market board check active (no auction bidding)."
+            elif jd > 0:
+                status = "boards_partial"
+                reason = f"{jd} farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+            else:
+                status = "short_history"
+                reason = f"Median {med_d} days available (need >=30 for usual-gap, >=40 for board check, >=125 for collusion AI)."
+            rows.append(
+                {
+                    "crop": crop,
+                    "state": st,
+                    "markets": len(sub),
+                    "wholesale": ws,
+                    "farmers": fm,
+                    "judged": jd,
+                    "total_rows": int(sub["n_days"].sum()),
+                    "median_days": med_d,
+                    "first_date": str(sub["first_date"].min()),
+                    "last_date": str(sub["latest_date"].max()),
+                    "status": status,
+                    "reason": reason,
+                }
+            )
+    return pd.DataFrame(rows)
 
 
 def _detect_quality_guards(daily: pd.DataFrame, markets: dict[str, dict[str, Any]]) -> tuple[dict[str, float], set[str], set[str], set[str]]:
@@ -282,7 +392,7 @@ def build_storage() -> dict[str, Any]:
     onion_full["policy_regime"] = onion_full["date"].dt.strftime("%Y-%m-%d").map(policy_regime_for_date)
     onion_full["spread_ratio"] = ((onion_full["high"] - onion_full["low"]) / onion_full["price"].clip(lower=1.0)).clip(0.0, 5.0)
     onion_full, arrival_stats = _join_official_arrivals(onion_full, onion_markets)
-    onion_full = _attach_rain_14d(onion_full, onion_markets, places, rain_map)
+    onion_full, weather_source = _attach_weather_controls(onion_full, onion_markets, places, rain_map)
 
     # Historical 2014-2024 training panel (real Mendeley CC BY 4.0 data WITH daily arrivals!).
     hist_markets = json.loads((DATA_DIR / "history" / "markets.json").read_text(encoding="utf-8"))
@@ -341,16 +451,18 @@ def build_storage() -> dict[str, Any]:
     meta_df["variety_mismatch"] = meta_df["id"].isin(mismatches)
     meta_df["is_midpoint_market"] = meta_df["id"].isin(midpoints)
 
-    # Policy regimes reference table.
+    # Policy regimes + explicit 6-state x 4-crop coverage matrix.
     policy_df = pd.DataFrame(
         [{"start_date": s, "end_date": e, "regime_code": c, "description": d} for s, e, c, d in ONION_POLICY_REGIMES]
     )
+    coverage_df = _build_crop_coverage_table(meta_df, crop_daily_df)
 
     # Strict data integrity assertions (fail fast if any invariant breaks!).
     assert int((onion_full["price"] <= 0).sum()) == 0, "Negative/zero onion price found"
     assert int((hist_full["price"] <= 0).sum()) == 0, "Negative/zero historical price found"
     assert int(onion_full["id"].isna().sum()) == 0, "Null market id found"
     assert arrival_stats["joined_daily_rows"] > 0, "Official arrivals join produced 0 rows!"
+    assert len(coverage_df) == 24, "crop_coverage must contain all 4 crops x 6 states = 24 cells"
     valid_geo = meta_df[meta_df["lat"].notna() & meta_df["lon"].notna()]
     assert bool(((valid_geo["lat"] >= 6.0) & (valid_geo["lat"] <= 38.0)).all()), "Latitude outside India"
     assert bool(((valid_geo["lon"] >= 68.0) & (valid_geo["lon"] <= 98.0)).all()), "Longitude outside India"
@@ -361,12 +473,14 @@ def build_storage() -> dict[str, Any]:
     crop_pq = PARQUET_DIR / "crop_daily.parquet"
     meta_pq = PARQUET_DIR / "markets_meta.parquet"
     policy_pq = PARQUET_DIR / "policy_regimes.parquet"
+    coverage_pq = PARQUET_DIR / "crop_coverage.parquet"
 
     onion_full.to_parquet(onion_pq, index=False, compression="zstd")
     hist_full.to_parquet(hist_pq, index=False, compression="zstd")
     crop_daily_df.to_parquet(crop_pq, index=False, compression="zstd")
     meta_df.to_parquet(meta_pq, index=False, compression="zstd")
     policy_df.to_parquet(policy_pq, index=False, compression="zstd")
+    coverage_df.to_parquet(coverage_pq, index=False, compression="zstd")
 
     # Build DuckDB analytical database from Parquet snapshots.
     if DUCKDB_PATH.exists():
@@ -378,6 +492,7 @@ def build_storage() -> dict[str, Any]:
         con.execute(f"CREATE TABLE crop_daily AS SELECT * FROM read_parquet('{crop_pq.as_posix()}')")
         con.execute(f"CREATE TABLE markets_meta AS SELECT * FROM read_parquet('{meta_pq.as_posix()}')")
         con.execute(f"CREATE TABLE policy_regimes AS SELECT * FROM read_parquet('{policy_pq.as_posix()}')")
+        con.execute(f"CREATE TABLE crop_coverage AS SELECT * FROM read_parquet('{coverage_pq.as_posix()}')")
         con.execute("CREATE INDEX idx_onion_daily_id_date ON onion_daily(id, date)")
         con.execute("CREATE INDEX idx_onion_history_id_date ON onion_history(id, date)")
         con.execute("CREATE INDEX idx_crop_daily_crop_date ON crop_daily(crop, date)")
@@ -411,6 +526,9 @@ def build_storage() -> dict[str, Any]:
         "counts": {
             "onion_daily_rows": len(onion_full),
             "onion_daily_rain_present": int(onion_full["rain_14d_mm"].notna().sum()),
+            "onion_daily_rain_pct": round(100.0 * float(onion_full["rain_14d_mm"].notna().mean()), 2),
+            "onion_daily_temp_present": int(onion_full["temp_max_7d_c"].notna().sum()),
+            "weather_source": weather_source,
             "onion_history_rows": len(hist_full),
             "onion_history_arrivals_present": int(hist_full["arrivals"].notna().sum()),
             "crop_daily_rows": len(crop_daily_df),
@@ -418,7 +536,9 @@ def build_storage() -> dict[str, Any]:
             "markets_meta_rows": len(meta_df),
             "markets_meta_by_crop": {str(k): int(v) for k, v in meta_df["crop"].value_counts().items()},
             "policy_regime_rows": len(policy_df),
+            "crop_coverage_cells": len(coverage_df),
         },
+        "crop_coverage_matrix": coverage_df.to_dict(orient="records"),
         "arrivals_join": arrival_stats,
         "quality_guards": {
             "overnight_spike_count": len(spikes),
