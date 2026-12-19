@@ -70,12 +70,12 @@ def seed_everything(seed: int = SEED) -> np.random.Generator:
     np.random.seed(seed)
     try:
         import torch  # type: ignore[import-not-found]
-
+    except ImportError:
+        torch = None
+    if torch is not None:
         torch.manual_seed(seed)
         if hasattr(torch, "use_deterministic_algorithms"):
             torch.use_deterministic_algorithms(True)
-    except Exception:
-        pass
     return np.random.default_rng(seed)
 
 

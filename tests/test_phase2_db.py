@@ -1,0 +1,95 @@
+"""Phase 2 verification tests: DuckDB, Parquet, SQLite WAL, arrivals join, weather & quality guards."""
+from __future__ import annotations
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+import duckdb
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "pipeline"))
+
+from config import (
+    DATA_DIR,
+    DUCKDB_PATH,
+    PARQUET_DIR,
+    SQLITE_PATH,
+    policy_regime_for_date,
+)
+
+
+def test_parquet_and_duckdb_exist_and_consistent() -> None:
+    if not DUCKDB_PATH.exists():
+        pytest.skip("DuckDB not built yet")
+    for name in (
+        "onion_daily.parquet",
+        "onion_history_2014_2024.parquet",
+        "crop_daily.parquet",
+        "markets_meta.parquet",
+        "policy_regimes.parquet",
+    ):
+        p = PARQUET_DIR / name
+        assert p.exists() and p.stat().st_size > 0, f"Missing or empty {name}"
+
+    con = duckdb.connect(str(DUCKDB_PATH), read_only=True)
+    try:
+        tables = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
+        assert {"onion_daily", "onion_history", "crop_daily", "markets_meta", "policy_regimes"} <= tables
+        assert con.execute("SELECT COUNT(*) FROM onion_daily WHERE price <= 0").fetchone()[0] == 0
+        assert con.execute("SELECT COUNT(*) FROM onion_history WHERE price <= 0").fetchone()[0] == 0
+        # Verify official daily arrivals actually joined (> 0 non-null rows)!
+        arr_cnt = con.execute("SELECT COUNT(*) FROM onion_daily WHERE arrivals IS NOT NULL").fetchone()[0]
+        assert arr_cnt > 1000, f"Expected >1000 joined arrival rows, got {arr_cnt}"
+        # Verify 14-day rainfall joined!
+        rain_cnt = con.execute("SELECT COUNT(*) FROM onion_daily WHERE rain_14d_mm IS NOT NULL").fetchone()[0]
+        assert rain_cnt > 500, f"Expected >500 rain rows, got {rain_cnt}"
+        # Verify all 4 crops normalized in crop_daily!
+        crops = {r[0] for r in con.execute("SELECT DISTINCT crop FROM crop_daily").fetchall()}
+        assert {"onion", "tomato", "potato", "carrot"} <= crops
+        # Verify geographic bounds inside India!
+        bad_geo = con.execute(
+            "SELECT COUNT(*) FROM markets_meta WHERE lat IS NOT NULL AND (lat < 6 OR lat > 38 OR lon < 68 OR lon > 98)"
+        ).fetchone()[0]
+        assert bad_geo == 0
+    finally:
+        con.close()
+
+
+def test_sqlite_wal_mode_and_ingestion_log() -> None:
+    if not SQLITE_PATH.exists():
+        pytest.skip("SQLite not initialized yet")
+    conn = sqlite3.connect(SQLITE_PATH)
+    try:
+        mode = conn.execute("PRAGMA journal_mode;").fetchone()[0]
+        assert mode.lower() == "wal"
+        cnt = conn.execute("SELECT COUNT(*) FROM ingestion_runs WHERE status = 'ok'").fetchone()[0]
+        assert cnt >= 1
+    finally:
+        conn.close()
+
+
+def test_data_audit_report() -> None:
+    p = DATA_DIR / "data_audit.json"
+    if not p.exists():
+        pytest.skip("data_audit.json not generated yet")
+    audit = json.loads(p.read_text(encoding="utf-8"))
+    assert audit["arrivals_join"]["joined_daily_rows"] > 1000
+    assert audit["arrivals_join"]["cross_check_same_rate"] >= 0.95
+    assert audit["quality_guards"]["variety_mismatch_count"] >= 1
+    assert audit["quality_guards"]["midpoint_market_count"] >= 1
+
+
+@settings(max_examples=50, deadline=None)
+@given(
+    year=st.integers(min_value=2008, max_value=2027),
+    month=st.integers(min_value=1, max_value=12),
+    day=st.integers(min_value=1, max_value=28),
+)
+def test_policy_regime_always_valid_code(year: int, month: int, day: int) -> None:
+    code = policy_regime_for_date(f"{year:04d}-{month:02d}-{day:02d}")
+    assert code in (0, 1, 2, 3)

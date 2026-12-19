@@ -1,0 +1,127 @@
+{
+  "schema_version": "3.0.0",
+  "as_of": "2026-12-15",
+  "generated_at": "2026-12-19T11:48:48+00:00",
+  "counts": {
+    "onion_daily_rows": 70744,
+    "onion_daily_rain_present": 5198,
+    "onion_history_rows": 209077,
+    "onion_history_arrivals_present": 209077,
+    "crop_daily_rows": 83068,
+    "crop_daily_by_crop": {
+      "onion": 69563,
+      "tomato": 11136,
+      "potato": 1813,
+      "carrot": 556
+    },
+    "markets_meta_rows": 1257,
+    "markets_meta_by_crop": {
+      "onion": 422,
+      "tomato": 358,
+      "potato": 260,
+      "carrot": 217
+    },
+    "policy_regime_rows": 7
+  },
+  "arrivals_join": {
+    "source_rows": 1909,
+    "matched_markets": 100,
+    "joined_daily_rows": 1276,
+    "cross_check_same_rate": 0.986,
+    "by_state": {
+      "KA": {
+        "compared": 1139,
+        "same_rate": 0.9991
+      },
+      "MH": {
+        "compared": 402,
+        "same_rate": 0.9677
+      },
+      "TS": {
+        "compared": 174,
+        "same_rate": 0.9425
+      }
+    },
+    "cross_check_compared": 1715
+  },
+  "quality_guards": {
+    "overnight_spike_count": 31,
+    "overnight_spikes": [
+      "ka-arasikere",
+      "ka-bagalkot",
+      "ka-channarayapatna",
+      "ka-jamakhandi",
+      "ka-k-r-pet",
+      "ka-kadur",
+      "ka-ranebennur",
+      "ka-t-narasipura",
+      "kl-aroor",
+      "kl-harippad-small",
+      "kl-palakkad-small",
+      "kl-pampady",
+      "kl-quilandy",
+      "mh-barshi",
+      "mh-jalgaon",
+      "mh-junnar-otur",
+      "mh-karjat",
+      "mh-malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik",
+      "mh-navapur",
+      "mh-paranda",
+      "mh-pathardi",
+      "mh-rahuri",
+      "mh-ramtek",
+      "mh-sakri",
+      "mh-vadgaonpeth",
+      "mh-vaijpur",
+      "tn-chinnamanur",
+      "tn-keelpennathur",
+      "tn-mannargudi-i",
+      "tn-mannargudi-ii",
+      "tn-sooramangalam"
+    ],
+    "variety_mismatch_count": 13,
+    "variety_mismatches": [
+      "ka-bengaluru",
+      "ka-gadag",
+      "ka-hassan",
+      "ka-jamakhandi",
+      "ka-raichur",
+      "kl-anchal-small",
+      "kl-kollengode-small",
+      "kl-kondotty-small",
+      "kl-kottarakkara",
+      "kl-vadakarapathy-small",
+      "mh-barshi",
+      "mh-pune-khadiki",
+      "ts-sangareddy"
+    ],
+    "midpoint_market_count": 16,
+    "midpoint_markets": [
+      "ka-kalaburagi",
+      "ka-shivamogga",
+      "mh-amrawati-frui-veg-market",
+      "mh-chattrapati-sambhajinagar",
+      "mh-dharashiv",
+      "mh-jamkhed",
+      "mh-mumbai-onion-potato-market",
+      "mh-pune",
+      "mh-pune-khadiki",
+      "mh-pune-moshi",
+      "mh-rahuri",
+      "mh-sangamner",
+      "mh-sangli-phale-bhajipala-market",
+      "mh-satara",
+      "mh-vashi-new-mumbai",
+      "ts-devarakadra"
+    ]
+  },
+  "sizes_kb": {
+    "onion_daily_parquet": 1446.1,
+    "onion_history_parquet": 3842.8,
+    "crop_daily_parquet": 231.9,
+    "markets_meta_parquet": 58.0,
+    "duckdb": 33292.0
+  },
+  "msp_note": "India has no statutory MSP for onion; verified DGFT/MoF export-duty/MEP/ban policy regimes stored in policy_regimes table.",
+  "enam_note": "eNAM status kept NULL/unverified until linked to an official eNAM mandi directory."
+}

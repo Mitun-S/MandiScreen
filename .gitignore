@@ -12,6 +12,9 @@ __pycache__/
 data/pages/
 data/*.sqlite-wal
 data/*.sqlite-shm
+data/*.sqlite
+data/*.duckdb
+data/*.duckdb.wal
 .hypothesis/
 .pytest_cache/
 .ruff_cache/
