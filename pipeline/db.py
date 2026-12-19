@@ -242,6 +242,29 @@ def _build_crop_daily_table() -> pd.DataFrame:
     return df
 
 
+def _detect_multi_crop_guards(crop_daily: pd.DataFrame, meta_df: pd.DataFrame) -> tuple[dict[str, float], set[str], set[str]]:
+    """Compute (last_1d_pct, overnight_spike_ids, variety_mismatch_ids) for non-onion crops."""
+    last_chg: dict[str, float] = {}
+    spikes: set[str] = set()
+    mismatches: set[str] = set()
+    kind_map = dict(zip(meta_df["id"], meta_df["kind"]))
+    for ident, g in crop_daily[crop_daily["crop"] != "onion"].groupby("id", sort=True):
+        g = g.sort_values("date")
+        if len(g) >= 2:
+            prev_p, cur_p = float(g.price.iloc[-2]), float(g.price.iloc[-1])
+            pct = (cur_p / prev_p - 1.0) * 100.0 if prev_p > 0 else 0.0
+            last_chg[ident] = round(pct, 2)
+            if abs(pct) >= OVERNIGHT_SPIKE_PCT:
+                spikes.add(ident)
+        if kind_map.get(ident) in ("wholesale", "farmers") and g["near"].notna().sum() >= 10:
+            sub = g[g["near"].notna() & (g["near"] > 0)].tail(30)
+            if len(sub) >= 10:
+                med_gap = float(np.median(np.log(sub["price"] / sub["near"])))
+                if abs(med_gap) >= np.log(1.45):
+                    mismatches.add(ident)
+    return last_chg, spikes, mismatches
+
+
 def build_storage() -> dict[str, Any]:
     """Ingest all verified local datasets into Parquet + DuckDB + SQLite WAL + data_audit.json."""
     ensure_dirs()
@@ -304,15 +327,19 @@ def build_storage() -> dict[str, Any]:
                 }
             )
 
+    # All-crop daily table + guards across ALL 4 crops (not just onion!).
+    crop_daily_df = _build_crop_daily_table()
     last_chg, spikes, mismatches, midpoints = _detect_quality_guards(onion_full, onion_markets)
     meta_df = pd.DataFrame(meta_rows)
+    c_chg, c_spikes, c_mismatches = _detect_multi_crop_guards(crop_daily_df, meta_df)
+    last_chg.update(c_chg)
+    spikes |= c_spikes
+    mismatches |= c_mismatches
+
     meta_df["last_1d_pct"] = meta_df["id"].map(last_chg)
     meta_df["overnight_spike"] = meta_df["id"].isin(spikes)
     meta_df["variety_mismatch"] = meta_df["id"].isin(mismatches)
     meta_df["is_midpoint_market"] = meta_df["id"].isin(midpoints)
-
-    # All-crop daily table.
-    crop_daily_df = _build_crop_daily_table()
 
     # Policy regimes reference table.
     policy_df = pd.DataFrame(
