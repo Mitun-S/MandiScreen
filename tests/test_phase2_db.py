@@ -113,3 +113,27 @@ def test_bulk_csv_column_aliases_and_cleaning() -> None:
     assert rejected == 1
     assert cleaned.iloc[0]["State"] == "Tamil Nadu"
     assert cleaned.iloc[0]["Modal_Price"] == 2500
+
+
+def test_enam_status_join_helper(tmp_path: Path) -> None:
+    import db
+    import pandas as pd
+
+    sample_meta = pd.DataFrame(
+        [
+            {"id": "mh-lasalgaon", "place": "mh-lasalgaon", "state": "MH"},
+            {"id": "tn-kangayam", "place": "tn-kangayam", "state": "TN"},
+        ]
+    )
+    # Missing file -> stays honestly None/unverified.
+    out_missing, st_missing = db._attach_enam_status(sample_meta, tmp_path / "missing.csv")
+    assert st_missing["file_present"] == 0
+    assert out_missing["enam_verified"].isna().all()
+
+    # Present file -> matches canonical place key accurately.
+    enam_csv = tmp_path / "enam_mandis.csv"
+    enam_csv.write_text("state,market\nMaharashtra,Lasalgaon APMC\n", encoding="utf-8")
+    out_ok, st_ok = db._attach_enam_status(sample_meta, enam_csv)
+    assert st_ok["matched_markets"] == 1
+    assert bool(out_ok.loc[out_ok["id"] == "mh-lasalgaon", "enam_verified"].iloc[0]) is True
+    assert bool(out_ok.loc[out_ok["id"] == "tn-kangayam", "enam_verified"].iloc[0]) is False

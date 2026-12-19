@@ -242,6 +242,38 @@ def _attach_weather_controls(
     return df, source_label
 
 
+def _attach_enam_status(meta_df: pd.DataFrame, enam_path: Path | None = None) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Attach verified eNAM integration boolean when `data/raw/enam_mandis.csv` is provided.
+
+    CSV format: state,market (state accepts 2-letter code like TN/MH or full name).
+    Leaves `enam_verified` honestly as None/NULL when no official file is present.
+    """
+    path = enam_path or (DATA_DIR / "raw" / "enam_mandis.csv")
+    df = meta_df.copy()
+    if not path.exists():
+        df["enam_verified"] = None
+        return df, {"file_present": 0, "matched_markets": 0, "total_markets": len(df)}
+
+    enam_df = pd.read_csv(path, dtype=str).fillna("")
+    cols = {c.strip().lower(): c for c in enam_df.columns}
+    st_col = cols.get("state")
+    mk_col = cols.get("market") or cols.get("mandi")
+    if not st_col or not mk_col:
+        df["enam_verified"] = None
+        return df, {"file_present": 1, "matched_markets": 0, "total_markets": len(df)}
+
+    enam_places: set[str] = set()
+    for st_raw, mk_raw in zip(enam_df[st_col], enam_df[mk_col]):
+        st_clean = st_raw.strip()
+        st_code = name_mod.STATES.get(st_clean, st_clean.upper())
+        if st_code in name_mod.STATE_NAMES and mk_raw.strip():
+            enam_places.add(f"{st_code.lower()}-{name_mod.market_key(mk_raw.strip(), st_code)}")
+
+    df["enam_verified"] = df["place"].isin(enam_places)
+    matched = int(df["enam_verified"].sum())
+    return df, {"file_present": 1, "matched_markets": matched, "total_markets": len(df)}
+
+
 def _build_crop_coverage_table(meta_df: pd.DataFrame, crop_daily_df: pd.DataFrame) -> pd.DataFrame:
     """Explicit 6-state x 4-crop transparency matrix explaining every single coverage gap."""
     states = ("TN", "KL", "KA", "AP", "TS", "MH")
@@ -441,6 +473,7 @@ def build_storage() -> dict[str, Any]:
     crop_daily_df = _build_crop_daily_table()
     last_chg, spikes, mismatches, midpoints = _detect_quality_guards(onion_full, onion_markets)
     meta_df = pd.DataFrame(meta_rows)
+    meta_df, enam_stats = _attach_enam_status(meta_df)
     c_chg, c_spikes, c_mismatches = _detect_multi_crop_guards(crop_daily_df, meta_df)
     last_chg.update(c_chg)
     spikes |= c_spikes
@@ -540,6 +573,7 @@ def build_storage() -> dict[str, Any]:
         },
         "crop_coverage_matrix": coverage_df.to_dict(orient="records"),
         "arrivals_join": arrival_stats,
+        "enam_join": enam_stats,
         "quality_guards": {
             "overnight_spike_count": len(spikes),
             "overnight_spikes": sorted(spikes),
