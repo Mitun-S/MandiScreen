@@ -539,7 +539,7 @@ def _train_and_export_crop(
     reload_diff = float(np.max(np.abs(stk.Stack.load(MODEL_DIR / crop).components(X_ho)["cal"] - p_cal_h)))
     parity = stk.parity(S, fit.members, X_ho)
     onnx_info = te._export_onnx_and_verify(S.booster, X_ho, feat_cols, MODEL_DIR / f"lightgbm_{crop}_v3.onnx")
-    S.booster.save_model(str(MODEL_DIR / f"lightgbm_{crop}_v3.txt"))
+    stk.write_booster(S.booster, MODEL_DIR / f"lightgbm_{crop}_v3.txt")
 
     # 12. 3 Explicit failure cases (real, grounded).
     ho_eval = holdout_df[["id", "state", "kind", "strength", "y", "repeated"]].copy()
@@ -907,8 +907,8 @@ def main() -> None:
             "carrot_state_aggregate": {k: v for k, v in carrot_stats.items() if k != "series"},
         },
     }
-    (MODEL_DIR / "multicrop_eval_report.json").write_text(json.dumps(multi_report, indent=2), encoding="utf-8")
-    (REPORTS_DIR / "multicrop_eval_report.json").write_text(json.dumps(multi_report, indent=2), encoding="utf-8")
+    (MODEL_DIR / "multicrop_eval_report.json").write_text(json.dumps(multi_report, indent=2), encoding="utf-8", newline="\n")
+    (REPORTS_DIR / "multicrop_eval_report.json").write_text(json.dumps(multi_report, indent=2), encoding="utf-8", newline="\n")
 
     # Append Multi-Crop section cleanly into docs/eval_report.md (idempotent!).
     md_path = DOCS_DIR / "eval_report.md"

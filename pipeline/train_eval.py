@@ -489,7 +489,7 @@ def run_all(n_trials: int = DEFAULT_OPTUNA_TRIALS, use_saved_optuna: bool = Fals
     reload_diff = float(np.max(np.abs(S2.components(X_ho)["cal"] - p_cal_h)))
     parity = stk.parity(S, fit.members, X_ho)
     onnx_info = _export_onnx_and_verify(S.booster, X_ho, feat_cols, MODEL_DIR / "lightgbm_screen.onnx")
-    S.booster.save_model(str(MODEL_DIR / "lightgbm_v3.txt"))
+    stk.write_booster(S.booster, MODEL_DIR / "lightgbm_v3.txt")
 
     # 13. Score every live market with the saved model, exactly as the daily refresh does.
     scores = sm.write_scores(S2, new_blocks, live_df, meta_df)

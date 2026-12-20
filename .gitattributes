@@ -5,3 +5,7 @@ data/model/quiet.txt -text
 *.png binary
 *.mp4 binary
 *.woff2 binary
+# Saved models are checked by sha256 on load: git must never rewrite their bytes.
+data/model/*/lgb.txt -text
+data/model/*/stack.json -text
+data/model/lightgbm_*.txt -text

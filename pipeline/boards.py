@@ -84,7 +84,7 @@ def main():
     ordinary = ordinary_changes(boards)
     result["ordinary"], result["ordinaryChanges"] = round(float(ordinary.mean()), 4), len(ordinary)
     (ROOT / "data/model").mkdir(parents=True, exist_ok=True)
-    (ROOT / "data/model/boards.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+    (ROOT / "data/model/boards.json").write_text(json.dumps(result, indent=1), encoding="utf-8", newline="\n")
     print(result)
     if len(e):
         big = e[e.drift.abs() >= LIMIT]

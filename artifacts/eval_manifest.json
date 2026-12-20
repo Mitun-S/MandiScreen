@@ -1,5 +1,5 @@
 {
-  "git_sha": "a3a5d1355127603033b2a1a21cd74ef37039151d",
+  "git_sha": "307cfc6ba2b829e5764b2a696a7dff235b6ed0bd",
   "seed": 42,
   "python": "3.14.6",
   "libraries": {
@@ -28,9 +28,9 @@
     "state_outlines": "93bc49cd816db8219e265ca94c167fcf13b6a0e990751241b0ae00be0fdf8d0c"
   },
   "models": {
-    "onion/lgb.txt": "79d1a4008ff15a2fa91f542df9ccaf72a8bcec13dedd9991df413b1e99694b8e",
+    "onion/lgb.txt": "e50427def6ef1f4709d7de2dc0ee6ff12335e35a327aa7663c7533098a0477b8",
     "onion/stack.npz": "93a4b0a726b770cd78ac5a72564cb081625371ac1e5bd76717c3e1c8c5dea157",
-    "onion/stack.json": "58ace1e9df42f27c8f1a9508614d761d04473b9f2fe91980eba3a56ff9e50fd3"
+    "onion/stack.json": "48e976914512d6d0f9fd5f9d7ffce6f52720fb44dc283fc077e5cdaeac91c34c"
   },
   "prediction_sha256_prefix": "2265edfc2e4e0b26",
   "headline": {

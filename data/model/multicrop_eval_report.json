@@ -707,9 +707,9 @@
         "format": "mandiscreen-stack/1",
         "path": "data/model/tomato",
         "sha256": {
-          "lgb.txt": "d2cc74ca3b1b31e542e0db2992b772383e3a7789e30853fbfdd7c4327e3aa6de",
+          "lgb.txt": "344154b0ce558b54e365f5205720cbfa02b26f49617666f54a4bc09ce7fc6fcc",
           "stack.npz": "a6a60fabc3a40493ee0fbe49be99338d686954260dc2be177aaed126242c8c2f",
-          "stack.json": "5988d94d141458c4828fe700c4ab2f3d364c4a9a3fd75b774500bf9134c33472"
+          "stack.json": "4eb9f6fa83fa9c12e9ec6b9a8e490f4258a29787643b3542bc145f4e3ba0fbcb"
         },
         "sklearn_parity_max_abs_diff": 2.6645352591003757e-15,
         "reload_max_abs_diff": 0.0,
@@ -738,7 +738,7 @@
           "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
         }
       ],
-      "elapsed_seconds": 350.99,
+      "elapsed_seconds": 290.2,
       "state_supply_summary": {
         "available": true,
         "crop": "tomato",
@@ -1550,9 +1550,9 @@
         "format": "mandiscreen-stack/1",
         "path": "data/model/potato",
         "sha256": {
-          "lgb.txt": "60bd04c14083a711bf67f00145e6f2b9741de7ec66fb6fe859f37620a434b383",
+          "lgb.txt": "868b2c580c6c9eb6dc113fc7598c0839a1dfaefcb46c303bfdb447877698a721",
           "stack.npz": "3fb0c03b6caa10145ed81582b780e9effdfe810d40090d225e821a4064c1bdee",
-          "stack.json": "a04b758c62e2d73e04222fd1fd5a6dfe74fe57a4bcfebf7c330ef543a7d1c83a"
+          "stack.json": "784e351d8afc6f0bfc4075ee15c25e864d2a35d65ceee30f154ed630466be043"
         },
         "sklearn_parity_max_abs_diff": 3.4416913763379853e-15,
         "reload_max_abs_diff": 0.0,
@@ -1581,7 +1581,7 @@
           "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
         }
       ],
-      "elapsed_seconds": 262.38,
+      "elapsed_seconds": 253.39,
       "state_supply_summary": {
         "available": true,
         "crop": "potato",

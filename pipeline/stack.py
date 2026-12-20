@@ -308,7 +308,7 @@ class Stack:
     # persistence
     def save(self, folder: Path) -> dict[str, str]:
         folder.mkdir(parents=True, exist_ok=True)
-        self.booster.save_model(str(folder / "lgb.txt"))
+        write_booster(self.booster, folder / "lgb.txt")
         arrays = {"scaler_mean": self.scaler_mean, "scaler_scale": self.scaler_scale, "lr_coef": self.lr_coef, "real_reference": self.real_reference}
         arrays |= self.et.arrays("et") | self.iso.arrays("iso")
         with open(folder / "stack.npz", "wb") as f:
@@ -331,6 +331,12 @@ class Stack:
         return cls(doc["feat_cols"], lgb.Booster(model_file=str(folder / "lgb.txt")), z["scaler_mean"], z["scaler_scale"], z["lr_coef"], doc["lr_intercept"],
                    Forest.from_arrays(z, "et"), Forest.from_arrays(z, "iso"), doc["iso_denom"], doc["iso_med"], doc["iso_iqr"], tuple(doc["weights"]),
                    doc["calibrator"], doc["limits"], z["real_reference"], doc.get("meta", {}))
+
+
+def write_booster(booster: lgb.Booster, path: Path) -> None:
+    """Save a LightGBM model with LF line endings on every OS, so its sha256 is the same after a git checkout."""
+    text = booster.model_to_string().replace("\r\n", "\n")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def sha256(path: Path) -> str:

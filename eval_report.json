@@ -1360,7 +1360,7 @@
       "right": {
         "v": 0.8038,
         "lo": 0.7578,
-        "hi": 0.8485
+        "hi": 0.8528
       },
       "shareOfReports": 0.0472,
       "now": 13,
@@ -1412,12 +1412,12 @@
     }
   },
   "system_benchmarks": {
-    "inference_ms_single_block": 3.248,
-    "inference_ms_per_item_batch500": 0.0705,
-    "python_inference_ms_per_item": 0.0705,
+    "inference_ms_single_block": 2.842,
+    "inference_ms_per_item_batch500": 0.0741,
+    "python_inference_ms_per_item": 0.0741,
     "tracemalloc_peak_mb": 303.2,
-    "process_rss_mb": 580.7,
-    "total_train_eval_seconds": 709.18,
+    "process_rss_mb": 510.4,
+    "total_train_eval_seconds": 702.2,
     "onnx": {
       "path": "data/model/lightgbm_screen.onnx",
       "size_kb": 712.4,
@@ -1427,9 +1427,9 @@
     "saved_model": {
       "format": "mandiscreen-stack/1",
       "sha256": {
-        "lgb.txt": "79d1a4008ff15a2fa91f542df9ccaf72a8bcec13dedd9991df413b1e99694b8e",
+        "lgb.txt": "e50427def6ef1f4709d7de2dc0ee6ff12335e35a327aa7663c7533098a0477b8",
         "stack.npz": "93a4b0a726b770cd78ac5a72564cb081625371ac1e5bd76717c3e1c8c5dea157",
-        "stack.json": "58ace1e9df42f27c8f1a9508614d761d04473b9f2fe91980eba3a56ff9e50fd3"
+        "stack.json": "48e976914512d6d0f9fd5f9d7ffce6f52720fb44dc283fc077e5cdaeac91c34c"
       },
       "sklearn_parity_max_abs_diff": 3.552713678800501e-15,
       "reload_max_abs_diff": 0.0,

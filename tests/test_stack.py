@@ -42,6 +42,8 @@ def test_save_load_round_trip_and_no_pickle(tmp_path: Path, fitted: tuple[stk.Fi
     fit, x, _ = fitted
     fit.stack.save(tmp_path)
     assert sorted(p.name for p in tmp_path.iterdir()) == ["lgb.txt", "stack.json", "stack.npz"]
+    for name in ("lgb.txt", "stack.json"):  # LF only, so the sha256 survives a git checkout on any OS
+        assert b"\r" not in (tmp_path / name).read_bytes(), name
     with np.load(tmp_path / "stack.npz", allow_pickle=False) as z:
         assert all(z[k].dtype != object for k in z.files)
     again = stk.Stack.load(tmp_path)
