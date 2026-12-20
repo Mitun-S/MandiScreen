@@ -16,13 +16,12 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
-
 import boards
 import fetch
 import names as N
 import next as ahead
+import numpy as np
+import pandas as pd
 import score as sc
 import screen as s
 from model import rate
@@ -36,7 +35,7 @@ lock = threading.Lock()
 
 def fetch_days(days, minutes, crops=tuple(CROPS), states=tuple(fetch.STATES), skip=0):
     key = fetch.read_key()
-    api = fetch.Api(key, 10 if key == fetch.SAMPLE_KEY else 1000, 15, 1)
+    api = fetch.Api(key, fetch.ROWS_PER_CALL, 15, 1)
     stop = time.time() + minutes * 60
     today = dt.date.today()
     # Newest first, so that a download cut short still leaves an unbroken run of recent days.

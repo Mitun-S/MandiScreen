@@ -173,7 +173,7 @@ python -m unittest discover tests
 node --test tests/names.test.mjs
 ```
 
-For the newest prices, run `python pipeline/update.py` (a few minutes), then `bash pipeline/refresh.sh`. For whole histories, `python pipeline/fetch.py`, then `python pipeline/pack.py`. It uses data.gov.in's shared sample key at one call a second. Your own free key in `.env` is much faster. `pipeline/refresh.sh` does the whole rebuild, runs the tests and checks, and publishes only if they pass.
+For the newest prices, run `python pipeline/ingest_daily.py`: it fetches new days, rebuilds the database and records the run, and stops with status BLOCKED if no `DATA_GOV_KEY` is set (a free personal key from data.gov.in, kept in `.env`; there is no fallback to a shared key). For whole histories, `python pipeline/fetch.py`, then `python pipeline/refresh.py`, which rebuilds everything and runs the tests. `python pipeline/datasets.py` writes the dataset registry with licences, hashes and the code that uses each dataset.
 
 ## How it's built
 

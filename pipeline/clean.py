@@ -9,16 +9,17 @@ What it fixes or labels:
 import json
 from pathlib import Path
 
+import names as N
 import numpy as np
 import pandas as pd
-
-import names as N
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "onion.csv.gz"
 OUT = ROOT / "data" / "clean"
 WIDE = 0.4          # (highest - lowest) / price above this is a wide range
 STOPPED_DAYS = 30
+SMALL_RATIO = 1.7     # market/state-big price ratio above this: small onion
+BIG_RATIO = 1.35      # below this: big onion; in between: unlabelled
 
 
 def load(path=RAW):
@@ -42,13 +43,29 @@ def onion_type(df):
     kind[(df.Variety == "Bangalore-Samall").values] = ""
     kl = df[df.state == "KL"]
     big = kl[kl.Variety == "Big"].groupby("date").modal.median()
-    ratio = (kl.modal / kl.date.map(big)).groupby([kl.key, kl.Variety]).median()
+    rel = kl.modal / kl.date.map(big)
+    ratio = rel.groupby([kl.key, kl.Variety]).median()
+    # Variety-stability check: the same market/variety must classify the same way in every quarter with enough days.
+    # A market whose label flips between quarters (or sits in the ambiguous band) is left unlabelled, so it is never
+    # compared against the wrong onion type (this produced the Anchal and Kondotty false flags).
+    quarterly = rel.groupby([kl.key, kl.Variety, kl.date.dt.to_period("Q")]).agg(["median", "size"])
     for (key, variety), r in ratio.items():
         if variety in ("Big", "Small"):
             continue
         rows = ((df.state == "KL") & (df.key == key) & (df.Variety == variety)).values
-        kind[rows] = "small" if r > 1.7 else "big" if r < 1.35 else ""
+        label = small_or_big(r)
+        q = quarterly.loc[(key, variety)] if (key, variety) in quarterly.index.droplevel(2) else None
+        if q is not None:
+            labels = {small_or_big(m) for m, n in zip(q["median"], q["size"]) if n >= 10}
+            if len(labels) > 1:
+                label = ""
+        kind[rows] = label
     return kind
+
+
+def small_or_big(ratio):
+    """Small onions (shallots) sell well above big onions in Kerala; the band in between is ambiguous."""
+    return "small" if ratio > SMALL_RATIO else "big" if ratio < BIG_RATIO else ""
 
 
 def reject_reasons(df):

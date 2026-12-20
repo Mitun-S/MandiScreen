@@ -22,8 +22,11 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "pages"
 URL = "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24"
-# data.gov.in publishes this shared sample key in its own API docs. It returns 10 rows per call.
-SAMPLE_KEY = "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b"
+ROWS_PER_CALL = 1000
+
+
+class MissingKeyError(RuntimeError):
+    """Raised when no personal DATA_GOV_KEY is configured. There is no silent fallback to a shared key."""
 # Kerala was renamed Keralam in the feed during 2026, so one state can have several spellings.
 STATES = {
     "Tamil Nadu": ["Tamil Nadu"], "Kerala": ["Keralam", "Kerala"], "Karnataka": ["Karnataka"],
@@ -44,7 +47,10 @@ def read_key():
             name, _, value = line.partition("=")
             if name.strip() == "DATA_GOV_KEY" and value.strip().strip("\"'"):
                 return value.strip().strip("\"'")
-    return os.environ.get("DATA_GOV_KEY") or SAMPLE_KEY
+    key = os.environ.get("DATA_GOV_KEY", "").strip()
+    if not key:
+        raise MissingKeyError("DATA_GOV_KEY is not set. Get a free key at https://data.gov.in (My Account > API key) and put it in .env.")
+    return key
 
 
 def iso(text):
@@ -174,13 +180,13 @@ def main():
     ap.add_argument("--threads", type=int, default=6)
     ap.add_argument("--timeout", type=float, default=15, help="the API holds a refused call for 10 seconds, so keep this above 10")
     ap.add_argument("--per-second", type=float, default=1)
-    ap.add_argument("--page", type=int, default=0, help="rows per call; 0 = 10 for the sample key, 1000 for your own")
+    ap.add_argument("--page", type=int, default=0, help="rows per call; 0 = 1000")
     ap.add_argument("--names-only", action="store_true")
     args = ap.parse_args()
 
     key = read_key()
-    api = Api(key, args.page or (10 if key == SAMPLE_KEY else 1000), args.timeout, args.per_second)
-    print("key:", "shared sample" if key == SAMPLE_KEY else "own", "| rows per call:", api.page, flush=True)
+    api = Api(key, args.page or ROWS_PER_CALL, args.timeout, args.per_second)
+    print("rows per call:", api.page, flush=True)
     stop_at = time.time() + args.minutes * 60
     finished = threading.Event()
 

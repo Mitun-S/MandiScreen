@@ -1,0 +1,34 @@
+[project]
+name = "mandiscreen"
+version = "4.0.0"
+description = "Collusion screening for Indian wholesale vegetable markets: causal price screens, calibrated ensemble, typed API and offline PWA."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Team CodersNextDoor" }]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+extend-exclude = ["web", "data", "artifacts", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF100"]
+ignore = ["E501", "B905"]  # zip() over equal-length DataFrame columns is the norm here
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+# Closures below are consumed inside the same loop iteration (pool.map is drained before the loop moves on).
+"pipeline/{fetch,update,crops}.py" = ["B023"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+mypy_path = "pipeline"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

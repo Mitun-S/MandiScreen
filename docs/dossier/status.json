@@ -1,48 +1,242 @@
 {
   "phases": {
-    "P0": {"name": "Identity and private configuration", "status": "DONE"},
-    "P1": {"name": "Engineering dossier PDF", "status": "DONE"},
-    "P2": {"name": "Data layer completion", "status": "PLANNED"},
-    "P3": {"name": "ML correctness and statistics", "status": "PLANNED"},
-    "P4": {"name": "Backend hardening (typed API)", "status": "PLANNED"},
-    "P5": {"name": "Dynamic frontend", "status": "PLANNED"},
-    "P6": {"name": "Agent, cloud adapters, alerts, federated simulation", "status": "PLANNED"},
-    "P7": {"name": "CI, benchmarks, gates, release", "status": "PLANNED"}
+    "P0": {
+      "name": "Identity and private configuration",
+      "status": "DONE"
+    },
+    "P1": {
+      "name": "Engineering dossier PDF",
+      "status": "DONE"
+    },
+    "P2": {
+      "name": "Data layer completion",
+      "status": "DONE"
+    },
+    "P3": {
+      "name": "ML correctness and statistics",
+      "status": "PLANNED"
+    },
+    "P4": {
+      "name": "Backend hardening (typed API)",
+      "status": "PLANNED"
+    },
+    "P5": {
+      "name": "Dynamic frontend",
+      "status": "PLANNED"
+    },
+    "P6": {
+      "name": "Agent, cloud adapters, alerts, federated simulation",
+      "status": "PLANNED"
+    },
+    "P7": {
+      "name": "CI, benchmarks, gates, release",
+      "status": "PLANNED"
+    }
   },
   "flaws": [
-    ["F1", "Frontend reads static JSON; backend never committed", "P4/P5", "OPEN"],
-    ["F2", "Labels are synthetic ring injections; headline metrics measure detection of our own simulator", "P3", "OPEN"],
-    ["F3", "Weak generalization to unseen ring shapes (leave-one-ring-type-out)", "P3", "OPEN"],
-    ["F4", "Threshold drift: real-market false-positive rate rises from OOF to holdout", "P3", "OPEN"],
-    ["F5", "Holdout scores beat cross-validation scores without an explanation", "P3", "OPEN"],
-    ["F6", "Ensemble weights tuned on the same OOF predictions used for reporting", "P3", "OPEN"],
-    ["F7", "IsolationForest fit on negatives only; weak silhouette reported without context", "P3", "OPEN"],
-    ["F8", "Potato weak; carrot only state aggregate", "P3", "OPEN"],
-    ["F9", "No confidence intervals or paired significance tests", "P3", "OPEN"],
-    ["F10", "eNAM status never joined", "P2", "OPEN"],
-    ["F11", "API loads model bundles with pickle", "P4", "OPEN"],
-    ["F12", "Absolute local paths inside tracked reports", "P0", "FIXED"],
-    ["F13", "No .dockerignore; image copies 600 MB of raw bulk data", "P4", "OPEN"],
-    ["F14", "Untyped API responses; OpenAPI has no schemas", "P4", "OPEN"],
-    ["F15", "No idempotency on feedback/offer submissions", "P4", "OPEN"],
-    ["F16", "Feedback page calls the retired Cloudflare endpoint", "P5", "OPEN"],
-    ["F17", "New panels onion-only and English-only", "P5", "OPEN"],
-    ["F18", "CI covers 7 files; no type check, secret scan, API fuzz or E2E", "P7", "OPEN"],
-    ["F19", "Uncommitted drafts mixed with modified tracked files", "P4/P5", "OPEN"],
-    ["F20", "21 historical upstream commits carry an AI co-author trailer", "P0", "REPORTED"],
-    ["F21", "Legacy seeds 20261213 and default_rng(1)", "P3", "OPEN"],
-    ["F22", "Legacy trainer: 8 threads and shuffled market split", "P3", "OPEN"],
-    ["F23", "Metric inflation: AI hit counted together with repeat rule", "P3", "OPEN"],
-    ["F24", "Look-ahead normalisation in legacy block builder", "P3", "OPEN"],
-    ["F25", "Silent fallback to the shared sample API key", "P2", "OPEN"],
-    ["F26", "Windows-only refresh script", "P2", "OPEN"],
-    ["F27", "Kerala variety heuristic causes false look flags; flags above peers", "P2/P3", "OPEN"],
-    ["F28", "Landing page opens a farmers' market where the model does not run", "P5", "OPEN"],
-    ["F29", "How-it-works page falls back to English", "P5", "OPEN"],
-    ["F30", "Buyer mode is only a sign flip", "P5", "OPEN"],
-    ["F31", "No alerts or action loop", "P6", "OPEN"],
-    ["F32", "No real-event backtest beyond Kurnool; no eNAM slice", "P2/P3", "OPEN"],
-    ["F33", "No experiment tracking or SQLite backup", "P6", "OPEN"],
-    ["F34", "Installer not built", "P7", "OPEN"]
+    [
+      "F1",
+      "Frontend reads static JSON; backend never committed",
+      "P4/P5",
+      "OPEN"
+    ],
+    [
+      "F2",
+      "Labels are synthetic ring injections; headline metrics measure detection of our own simulator",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F3",
+      "Weak generalization to unseen ring shapes (leave-one-ring-type-out)",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F4",
+      "Threshold drift: real-market false-positive rate rises from OOF to holdout",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F5",
+      "Holdout scores beat cross-validation scores without an explanation",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F6",
+      "Ensemble weights tuned on the same OOF predictions used for reporting",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F7",
+      "IsolationForest fit on negatives only; weak silhouette reported without context",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F8",
+      "Potato weak; carrot only state aggregate",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F9",
+      "No confidence intervals or paired significance tests",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F10",
+      "eNAM status never joined",
+      "P2",
+      "BLOCKED (owner file)"
+    ],
+    [
+      "F11",
+      "API loads model bundles with pickle",
+      "P4",
+      "OPEN"
+    ],
+    [
+      "F12",
+      "Absolute local paths inside tracked reports",
+      "P0",
+      "FIXED"
+    ],
+    [
+      "F13",
+      "No .dockerignore; image copies 600 MB of raw bulk data",
+      "P4",
+      "OPEN"
+    ],
+    [
+      "F14",
+      "Untyped API responses; OpenAPI has no schemas",
+      "P4",
+      "OPEN"
+    ],
+    [
+      "F15",
+      "No idempotency on feedback/offer submissions",
+      "P4",
+      "OPEN"
+    ],
+    [
+      "F16",
+      "Feedback page calls the retired Cloudflare endpoint",
+      "P5",
+      "OPEN"
+    ],
+    [
+      "F17",
+      "New panels onion-only and English-only",
+      "P5",
+      "OPEN"
+    ],
+    [
+      "F18",
+      "CI covers 7 files; no type check, secret scan, API fuzz or E2E",
+      "P7",
+      "OPEN"
+    ],
+    [
+      "F19",
+      "Uncommitted drafts mixed with modified tracked files",
+      "P4/P5",
+      "OPEN"
+    ],
+    [
+      "F20",
+      "21 historical upstream commits carry an AI co-author trailer",
+      "P0",
+      "REPORTED"
+    ],
+    [
+      "F21",
+      "Legacy seeds 20261213 and default_rng(1)",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F22",
+      "Legacy trainer: 8 threads and shuffled market split",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F23",
+      "Metric inflation: AI hit counted together with repeat rule",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F24",
+      "Look-ahead normalisation in legacy block builder",
+      "P3",
+      "OPEN"
+    ],
+    [
+      "F25",
+      "Silent fallback to the shared sample API key",
+      "P2",
+      "FIXED"
+    ],
+    [
+      "F26",
+      "Windows-only refresh script",
+      "P2",
+      "FIXED"
+    ],
+    [
+      "F27",
+      "Kerala variety heuristic causes false look flags; flags above peers",
+      "P2/P3",
+      "PARTIAL (stability check; scoring in P3)"
+    ],
+    [
+      "F28",
+      "Landing page opens a farmers' market where the model does not run",
+      "P5",
+      "OPEN"
+    ],
+    [
+      "F29",
+      "How-it-works page falls back to English",
+      "P5",
+      "OPEN"
+    ],
+    [
+      "F30",
+      "Buyer mode is only a sign flip",
+      "P5",
+      "OPEN"
+    ],
+    [
+      "F31",
+      "No alerts or action loop",
+      "P6",
+      "OPEN"
+    ],
+    [
+      "F32",
+      "No real-event backtest beyond Kurnool; no eNAM slice",
+      "P2/P3",
+      "OPEN"
+    ],
+    [
+      "F33",
+      "No experiment tracking or SQLite backup",
+      "P6",
+      "OPEN"
+    ],
+    [
+      "F34",
+      "Installer not built",
+      "P7",
+      "OPEN"
+    ]
   ]
 }

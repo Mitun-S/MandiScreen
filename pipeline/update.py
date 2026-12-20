@@ -3,12 +3,12 @@
     python pipeline/update.py              # every day after the last one we hold, up to today
     python pipeline/update.py --days 5     # or simply the last 5 days
 
-Then run pipeline/refresh.sh, which tests everything before it publishes.
+Then run `python pipeline/refresh.py`, which rebuilds and tests everything.
 """
 import argparse
+import csv
 import datetime as dt
 import gzip
-import csv
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -22,12 +22,12 @@ def last_day():
         return max(dt.datetime.strptime(r["Arrival_Date"], "%d/%m/%Y").date() for r in csv.DictReader(f))
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=0, help="look this many days back instead of from the last day we hold")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     key = fetch.read_key()
-    api = fetch.Api(key, 10 if key == fetch.SAMPLE_KEY else 1000, 15, 1)
+    api = fetch.Api(key, fetch.ROWS_PER_CALL, 15, 1)
     today = dt.date.today()
     start = today - dt.timedelta(days=args.days) if args.days else last_day() - dt.timedelta(days=1)   # the last day again: late reports arrive
     days = [start + dt.timedelta(days=i) for i in range((today - start).days + 1)]

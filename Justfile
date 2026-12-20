@@ -4,6 +4,15 @@ install:
   .\.venv\Scripts\python.exe -m pip install -r requirements-v3.txt
   cd web && npm install
 
+refresh:
+  .\.venv\Scripts\python.exe pipeline/refresh.py
+
+ingest:
+  .\.venv\Scripts\python.exe pipeline/ingest_daily.py
+
+datasets:
+  .\.venv\Scripts\python.exe pipeline/datasets.py
+
 db:
   .\.venv\Scripts\python.exe pipeline/db.py
 

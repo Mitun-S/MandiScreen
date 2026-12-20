@@ -1,0 +1,296 @@
+{
+  "datasets": [
+    {
+      "id": "agmarknet_onion_daily",
+      "path": "data/raw/onion.csv.gz",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in resource 35985678 (Variety-wise Daily Market Prices)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/clean.py",
+        "pipeline/update.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 421244,
+      "sha256": "6b8380df7fb56f06c7af9542ae0b6da6699742d46962591c0ac06835af5d909b",
+      "rows": 80228,
+      "range": null
+    },
+    {
+      "id": "agmarknet_crops_daily",
+      "path": "data/crops/tomato.jsonl",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in resource 35985678 (tomato, potato, carrot; also data/crops/potato.jsonl, carrot.jsonl)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/crops.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 3380853,
+      "sha256": "a2407ef83f3a8fa1da3dcbd186cfcb970311f381446be1b90ddee3c4574c8543",
+      "rows": 13062,
+      "range": null
+    },
+    {
+      "id": "mendeley_onion_history_2014_2024",
+      "path": "data/history/onion_2014_2024.csv.gz",
+      "licence": "CC BY 4.0",
+      "source": "Mendeley Data doi:10.17632/ds9jmxp9zy.1",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/history.py",
+        "pipeline/db.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 1039320,
+      "sha256": "a36fb4917b0b96bb5d1399f6ff084d7bf305fb8ad8c6c27f50f9bd776f43ba86",
+      "rows": 209077,
+      "range": "2014-01-01 to 2024-12-31"
+    },
+    {
+      "id": "kaggle_market_panel_2023_2026",
+      "path": "data/bulk/kaggle_raw/adrianmcmahon__india-onion-tomato-potato-mandi-prices/mandi_prices_2023_2026.parquet",
+      "licence": "Kaggle dataset licence (see dataset page); Agmarknet-derived",
+      "source": "kaggle.com/datasets/adrianmcmahon/india-onion-tomato-potato-mandi-prices",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/ingest_kaggle_verified.py",
+        "pipeline/train_multicrop.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 22871456,
+      "sha256": "6ef581f61cf71293bb4da155a2bdb10ae0e314606bb554369f564c970e4175cb",
+      "rows": 2661044,
+      "range": "2023-01-01 to 2026-12-03"
+    },
+    {
+      "id": "kaggle_state_supply_2022_2026",
+      "path": "data/bulk/kaggle_raw/manishchopraa__indian-agriculture-dataset-2022-2026/merged_preprocessed_all_reports.csv",
+      "licence": "CC BY 4.0",
+      "source": "kaggle.com/datasets/manishchopraa/indian-agriculture-dataset-2022-2026",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/ingest_kaggle_verified.py",
+        "pipeline/train_multicrop.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 496383993,
+      "sha256": "899803ac0592cfbe99f481d647cbd70f7579e3fc53784eef485b247d8b18c754",
+      "rows": 1973777,
+      "range": "2022-01-01 to 2026-07-02"
+    },
+    {
+      "id": "kaggle_messy_mandi_2023_2025",
+      "path": "data/bulk/kaggle_raw/arunkumargiri__indian-agricultural-mandi-prices-20232025/Agriculture_price_dataset_unclean_full_more_messy.csv",
+      "licence": "Kaggle dataset licence (see dataset page)",
+      "source": "kaggle.com/datasets/arunkumargiri/indian-agricultural-mandi-prices-20232025",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/datasets.py"
+      ],
+      "consumers_verified": true,
+      "notes": "Artificially corrupted copy of Agmarknet; used only as a cleaning benchmark and cross-source check, never for training.",
+      "bytes": 50930297,
+      "sha256": "02a3a8f440b7bbf9751d8ff05f61563bb19c2e166ea7dc9c18df47cb358249fa",
+      "rows": 811131,
+      "range": null
+    },
+    {
+      "id": "state_board_arrivals",
+      "path": "data/arrivals/arrivals.csv",
+      "licence": "Public state board pages (MSAMB, Krishi Marata Vahini, TS)",
+      "source": "Maharashtra, Karnataka and Telangana agricultural marketing boards",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/arrivals.py",
+        "pipeline/db.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 121790,
+      "sha256": "224fb63005d3859b458a039a981c956a0df4580a6aca10f5b8060668482eb2b2",
+      "rows": 1909,
+      "range": null
+    },
+    {
+      "id": "open_meteo_weather",
+      "path": "data/clean/weather_full.json.gz",
+      "licence": "CC BY 4.0 (Open-Meteo ERA5 archive)",
+      "source": "open-meteo.com archive API",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/fetch_weather_full.py",
+        "pipeline/db.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 472107,
+      "sha256": "a1c430e3376ef8cb39b2e1f23f3ae6fa19045fa56d2aadd7a7c7b1fe99cbb21c",
+      "rows": null,
+      "range": null
+    },
+    {
+      "id": "open_meteo_rain_recent",
+      "path": "data/clean/rain.json",
+      "licence": "CC BY 4.0 (Open-Meteo)",
+      "source": "open-meteo.com forecast API (recent rain)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/rain.py",
+        "pipeline/train_eval.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 217031,
+      "sha256": "9266411afc231666e07df319353e4f12959812040af1072669870f88a213f766",
+      "rows": null,
+      "range": null
+    },
+    {
+      "id": "onion_policy_regimes",
+      "path": "pipeline/config.py",
+      "licence": "Government notifications (DGFT, Ministry of Finance)",
+      "source": "DGFT notifications and MoF customs notifications 2023-2025",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/db.py",
+        "pipeline/features.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 3960,
+      "sha256": "91ae7f46c66806e2fc508fa2d220c24b364c6f2cc1ed1c546712767c14947638",
+      "rows": null,
+      "range": null
+    },
+    {
+      "id": "enam_mandi_list",
+      "path": "data/raw/enam_mandis.csv",
+      "licence": "eNAM portal (public list)",
+      "source": "enam.gov.in integrated mandi list",
+      "present": false,
+      "status": "BLOCKED",
+      "consumers": [
+        "pipeline/db.py"
+      ],
+      "consumers_verified": true,
+      "notes": "Owner must download; without it eNAM status stays NULL."
+    },
+    {
+      "id": "market_places",
+      "path": "data/clean/places.json",
+      "licence": "OpenStreetMap Nominatim (ODbL) + TN marketing board",
+      "source": "geocoded market positions",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/places.py",
+        "pipeline/score.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 30097,
+      "sha256": "6aebe5154283b22a4e218e7dd1acb92adcb605f8d2cbbabfd2430f19c6002160",
+      "rows": null,
+      "range": null
+    },
+    {
+      "id": "local_names",
+      "path": "data/names/tn.json",
+      "licence": "Team-made (state marketing board spellings)",
+      "source": "data/names/*.json for 6 states",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/score.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 24349,
+      "sha256": "152532e3b475d5483c1168732f49fc7462797062f689408043d1130db4fb89ad",
+      "rows": null,
+      "range": null
+    },
+    {
+      "id": "districts",
+      "path": "data/districts.json",
+      "licence": "Team-made from Census district names",
+      "source": "district lookup",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/score.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 4543,
+      "sha256": "5bea5f022ac1f1bc8babd0aff6c45871de168762b1eea836d8dc336385daf1fd",
+      "rows": null,
+      "range": null
+    },
+    {
+      "id": "state_outlines",
+      "path": "web/public/data/states.json",
+      "licence": "Natural Earth (public domain)",
+      "source": "naturalearthdata.com admin-1",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "web/src/MapPage.tsx"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 17659,
+      "sha256": "93bc49cd816db8219e265ca94c167fcf13b6a0e990751241b0ae00be0fdf8d0c",
+      "rows": null,
+      "range": null
+    }
+  ],
+  "unregistered_kaggle_dirs": [],
+  "cross_checks": {
+    "kaggle_messy_vs_market_panel": {
+      "status": "MEASURED",
+      "cleaning_funnel": {
+        "rows_in": 811131,
+        "in_our_6_states": 100085,
+        "our_4_crops": 68035,
+        "market_name_present": 50952,
+        "valid_modal_price": 38103,
+        "valid_date": 28464,
+        "market_days_after_dedup": 27088
+      },
+      "matched_market_days": 20948,
+      "agree_within_2pct": 0.6507,
+      "agree_within_10pct": 0.7193,
+      "by_crop": {
+        "onion": {
+          "n": 11642,
+          "agree_within_2pct": 0.573
+        },
+        "potato": {
+          "n": 8191,
+          "agree_within_2pct": 0.7487
+        },
+        "tomato": {
+          "n": 1115,
+          "agree_within_2pct": 0.7417
+        }
+      }
+    }
+  }
+}
