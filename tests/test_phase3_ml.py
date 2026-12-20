@@ -72,10 +72,39 @@ def test_onion_eval_report_contract() -> None:
 
     # Verify Onion model & scores exist.
     assert (MODEL_DIR / "lightgbm_screen.onnx").exists()
-    assert (MODEL_DIR / "v3_ensemble.pkl").exists()
+    assert not list(MODEL_DIR.glob("*.pkl")), "model bundles must not be pickled"
+    for name in ("lgb.txt", "stack.npz", "stack.json"):
+        assert (MODEL_DIR / "onion" / name).exists()
     scores = json.loads((MODEL_DIR / "market_scores.json").read_text(encoding="utf-8"))
     assert scores["seed"] == 42
     assert len(scores["markets"]) >= 40
+    for s in scores["markets"].values():
+        assert s["flag"] in ("look", "repeat", "normal")
+        assert s["band"] in ("look", "borderline", "normal")
+        assert (s["quiet"] >= 95) == (s["flag"] == "look"), "meter and label must agree"
+        if s["flag"] == "look":
+            assert s["gap_level"] <= 0, "a market above its peers is never flagged"
+
+
+def test_onion_v4_evidence_sections() -> None:
+    rep = json.loads((ROOT / "eval_report.json").read_text(encoding="utf-8"))
+    ci = rep["statistics"]["holdout_ci95"]
+    for k, v in ci.items():
+        assert v["lo"] - 1e-9 <= v["v"] <= v["hi"] + 1e-9, k
+    assert set(rep["unseen_pattern_suite"]) == {"ring5", "ring6"}
+    assert "oof_nested_selection" in rep["cv_results"]
+    assert 0.0 <= rep["real_world"]["holdout_real_fpr"] <= 1.0
+    assert rep["unsupervised_clustering"]["k_sweep"][0]["k"] == 2
+    assert rep["system_benchmarks"]["saved_model"]["pickle_free"] is True
+    assert rep["system_benchmarks"]["saved_model"]["sklearn_parity_max_abs_diff"] < 1e-9
+    assert rep["system_benchmarks"]["saved_model"]["reload_max_abs_diff"] == 0.0
+    manifest = json.loads((ROOT / "artifacts" / "eval_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["seed"] == 42
+    assert manifest["prediction_sha256_prefix"] == rep["deterministic_flags"]["prediction_sha256_prefix"]
+    import hashlib
+
+    for rel, want in manifest["models"].items():
+        assert hashlib.sha256((MODEL_DIR / rel).read_bytes()).hexdigest() == want, rel
 
 
 def test_multicrop_eval_report_and_onnx() -> None:
@@ -92,6 +121,8 @@ def test_multicrop_eval_report_and_onnx() -> None:
         assert cal["auprc"] >= 0.65, f"{crop} AUPRC too low: {cal['auprc']}"
         assert cal["macro_f1"] >= 0.60, f"{crop} Macro-F1 too low: {cal['macro_f1']}"
         assert rep["onnx"]["parity_ok"] is True
+        assert rep["saved_model"]["pickle_free"] is True
+        assert (MODEL_DIR / crop / "stack.json").exists()
         assert (MODEL_DIR / f"lightgbm_{crop}_v3.onnx").exists()
         assert len(rep["explicit_failure_cases"]) == 3
         assert rep["data_summary"]["judged_markets"] >= 50
@@ -137,3 +168,16 @@ def test_duckdb_multicrop_scores_table() -> None:
         assert c_cnt >= 5000
     finally:
         con.close()
+
+
+def test_every_listed_market_has_its_price_series() -> None:
+    """score.py rewrites onion series; it must not delete the other crops' series (regression)."""
+    series = WEB_DATA / "series"
+    have = {p.stem for p in series.glob("*.json")}
+    blobs = {"onion": WEB_DATA / "index.json"} | {c: WEB_DATA / "crops" / f"{c}.json" for c in ("tomato", "potato", "carrot")}
+    for crop, path in blobs.items():
+        if not path.exists():
+            continue
+        ids = {m["id"] for m in json.loads(path.read_text(encoding="utf-8"))["markets"]}
+        missing = sorted(ids - have)
+        assert not missing, f"{crop}: {len(missing)} markets without a series, e.g. {missing[:3]}"

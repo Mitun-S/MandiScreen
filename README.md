@@ -74,36 +74,36 @@ Looking for a buyers' ring where nobody bids would be wrong, so we don't.
 | Clean | 727 spellings joined into 393 markets. Big and small onions kept apart. 67 impossible rows removed | `clean.py` `names.py` `places.py` |
 | Compare | Each price against the 15 nearest markets of the same kind, inside the same state when it has enough of them | `screen.py` |
 | Rule out | Rain, unusual supply, and the same price sent again | `screen.py` `score.py` |
-| Judge | The AI for wholesale markets. The board check for farmers' markets | `model.py` `boards.py` |
+| Judge | The ensemble for wholesale markets (trained by `train_eval.py`, applied by `score_markets.py`). The board check for farmers' markets | `stack.py` `score_markets.py` `boards.py` |
 | Explain | Plain sentences in English, Tamil, Hindi, Marathi, Telugu, Kannada and Malayalam | `web/` |
 
-The AI is a set of gradient-boosted trees (LightGBM). It reads 14 measurements of the last 25 price reports, and each market is compared with its own past.
+The AI is a small ensemble: gradient-boosted trees (LightGBM) carry 70% of the vote, with extra-randomised trees, a logistic model and an isolation forest for the rest. It reads 34 measurements of the last 25 price reports, and each market is compared with its own past. Its answer is calibrated, and the line for "Worth a closer look" is set per state from recent untouched prices, so each state keeps about 5% of ordinary stretches over the line. Stretches just under it are shown as borderline rather than called normal.
 
 ## Does it work?
 
 Nobody publishes a list of markets with proven rings. So we hid rings in real prices, the way a burglar alarm is tested with a staged break-in.
 
-The AI learned from **2014 to 2024** prices (6,995 stretches of 25 reports, 134 markets). We tested it on **2025 and 2026** prices it had never seen (1,011 stretches, 133 markets).
+The AI learned from **2014 to 2024** prices (6,457 stretches of 25 reports, 134 markets). We tested it on **2025 and 2026** prices it had never seen (486 stretches, 134 markets). Ranges in brackets are 95% intervals from resampling whole markets.
 
 | Method | Finds a ring that copies the market and pays less | Finds a ring that holds one price | Harmless changes wrongly flagged | Real prices flagged |
 |---|---|---|---|---|
-| Old method: only how much a price swings | 8% | 57% | 4% | 4% |
-| Our first version: three fixed rules | 76% | 60% | 13% | 6% |
-| **MandiScreen AI** | **89%** | **90%** | **2%** | **4%** |
+| Old method: only how much a price swings | 6% | 20% | 2% | 2% |
+| Our first version: three fixed rules | 86% | 48% | 13% | 9% |
+| **MandiScreen AI** | **96%** (94–98) | **82%** (76–87) | **6%** (4–7) | **9%** (6–12) |
 
 Harmless changes are old prices sent again, a sudden drop, and a rain shock. The rings cut price movement by 70% and shift the price by 5%.
 
-"Finds" means the app marks the market "Worth a closer look" or "Price not updated". For the ring that holds one price that is 45% and 45%. "Price not updated" also appears on 20% of real periods, because many markets do send the same price again. The last two columns count only "Worth a closer look".
+"Finds" counts only "Worth a closer look". "Price not updated" is a separate label and is not counted as a find.
 
-**Trained without a state, then tested on it:**
+**Trained without a state, then tested on it** (planted rings found, and how often a "look" was right):
 
-| State | Markets | Stretches | Copies the market | Holds one price | Harmless flagged |
-|---|---|---|---|---|---|
-| Andhra Pradesh | 6 | 166 | 90% | 87% | 3% |
-| Karnataka | 23 | 866 | 92% | 88% | 2% |
-| Kerala | 72 | 3,318 | 93% | 92% | 2% |
-| Maharashtra | 89 | 3,243 | 81% | 79% | 1% |
-| Telangana | 6 | 413 | 91% | 86% | 1% |
+| State | Stretches tested | Rings found | Flags that were rings | Macro-F1 |
+|---|---|---|---|---|
+| Andhra Pradesh | 1,197 | 64% | 92% | 0.80 |
+| Karnataka | 6,057 | 64% | 90% | 0.80 |
+| Kerala | 25,731 | 66% | 90% | 0.81 |
+| Maharashtra | 21,978 | 64% | 95% | 0.81 |
+| Telangana | 3,150 | 63% | 95% | 0.81 |
 
 Tamil Nadu is not in this table. All its onion markets in the feed are farmers' markets, so they get the board check.
 
@@ -113,13 +113,14 @@ Tamil Nadu is not in this table. All its onion markets in the feed are farmers' 
 
 **We planted these rings ourselves. This shows what MandiScreen can notice. It does not show that any real market is cheating.**
 
-**A real-world test.** On 11 August 2021 the secretary of Kurnool's market yard told [Deccan Chronicle](https://www.deccanchronicle.com/nation/in-other-news/100821/onion-traders-make-farmers-cry-in-kurnool.html) that traders usually collude to keep onion prices low. We retrained the AI without any Andhra Pradesh market and asked it about Kurnool. It did **not** flag Kurnool then: the stretch around that date was about as quiet as a typical period (48 of 100). An independent check confirmed this holds however the 25-report stretches are cut. Each market is compared with its own past, so a long-standing habit leaves little mark. That is why a flag means "ask first", and no flag does not mean "all clear". Script: `pipeline/case_kurnool.py`.
+**A real-world test.** On 11 August 2021 the secretary of Kurnool's market yard told [Deccan Chronicle](https://www.deccanchronicle.com/nation/in-other-news/100821/onion-traders-make-farmers-cry-in-kurnool.html) that traders usually collude to keep onion prices low. We retrained the AI without any Andhra Pradesh market and asked it about Kurnool. It did **not** flag Kurnool then: the stretch covering that date scored 82 of 100 on the quiet meter, quieter than most but short of the 95 needed for a flag (calibrated chance 0.33). Each market is compared with its own past, so a long-standing habit leaves little mark. That is why a flag means "ask first", and no flag does not mean "all clear". Computed in `pipeline/train_eval.py` (`real_world.kurnool_2021` in the evaluation report).
 
 ## What it can't do
 
 - **Prove anything.** A flag means "ask first".
-- **Catch every kind of ring.** When one kind is left out of training, the AI still finds 82% of rings that hold a price and 92% of price ceilings, but only 14% of rings that copy the market and 41% of those that follow it slowly.
-- **Catch weak rings well.** When a ring cuts price movement by only half, the AI finds 57% of them.
+- **Catch every kind of ring.** When one kind is left out of training, the AI still finds 88% of rings that hold a price, 79% of price ceilings and 72% of those that follow the market slowly, but only 24% of rings that copy the market. Of two ring shapes it never saw, it finds 98% of a rotating leader but only 11% of a market that copies its neighbours a few days late.
+- **Catch weak rings well.** When a ring cuts price movement by only half, the AI finds 67% of those that copy the market and 54% of those that hold a price.
+- **Stay quiet in very heavy rain.** After more than 150 mm of rain in two weeks, 19% of ordinary stretches are flagged, against 4% normally (only 26 such stretches).
 - **See a ring that covers a whole region or never stops.** There is nothing normal to compare it with.
 - **Judge every market.** 120 of 422 price series are too short or too patchy, and the app says so.
 - **Know the supply everywhere.** We found no open daily arrivals for Tamil Nadu, Kerala or Andhra Pradesh.
@@ -156,10 +157,9 @@ python -m venv .venv
 .venv/Scripts/activate          # on Linux or Mac: source .venv/bin/activate
 pip install -r requirements.txt
 
-python pipeline/clean.py        # tidy the raw prices
-python pipeline/model.py        # train and test the AI, about 4 minutes
-python pipeline/boards.py       # test the board check
-python pipeline/score.py        # write the website's data
+python pipeline/refresh.py               # tidy prices, rebuild the database, score markets, write the app data, run tests
+python pipeline/train_eval.py            # retrain and evaluate the onion ensemble, about 8 minutes
+python pipeline/train_multicrop.py       # retrain tomato and potato, and the carrot state panel
 
 cd web
 npm install
@@ -169,7 +169,7 @@ npm run dev
 Tests:
 
 ```bash
-python -m unittest discover tests
+python -m pytest -q tests
 node --test tests/names.test.mjs
 ```
 

@@ -17,6 +17,8 @@ ignore = ["E501", "B905"]  # zip() over equal-length DataFrame columns is the no
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E402"]
+# Scripts that put the repository on sys.path before importing their siblings.
+"pipeline/{db,fetch_weather_full,ingest_bulk_csv,ingest_kaggle_verified}.py" = ["E402"]
 # Closures below are consumed inside the same loop iteration (pool.map is drained before the loop moves on).
 "pipeline/{fetch,update,crops}.py" = ["B023"]
 

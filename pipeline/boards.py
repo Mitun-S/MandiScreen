@@ -15,7 +15,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 import screen as s
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,7 +70,7 @@ def judge_all(full, markets):
 
 
 def main():
-    from model import rate
+    from ml_stats import market_rate
     places = json.loads((ROOT / "data/clean/places.json").read_text(encoding="utf-8"))
     markets = json.loads((ROOT / "data/clean/markets.json").read_text(encoding="utf-8"))["markets"]
     full = s.add_nearby(pd.read_csv(ROOT / "data/clean/daily.csv.gz", parse_dates=["date"]), markets, places)
@@ -80,7 +79,7 @@ def main():
     e = pd.DataFrame([x for g in boards.values() for x in episodes(g)])
     now = {i: g.iloc[-1] for i, g in boards.items() if (newest - g.date.iloc[-1]).days <= 7}
     old_days = np.concatenate([g.old.to_numpy() for g in boards.values()])
-    result = {"markets": len(boards), "reports": int(sum(map(len, boards.values()))), "episodes": len(e), "right": rate(e, "right", np.random.default_rng(1)),
+    result = {"markets": len(boards), "reports": int(sum(map(len, boards.values()))), "episodes": len(e), "right": market_rate(e["right"].to_numpy(), e["id"].to_numpy()),
               "shareOfReports": round(float(old_days.mean()), 4), "now": int(sum(r.old for r in now.values())), "checkedNow": len(now)}
     ordinary = ordinary_changes(boards)
     result["ordinary"], result["ordinaryChanges"] = round(float(ordinary.mean()), 4), len(ordinary)

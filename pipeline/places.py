@@ -14,9 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
-import requests
-
 import names as N
+import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "clean" / "places.json"

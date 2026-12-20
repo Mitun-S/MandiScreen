@@ -30,7 +30,11 @@
           "extra_trees": 0.15,
           "logistic": 0.1,
           "isolation_forest": 0.05
-        }
+        },
+        "thin_states_abstained": [
+          "AP",
+          "TN"
+        ]
       },
       "optuna": {
         "trials": 20,
@@ -49,27 +53,103 @@
       },
       "cv_results": {
         "oof_calibrated": {
-          "threshold": 0.705,
-          "accuracy": 0.8822,
-          "balanced_accuracy": 0.8729,
-          "macro_precision": 0.8928,
-          "critical_precision": 0.9353,
-          "macro_recall": 0.8729,
-          "critical_recall": 0.7895,
-          "macro_f1": 0.8782,
-          "weighted_f1": 0.8806,
-          "mcc": 0.7654,
+          "threshold": "per-state conformal",
+          "accuracy": 0.8721,
+          "balanced_accuracy": 0.8606,
+          "macro_precision": 0.8884,
+          "critical_precision": 0.9448,
+          "macro_recall": 0.8606,
+          "critical_recall": 0.7565,
+          "macro_f1": 0.8668,
+          "weighted_f1": 0.8698,
+          "mcc": 0.7484,
           "auprc": 0.9498,
           "brier": 0.07664,
           "ece": 0.00553
+        },
+        "oof_nested_selection": {
+          "threshold": "per-state conformal",
+          "accuracy": 0.8733,
+          "balanced_accuracy": 0.862,
+          "macro_precision": 0.8888,
+          "critical_precision": 0.9436,
+          "macro_recall": 0.862,
+          "critical_recall": 0.7605,
+          "macro_f1": 0.8682,
+          "weighted_f1": 0.8711,
+          "mcc": 0.7504,
+          "auprc": 0.9498,
+          "brier": 0.07674,
+          "ece": 0.00548
+        },
+        "calibration_cv_ece": {
+          "isotonic": 0.00553,
+          "platt": 0.02334
         },
         "timeseries_split_mean_auprc": 0.9482,
         "timeseries_split_mean_macro_f1": 0.888
       },
       "locked_holdout_2025_2026": {
-        "operating_threshold_policy": "max Macro-F1 subject to OOF real-market FPR <= 6%",
-        "oof_real_fpr_at_threshold": 0.0568,
+        "operating_threshold_policy": "per-state split-conformal (alpha 5%), borderline band 5-10%",
+        "limits": {
+          "pooled": {
+            "look": 0.7252747262747252,
+            "border": 0.500000001,
+            "n": 760
+          },
+          "by_state": {
+            "AP": {
+              "look": 0.7252747262747252,
+              "border": 0.500000001,
+              "n": 760,
+              "pooled": true
+            },
+            "KA": {
+              "look": 0.7030303040303029,
+              "border": 0.4262295091967213,
+              "n": 106
+            },
+            "KL": {
+              "look": 0.7746031756031745,
+              "border": 0.5273311907106109,
+              "n": 356
+            },
+            "MH": {
+              "look": 0.7746031756031745,
+              "border": 0.6444444454444445,
+              "n": 227
+            },
+            "TS": {
+              "look": 0.7026022314832714,
+              "border": 0.41810344927586207,
+              "n": 68
+            }
+          },
+          "alpha_look": 0.05,
+          "alpha_border": 0.1,
+          "min_state_blocks": 40,
+          "calibration_window_from": "2024-07-01"
+        },
+        "v3_reference_global_threshold": 0.705,
+        "holdout_real_fpr": 0.058,
+        "oof_real_fpr_at_threshold": 0.0465,
         "ensemble_calibrated": {
+          "threshold": "per-state conformal",
+          "accuracy": 0.8666,
+          "balanced_accuracy": 0.8864,
+          "macro_precision": 0.8502,
+          "critical_precision": 0.9683,
+          "macro_recall": 0.8864,
+          "critical_recall": 0.8269,
+          "macro_f1": 0.8587,
+          "weighted_f1": 0.8698,
+          "mcc": 0.7357,
+          "auprc": 0.9749,
+          "brier": 0.06924,
+          "ece": 0.02048,
+          "abstain_rate": 0.0769
+        },
+        "ensemble_calibrated_global_threshold_v3": {
           "threshold": 0.705,
           "accuracy": 0.8837,
           "balanced_accuracy": 0.8953,
@@ -80,21 +160,6 @@
           "macro_f1": 0.875,
           "weighted_f1": 0.886,
           "mcc": 0.7598,
-          "auprc": 0.9749,
-          "brier": 0.06924,
-          "ece": 0.02048
-        },
-        "ensemble_calibrated_f1_ref": {
-          "threshold": 0.44,
-          "accuracy": 0.9076,
-          "balanced_accuracy": 0.8946,
-          "macro_precision": 0.8969,
-          "critical_precision": 0.9282,
-          "macro_recall": 0.8946,
-          "critical_recall": 0.9336,
-          "macro_f1": 0.8957,
-          "weighted_f1": 0.9075,
-          "mcc": 0.7915,
           "auprc": 0.9749,
           "brier": 0.06924,
           "ece": 0.02048
@@ -147,7 +212,338 @@
       },
       "unsupervised_clustering": {
         "silhouette_score_kmeans": 0.2375,
-        "davies_bouldin_index": 1.5752
+        "davies_bouldin_index": 1.5752,
+        "k_sweep": [
+          {
+            "k": 2,
+            "silhouette": 0.2244,
+            "davies_bouldin": 1.5928,
+            "calinski_harabasz": 792.5,
+            "gmm_bic": 77950.8,
+            "ari_vs_labels": -0.0051,
+            "nmi_vs_labels": 0.1072
+          },
+          {
+            "k": 3,
+            "silhouette": 0.1571,
+            "davies_bouldin": 1.942,
+            "calinski_harabasz": 636.9,
+            "gmm_bic": 75426.8,
+            "ari_vs_labels": 0.1976,
+            "nmi_vs_labels": 0.2117
+          },
+          {
+            "k": 4,
+            "silhouette": 0.1668,
+            "davies_bouldin": 1.6738,
+            "calinski_harabasz": 547.1,
+            "gmm_bic": 72707.8,
+            "ari_vs_labels": 0.2023,
+            "nmi_vs_labels": 0.2079
+          },
+          {
+            "k": 5,
+            "silhouette": 0.1706,
+            "davies_bouldin": 1.5405,
+            "calinski_harabasz": 505.7,
+            "gmm_bic": 70525.5,
+            "ari_vs_labels": 0.1962,
+            "nmi_vs_labels": 0.1997
+          },
+          {
+            "k": 6,
+            "silhouette": 0.1531,
+            "davies_bouldin": 1.612,
+            "calinski_harabasz": 479.3,
+            "gmm_bic": 69172.1,
+            "ari_vs_labels": 0.13,
+            "nmi_vs_labels": 0.1921
+          },
+          {
+            "k": 7,
+            "silhouette": 0.1554,
+            "davies_bouldin": 1.5444,
+            "calinski_harabasz": 454.8,
+            "gmm_bic": 68216.9,
+            "ari_vs_labels": 0.1196,
+            "nmi_vs_labels": 0.177
+          },
+          {
+            "k": 8,
+            "silhouette": 0.1466,
+            "davies_bouldin": 1.5705,
+            "calinski_harabasz": 433.0,
+            "gmm_bic": 68045.3,
+            "ari_vs_labels": 0.0884,
+            "nmi_vs_labels": 0.1472
+          }
+        ],
+        "best_k_by_silhouette": 2,
+        "hdbscan": {
+          "clusters": 2,
+          "noise_fraction": 0.0323,
+          "ari_vs_labels": -0.0083,
+          "noise_share_planted": 0.7216
+        }
+      },
+      "statistics": {
+        "holdout_ci95": {
+          "accuracy": {
+            "v": 0.8666,
+            "lo": 0.8578,
+            "hi": 0.8746
+          },
+          "macro_precision": {
+            "v": 0.8502,
+            "lo": 0.8421,
+            "hi": 0.8578
+          },
+          "macro_recall": {
+            "v": 0.8864,
+            "lo": 0.8781,
+            "hi": 0.8938
+          },
+          "critical_precision": {
+            "v": 0.9683,
+            "lo": 0.9617,
+            "hi": 0.9742
+          },
+          "critical_recall": {
+            "v": 0.8269,
+            "lo": 0.8159,
+            "hi": 0.8376
+          },
+          "macro_f1": {
+            "v": 0.8587,
+            "lo": 0.8498,
+            "hi": 0.8669
+          },
+          "weighted_f1": {
+            "v": 0.8698,
+            "lo": 0.8613,
+            "hi": 0.8775
+          },
+          "mcc": {
+            "v": 0.7357,
+            "lo": 0.7191,
+            "hi": 0.7506
+          },
+          "auprc": {
+            "v": 0.9749,
+            "lo": 0.9703,
+            "hi": 0.9792
+          },
+          "roc_auc": {
+            "v": 0.9606,
+            "lo": 0.9544,
+            "hi": 0.9661
+          },
+          "brier": {
+            "v": 0.0692,
+            "lo": 0.0648,
+            "hi": 0.0743
+          }
+        },
+        "paired_vs_lightgbm_only": {
+          "auprc": {
+            "diff": -0.0043,
+            "lo": -0.0059,
+            "hi": -0.0028,
+            "p_value": 0.0
+          },
+          "mcnemar": {
+            "a_right_b_wrong": 335,
+            "a_wrong_b_right": 1132,
+            "p_value": 0.0
+          }
+        },
+        "paired_vs_variance_screen": {
+          "auprc": {
+            "diff": 0.1069,
+            "lo": 0.0979,
+            "hi": 0.1156,
+            "p_value": 0.0
+          }
+        }
+      },
+      "error_analysis": {
+        "by_state": {
+          "AP": {
+            "rows": 1440,
+            "markets": 12,
+            "train_markets": 3,
+            "threshold": "per-state conformal",
+            "accuracy": 0.9264,
+            "balanced_accuracy": 0.9276,
+            "macro_precision": 0.9119,
+            "critical_precision": 0.9641,
+            "macro_recall": 0.9276,
+            "critical_recall": 0.924,
+            "macro_f1": 0.9188,
+            "weighted_f1": 0.9271,
+            "mcc": 0.8393,
+            "auprc": 0.9843,
+            "brier": 0.05442,
+            "ece": 0.03102
+          },
+          "KA": {
+            "rows": 4344,
+            "markets": 35,
+            "train_markets": 26,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8884,
+            "balanced_accuracy": 0.9018,
+            "macro_precision": 0.8701,
+            "critical_precision": 0.9674,
+            "macro_recall": 0.9018,
+            "critical_recall": 0.8615,
+            "macro_f1": 0.8802,
+            "weighted_f1": 0.8906,
+            "mcc": 0.7712,
+            "auprc": 0.9796,
+            "brier": 0.06739,
+            "ece": 0.03409
+          },
+          "KL": {
+            "rows": 15288,
+            "markets": 70,
+            "train_markets": 70,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8535,
+            "balanced_accuracy": 0.874,
+            "macro_precision": 0.8378,
+            "critical_precision": 0.9618,
+            "macro_recall": 0.874,
+            "critical_recall": 0.8125,
+            "macro_f1": 0.8453,
+            "weighted_f1": 0.8572,
+            "mcc": 0.7109,
+            "auprc": 0.9669,
+            "brier": 0.07632,
+            "ece": 0.01096
+          },
+          "MH": {
+            "rows": 9840,
+            "markets": 48,
+            "train_markets": 45,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8739,
+            "balanced_accuracy": 0.8984,
+            "macro_precision": 0.8592,
+            "critical_precision": 0.9833,
+            "macro_recall": 0.8984,
+            "critical_recall": 0.8248,
+            "macro_f1": 0.8671,
+            "weighted_f1": 0.8771,
+            "mcc": 0.7566,
+            "auprc": 0.9848,
+            "brier": 0.05669,
+            "ece": 0.03042
+          },
+          "TS": {
+            "rows": 2592,
+            "markets": 17,
+            "train_markets": 14,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8461,
+            "balanced_accuracy": 0.8655,
+            "macro_precision": 0.8302,
+            "critical_precision": 0.9548,
+            "macro_recall": 0.8655,
+            "critical_recall": 0.8073,
+            "macro_f1": 0.8374,
+            "weighted_f1": 0.8499,
+            "mcc": 0.6948,
+            "auprc": 0.9702,
+            "brier": 0.08652,
+            "ece": 0.05114
+          }
+        },
+        "by_season": {
+          "Q1": {
+            "rows": 7944,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8663,
+            "balanced_accuracy": 0.8852,
+            "macro_precision": 0.8496,
+            "critical_precision": 0.9661,
+            "macro_recall": 0.8852,
+            "critical_recall": 0.8285,
+            "macro_f1": 0.8583,
+            "weighted_f1": 0.8695,
+            "mcc": 0.7339,
+            "auprc": 0.9749,
+            "brier": 0.07093,
+            "ece": 0.01471
+          },
+          "Q2": {
+            "rows": 8400,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8517,
+            "balanced_accuracy": 0.8694,
+            "macro_precision": 0.8349,
+            "critical_precision": 0.9547,
+            "macro_recall": 0.8694,
+            "critical_recall": 0.8163,
+            "macro_f1": 0.8429,
+            "weighted_f1": 0.8553,
+            "mcc": 0.7034,
+            "auprc": 0.9678,
+            "brier": 0.08005,
+            "ece": 0.01705
+          },
+          "Q3": {
+            "rows": 9168,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8639,
+            "balanced_accuracy": 0.8877,
+            "macro_precision": 0.8493,
+            "critical_precision": 0.9756,
+            "macro_recall": 0.8877,
+            "critical_recall": 0.8163,
+            "macro_f1": 0.8567,
+            "weighted_f1": 0.8674,
+            "mcc": 0.736,
+            "auprc": 0.9775,
+            "brier": 0.06871,
+            "ece": 0.03428
+          },
+          "Q4": {
+            "rows": 7992,
+            "threshold": "per-state conformal",
+            "accuracy": 0.8855,
+            "balanced_accuracy": 0.904,
+            "macro_precision": 0.8684,
+            "critical_precision": 0.9767,
+            "macro_recall": 0.904,
+            "critical_recall": 0.8485,
+            "macro_f1": 0.8781,
+            "weighted_f1": 0.8881,
+            "mcc": 0.7715,
+            "auprc": 0.979,
+            "brier": 0.05681,
+            "ece": 0.02767
+          }
+        },
+        "thin_states_abstained": [
+          "AP",
+          "TN"
+        ],
+        "covered_states_only": {
+          "threshold": "per-state conformal",
+          "accuracy": 0.8639,
+          "balanced_accuracy": 0.8845,
+          "macro_precision": 0.8479,
+          "critical_precision": 0.9685,
+          "macro_recall": 0.8845,
+          "critical_recall": 0.8225,
+          "macro_f1": 0.8561,
+          "weighted_f1": 0.8672,
+          "mcc": 0.7315,
+          "auprc": 0.9745,
+          "brier": 0.06991,
+          "ece": 0.02205
+        }
       },
       "leave_one_state_out": [
         {
@@ -240,24 +636,28 @@
         "ring1": {
           "lgb_only_recall": 0.392,
           "hybrid_with_unsupervised_recall": 0.4384,
+          "deployed_recall": 0.5484,
           "auprc": 0.6682,
           "n_ring": 8376
         },
         "ring2": {
           "lgb_only_recall": 0.8559,
           "hybrid_with_unsupervised_recall": 0.8769,
+          "deployed_recall": 0.9297,
           "auprc": 0.9105,
           "n_ring": 8376
         },
         "ring3": {
           "lgb_only_recall": 0.7529,
           "hybrid_with_unsupervised_recall": 0.8109,
+          "deployed_recall": 0.8564,
           "auprc": 0.7828,
           "n_ring": 2792
         },
         "ring4": {
           "lgb_only_recall": 0.8202,
           "hybrid_with_unsupervised_recall": 0.8266,
+          "deployed_recall": 0.9191,
           "auprc": 0.6597,
           "n_ring": 2792
         }
@@ -303,12 +703,24 @@
         "max_abs_diff": 1e-07,
         "parity_ok": true
       },
+      "saved_model": {
+        "format": "mandiscreen-stack/1",
+        "path": "data/model/tomato",
+        "sha256": {
+          "lgb.txt": "d2cc74ca3b1b31e542e0db2992b772383e3a7789e30853fbfdd7c4327e3aa6de",
+          "stack.npz": "a6a60fabc3a40493ee0fbe49be99338d686954260dc2be177aaed126242c8c2f",
+          "stack.json": "5988d94d141458c4828fe700c4ab2f3d364c4a9a3fd75b774500bf9134c33472"
+        },
+        "sklearn_parity_max_abs_diff": 2.6645352591003757e-15,
+        "reload_max_abs_diff": 0.0,
+        "pickle_free": true
+      },
       "explicit_failure_cases": [
         {
           "case": "Weak variance compression miss (tomato-kl-anchal)",
           "market_id": "tomato-kl-anchal",
           "window": "ring1_weak (50% damping, 5% discount)",
-          "observed": "prob=0.000 < threshold=0.705",
+          "observed": "prob=0.000, label normal (state limit 0.775)",
           "root_cause": "Mild damping in perishable tomato prices overlaps natural day-to-day supply noise."
         },
         {
@@ -326,7 +738,7 @@
           "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
         }
       ],
-      "elapsed_seconds": 219.71,
+      "elapsed_seconds": 350.99,
       "state_supply_summary": {
         "available": true,
         "crop": "tomato",
@@ -533,7 +945,11 @@
           "extra_trees": 0.15,
           "logistic": 0.1,
           "isolation_forest": 0.05
-        }
+        },
+        "thin_states_abstained": [
+          "AP",
+          "TN"
+        ]
       },
       "optuna": {
         "trials": 20,
@@ -552,27 +968,98 @@
       },
       "cv_results": {
         "oof_calibrated": {
-          "threshold": 0.805,
-          "accuracy": 0.7625,
-          "balanced_accuracy": 0.7377,
-          "macro_precision": 0.813,
-          "critical_precision": 0.9139,
-          "macro_recall": 0.7377,
-          "critical_recall": 0.5142,
-          "macro_f1": 0.7381,
-          "weighted_f1": 0.747,
-          "mcc": 0.5455,
+          "threshold": "per-state conformal",
+          "accuracy": 0.7342,
+          "balanced_accuracy": 0.7038,
+          "macro_precision": 0.8102,
+          "critical_precision": 0.9385,
+          "macro_recall": 0.7038,
+          "critical_recall": 0.4302,
+          "macro_f1": 0.6967,
+          "weighted_f1": 0.7085,
+          "mcc": 0.5029,
           "auprc": 0.891,
           "brier": 0.11577,
           "ece": 0.00885
+        },
+        "oof_nested_selection": {
+          "threshold": "per-state conformal",
+          "accuracy": 0.7342,
+          "balanced_accuracy": 0.7038,
+          "macro_precision": 0.8102,
+          "critical_precision": 0.9385,
+          "macro_recall": 0.7038,
+          "critical_recall": 0.4302,
+          "macro_f1": 0.6967,
+          "weighted_f1": 0.7085,
+          "mcc": 0.5029,
+          "auprc": 0.891,
+          "brier": 0.11577,
+          "ece": 0.00885
+        },
+        "calibration_cv_ece": {
+          "isotonic": 0.00885,
+          "platt": 0.03688
         },
         "timeseries_split_mean_auprc": 0.8929,
         "timeseries_split_mean_macro_f1": 0.8224
       },
       "locked_holdout_2025_2026": {
-        "operating_threshold_policy": "max Macro-F1 subject to OOF real-market FPR <= 6%",
-        "oof_real_fpr_at_threshold": 0.059,
+        "operating_threshold_policy": "per-state split-conformal (alpha 5%), borderline band 5-10%",
+        "limits": {
+          "pooled": {
+            "look": 0.824742269041237,
+            "border": 0.7736943917156672,
+            "n": 525
+          },
+          "by_state": {
+            "KA": {
+              "look": 0.9430255412750491,
+              "border": 0.7896174873387978,
+              "n": 52
+            },
+            "KL": {
+              "look": 0.824742269041237,
+              "border": 0.7482993207278912,
+              "n": 296
+            },
+            "MH": {
+              "look": 0.8622641519433962,
+              "border": 0.800000001,
+              "n": 145
+            },
+            "TS": {
+              "look": 0.824742269041237,
+              "border": 0.7736943917156672,
+              "n": 525,
+              "pooled": true
+            }
+          },
+          "alpha_look": 0.05,
+          "alpha_border": 0.1,
+          "min_state_blocks": 40,
+          "calibration_window_from": "2024-07-01"
+        },
+        "v3_reference_global_threshold": 0.805,
+        "holdout_real_fpr": 0.0337,
+        "oof_real_fpr_at_threshold": 0.0368,
         "ensemble_calibrated": {
+          "threshold": "per-state conformal",
+          "accuracy": 0.6822,
+          "balanced_accuracy": 0.7543,
+          "macro_precision": 0.7428,
+          "critical_precision": 0.9733,
+          "macro_recall": 0.7543,
+          "critical_recall": 0.5381,
+          "macro_f1": 0.6818,
+          "weighted_f1": 0.6856,
+          "mcc": 0.497,
+          "auprc": 0.9563,
+          "brier": 0.10176,
+          "ece": 0.05601,
+          "abstain_rate": 0.1192
+        },
+        "ensemble_calibrated_global_threshold_v3": {
           "threshold": 0.805,
           "accuracy": 0.7193,
           "balanced_accuracy": 0.7792,
@@ -583,21 +1070,6 @@
           "macro_f1": 0.7175,
           "weighted_f1": 0.725,
           "mcc": 0.5346,
-          "auprc": 0.9563,
-          "brier": 0.10176,
-          "ece": 0.05601
-        },
-        "ensemble_calibrated_f1_ref": {
-          "threshold": 0.46,
-          "accuracy": 0.865,
-          "balanced_accuracy": 0.8499,
-          "macro_precision": 0.8475,
-          "critical_precision": 0.9015,
-          "macro_recall": 0.8499,
-          "critical_recall": 0.8954,
-          "macro_f1": 0.8487,
-          "weighted_f1": 0.8653,
-          "mcc": 0.6974,
           "auprc": 0.9563,
           "brier": 0.10176,
           "ece": 0.05601
@@ -650,7 +1122,288 @@
       },
       "unsupervised_clustering": {
         "silhouette_score_kmeans": 0.2156,
-        "davies_bouldin_index": 1.6431
+        "davies_bouldin_index": 1.6431,
+        "k_sweep": [
+          {
+            "k": 2,
+            "silhouette": 0.2098,
+            "davies_bouldin": 1.6664,
+            "calinski_harabasz": 822.5,
+            "gmm_bic": 77098.3,
+            "ari_vs_labels": -0.0079,
+            "nmi_vs_labels": 0.0599
+          },
+          {
+            "k": 3,
+            "silhouette": 0.1692,
+            "davies_bouldin": 1.7408,
+            "calinski_harabasz": 674.0,
+            "gmm_bic": 74276.0,
+            "ari_vs_labels": 0.0504,
+            "nmi_vs_labels": 0.0666
+          },
+          {
+            "k": 4,
+            "silhouette": 0.1853,
+            "davies_bouldin": 1.5631,
+            "calinski_harabasz": 650.7,
+            "gmm_bic": 70389.4,
+            "ari_vs_labels": 0.1568,
+            "nmi_vs_labels": 0.2019
+          },
+          {
+            "k": 5,
+            "silhouette": 0.1857,
+            "davies_bouldin": 1.5345,
+            "calinski_harabasz": 563.1,
+            "gmm_bic": 68209.4,
+            "ari_vs_labels": 0.1431,
+            "nmi_vs_labels": 0.1771
+          },
+          {
+            "k": 6,
+            "silhouette": 0.1475,
+            "davies_bouldin": 1.7164,
+            "calinski_harabasz": 515.0,
+            "gmm_bic": 66721.1,
+            "ari_vs_labels": 0.1022,
+            "nmi_vs_labels": 0.1609
+          },
+          {
+            "k": 7,
+            "silhouette": 0.1339,
+            "davies_bouldin": 1.6982,
+            "calinski_harabasz": 477.5,
+            "gmm_bic": 65610.0,
+            "ari_vs_labels": 0.0847,
+            "nmi_vs_labels": 0.1524
+          },
+          {
+            "k": 8,
+            "silhouette": 0.1405,
+            "davies_bouldin": 1.6075,
+            "calinski_harabasz": 451.2,
+            "gmm_bic": 65311.3,
+            "ari_vs_labels": 0.0796,
+            "nmi_vs_labels": 0.1493
+          }
+        ],
+        "best_k_by_silhouette": 2,
+        "hdbscan": {
+          "clusters": 2,
+          "noise_fraction": 0.273,
+          "ari_vs_labels": -0.0181,
+          "noise_share_planted": 0.7485
+        }
+      },
+      "statistics": {
+        "holdout_ci95": {
+          "accuracy": {
+            "v": 0.6822,
+            "lo": 0.6697,
+            "hi": 0.6944
+          },
+          "macro_precision": {
+            "v": 0.7428,
+            "lo": 0.7368,
+            "hi": 0.7486
+          },
+          "macro_recall": {
+            "v": 0.7543,
+            "lo": 0.7449,
+            "hi": 0.7633
+          },
+          "critical_precision": {
+            "v": 0.9733,
+            "lo": 0.9668,
+            "hi": 0.9793
+          },
+          "critical_recall": {
+            "v": 0.5381,
+            "lo": 0.5184,
+            "hi": 0.5572
+          },
+          "macro_f1": {
+            "v": 0.6818,
+            "lo": 0.6695,
+            "hi": 0.6937
+          },
+          "weighted_f1": {
+            "v": 0.6856,
+            "lo": 0.6719,
+            "hi": 0.6986
+          },
+          "mcc": {
+            "v": 0.497,
+            "lo": 0.4822,
+            "hi": 0.5116
+          },
+          "auprc": {
+            "v": 0.9563,
+            "lo": 0.9514,
+            "hi": 0.9611
+          },
+          "roc_auc": {
+            "v": 0.9279,
+            "lo": 0.9206,
+            "hi": 0.9355
+          },
+          "brier": {
+            "v": 0.1018,
+            "lo": 0.0967,
+            "hi": 0.1063
+          }
+        },
+        "paired_vs_lightgbm_only": {
+          "auprc": {
+            "diff": -0.0042,
+            "lo": -0.0052,
+            "hi": -0.0032,
+            "p_value": 0.0
+          },
+          "mcnemar": {
+            "a_right_b_wrong": 205,
+            "a_wrong_b_right": 2076,
+            "p_value": 0.0
+          }
+        },
+        "paired_vs_variance_screen": {
+          "auprc": {
+            "diff": 0.0909,
+            "lo": 0.0805,
+            "hi": 0.1012,
+            "p_value": 0.0
+          }
+        }
+      },
+      "error_analysis": {
+        "by_state": {
+          "KA": {
+            "rows": 2484,
+            "markets": 19,
+            "train_markets": 14,
+            "threshold": "per-state conformal",
+            "accuracy": 0.6019,
+            "balanced_accuracy": 0.6981,
+            "macro_precision": 0.7196,
+            "critical_precision": 0.984,
+            "macro_recall": 0.6981,
+            "critical_recall": 0.4094,
+            "macro_f1": 0.6006,
+            "weighted_f1": 0.5932,
+            "mcc": 0.4171,
+            "auprc": 0.9519,
+            "brier": 0.1045,
+            "ece": 0.0412
+          },
+          "KL": {
+            "rows": 13200,
+            "markets": 62,
+            "train_markets": 62,
+            "threshold": "per-state conformal",
+            "accuracy": 0.7032,
+            "balanced_accuracy": 0.7686,
+            "macro_precision": 0.7502,
+            "critical_precision": 0.9703,
+            "macro_recall": 0.7686,
+            "critical_recall": 0.5723,
+            "macro_f1": 0.7021,
+            "weighted_f1": 0.7081,
+            "mcc": 0.5185,
+            "auprc": 0.9581,
+            "brier": 0.09828,
+            "ece": 0.04915
+          },
+          "MH": {
+            "rows": 6756,
+            "markets": 35,
+            "train_markets": 30,
+            "threshold": "per-state conformal",
+            "accuracy": 0.6713,
+            "balanced_accuracy": 0.7484,
+            "macro_precision": 0.7423,
+            "critical_precision": 0.981,
+            "macro_recall": 0.7484,
+            "critical_recall": 0.5169,
+            "macro_f1": 0.6711,
+            "weighted_f1": 0.6731,
+            "mcc": 0.4907,
+            "auprc": 0.9575,
+            "brier": 0.10417,
+            "ece": 0.07554
+          },
+          "TS": {
+            "rows": 1068,
+            "markets": 8,
+            "train_markets": 8,
+            "threshold": "per-state conformal",
+            "accuracy": 0.6798,
+            "balanced_accuracy": 0.7451,
+            "macro_precision": 0.7298,
+            "critical_precision": 0.949,
+            "macro_recall": 0.7451,
+            "critical_recall": 0.5492,
+            "macro_f1": 0.6789,
+            "weighted_f1": 0.6845,
+            "mcc": 0.4747,
+            "auprc": 0.9421,
+            "brier": 0.12304,
+            "ece": 0.07005
+          }
+        },
+        "by_season": {
+          "cold_storage_release": {
+            "rows": 15684,
+            "threshold": "per-state conformal",
+            "accuracy": 0.6747,
+            "balanced_accuracy": 0.7476,
+            "macro_precision": 0.7377,
+            "critical_precision": 0.9692,
+            "macro_recall": 0.7476,
+            "critical_recall": 0.5289,
+            "macro_f1": 0.6744,
+            "weighted_f1": 0.6777,
+            "mcc": 0.4852,
+            "auprc": 0.9511,
+            "brier": 0.10693,
+            "ece": 0.05836
+          },
+          "fresh_harvest": {
+            "rows": 7824,
+            "threshold": "per-state conformal",
+            "accuracy": 0.6973,
+            "balanced_accuracy": 0.7677,
+            "macro_precision": 0.753,
+            "critical_precision": 0.9814,
+            "macro_recall": 0.7677,
+            "critical_recall": 0.5566,
+            "macro_f1": 0.6967,
+            "weighted_f1": 0.7013,
+            "mcc": 0.5206,
+            "auprc": 0.9662,
+            "brier": 0.09138,
+            "ece": 0.05392
+          }
+        },
+        "thin_states_abstained": [
+          "AP",
+          "TN"
+        ],
+        "covered_states_only": {
+          "threshold": "per-state conformal",
+          "accuracy": 0.6822,
+          "balanced_accuracy": 0.7543,
+          "macro_precision": 0.7428,
+          "critical_precision": 0.9733,
+          "macro_recall": 0.7543,
+          "critical_recall": 0.5381,
+          "macro_f1": 0.6818,
+          "weighted_f1": 0.6856,
+          "mcc": 0.497,
+          "auprc": 0.9563,
+          "brier": 0.10176,
+          "ece": 0.05601
+        }
       },
       "leave_one_state_out": [
         {
@@ -726,24 +1479,28 @@
         "ring1": {
           "lgb_only_recall": 0.3441,
           "hybrid_with_unsupervised_recall": 0.4298,
+          "deployed_recall": 0.4657,
           "auprc": 0.5955,
           "n_ring": 5877
         },
         "ring2": {
           "lgb_only_recall": 0.7514,
           "hybrid_with_unsupervised_recall": 0.7873,
+          "deployed_recall": 0.8281,
           "auprc": 0.8423,
           "n_ring": 5877
         },
         "ring3": {
           "lgb_only_recall": 0.5835,
           "hybrid_with_unsupervised_recall": 0.681,
+          "deployed_recall": 0.7233,
           "auprc": 0.6333,
           "n_ring": 1959
         },
         "ring4": {
           "lgb_only_recall": 0.5911,
           "hybrid_with_unsupervised_recall": 0.6023,
+          "deployed_recall": 0.7295,
           "auprc": 0.465,
           "n_ring": 1959
         }
@@ -789,12 +1546,24 @@
         "max_abs_diff": 1e-07,
         "parity_ok": true
       },
+      "saved_model": {
+        "format": "mandiscreen-stack/1",
+        "path": "data/model/potato",
+        "sha256": {
+          "lgb.txt": "60bd04c14083a711bf67f00145e6f2b9741de7ec66fb6fe859f37620a434b383",
+          "stack.npz": "3fb0c03b6caa10145ed81582b780e9effdfe810d40090d225e821a4064c1bdee",
+          "stack.json": "a04b758c62e2d73e04222fd1fd5a6dfe74fe57a4bcfebf7c330ef543a7d1c83a"
+        },
+        "sklearn_parity_max_abs_diff": 3.4416913763379853e-15,
+        "reload_max_abs_diff": 0.0,
+        "pickle_free": true
+      },
       "explicit_failure_cases": [
         {
           "case": "Weak variance compression miss (potato-ts-mahboob-manison)",
           "market_id": "potato-ts-mahboob-manison",
           "window": "ring1_weak (50% damping, 5% discount)",
-          "observed": "prob=0.008 < threshold=0.805",
+          "observed": "prob=0.008, label normal (state limit 0.825)",
           "root_cause": "Mild damping in perishable potato prices overlaps natural day-to-day supply noise."
         },
         {
@@ -812,7 +1581,7 @@
           "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
         }
       ],
-      "elapsed_seconds": 168.65,
+      "elapsed_seconds": 262.38,
       "state_supply_summary": {
         "available": true,
         "crop": "potato",

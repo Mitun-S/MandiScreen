@@ -335,6 +335,16 @@ def _build_crop_coverage_table(meta_df: pd.DataFrame, crop_daily_df: pd.DataFram
     return pd.DataFrame(rows)
 
 
+def _cleaning_funnel() -> dict[str, Any]:
+    """Row counts at each cleaning step of the daily onion feed (from clean.py's summary)."""
+    path = DATA_DIR / "clean" / "markets.json"
+    if not path.exists():
+        return {"status": "NOT RUN"}
+    summary = json.loads(path.read_text(encoding="utf-8")).get("summary", {})
+    keys = ("rawRows", "duplicateRows", "unclearType", "rejectedRows", "goodRows", "rejectedByReason", "markets", "firstDate", "lastDate")
+    return {k: summary.get(k) for k in keys}
+
+
 def _detect_quality_guards(daily: pd.DataFrame, markets: dict[str, dict[str, Any]]) -> tuple[dict[str, float], set[str], set[str], set[str]]:
     """Return (latest_1d_pct_change, overnight_spike_ids, variety_mismatch_ids, midpoint_ids)."""
     last_chg: dict[str, float] = {}
@@ -536,6 +546,11 @@ def build_storage() -> dict[str, Any]:
         if k_supply_pq.exists():
             con.execute(f"CREATE TABLE state_supply_daily_2022_2026 AS SELECT * FROM read_parquet('{k_supply_pq.as_posix()}')")
             con.execute("CREATE INDEX idx_k_supply_crop_state ON state_supply_daily_2022_2026(crop, state, date)")
+        # Tables written by train_multicrop.py; restored here so a data-only rebuild keeps them.
+        for table in ("multicrop_market_scores", "carrot_state_daily_stats"):
+            pq = PARQUET_DIR / f"{table}.parquet"
+            if pq.exists():
+                con.execute(f"CREATE TABLE {table} AS SELECT * FROM read_parquet('{pq.as_posix()}')")
         con.execute("CREATE INDEX idx_onion_daily_id_date ON onion_daily(id, date)")
         con.execute("CREATE INDEX idx_onion_history_id_date ON onion_history(id, date)")
         con.execute("CREATE INDEX idx_crop_daily_crop_date ON crop_daily(crop, date)")
@@ -590,6 +605,7 @@ def build_storage() -> dict[str, Any]:
             "state_supply_daily_2022_2026_present": k_supply_pq.exists(),
             "state_supply_daily_2022_2026_mb": round(k_supply_pq.stat().st_size / 1e6, 2) if k_supply_pq.exists() else 0.0,
         },
+        "cleaning_funnel_onion": _cleaning_funnel(),
         "quality_guards": {
             "overnight_spike_count": len(spikes),
             "overnight_spikes": sorted(spikes),
@@ -608,7 +624,7 @@ def build_storage() -> dict[str, Any]:
         "msp_note": "India has no statutory MSP for onion; verified DGFT/MoF export-duty/MEP/ban policy regimes stored in policy_regimes table.",
         "enam_note": "eNAM status kept NULL/unverified until linked to an official eNAM mandi directory.",
     }
-    (DATA_DIR / "data_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+    (DATA_DIR / "data_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps(audit, indent=2))
     return audit
 

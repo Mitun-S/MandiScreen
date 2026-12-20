@@ -24,21 +24,12 @@ jobs:
       - name: Build DuckDB / SQLite / Parquet layer (if db.py present)
         run: |
           if [ -f pipeline/db.py ]; then python pipeline/db.py; fi
-      - name: Run Python unit & property tests
-        run: |
-          python -m unittest discover tests -v
-          if [ -f tests/test_phase2_db.py ]; then pytest tests/test_phase2_db.py -v; fi
-          if [ -f tests/test_phase3_ml.py ]; then pytest tests/test_phase3_ml.py -v; fi
-          if [ -f tests/test_v3_pipeline.py ]; then pytest tests/test_v3_pipeline.py -v; fi
+      - name: Run Python tests
+        run: python -m pytest -q tests
       - name: Run JS name tests
         run: node --test tests/names.test.mjs
       - name: Build React PWA
         working-directory: web
         run: npm ci && npm run build
       - name: Ruff lint check
-        run: |
-          targets=""
-          for f in pipeline/config.py pipeline/db.py pipeline/features.py pipeline/train_eval.py pipeline/train_multicrop.py tests/test_phase3_ml.py backend/app.py; do
-            if [ -f "$f" ]; then targets="$targets $f"; fi
-          done
-          if [ -n "$targets" ]; then ruff check $targets; fi
+        run: ruff check pipeline tests docs

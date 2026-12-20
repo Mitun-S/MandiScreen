@@ -1,0 +1,42 @@
+{
+  "git_sha": "a3a5d1355127603033b2a1a21cd74ef37039151d",
+  "seed": 42,
+  "python": "3.14.6",
+  "libraries": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "optuna": "5.1.0"
+  },
+  "split_rule": "train 2014-2024 (GroupKFold by market, 5 folds); locked holdout 2025-2026; limits from untouched blocks ending 2024",
+  "datasets": {
+    "agmarknet_onion_daily": "6b8380df7fb56f06c7af9542ae0b6da6699742d46962591c0ac06835af5d909b",
+    "agmarknet_crops_daily": "a2407ef83f3a8fa1da3dcbd186cfcb970311f381446be1b90ddee3c4574c8543",
+    "mendeley_onion_history_2014_2024": "a36fb4917b0b96bb5d1399f6ff084d7bf305fb8ad8c6c27f50f9bd776f43ba86",
+    "kaggle_market_panel_2023_2026": "6ef581f61cf71293bb4da155a2bdb10ae0e314606bb554369f564c970e4175cb",
+    "kaggle_state_supply_2022_2026": "899803ac0592cfbe99f481d647cbd70f7579e3fc53784eef485b247d8b18c754",
+    "kaggle_messy_mandi_2023_2025": "02a3a8f440b7bbf9751d8ff05f61563bb19c2e166ea7dc9c18df47cb358249fa",
+    "state_board_arrivals": "224fb63005d3859b458a039a981c956a0df4580a6aca10f5b8060668482eb2b2",
+    "open_meteo_weather": "a1c430e3376ef8cb39b2e1f23f3ae6fa19045fa56d2aadd7a7c7b1fe99cbb21c",
+    "open_meteo_rain_recent": "9266411afc231666e07df319353e4f12959812040af1072669870f88a213f766",
+    "onion_policy_regimes": "91ae7f46c66806e2fc508fa2d220c24b364c6f2cc1ed1c546712767c14947638",
+    "enam_mandi_list": null,
+    "market_places": "6aebe5154283b22a4e218e7dd1acb92adcb605f8d2cbbabfd2430f19c6002160",
+    "local_names": "152532e3b475d5483c1168732f49fc7462797062f689408043d1130db4fb89ad",
+    "districts": "5bea5f022ac1f1bc8babd0aff6c45871de168762b1eea836d8dc336385daf1fd",
+    "state_outlines": "93bc49cd816db8219e265ca94c167fcf13b6a0e990751241b0ae00be0fdf8d0c"
+  },
+  "models": {
+    "onion/lgb.txt": "79d1a4008ff15a2fa91f542df9ccaf72a8bcec13dedd9991df413b1e99694b8e",
+    "onion/stack.npz": "93a4b0a726b770cd78ac5a72564cb081625371ac1e5bd76717c3e1c8c5dea157",
+    "onion/stack.json": "58ace1e9df42f27c8f1a9508614d761d04473b9f2fe91980eba3a56ff9e50fd3"
+  },
+  "prediction_sha256_prefix": "2265edfc2e4e0b26",
+  "headline": {
+    "macro_f1": 0.8272,
+    "critical_recall": 0.7858,
+    "auprc": 0.9739,
+    "ece": 0.02477
+  }
+}

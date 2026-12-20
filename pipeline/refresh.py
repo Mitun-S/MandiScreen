@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 DATA_STEPS = ["pack.py", "clean.py", "places.py", "rain.py", "arrivals.py", "boards.py", "db.py", "datasets.py"]
 TRAIN_STEPS = ["train_eval.py", "train_multicrop.py"]
-PUBLISH_STEPS = ["score.py"]
+PUBLISH_STEPS = ["score_markets.py", "score.py"]
 
 
 def run(cmd: list[str]) -> None:

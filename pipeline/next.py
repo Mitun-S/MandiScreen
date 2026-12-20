@@ -65,6 +65,7 @@ def build(full, markets):
 if __name__ == "__main__":
     import json
     from pathlib import Path
+
     import screen as s
     ROOT = Path(__file__).resolve().parent.parent
     markets = json.loads((ROOT / "data/clean/markets.json").read_text(encoding="utf-8"))["markets"]

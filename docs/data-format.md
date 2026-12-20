@@ -62,7 +62,7 @@ The "plant a ring" demo. Real prices from one market, and the same prices after 
 
 ## validation.json
 
-See `pipeline/model.py`.
+Written by `pipeline/train_eval.py` (`_app_validation`). Only "Worth a closer look" counts as a find.
 
 Every rate is `{ "v": 0.93, "lo": 0.89, "hi": 0.97 }` (0-1, with the 95% range).
 
@@ -87,7 +87,7 @@ Every rate is `{ "v": 0.93, "lo": 0.89, "hi": 0.97 }` (0-1, with the 95% range).
   // "Sell today or wait?": n unusual days; better = how often the first price 3-10 days later moved the expected way
   // (higher after a low day, lower after a high day); median = the median change in %; ordinary = that share on ordinary days
   "next": { "low": { "n": 2717, "better": 1727, "median": 7.5, "ordinary": 0.33 }, "high": {...}, "ahead": [3, 10] },
-  // a real-world test (pipeline/case_kurnool.py): a public claim, and what the AI said about that market and time
+  // a real-world test (pipeline/train_eval.py, real_world.kurnool_2021): a public claim, and what the AI said about that market and time
   // when trained without the market's state. block = the 25-report stretch containing the claim date, score 0-100.
   "case": { "market": "Kurnool", "claim": { "date": "2021-08-11", "source": "Deccan Chronicle", "url": "..." },
             "trainedWithout": "AP", "flagged": false, "block": { "from": "2021-07-26", "to": "2021-09-14", "score": 48.3, "label": "normal" } }

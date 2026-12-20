@@ -12,10 +12,9 @@ import json
 import sys
 from pathlib import Path
 
-import pandas as pd
-
 import clean
 import names as N
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "history"

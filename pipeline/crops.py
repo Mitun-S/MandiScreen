@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import score as sc
 import screen as s
-from model import rate
+from ml_stats import market_rate
 
 ROOT = Path(__file__).resolve().parent.parent
 CROPS = {"tomato": "Tomato", "potato": "Potato", "carrot": "Carrot"}
@@ -122,7 +122,7 @@ def build():
         # The board check, tested on this crop's own history: when a board fell behind, which way did it move next?
         judged_boards = boards.judge_all(full, markets)
         episodes = pd.DataFrame([x for g in judged_boards.values() for x in boards.episodes(g)])
-        board_check = {"markets": len(judged_boards), "episodes": len(episodes), "right": rate(episodes, "right", np.random.default_rng(1)) if len(episodes) else None,
+        board_check = {"markets": len(judged_boards), "episodes": len(episodes), "right": market_rate(episodes["right"].to_numpy(), episodes["id"].to_numpy()) if len(episodes) else None,
                        "ordinary": round(float(boards.ordinary_changes(judged_boards).mean()), 4) if judged_boards else None}
         items = []
         for ident, g in full.groupby("id"):

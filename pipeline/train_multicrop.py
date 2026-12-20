@@ -18,23 +18,25 @@ from __future__ import annotations
 
 import hashlib
 import json
-import pickle
 import time
 from typing import Any
 
 import boards
 import duckdb
 import features as feat
+import ml_stats as ms
 import next as next_check
 import numpy as np
 import pandas as pd
+import score_markets as smk
 import screen as legacy_s
-import shap
+import stack as stk
 import train_eval as te
 from config import (
     DOCS_DIR,
     DUCKDB_PATH,
     MODEL_DIR,
+    PARQUET_DIR,
     REPEAT_RULE_THRESHOLD,
     REPORTS_DIR,
     ROOT,
@@ -43,18 +45,14 @@ from config import (
     ensure_dirs,
     seed_everything,
 )
-from scipy.special import expit
 from sklearn.cluster import KMeans
-from sklearn.ensemble import ExtraTreesClassifier, IsolationForest
-from sklearn.isotonic import IsotonicRegression
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     average_precision_score,
     davies_bouldin_score,
     f1_score,
     silhouette_score,
 )
-from sklearn.model_selection import GroupKFold, LeaveOneGroupOut, TimeSeriesSplit
+from sklearn.model_selection import LeaveOneGroupOut, TimeSeriesSplit
 from sklearn.preprocessing import StandardScaler
 
 STATE_INFO = {
@@ -72,6 +70,18 @@ TRAIN_END = pd.Timestamp("2024-12-31")
 HOLDOUT_START = pd.Timestamp("2025-01-01")
 MULTICROP_OPTUNA_TRIALS = 20
 SERIES_KEEP_DAYS = 180
+RECENT_FROM = "2024-07-01"   # untouched blocks ending from here calibrate the per-state limits
+THIN_STATE_MARKETS = 5       # fewer training markets than this in a state: the screen abstains there
+
+MULTICROP_SCORES_PQ = PARQUET_DIR / "multicrop_market_scores.parquet"
+CARROT_STATS_PQ = PARQUET_DIR / "carrot_state_daily_stats.parquet"
+
+
+def _season(crop: str, month: int) -> str:
+    """Potatoes come out of cold storage from about April to November; the rest of the year is fresh harvest."""
+    if crop == "potato":
+        return "cold_storage_release" if 4 <= month <= 11 else "fresh_harvest"
+    return f"Q{(month - 1) // 3 + 1}"
 
 
 def _title_from_slug(slug: str) -> str:
@@ -360,95 +370,62 @@ def _train_and_export_crop(
     best_lgb_params, optuna_auprc = te._tune_lightgbm(train_df, feat_cols, n_trials=n_trials)
     print(f"[{crop}] Optuna best GroupKFold AUPRC={optuna_auprc}", flush=True)
 
-    # 2. GroupKFold OOF predictions -> simplex weight tuning + Platt-vs-Isotonic calibration.
-    gkf = GroupKFold(n_splits=min(5, len(np.unique(g_tr))))
-    oof_lgb = np.zeros(len(train_df), dtype=np.float64)
-    oof_et = np.zeros(len(train_df), dtype=np.float64)
-    oof_lr = np.zeros(len(train_df), dtype=np.float64)
-    oof_iso = np.zeros(len(train_df), dtype=np.float64)
-
-    for tr_i, va_i in gkf.split(X_tr, y_tr, g_tr):
-        b_f = te._fit_lgb(X_tr[tr_i], y_tr[tr_i], w_tr[tr_i], best_lgb_params, feat_cols, SEED)
-        oof_lgb[va_i] = expit(b_f.predict(pd.DataFrame(X_tr[va_i], columns=feat_cols), raw_score=True))
-        sc_f = StandardScaler().fit(X_tr[tr_i])
-        lr_f = LogisticRegression(C=0.5, max_iter=500, random_state=SEED, class_weight="balanced").fit(sc_f.transform(X_tr[tr_i]), y_tr[tr_i])
-        oof_lr[va_i] = lr_f.predict_proba(sc_f.transform(X_tr[va_i]))[:, 1]
-        et_f = ExtraTreesClassifier(n_estimators=160, max_depth=12, min_samples_leaf=8, random_state=SEED, n_jobs=1, class_weight="balanced").fit(X_tr[tr_i], y_tr[tr_i], sample_weight=w_tr[tr_i])
-        oof_et[va_i] = et_f.predict_proba(X_tr[va_i])[:, 1]
-        nm = y_tr[tr_i] == 0
-        iso_f = IsolationForest(n_estimators=160, contamination=0.05, random_state=SEED, n_jobs=1).fit(sc_f.transform(X_tr[tr_i][nm]))
-        ref = -iso_f.score_samples(sc_f.transform(X_tr[tr_i][nm]))
-        rmed, riqr = float(np.median(ref)), float(np.percentile(ref, 75) - np.percentile(ref, 25)) + 1e-6
-        oof_iso[va_i] = expit(((-iso_f.score_samples(sc_f.transform(X_tr[va_i])) - rmed) / riqr) * 1.2)
-
-    best_w, best_ap = (0.55, 0.25, 0.12, 0.08), -1.0
-    for wl in (0.45, 0.55, 0.65, 0.70):
-        for we in (0.15, 0.20, 0.25, 0.30):
-            for wlr in (0.05, 0.10, 0.15):
-                wi = round(1.0 - wl - we - wlr, 4)
-                if 0.05 <= wi <= 0.20:
-                    cand = wl * oof_lgb + we * oof_et + wlr * oof_lr + wi * oof_iso
-                    ap = float(average_precision_score(y_tr, cand))
-                    if ap > best_ap:
-                        best_ap, best_w = ap, (wl, we, wlr, wi)
-    w_lgb, w_et, w_lr, w_iso = best_w
-    oof_raw = w_lgb * oof_lgb + w_et * oof_et + w_lr * oof_lr + w_iso * oof_iso
-
-    oof_ic = np.zeros_like(oof_raw)
-    oof_pc = np.zeros_like(oof_raw)
-    for tr_i, va_i in gkf.split(X_tr, y_tr, g_tr):
-        oof_ic[va_i] = IsotonicRegression(out_of_bounds="clip").fit(oof_raw[tr_i], y_tr[tr_i]).predict(oof_raw[va_i])
-        oof_pc[va_i] = LogisticRegression(C=1.0, random_state=SEED).fit(oof_raw[tr_i].reshape(-1, 1), y_tr[tr_i]).predict_proba(oof_raw[va_i].reshape(-1, 1))[:, 1]
-    if te.compute_ece(y_tr, oof_ic) <= te.compute_ece(y_tr, oof_pc):
-        cal_name = "isotonic"
-        calibrator: Any = IsotonicRegression(out_of_bounds="clip").fit(oof_raw, y_tr)
-        oof_cal = oof_ic
-    else:
-        cal_name = "platt"
-        calibrator = LogisticRegression(C=1.0, random_state=SEED).fit(oof_raw.reshape(-1, 1), y_tr)
-        oof_cal = oof_pc
-    opt_thr_f1 = te._select_threshold(y_tr, oof_cal)
-    opt_thr = te._select_threshold_fpr_capped(y_tr, oof_cal, train_df["kind"].to_numpy(), max_real_fpr=0.06)
-    oof_real_fpr = float(np.mean(oof_cal[train_df["kind"].to_numpy() == "real"] >= opt_thr))
-    print(f"[{crop}] thresholds: deployed(real_FPR<=6%)={opt_thr} (OOF real FPR={oof_real_fpr:.3f}) | max_F1_ref={opt_thr_f1}", flush=True)
+    # 2. The shared ensemble: OOF members, weights and calibrator chosen without peeking, per-state conformal limits.
+    k_tr = train_df["kind"].to_numpy()
+    e_tr = train_df["end_iso"].to_numpy()
+    spread = smk.screen_spread(train_df)
+    fit = stk.fit_stack(X_tr, y_tr, w_tr, g_tr, k_tr, st_tr, e_tr, best_lgb_params, feat_cols, RECENT_FROM,
+                        meta={"crop": crop, "seed": SEED, "trained_on": "2023-2024", "screens": smk.screen_reference(train_df, spread), "lgb_params": best_lgb_params})
+    S = fit.stack
+    opt_thr = te._select_threshold_fpr_capped(y_tr, fit.oof_cal, k_tr, max_real_fpr=0.06)
+    oof_bands = S.decide(fit.oof_cal, st_tr)
+    nested_bands = stk.decide(fit.nested_cal, st_tr, S.limits)
+    oof_real_fpr = float(np.mean(oof_bands[k_tr == "real"] == "look"))
+    train_markets_by_state = train_df.groupby("state")["id"].nunique().to_dict()
+    thin_states = sorted(st for st in STATE_INFO if train_markets_by_state.get(st, 0) < THIN_STATE_MARKETS)
+    print(f"[{crop}] weights={S.weights} calibrator={S.calibrator['kind']} pooled look limit={S.limits['pooled']['look']:.4f} thin states={thin_states}", flush=True)
 
     # 3. TimeSeriesSplit check.
-    ts_order = np.argsort(train_df["end_iso"].to_numpy())
+    ts_order = np.argsort(e_tr)
     ts_ap, ts_f1 = [], []
     for tr_i, va_i in TimeSeriesSplit(n_splits=4).split(ts_order):
         ti, vi = ts_order[tr_i], ts_order[va_i]
         if len(np.unique(y_tr[vi])) < 2:
             continue
-        bt = te._fit_lgb(X_tr[ti], y_tr[ti], w_tr[ti], best_lgb_params, feat_cols, SEED)
-        pt = expit(bt.predict(pd.DataFrame(X_tr[vi], columns=feat_cols), raw_score=True))
+        pt = stk.lgb_proba(stk.fit_lgb(X_tr[ti], y_tr[ti], w_tr[ti], best_lgb_params, feat_cols), X_tr[vi], feat_cols)
         ts_ap.append(float(average_precision_score(y_tr[vi], pt)))
         ts_f1.append(float(f1_score(y_tr[vi], (pt >= 0.5).astype(int), average="macro", zero_division=0)))
 
-    # 4. Fit final ensemble on 2023-2024 training data.
-    final_lgb = te._fit_lgb(X_tr, y_tr, w_tr, best_lgb_params, feat_cols, SEED)
-    final_sc = StandardScaler().fit(X_tr)
-    final_lr = LogisticRegression(C=0.5, max_iter=500, random_state=SEED, class_weight="balanced").fit(final_sc.transform(X_tr), y_tr)
-    final_et = ExtraTreesClassifier(n_estimators=160, max_depth=12, min_samples_leaf=8, random_state=SEED, n_jobs=1, class_weight="balanced").fit(X_tr, y_tr, sample_weight=w_tr)
-    final_iso = IsolationForest(n_estimators=160, contamination=0.05, random_state=SEED, n_jobs=1).fit(final_sc.transform(X_tr[y_tr == 0]))
-    iso_ref = -final_iso.score_samples(final_sc.transform(X_tr[y_tr == 0]))
-    iso_med, iso_iqr = float(np.median(iso_ref)), float(np.percentile(iso_ref, 75) - np.percentile(iso_ref, 25)) + 1e-6
-
-    def predict_all(Xin: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        pl = expit(final_lgb.predict(pd.DataFrame(Xin, columns=feat_cols), raw_score=True))
-        xs = final_sc.transform(Xin)
-        plr = final_lr.predict_proba(xs)[:, 1]
-        pet = final_et.predict_proba(Xin)[:, 1]
-        pi = expit(((-final_iso.score_samples(xs) - iso_med) / iso_iqr) * 1.2)
-        pr = w_lgb * pl + w_et * pet + w_lr * plr + w_iso * pi
-        pc = np.clip(calibrator.predict(pr) if cal_name == "isotonic" else calibrator.predict_proba(pr.reshape(-1, 1))[:, 1], 0.0, 1.0)
-        return pl, pet, plr, pi, pr, pc
-
-    # 5. Evaluate ONCE on locked 2025-2026 holdout!
-    p_lgb_h, _, _, p_iso_h, p_raw_h, p_cal_h = predict_all(X_ho)
-    ho_cal = te.metric_bundle(y_ho, p_cal_h, opt_thr)
-    ho_raw = te.metric_bundle(y_ho, p_raw_h, opt_thr)
-    ho_lgb = te.metric_bundle(y_ho, p_lgb_h, opt_thr)
-    ho_iso = te.metric_bundle(y_ho, p_iso_h, 0.50)
+    # 5. Evaluate ONCE on locked 2025-2026 holdout.
+    st_ho = holdout_df["state"].to_numpy()
+    g_ho = holdout_df["id"].to_numpy()
+    parts_h = S.components(X_ho)
+    p_cal_h = parts_h["cal"]
+    bands_h = S.decide(p_cal_h, st_ho)
+    look_h = bands_h == "look"
+    ho_cal = te.metric_bundle(y_ho, p_cal_h, pred=look_h)
+    ho_cal["abstain_rate"] = round(float(np.mean(bands_h == "borderline")), 4)
+    ho_raw = te.metric_bundle(y_ho, parts_h["raw"], opt_thr)
+    ho_lgb = te.metric_bundle(y_ho, parts_h["lgb"], opt_thr)
+    ho_iso = te.metric_bundle(y_ho, parts_h["iso"], 0.50)
+    covered = ~np.isin(st_ho, thin_states)
+    statistics = {
+        "holdout_ci95": ms.bootstrap_ci(y_ho, look_h.astype(int), p_cal_h, g_ho),
+        "paired_vs_lightgbm_only": {"auprc": ms.paired_auprc(y_ho, p_cal_h, parts_h["lgb"], g_ho), "mcnemar": ms.mcnemar(y_ho, look_h.astype(int), (parts_h["lgb"] >= opt_thr).astype(int))},
+        "paired_vs_variance_screen": {"auprc": ms.paired_auprc(y_ho, p_cal_h, smk.screen_scores(holdout_df, spread)[0], g_ho)},
+    }
+    # Error analysis by state and by season (F8): where the screen is weak, and what abstaining on thin states buys.
+    months = pd.to_datetime(holdout_df["end_iso"]).dt.month.to_numpy()
+    season = np.array([_season(crop, mo) for mo in months])
+    error_analysis = {
+        "by_state": {st: {"rows": int((st_ho == st).sum()), "markets": int(len(set(g_ho[st_ho == st]))), "train_markets": int(train_markets_by_state.get(st, 0)),
+                          **te.metric_bundle(y_ho[st_ho == st], p_cal_h[st_ho == st], pred=look_h[st_ho == st])}
+                     for st in sorted(set(st_ho)) if len(np.unique(y_ho[st_ho == st])) > 1},
+        "by_season": {se: {"rows": int((season == se).sum()), **te.metric_bundle(y_ho[season == se], p_cal_h[season == se], pred=look_h[season == se])}
+                      for se in sorted(set(season)) if len(np.unique(y_ho[season == se])) > 1},
+        "thin_states_abstained": thin_states,
+        "covered_states_only": te.metric_bundle(y_ho[covered], p_cal_h[covered], pred=look_h[covered]) if covered.any() and len(np.unique(y_ho[covered])) > 1 else None,
+    }
 
     # 6. Leave-One-State-Out (LeaveOneGroupOut).
     loso = []
@@ -456,68 +433,65 @@ def _train_and_export_crop(
         for tr_i, va_i in LeaveOneGroupOut().split(X_tr, y_tr, st_tr):
             if len(np.unique(y_tr[va_i])) < 2:
                 continue
-            bst = te._fit_lgb(X_tr[tr_i], y_tr[tr_i], w_tr[tr_i], best_lgb_params, feat_cols, SEED)
-            pst = expit(bst.predict(pd.DataFrame(X_tr[va_i], columns=feat_cols), raw_score=True))
+            pst = stk.lgb_proba(stk.fit_lgb(X_tr[tr_i], y_tr[tr_i], w_tr[tr_i], best_lgb_params, feat_cols), X_tr[va_i], feat_cols)
             loso.append({"state": str(st_tr[va_i][0]), "rows": len(va_i), **te.metric_bundle(y_tr[va_i], pst, opt_thr)})
 
     # 7. Leave-One-Ring-Type-Out (unseen shapes!).
     loro = {}
+    k_ho = holdout_df["kind"].to_numpy()
     for unseen in sorted(te.RINGS):
-        tr_m = train_df["kind"] != unseen
-        ho_m = (holdout_df["kind"] == unseen) | (holdout_df["y"] == 0)
-        if not (holdout_df["kind"] == unseen).any():
+        if not (k_ho == unseen).any():
             continue
-        bun = te._fit_lgb(X_tr[tr_m], y_tr[tr_m], w_tr[tr_m], best_lgb_params, feat_cols, SEED)
-        pun_l = expit(bun.predict(pd.DataFrame(X_ho[ho_m], columns=feat_cols), raw_score=True))
-        pun_b = 0.70 * pun_l + 0.30 * p_iso_h[ho_m]
-        rmask = holdout_df.loc[ho_m, "kind"].to_numpy() == unseen
+        keep = k_tr != unseen
+        bun = stk.fit_lgb(X_tr[keep], y_tr[keep], w_tr[keep], best_lgb_params, feat_cols)
+        pun_l = stk.lgb_proba(bun, X_ho, feat_cols)
+        pun_b = 0.70 * pun_l + 0.30 * parts_h["iso"]
+        rmask = k_ho == unseen
+        lim = float(np.quantile(stk.lgb_proba(bun, X_tr[k_tr == "real"], feat_cols), 1 - stk.ALPHA_LOOK))
+        mask = rmask | (y_ho == 0)
         loro[unseen] = {
             "lgb_only_recall": round(float(np.mean(pun_l[rmask] >= 0.50)), 4),
             "hybrid_with_unsupervised_recall": round(float(np.mean(pun_b[rmask] >= 0.50)), 4),
-            "auprc": round(float(average_precision_score(y_ho[ho_m], pun_b)), 4),
+            "deployed_recall": round(float(np.mean(pun_l[rmask] >= lim)), 4),
+            "auprc": round(float(average_precision_score(y_ho[mask], pun_b[mask])), 4),
             "n_ring": int(rmask.sum()),
         }
 
-    # 8. Unsupervised clustering Silhouette Score.
+    # 8. Unsupervised clustering: k=2 figure plus a k-sweep and density clustering.
     cl_cols = [c for c in ("d_cv", "d_steady", "d_still", "d_swing", "raw_var_ratio_peers", "d_skew", "d_kurtosis", "d_repeats", "raw_lag1_autocorr", "persistent_gap_mean") if c in feat_cols]
     Xc = StandardScaler().fit_transform(holdout_df[cl_cols].to_numpy(dtype=np.float64))
-    km = KMeans(n_clusters=2, n_init=20, random_state=SEED)
-    cl_lbl = km.fit_predict(Xc)
+    cl_lbl = KMeans(n_clusters=2, n_init=20, random_state=SEED).fit_predict(Xc)
     sil_km = float(silhouette_score(Xc, cl_lbl, sample_size=min(2500, len(Xc)), random_state=SEED))
     db_idx = float(davies_bouldin_score(Xc, cl_lbl))
+    sweep = ms.cluster_sweep(holdout_df[cl_cols].to_numpy(dtype=np.float64), y_ho)
 
-    # 9. SHAP global summary + per-market latest score rows for DuckDB & web JSON!
-    explainer = shap.TreeExplainer(final_lgb)
-    real_m = (holdout_df["kind"] == "real").to_numpy()
-    sv_all = explainer.shap_values(pd.DataFrame(X_ho[real_m], columns=feat_cols))
-    if isinstance(sv_all, list):
-        sv_all = sv_all[1]
-    mean_abs = np.abs(sv_all).mean(axis=0)
+    # 9. SHAP (exact TreeSHAP of the LightGBM member) + per-market latest score rows for DuckDB & web JSON.
+    real_m = k_ho == "real"
+    contrib_all = S.contributions(X_ho[real_m])
+    mean_abs = np.abs(contrib_all).mean(axis=0)
     sh_norm = mean_abs / (float(mean_abs.sum()) + 1e-12)
-    shap_groups = {
-        grp: round(float(sum(sh_norm[feat_cols.index(c)] for c in cols if c in feat_cols)), 4)
-        for grp, cols in feat.FEATURE_GROUPS.items()
-    }
+    shap_groups = {grp: round(float(sum(sh_norm[feat_cols.index(c)] for c in cols if c in feat_cols)), 4) for grp, cols in feat.FEATURE_GROUPS.items()}
 
-    # Score latest wholesale block per market.
     latest_scores: dict[str, dict[str, Any]] = {}
     score_rows_db: list[dict[str, Any]] = []
     for ident in sorted(new_blocks_all):
         cb = new_blocks_all[ident][-1]
         vec = feat.vector_for_block(cb)
         rx = np.array([[vec[c] for c in feat_cols]], dtype=np.float64)
-        pl, pet, plr, pi, _pr, pc = predict_all(rx)
-        sv = explainer.shap_values(pd.DataFrame(rx, columns=feat_cols))
-        if isinstance(sv, list):
-            sv = sv[1]
-        svr = np.asarray(sv).reshape(-1)
-        top_shap = sorted(
-            [{"feature": c, "value": round(float(vec[c]), 4), "shap": round(float(svr[i]), 4)} for i, c in enumerate(feat_cols)],
-            key=lambda d: -abs(d["shap"]),
-        )[:6]
+        parts = S.components(rx)
+        prob = float(parts["cal"][0])
+        band = str(S.decide(parts["cal"], np.array([cb["state"]]))[0])
+        svr = S.contributions(rx)[0]
+        top_shap = sorted(({"feature": c, "value": round(float(vec[c]), 4), "shap": round(float(svr[i]), 4)} for i, c in enumerate(feat_cols)), key=lambda d: -abs(d["shap"]))[:6]
         repeated = bool(vec["raw_repeats"] >= REPEAT_RULE_THRESHOLD)
-        prob = float(pc[0])
-        flag = "repeat" if repeated else ("look" if prob >= opt_thr else "normal")
+        gap = float(vec["raw_gap_level"])
+        guards = []
+        if band == "look" and gap > 0:
+            guards.append("above_peers")
+        if band == "look" and cb["state"] in thin_states:
+            guards.append("thin_state")
+        flag = "repeat" if repeated else ("look" if band == "look" and not guards else "normal")
+        pct = int(S.percentile(parts["cal"])[0])
         entry = {
             "id": ident,
             "crop": crop,
@@ -526,28 +500,20 @@ def _train_and_export_crop(
             "block_to": cb["end_iso"],
             "risk_prob": round(prob, 4),
             "risk_score_100": int(np.clip(round(prob * 100), 0, 100)),
+            "quiet": smk.quiet_meter(pct, "look" if flag == "look" else "normal"),
+            "band": band,
+            "guards": guards,
             "flag": flag,
+            "why": smk.reasons(svr, feat_cols, gap) if flag == "look" else (["repeat"] if flag == "repeat" else ["normal"]),
             "repeated": repeated,
             "persistent_gap_mean": round(float(vec["persistent_gap_mean"]), 4),
             "top_shap": top_shap,
-            "components": {"lgb": round(float(pl[0]), 4), "extra_trees": round(float(pet[0]), 4), "logistic": round(float(plr[0]), 4), "isolation_forest": round(float(pi[0]), 4)},
+            "components": {"lgb": round(float(parts["lgb"][0]), 4), "extra_trees": round(float(parts["et"][0]), 4), "logistic": round(float(parts["lr"][0]), 4), "isolation_forest": round(float(parts["iso"][0]), 4)},
         }
         latest_scores[ident] = entry
-        score_rows_db.append(
-            {
-                "crop": crop,
-                "id": ident,
-                "state": cb["state"],
-                "block_from": cb["start_iso"],
-                "block_to": cb["end_iso"],
-                "risk_prob": entry["risk_prob"],
-                "risk_score_100": entry["risk_score_100"],
-                "flag": flag,
-                "repeated": repeated,
-                "persistent_gap_mean": entry["persistent_gap_mean"],
-                "top_shap_json": json.dumps(top_shap),
-            }
-        )
+        score_rows_db.append({"crop": crop, "id": ident, "state": cb["state"], "block_from": cb["start_iso"], "block_to": cb["end_iso"], "risk_prob": entry["risk_prob"],
+                              "risk_score_100": entry["risk_score_100"], "flag": flag, "repeated": repeated, "persistent_gap_mean": entry["persistent_gap_mean"],
+                              "top_shap_json": json.dumps(top_shap)})
 
     # 10. Farmers' market board check & "Sell today or wait?" on real 2023-2026 history!
     board_map = boards.judge_all(full, markets)
@@ -568,32 +534,17 @@ def _train_and_export_crop(
 
     next_per, next_summary = next_check.build(full, markets)
 
-    # 11. Export ONNX & verify FP32 parity.
-    onnx_info = te._export_onnx_and_verify(final_lgb, X_ho, feat_cols, MODEL_DIR / f"lightgbm_{crop}_v3.onnx")
-    final_lgb.save_model(str(MODEL_DIR / f"lightgbm_{crop}_v3.txt"))
-    with open(MODEL_DIR / f"v3_{crop}_ensemble.pkl", "wb") as f:
-        pickle.dump(
-            {
-                "seed": SEED,
-                "crop": crop,
-                "feature_names": feat_cols,
-                "weights": {"lgb": w_lgb, "extra_trees": w_et, "logistic": w_lr, "isolation_forest": w_iso},
-                "threshold": opt_thr,
-                "calibrator_name": cal_name,
-                "calibrator": calibrator,
-                "scaler": final_sc,
-                "logistic": final_lr,
-                "extra_trees": final_et,
-                "iso_forest": final_iso,
-                "iso_med": iso_med,
-                "iso_iqr": iso_iqr,
-            },
-            f,
-        )
+    # 11. Save the ensemble without pickle (reload-checked) and export the LightGBM member to ONNX.
+    hashes = S.save(MODEL_DIR / crop)
+    reload_diff = float(np.max(np.abs(stk.Stack.load(MODEL_DIR / crop).components(X_ho)["cal"] - p_cal_h)))
+    parity = stk.parity(S, fit.members, X_ho)
+    onnx_info = te._export_onnx_and_verify(S.booster, X_ho, feat_cols, MODEL_DIR / f"lightgbm_{crop}_v3.onnx")
+    S.booster.save_model(str(MODEL_DIR / f"lightgbm_{crop}_v3.txt"))
 
     # 12. 3 Explicit failure cases (real, grounded).
     ho_eval = holdout_df[["id", "state", "kind", "strength", "y", "repeated"]].copy()
     ho_eval["prob"] = p_cal_h
+    ho_eval["band"] = bands_h
     fcases: list[dict[str, Any]] = []
     wr1 = ho_eval[(ho_eval["kind"] == "ring1") & (ho_eval["strength"] == "weak")].sort_values("prob").head(1)
     if not wr1.empty:
@@ -603,7 +554,7 @@ def _train_and_export_crop(
                 "case": f"Weak variance compression miss ({r0['id']})",
                 "market_id": str(r0["id"]),
                 "window": "ring1_weak (50% damping, 5% discount)",
-                "observed": f"prob={float(r0['prob']):.3f} < threshold={opt_thr:.3f}",
+                "observed": f"prob={float(r0['prob']):.3f}, label {r0['band']} (state limit {S.limits['by_state'].get(r0['state'], S.limits['pooled'])['look']:.3f})",
                 "root_cause": f"Mild damping in perishable {crop} prices overlaps natural day-to-day supply noise.",
             }
         )
@@ -688,14 +639,12 @@ def _train_and_export_crop(
         elif ident in latest_scores:
             sc = latest_scores[ident]
             flag = str(sc["flag"])
-            quiet = int(sc["risk_score_100"])
+            quiet = int(sc["quiet"])
             if flag == "repeat":
                 why = ["repeat"]
                 repeats_val = round(float(new_blocks_all[ident][-1]["raw"]["repeats"]), 3)
-            elif flag == "look":
-                why = ["steady", "low" if (gap_pct or 0) < 0 else "high"]
             else:
-                why = ["normal"]
+                why = list(sc["why"])
         else:
             flag = "weak"
             need = max(1, 125 - days_cnt)
@@ -797,7 +746,7 @@ def _train_and_export_crop(
             "rejected": 0,
         },
         "states": state_stats_web,
-        "quietLimit": round(opt_thr * 100),
+        "quietLimit": 95,
         "boardLimit": boards.LIMIT,
         "needDays": 125,
         "check": {"boards": board_check, "next": next_summary},
@@ -824,20 +773,26 @@ def _train_and_export_crop(
             "holdout_blocks": n_ho_b,
             "feature_count": len(feat_cols),
             "dropped_shift_features": sorted(drop_shift_cols),
-            "calibrator": cal_name,
-            "weights": {"lgb": w_lgb, "extra_trees": w_et, "logistic": w_lr, "isolation_forest": w_iso},
+            "calibrator": S.calibrator["kind"],
+            "weights": dict(zip(("lgb", "extra_trees", "logistic", "isolation_forest"), S.weights)),
+            "thin_states_abstained": thin_states,
         },
         "optuna": {"trials": n_trials, "best_auprc": optuna_auprc, "best_params": best_lgb_params},
         "cv_results": {
-            "oof_calibrated": te.metric_bundle(y_tr, oof_cal, opt_thr),
+            "oof_calibrated": te.metric_bundle(y_tr, fit.oof_cal, pred=oof_bands == "look"),
+            "oof_nested_selection": te.metric_bundle(y_tr, fit.nested_cal, pred=nested_bands == "look"),
+            "calibration_cv_ece": fit.calibration_ece,
             "timeseries_split_mean_auprc": round(float(np.mean(ts_ap)), 4) if ts_ap else None,
             "timeseries_split_mean_macro_f1": round(float(np.mean(ts_f1)), 4) if ts_f1 else None,
         },
         "locked_holdout_2025_2026": {
-            "operating_threshold_policy": "max Macro-F1 subject to OOF real-market FPR <= 6%",
+            "operating_threshold_policy": "per-state split-conformal (alpha 5%), borderline band 5-10%",
+            "limits": S.limits,
+            "v3_reference_global_threshold": opt_thr,
+            "holdout_real_fpr": round(float(look_h[k_ho == "real"].mean()), 4),
             "oof_real_fpr_at_threshold": round(oof_real_fpr, 4),
             "ensemble_calibrated": ho_cal,
-            "ensemble_calibrated_f1_ref": te.metric_bundle(y_ho, p_cal_h, opt_thr_f1),
+            "ensemble_calibrated_global_threshold_v3": te.metric_bundle(y_ho, p_cal_h, opt_thr),
             "ensemble_raw": ho_raw,
             "lightgbm_only": ho_lgb,
             "isolation_forest_unsupervised": ho_iso,
@@ -845,13 +800,20 @@ def _train_and_export_crop(
         "unsupervised_clustering": {
             "silhouette_score_kmeans": round(sil_km, 4),
             "davies_bouldin_index": round(db_idx, 4),
+            "k_sweep": sweep["k_sweep"],
+            "best_k_by_silhouette": sweep["best_k_by_silhouette"],
+            "hdbscan": sweep["hdbscan"],
         },
+        "statistics": statistics,
+        "error_analysis": error_analysis,
         "leave_one_state_out": loso,
         "leave_one_ring_type_out": loro,
         "shap_by_group": shap_groups,
         "boards_check": board_check,
         "next_sell_or_wait": next_summary,
         "onnx": onnx_info,
+        "saved_model": {"format": stk.FORMAT, "path": f"data/model/{crop}", "sha256": hashes, "sklearn_parity_max_abs_diff": max(v for k, v in parity.items() if k != "ok"),
+                        "reload_max_abs_diff": reload_diff, "pickle_free": True},
         "explicit_failure_cases": fcases,
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
         "state_supply_summary": {k: v for k, v in _build_state_supply_stats(state_supply_df, crop).items() if k != "series"},
@@ -912,8 +874,13 @@ def main() -> None:
     avail_out = {"crops": [tom_rep["available_meta"], pot_rep["available_meta"], carrot_entry]}
     avail_path.write_text(json.dumps(avail_out, separators=(",", ":")), encoding="utf-8")
 
-    # Persist multicrop scores + carrot state panel into DuckDB!
+    # Persist multicrop scores + carrot state panel into DuckDB, and as Parquet so pipeline/db.py
+    # can restore both tables whenever it rebuilds the database without retraining.
     all_score_rows = tom_rows + pot_rows
+    if all_score_rows:
+        pd.DataFrame(all_score_rows).to_parquet(MULTICROP_SCORES_PQ, index=False)
+    if not carrot_sup.empty:
+        carrot_sup.to_parquet(CARROT_STATS_PQ, index=False)
     con_w = duckdb.connect(str(DUCKDB_PATH))
     try:
         if all_score_rows:

@@ -1,15 +1,16 @@
-"""Judge every market's newest prices and write the JSON files the website reads. See docs/data-format.md."""
+"""Write the JSON files the website reads: every market's newest prices with the ensemble's verdict. See docs/data-format.md.
+
+Wholesale verdicts come from data/model/market_scores.json (written by score_markets.py from the saved ensemble);
+price boards are judged here by the board rule. Run score_markets.py first when prices changed.
+"""
 import json
 from pathlib import Path
 
-import lightgbm as lgb
+import boards
+import names as N
+import next as ahead
 import numpy as np
 import pandas as pd
-
-import boards
-import model as ai
-import next as ahead
-import names as N
 import screen as s
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,16 +20,10 @@ ORDER = ["TN", "KL", "KA", "AP", "TS", "MH"]
 NEED_QUIET = s.BLOCK * s.MIN_BLOCKS
 THIN = 5              # a state with fewer markets than this gets a note
 SHOW_FROM = "2025-12-01"
-CLUE_WORD = {"steady": "steady", "late": "steady", "tails": "steady", "skew": "steady", "still": "still", "swing": "still", "run": "still", "repeats": "still", "levels": "still", "follow": "still"}
 
 
 def pct(log_gap):
     return round(float(np.expm1(log_gap) * 100), 1)
-
-
-def percentile(value, scale):
-    """0-100: higher than this many out of 100 real periods."""
-    return int(np.clip(round(100 * np.searchsorted(scale, value) / len(scale)), 1, 99))
 
 
 def read(path):
@@ -44,34 +39,6 @@ def local_names():
 
 
 DISTRICTS = read("data/districts.json")
-
-
-class Quiet:
-    """The trained AI, its limit, and the words for its reasons."""
-
-    def __init__(self):
-        self.model = lgb.Booster(model_file=str(ROOT / "data/model/quiet.txt"))
-        scale = read("data/model/scale.json")
-        self.limits, self.spread = scale["limits"], scale["spread"]
-        self.normal, self.old_normal = np.array(scale["normal"]), np.array(scale["oldNormal"])
-
-    def look(self, rows):
-        t = pd.DataFrame(rows)[s.CLUE_NAMES]
-        return self.model.predict(t, raw_score=True), self.model.predict(t, pred_contrib=True)[:, :-1]
-
-    def score(self, value):
-        n = percentile(value, self.normal)
-        return max(n, 95) if value > self.limits["ai"] else min(n, 94)   # the meter and the flag must always agree
-
-    def reasons(self, clue_row, contrib):
-        weight = {}
-        for name, c in zip(s.CLUE_NAMES, contrib):
-            if name in CLUE_WORD:
-                weight[CLUE_WORD[name]] = weight.get(CLUE_WORD[name], 0) + c
-        words = [w for w, v in sorted(weight.items(), key=lambda kv: -kv[1]) if v > 0][:2] or ["still"]
-        if abs(clue_row["level"]) >= 0.03:
-            words.append("low" if clue_row["level"] < 0 else "high")
-        return words
 
 
 def rank(gaps):
@@ -100,25 +67,20 @@ def base(ident, m, g, newest, places, rain, local):
     return out
 
 
-def judge_wholesale(item, m, bs, quiet, scored):
+def judge_wholesale(item, m, sc):
+    """Copy the ensemble's verdict for this market's newest block of 25 reports."""
     weak = list(m["weak"])
-    if not bs and "stopped" not in weak:
+    if sc is None and "stopped" not in weak:
         weak.append("days")
     if weak:
         item.update(flag="weak", why=weak, need=NEED_QUIET)
         return
-    b, value, contrib = bs[-1], *scored[item["id"]][-1]
-    repeated = b.real["repeats"] >= ai.REPEATED
-    item["quiet"] = quiet.score(value)
-    item["repeats"] = int(round(b.real["repeats"] * (s.BLOCK - 1)))
-    item["block"] = {"from": str(b.dates[0])[:10], "to": str(b.dates[-1])[:10]}
-    item["past"] = [{"from": str(x.dates[0])[:10], "to": str(x.dates[-1])[:10]} for x, (v, _) in zip(bs[:-1], scored[item["id"]][:-1]) if v > quiet.limits["ai"] and x.real["repeats"] < ai.REPEATED]
-    if repeated:
-        item.update(flag="repeat", why=["repeat"])
-    elif value > quiet.limits["ai"]:
-        item.update(flag="look", why=quiet.reasons(b.clues(), contrib))
-    else:
-        item.update(flag="normal", why=["normal"])
+    item.update(quiet=sc["quiet"], repeats=sc["repeats_count"], block={"from": sc["block_from"], "to": sc["block_to"]},
+                past=[{"from": x["from"], "to": x["to"]} for x in sc["past"]], flag=sc["flag"], why=list(sc["why"]))
+    if sc.get("band") == "borderline" and sc["flag"] == "normal":
+        item["borderline"] = True
+    if sc.get("guards"):
+        item["guards"] = list(sc["guards"])
 
 
 def judge_board(item, m, g):
@@ -134,43 +96,27 @@ def judge_board(item, m, g):
     item.update(flag="stale", why=["same", "up" if drift > 0 else "down"]) if last.old else item.update(flag="normal", why=["updated"] if "drift" in item else [])
 
 
-def example(new, quiet, market="mh-lasalgaon"):
-    """The "plant a ring" demo: one real block, and the same block after each change."""
-    b = new[market][-1]
-    changes = {"real": None, "ring1": ai.ring1(b, 0.7, ai.DROP), "ring2": ai.ring2(b, 0.7, ai.DROP), "resent": ai.resent(b, 3)}
-    cases = {}
-    for name, lp in changes.items():
-        clue_row = b.clues(lp)
-        value = float(quiet.look([clue_row])[0][0])
-        now = b.lp if lp is None else lp
-        repeated = np.mean(np.abs(np.diff(now)) < 1e-9) >= ai.REPEATED
-        old = s.rule_scores(clue_row, quiet.spread)["old"]
-        old_pct = percentile(old, quiet.old_normal)
-        cases[name] = {"p": [round(float(x)) for x in np.exp(now)], "quiet": quiet.score(value), "old": max(old_pct, 95) if old > quiet.limits["old"] else min(old_pct, 94),
-                       "flag": "repeat" if repeated else "look" if value > quiet.limits["ai"] else "normal"}
-    return {"market": "Lasalgaon", "state": "MH", "d": [str(d)[:10] for d in b.dates], "near": [round(float(x)) for x in np.exp(b.near)], "oldLimit": 95, "cases": cases}
-
-
 def main():
     places, rain, local, stored = read("data/clean/places.json"), read("data/clean/rain.json"), local_names(), read("data/clean/markets.json")
     markets = stored["markets"]
     full = s.add_nearby(pd.read_csv(ROOT / "data/clean/daily.csv.gz", parse_dates=["date"]), markets, places)
     newest = full.date.max()
-    new, quiet = ai.make_blocks(full, markets), Quiet()
-    scored = {i: list(zip(*quiet.look([b.clues() for b in bs]))) for i, bs in new.items()}
+    scores = read("data/model/market_scores.json")["markets"]
     after, after_check = ahead.build(full, markets)
     supply = read("data/arrivals/summary.json") if (ROOT / "data/arrivals/summary.json").exists() else {"markets": {}, "crossCheck": None}
 
     series = OUT / "series"
     series.mkdir(parents=True, exist_ok=True)
+    crop_prefixes = tuple(f"{c}-" for c in ("tomato", "potato", "carrot"))
     for old in series.glob("*.json"):
-        old.unlink()
+        if not old.name.startswith(crop_prefixes):  # other crops' series belong to train_multicrop.py
+            old.unlink()
     items = []
     for ident, g in full.groupby("id"):
         g, m = g.sort_values("date"), markets[ident]
         item = base(ident, m, g, newest, places, rain, local)
         if m["kind"] == "wholesale":
-            judge_wholesale(item, m, new.get(ident, []), quiet, scored)
+            judge_wholesale(item, m, scores.get(ident))
         else:
             judge_board(item, m, g)
         # Unusually low or high today (the app's own rule): what happened the last times it was like this.
@@ -192,7 +138,7 @@ def main():
     index = {"asOf": str(newest.date()), "totals": {"rows": total["rawRows"], "names": total["rawNames"], "markets": total["markets"], "firstDate": total["firstDate"], "lastDate": total["lastDate"], "rejected": total["rejectedRows"]},
              "states": states, "quietLimit": 95, "boardLimit": boards.LIMIT, "needDays": NEED_QUIET, "markets": items}
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (OUT / "example.json").write_text(json.dumps(example(new, quiet), separators=(",", ":")), encoding="utf-8")
+    (OUT / "example.json").write_text((ROOT / "data/model/example.json").read_text(encoding="utf-8"), encoding="utf-8")
     check = read("data/model/validation.json")
     check["boards"] = read("data/model/boards.json")
     check["next"] = after_check

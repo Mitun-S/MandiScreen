@@ -136,10 +136,10 @@ def chart_reliability(name: str, bins: list[dict[str, float]]) -> str | None:
         return None
     fig, ax = plt.subplots(figsize=(3.2, 3.0))
     ax.plot([0, 1], [0, 1], ls="--", color=MUTED, lw=0.8)
-    ax.plot([b["mean_pred"] for b in bins], [b["frac_pos"] for b in bins], marker="o", color=ACCENT, lw=1.2)
+    ax.plot([b.get("mean_prob", b.get("mean_pred")) for b in bins], [b.get("observed", b.get("frac_pos")) for b in bins], marker="o", color=ACCENT, lw=1.2)
     ax.set_xlabel("mean predicted probability", fontsize=7)
     ax.set_ylabel("observed positive rate", fontsize=7)
-    ax.set_title("Reliability (holdout, equal-mass bins)", fontsize=8)
+    ax.set_title("Reliability (holdout, 10 equal-width bins)", fontsize=8)
     ax.tick_params(labelsize=7)
     return _save(fig, name)
 
@@ -176,6 +176,13 @@ def fig_block(path: str | None, caption: str, width: str = "85%") -> str:
     if not path:
         return f"#text(fill: rgb(\"{MUTED}\"))[_Chart not available: {esc(caption)} (NOT RUN)._]\n"
     return f"#figure(image(\"{path}\", width: {width}), caption: [{esc(caption)}])\n"
+
+
+def best_k_ari(ev: dict[str, Any]) -> Any:
+    ks = pick(ev, "unsupervised_clustering.k_sweep", []) or []
+    best = pick(ev, "unsupervised_clustering.best_k_by_silhouette")
+    row = next((r for r in ks if r.get("k") == best), None)
+    return f"{fmt(row['ari_vs_labels'])} / {fmt(row['nmi_vs_labels'])} (k={best})" if row else None
 
 
 # ---------------------------------------------------------------- document
@@ -279,8 +286,13 @@ controls instead.
     counts = pick(audit, "counts", {}) or {}
     reg_rows = pick(registry, "datasets", []) or []
     if reg_rows:
-        add(table(["Dataset", "Licence", "Rows", "Range", "Consumed by", "sha256"],
-                  [[r.get("id"), r.get("licence"), r.get("rows"), r.get("range"), ", ".join(r.get("consumers", [])), (r.get("sha256") or "")[:12]] for r in reg_rows],
+        def size(r: dict[str, Any]) -> str:
+            if r.get("rows") is not None:
+                return f"{r['rows']:,} rows"
+            return f"{r['bytes'] / 1024:,.0f} KB" if r.get("bytes") else "-"
+
+        add(table(["Dataset", "Licence", "Size", "Status", "Consumed by", "sha256"],
+                  [[r.get("id"), r.get("licence"), size(r), r.get("status", "-"), ", ".join(r.get("consumers", [])), (r.get("sha256") or "-")[:12]] for r in reg_rows],
                   "(auto, auto, auto, auto, 1fr, auto)"))
     else:
         add(table(["Dataset", "Licence / source", "Key count (from data_audit.json)"], [
@@ -377,17 +389,17 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
         ["Weighted-F1", "support-weighted F1", "Population view", m(f"{ho}.weighted_f1"), "report only"],
         ["MCC", "corr(y, y_hat)", "Single balanced binary summary", m(f"{ho}.mcc"), ">= 0.70"],
         ["AUPRC", "area under P-R", "Ranking quality on rare positives", m(f"{ho}.auprc"), ">= 0.95"],
-        ["ROC-AUC", "area under ROC", "Secondary; optimistic on imbalance", pick(ev, "statistics.holdout.roc_auc.value"), "report only"],
+        ["ROC-AUC", "area under ROC", "Secondary; optimistic on imbalance", pick(ev, "statistics.holdout_ci95.roc_auc.v"), "report only"],
         ["Brier", "mean (p - y)^2", "Probability accuracy", m(f"{ho}.brier"), "<= 0.08"],
         ["ECE", "sum_b |B|/N |acc_b - conf_b|", "Is '80 %' really 80 %?", m(f"{ho}.ece"), "<= 0.03"],
         ["Real-market FPR", "flags on untouched real blocks", "Alert fatigue on live data", pick(ev, "real_world.holdout_real_fpr"), "<= 0.08"],
-        ["Leave-one-ring-out recall (worst)", "recall on unseen ring type", "Generalisation to new shapes", min([v.get("hybrid_with_unsupervised_recall", 1) for v in (pick(ev, "leave_one_ring_type_out", {}) or {}).values() if isinstance(v, dict)] or [None]), ">= 0.40"],
+        ["Leave-one-ring-out recall (worst)", "recall on unseen ring type", "Generalisation to new shapes", min([v.get("deployed_recall", v.get("hybrid_with_unsupervised_recall", 1)) for v in (pick(ev, "leave_one_ring_type_out", {}) or {}).values() if isinstance(v, dict)] or [None]), ">= 0.40"],
         ["Leave-one-state-out AUPRC (worst)", "AUPRC on unseen state", "Geographic transfer", min([r.get("auprc", 1) for r in (pick(ev, "leave_one_state_out", []) or [])] or [None]), ">= 0.88"],
         ["Silhouette", "mean (b-a)/max(a,b)", "Separation of regimes in screen space", m("unsupervised_clustering.silhouette_score_kmeans"), "report with k-sweep"],
         ["Davies-Bouldin", "mean max (s_i+s_j)/d_ij", "Lower is better", m("unsupervised_clustering.davies_bouldin_index"), "report only"],
-        ["ARI / NMI", "agreement of clusters with labels", "Do clusters mean anything?", pick(ev, "unsupervised_clustering.ari"), "report only"],
-        ["Conformal coverage", "share of negatives below threshold", "Guaranteed false-alarm bound", pick(ev, "conformal.coverage_holdout"), ">= 0.92"],
-        ["Abstain rate", "share in abstain band", "Honest uncertainty", pick(ev, "conformal.abstain_rate_holdout"), "<= 0.15"],
+        ["ARI / NMI", "agreement of clusters with labels", "Do clusters mean anything?", best_k_ari(ev), "report only"],
+        ["Conformal coverage", "share of negatives below threshold", "Guaranteed false-alarm bound", (None if pick(ev, "real_world.holdout_real_fpr") is None else round(1 - pick(ev, "real_world.holdout_real_fpr"), 4)), ">= 0.92"],
+        ["Abstain rate", "share in abstain band", "Honest uncertainty", pick(ev, "locked_holdout_2025_2026.ensemble_calibrated.abstain_rate"), "<= 0.15"],
         ["Tomato Macro-F1 / Potato Macro-F1", "as above", "Multi-crop transfer", f"{fmt(pick(tom, 'locked_holdout_2025_2026.ensemble_calibrated.macro_f1'))} / {fmt(pick(pot, 'locked_holdout_2025_2026.ensemble_calibrated.macro_f1'))}", ">= 0.85 / >= 0.75"],
         ["ONNX parity", "max |p_py - p_onnx|", "Export correctness", m("system_benchmarks.onnx.max_abs_diff"), "< 1e-4"],
         ["Inference latency", "ms per block (Python)", "Cost and speed", m("system_benchmarks.python_inference_ms_per_item"), "< 5 ms"],
@@ -405,41 +417,48 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     # ---- 7 results
     add("= Results\n")
     add("== Onion: locked 2025-2026 holdout (injected-pattern labels)\n")
-    variants = [("Ensemble calibrated", "ensemble_calibrated"), ("Ensemble raw", "ensemble_raw"), ("LightGBM only", "lightgbm_only"), ("IsolationForest", "isolation_forest_unsupervised")]
+    variants = [("Ensemble, per-state limits (deployed)", "ensemble_calibrated"), ("Ensemble, v3 single threshold", "ensemble_calibrated_global_threshold_v3"), ("Ensemble raw", "ensemble_raw"),
+                ("LightGBM only", "lightgbm_only"), ("IsolationForest (novelty)", "isolation_forest_unsupervised"), ("IsolationForest (no labels)", "isolation_forest_fully_unsupervised")]
     keys = ["threshold", "accuracy", "balanced_accuracy", "macro_precision", "critical_precision", "macro_recall", "critical_recall", "macro_f1", "weighted_f1", "mcc", "auprc", "brier", "ece"]
     rowsv = []
     for label, key in variants:
         blk = pick(ev, f"locked_holdout_2025_2026.{key}")
         if isinstance(blk, dict):
-            rowsv.append([label] + [fmt(blk.get(k)) for k in keys])
+            rowsv.append([label] + [fmt(blk.get(k)) if k != "threshold" or isinstance(blk.get(k), (int, float)) else "state" for k in keys])
     short = {"threshold": "Thr", "accuracy": "Acc", "balanced_accuracy": "Bal.Acc", "macro_precision": "P macro", "critical_precision": "P crit", "macro_recall": "R macro", "critical_recall": "R crit", "macro_f1": "Macro-F1", "weighted_f1": "W-F1", "mcc": "MCC", "auprc": "AUPRC", "brier": "Brier", "ece": "ECE"}
     add(table(["Model"] + [short[k] for k in keys], rowsv, None, "6.5pt"))
-    ci = pick(ev, "statistics.holdout", {}) or {}
+    ci = pick(ev, "statistics.holdout_ci95", {}) or {}
     if ci:
         add("== Uncertainty: 95 % market-block bootstrap intervals\n")
-        add(table(["Metric", "Point", "Lower", "Upper"], [[k, fmt(v.get("value")), fmt(v.get("lo")), fmt(v.get("hi"))] for k, v in ci.items() if isinstance(v, dict)]))
-    tests = pick(ev, "statistics.paired_tests", []) or []
+        add(table(["Metric", "Point", "Lower", "Upper"], [[k, fmt(v.get("v")), fmt(v.get("lo")), fmt(v.get("hi"))] for k, v in ci.items() if isinstance(v, dict)]))
+    nested = pick(ev, "cv_results.oof_nested_selection", {}) or {}
+    if nested:
+        add(f"Out-of-fold with weights and calibrator re-chosen without the scored fold (nested): Macro-F1 {fmt(nested.get('macro_f1'))}, critical recall {fmt(nested.get('critical_recall'))}; selection optimism {fmt(pick(ev, 'cv_results.selection_optimism_macro_f1'))} Macro-F1.\n")
+    tests = pick(ev, "statistics.paired_tests_vs_baselines", {}) or {}
     if tests:
-        add("== Paired comparisons against baselines\n")
-        add(table(["Comparison", "AUPRC diff", "95 % CI", "McNemar p"], [[t.get("name"), fmt(t.get("auprc_diff")), f"{fmt(t.get('lo'))} to {fmt(t.get('hi'))}", fmt(t.get("mcnemar_p"))] for t in tests]))
+        add("== Paired comparisons against simpler screens (same holdout rows)\n")
+        add(table(["Baseline", "Its AUPRC", "Ensemble gain", "95 % CI", "Bootstrap p", "McNemar p"],
+                  [[name, fmt(t.get("baseline_auprc")), fmt(pick(t, "auprc.diff")), f"{fmt(pick(t, 'auprc.lo'))} to {fmt(pick(t, 'auprc.hi'))}", fmt(pick(t, "auprc.p_value")), fmt(pick(t, "mcnemar.p_value"))] for name, t in tests.items()]))
     lorto = pick(ev, "leave_one_ring_type_out", {}) or {}
     if lorto:
         names = list(lorto.keys())
         p = chart_grouped("lorto", names, {
             "LightGBM only": [pick(lorto, f"{n}.lgb_only_recall") for n in names],
-            "Hybrid": [pick(lorto, f"{n}.hybrid_with_unsupervised_recall") for n in names],
+            "Deployed limit": [pick(lorto, f"{n}.deployed_recall") for n in names],
             "AUPRC": [pick(lorto, f"{n}.auprc") for n in names]}, "Leave-one-ring-type-out: recall on a ring shape never seen in training")
         add(fig_block(p, "Generalisation to unseen injected shapes"))
     unseen = pick(ev, "unseen_pattern_suite", {}) or {}
     if unseen:
         add("== Unseen-pattern suite (families never used in training)\n")
-        add(table(["Family", "Recall", "AUPRC", "n"], [[k, fmt(v.get("recall")), fmt(v.get("auprc")), v.get("n")] for k, v in unseen.items() if isinstance(v, dict)]))
+        add(table(["Family", "Recall at deployed limit", "Borderline", "AUPRC vs real negatives", "n"], [[k, fmt(v.get("deployed_recall")), fmt(v.get("borderline_rate")), fmt(v.get("auprc_vs_holdout_negatives")), v.get("n")] for k, v in unseen.items() if isinstance(v, dict)]))
     loso = pick(ev, "leave_one_state_out", []) or []
     if loso:
         p = chart_bars("loso", [r["state"] for r in loso], [r.get("auprc") for r in loso], "Leave-one-state-out AUPRC", "AUPRC", (0.5, 1.0))
         add(fig_block(p, "Transfer to a state never seen in training"))
     rel = pick(ev, "calibration.reliability_bins", []) or []
     prc = pick(ev, "curves.pr", {}) or {}
+    if isinstance(prc, list):
+        prc = {"Ensemble": {"recall": [r["recall"] for r in prc], "precision": [r["precision"] for r in prc]}}
     p1, p2 = chart_reliability("reliability", rel), chart_pr("pr", prc)
     if p1 or p2:
         add(f"#grid(columns: 2, gutter: 8pt, [{fig_block(p1, 'Reliability diagram').strip()}], [{fig_block(p2, 'Precision-recall curves').strip()}])\n")
@@ -448,11 +467,14 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
         p = chart_line("ksweep", [r["k"] for r in ks], {"silhouette": [r["silhouette"] for r in ks]}, "KMeans k-sweep", "k")
         add(fig_block(p, "Silhouette by number of clusters", "55%"))
         add(table(["k", "Silhouette", "Davies-Bouldin", "Calinski-Harabasz", "GMM BIC", "ARI", "NMI"],
-                  [[r.get("k"), fmt(r.get("silhouette")), fmt(r.get("davies_bouldin")), fmt(r.get("calinski_harabasz"), 1), fmt(r.get("gmm_bic"), 1), fmt(r.get("ari")), fmt(r.get("nmi"))] for r in ks]))
+                  [[r.get("k"), fmt(r.get("silhouette")), fmt(r.get("davies_bouldin")), fmt(r.get("calinski_harabasz"), 1), fmt(r.get("gmm_bic"), 1), fmt(r.get("ari_vs_labels")), fmt(r.get("nmi_vs_labels"))] for r in ks]))
+        hd = pick(ev, "unsupervised_clustering.hdbscan", {}) or {}
+        if hd:
+            add(f"HDBSCAN: {hd.get('clusters')} clusters, noise fraction {fmt(hd.get('noise_fraction'))}, ARI on clustered rows {fmt(hd.get('ari_vs_labels'))}. {esc(pick(ev, 'unsupervised_clustering.reading', ''))}\n")
     shift = pick(ev, "shift_diagnosis", {}) or {}
     if shift:
         add("== Train versus holdout shift\n")
-        add(f"Adversarial validation AUC (can a model tell 2014-2024 blocks from 2025-2026 blocks?): {fmt(shift.get('adversarial_auc'))}. {esc(shift.get('explanation', ''))}\n")
+        add(f"Adversarial validation AUC (can a model tell 2014-2024 blocks from 2025-2026 blocks?): {fmt(shift.get('adversarial_auc_real_blocks', shift.get('adversarial_auc')))}. {esc(shift.get('explanation', ''))}\n")
         if shift.get("psi_top"):
             add(table(["Feature", "PSI"], [[r["feature"], fmt(r["psi"])] for r in shift["psi_top"]]))
     shap_g = pick(ev, "shap.by_group", {}) or {}
@@ -464,8 +486,13 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     rw = pick(ev, "real_world", {}) or {}
     k = pick(ev, "kurnool_2021_real_world_test", {}) or {}
     rwrows = [["Kurnool APMC, Aug 2021 (documented allegation)", f"peak probability {fmt(k.get('peak_prob_around_claim'))}, flagged {fmt(k.get('any_flagged_around_claim'))}"]]
-    for e in rw.get("events", []) or []:
-        rwrows.append([e.get("name"), f"flag rate {fmt(e.get('flag_rate'))} on {e.get('n_blocks')} real blocks (lower is better: these are explainable shocks)"])
+    for name, e in (rw.get("flag_rate_by_policy_regime") or {}).items():
+        rwrows.append([f"Policy period: {name}", f"flag rate {fmt(e.get('v'))} ({fmt(e.get('lo'))} to {fmt(e.get('hi'))}) on {e.get('blocks')} untouched blocks"])
+    for name, e in (rw.get("flag_rate_in_shocks") or {}).items():
+        rwrows.append([f"Shock: {name.replace('_', ' ')}", f"flag rate {fmt(e.get('v'))} ({fmt(e.get('lo'))} to {fmt(e.get('hi'))}) on {e.get('blocks')} untouched blocks"])
+    for key in ("precision_at_k", "enam_slice"):
+        if isinstance(rw.get(key), dict):
+            rwrows.append([key.replace("_", " "), f"{rw[key].get('status')}: {rw[key].get('reason')}"])
     if rw.get("holdout_real_fpr") is not None:
         rwrows.append(["All untouched real 2025-2026 blocks", f"false-alarm rate {fmt(rw.get('holdout_real_fpr'))}"])
     add(table(["Check", "Result"], rwrows, "(1fr, 1.4fr)"))

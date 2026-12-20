@@ -14,7 +14,7 @@
     },
     "P3": {
       "name": "ML correctness and statistics",
-      "status": "PLANNED"
+      "status": "DONE"
     },
     "P4": {
       "name": "Backend hardening (typed API)",
@@ -44,49 +44,49 @@
       "F2",
       "Labels are synthetic ring injections; headline metrics measure detection of our own simulator",
       "P3",
-      "OPEN"
+      "FIXED (three evidence families reported separately)"
     ],
     [
       "F3",
       "Weak generalization to unseen ring shapes (leave-one-ring-type-out)",
       "P3",
-      "OPEN"
+      "PARTIAL (measured; ring6 lag-copy and ring1 remain weak)"
     ],
     [
       "F4",
       "Threshold drift: real-market false-positive rate rises from OOF to holdout",
       "P3",
-      "OPEN"
+      "FIXED (per-state conformal limits; holdout real FPR 10.7% -> 9.1%)"
     ],
     [
       "F5",
       "Holdout scores beat cross-validation scores without an explanation",
       "P3",
-      "OPEN"
+      "FIXED (shift diagnosed: recipe + era)"
     ],
     [
       "F6",
       "Ensemble weights tuned on the same OOF predictions used for reporting",
       "P3",
-      "OPEN"
+      "FIXED (nested selection reported)"
     ],
     [
       "F7",
       "IsolationForest fit on negatives only; weak silhouette reported without context",
       "P3",
-      "OPEN"
+      "FIXED (k-sweep, GMM, HDBSCAN, unsupervised IF)"
     ],
     [
       "F8",
       "Potato weak; carrot only state aggregate",
       "P3",
-      "OPEN"
+      "PARTIAL (diagnosed by state/season; thin-state abstention; potato still weak)"
     ],
     [
       "F9",
       "No confidence intervals or paired significance tests",
       "P3",
-      "OPEN"
+      "FIXED (market bootstrap CIs, McNemar, paired AUPRC)"
     ],
     [
       "F10",
@@ -98,7 +98,7 @@
       "F11",
       "API loads model bundles with pickle",
       "P4",
-      "OPEN"
+      "FIXED in models (pickle-free saved stack); API switch in P4"
     ],
     [
       "F12",
@@ -158,25 +158,25 @@
       "F21",
       "Legacy seeds 20261213 and default_rng(1)",
       "P3",
-      "OPEN"
+      "FIXED"
     ],
     [
       "F22",
       "Legacy trainer: 8 threads and shuffled market split",
       "P3",
-      "OPEN"
+      "FIXED (legacy trainer removed)"
     ],
     [
       "F23",
       "Metric inflation: AI hit counted together with repeat rule",
       "P3",
-      "OPEN"
+      "FIXED (look and repeat counted separately)"
     ],
     [
       "F24",
       "Look-ahead normalisation in legacy block builder",
       "P3",
-      "OPEN"
+      "FIXED (legacy block builder removed)"
     ],
     [
       "F25",
@@ -194,7 +194,7 @@
       "F27",
       "Kerala variety heuristic causes false look flags; flags above peers",
       "P2/P3",
-      "PARTIAL (stability check; scoring in P3)"
+      "FIXED (stability check + variety and above-peer guards)"
     ],
     [
       "F28",
@@ -224,7 +224,7 @@
       "F32",
       "No real-event backtest beyond Kurnool; no eNAM slice",
       "P2/P3",
-      "OPEN"
+      "PARTIAL (policy-period and shock flag rates; eNAM BLOCKED)"
     ],
     [
       "F33",

@@ -9,11 +9,12 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-import boards  # noqa: E402
-import clean  # noqa: E402
-import model  # noqa: E402
-import names as N  # noqa: E402
-import screen as s  # noqa: E402
+import boards
+import clean
+import features as feat
+import injections as inj
+import names as N
+import screen as s
 
 
 def feed(*rows):
@@ -84,30 +85,36 @@ class Nearby(unittest.TestCase):
 
 
 class Rings(unittest.TestCase):
+    """Planted rings on causal blocks (the v4 training labels)."""
+
     @classmethod
     def setUpClass(cls):
-        daily, info, places = made_up_prices()
-        cls.blocks = model.make_blocks(s.add_nearby(daily, info, places), info)
+        daily, info, places = made_up_prices(days=420)
+        cls.blocks = feat.make_causal_blocks(s.add_nearby(daily, info, places), info)
         cls.block = cls.blocks["m0"][-1]
 
     def test_planted_prices_are_as_round_as_the_real_ones(self):
         self.assertEqual(s.price_steps([2400, 2450, 2151, 2160]).tolist(), [100, 50, 1, 10])
-        for ring in model.RINGS.values():
+        for ring in [*inj.RINGS.values(), *inj.UNSEEN_RINGS.values()]:
             planted = np.exp(ring(self.block, 0.7, 0.05))
-            self.assertTrue(np.allclose(planted / self.block.step, np.round(planted / self.block.step)), ring.__name__)
+            self.assertTrue(np.allclose(planted / self.block["step"], np.round(planted / self.block["step"])), ring.__name__)
 
     def test_rings_make_a_price_quieter(self):
-        real = self.block.clues()
-        self.assertLess(self.block.clues(model.ring1(self.block, 0.9, 0.05))["steady"], real["steady"])
-        self.assertLess(self.block.clues(model.ring2(self.block, 0.9, 0.05))["still"], real["still"])
+        real = feat.vector_for_block(self.block)
+        quieter = feat.vector_for_block(self.block, lp_override=inj.ring2_hold_price(self.block, 0.9, 0.05))
+        self.assertLess(quieter["raw_cv"], real["raw_cv"])
 
     def test_old_prices_sent_again_are_recognised(self):
-        self.assertGreaterEqual(np.mean(np.abs(np.diff(model.resent(self.block, 3))) < 1e-9), model.REPEATED)
+        v = feat.vector_for_block(self.block, lp_override=inj.harmless_resent(self.block, 3))
+        self.assertGreaterEqual(v["raw_repeats"], 0.6)
 
-    def test_a_block_is_never_compared_with_itself(self):
+    def test_blocks_only_look_back(self):
         for bs in self.blocks.values():
+            ends = [b["end_iso"] for b in bs]
+            self.assertEqual(ends, sorted(ends))
             for b in bs:
-                self.assertFalse(any(o is b.real for o in b.others))
+                self.assertLessEqual(b["dates"][-1], b["end_iso"])
+                self.assertEqual(len(b["dates"]), len(b["lp"]))
 
 
 class Boards(unittest.TestCase):

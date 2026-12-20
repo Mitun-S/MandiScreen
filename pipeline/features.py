@@ -405,6 +405,7 @@ def make_causal_blocks(
                     "state": m["state"],
                     "start_iso": cur["start_iso"],
                     "end_iso": cur["end_iso"],
+                    "dates": [str(pd.Timestamp(d).date()) for d in cur["dates"]],
                     "lp": cur["lp"],
                     "near": cur["near"],
                     "moves": cur["moves"],

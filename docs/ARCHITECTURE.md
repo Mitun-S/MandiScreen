@@ -7,7 +7,7 @@ Short reference for anyone extending the project. Details live in the code and i
 |---|---|---|
 | L1 client | React 19 + Vite PWA, ECharts, MapLibre, service worker offline cache, 7 languages | `web/src/`, `web/public/sw.js` |
 | L2 API / DB | Litestar on Granian, msgspec types, DuckDB (analytics, read-only) + SQLite WAL (feedback, offers, alerts, audit) | `backend/`, `pipeline/db.py` |
-| L3 engine | Causal Huber–Imhof screens, LightGBM/ExtraTrees/logistic ensemble, isotonic/Platt calibration, conformal threshold, SHAP, ONNX | `pipeline/features.py`, `pipeline/train_eval.py`, `pipeline/train_multicrop.py` |
+| L3 engine | Causal Huber–Imhof screens, LightGBM/ExtraTrees/logistic/IsolationForest ensemble, isotonic/Platt calibration, per-state split-conformal limits, TreeSHAP, pickle-free saved models, ONNX | `pipeline/features.py`, `pipeline/injections.py`, `pipeline/stack.py`, `pipeline/ml_stats.py`, `pipeline/train_eval.py`, `pipeline/train_multicrop.py`, `pipeline/score_markets.py` |
 | L4 agent / cloud / ops | Case agent with verifier gate, storage/secret/scheduler adapters (local, Azure, AWS), CI, federated simulation | `backend/agent/`, `backend/adapters/`, `.github/workflows/`, `pipeline/fl_sim.py` |
 
 ## Data flow
@@ -15,8 +15,12 @@ Short reference for anyone extending the project. Details live in the code and i
 1. Ingest (`pipeline/ingest_*.py`, `pipeline/fetch*.py`) → raw files under `data/`.
 2. `pipeline/db.py` builds `data/mandiscreen.duckdb` and Parquet snapshots.
 3. `pipeline/train_eval.py` (onion) and `pipeline/train_multicrop.py` (tomato, potato, carrot) write models to
-   `data/model/`, reports to `eval_report.json` and `artifacts/`.
-4. `backend/app.py` serves everything under `/api/v1/*`; the web app reads only the API and keeps an offline copy.
+   `data/model/<crop>/` (LightGBM text + `stack.npz` + `stack.json` with sha256), reports to `eval_report.json`,
+   `artifacts/eval_report.json` and `artifacts/eval_manifest.json`.
+4. `pipeline/score_markets.py` rescores the newest prices with the saved model (no training) and
+   `pipeline/score.py` writes the app's JSON. `pipeline/refresh.py` runs the whole chain and the tests;
+   `pipeline/ingest_daily.py` fetches new days first and records each run.
+5. `backend/app.py` serves everything under `/api/v1/*`; the web app reads only the API and keeps an offline copy.
 
 ## Commands
 
@@ -26,4 +30,6 @@ See `Justfile`: `just db`, `just eval`, `just serve`, `just test`, `just build-w
 
 - `SEED = 42` everywhere (`pipeline/config.py:seed_everything`).
 - Never shuffle time series; splits are grouped by market, state or time.
+- Never pickle models: `stack.Stack.save/load` writes plain arrays and refuses files whose sha256 changed.
+- Synthetic-label metrics, unseen-shape checks and real-world checks are reported separately.
 - Secrets only from environment variables (`.env` is git-ignored; `.env.example` lists names).

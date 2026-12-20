@@ -1,5 +1,5 @@
-"""The measurements behind the "has the price gone quiet?" check. score.py and model.py both use this file,
-so the app and the test can never drift apart.
+"""The measurements behind the "has the price gone quiet?" check: nearby-market prices, price steps and block
+measures. features.py builds the model inputs from these, so the app and the evaluation can never drift apart.
 
 A ring (buyers or sellers who secretly agree on a price) leaves two marks: the price stops moving freely, and it sits
 lower or higher than it should. So each market's history is cut into blocks of 25 price reports, and every block is
