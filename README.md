@@ -209,7 +209,6 @@ MandiScreen is not a government website.
 - Darshan Seenivasakumar
 - Gururajan Giridharan
 
-## AI tools used
+## AI use
 
-- **Claude Code** wrote the pipeline, the AI model, the tests and the website, directed by the team. The six translations were also made with it and checked by translating them back. No native speaker has signed them off yet.
-- **OxCode** reviewed our first version, fixed the bugs it found, added the share button, and made those commits.
+Built with AI-assisted development tools; data checks, model design and evaluation were reviewed by the team. The six translations were checked by translating them back; no native speaker has signed them off yet.

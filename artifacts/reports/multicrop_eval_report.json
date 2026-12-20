@@ -298,7 +298,7 @@
         ]
       },
       "onnx": {
-        "path": "D:\\Antigravity IDE\\Projects\\MandiScreen\\data\\model\\lightgbm_tomato_v3.onnx",
+        "path": "data/model/lightgbm_tomato_v3.onnx",
         "size_kb": 634.3,
         "max_abs_diff": 1e-07,
         "parity_ok": true
@@ -784,7 +784,7 @@
         ]
       },
       "onnx": {
-        "path": "D:\\Antigravity IDE\\Projects\\MandiScreen\\data\\model\\lightgbm_potato_v3.onnx",
+        "path": "data/model/lightgbm_potato_v3.onnx",
         "size_kb": 710.1,
         "max_abs_diff": 1e-07,
         "parity_ok": true

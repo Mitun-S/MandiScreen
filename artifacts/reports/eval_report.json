@@ -553,7 +553,7 @@
     "process_rss_mb": 540.1,
     "total_train_eval_seconds": 318.66,
     "onnx": {
-      "path": "D:\\Antigravity IDE\\Projects\\MandiScreen\\data\\model\\lightgbm_screen.onnx",
+      "path": "data/model/lightgbm_screen.onnx",
       "size_kb": 712.4,
       "max_abs_diff": 1e-07,
       "parity_ok": true

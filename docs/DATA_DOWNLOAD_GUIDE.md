@@ -20,7 +20,7 @@
 
 ### Option A — Free Personal `DATA_GOV_KEY` (Recommended, ~2 min setup)
 1. Register free at [data.gov.in](https://data.gov.in) → **My Account** → **API Key**.
-2. Create `.env` in `D:\Antigravity IDE\Projects\MandiScreen`:
+2. Create `.env` in the repository root:
    ```env
    DATA_GOV_KEY=your_personal_key_here
    ```

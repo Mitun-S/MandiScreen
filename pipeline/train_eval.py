@@ -293,7 +293,7 @@ def _export_onnx_and_verify(booster: lgb.Booster, X_sample: np.ndarray, feat_col
     py_out = expit(booster.predict(pd.DataFrame(batch, columns=feat_cols), raw_score=True))
     max_diff = float(np.max(np.abs(py_out - onnx_out)))
     return {
-        "path": str(out_path),
+        "path": out_path.resolve().relative_to(ROOT.resolve()).as_posix(),
         "size_kb": round(out_path.stat().st_size / 1024.0, 1),
         "max_abs_diff": round(max_diff, 7),
         "parity_ok": bool(max_diff < 1e-3),
