@@ -22,3 +22,5 @@ data/bulk/*/*.zip
 .hypothesis/
 .pytest_cache/
 .ruff_cache/
+docs/dossier/main.typ
+docs/dossier/fig/

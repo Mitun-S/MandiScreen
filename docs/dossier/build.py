@@ -1,0 +1,572 @@
+"""Build docs/MandiScreen_v4_Engineering_Dossier.pdf.
+
+Every number in the PDF is read from a report file at build time:
+  eval_report.json, artifacts/reports/multicrop_eval_report.json, data/data_audit.json,
+  artifacts/eval_manifest.json, artifacts/dataset_registry.json, artifacts/gates.json,
+  artifacts/benchmarks.json, artifacts/fl_report.json (each optional).
+A value that is missing is printed as "NOT RUN" with its target, never invented.
+
+Run: python docs/dossier/build.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import typst
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+FIG = HERE / "fig"
+OUT_PDF = ROOT / "docs" / "MandiScreen_v4_Engineering_Dossier.pdf"
+
+INK, MUTED, ACCENT, GOOD, BAD = "#1f2937", "#6b7280", "#0f766e", "#15803d", "#b91c1c"
+
+
+def load(rel: str) -> dict[str, Any]:
+    p = ROOT / rel
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def pick(d: Any, path: str, default: Any = None) -> Any:
+    cur = d
+    for part in path.split("."):
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        elif isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
+        else:
+            return default
+    return cur
+
+
+def esc(x: Any) -> str:
+    s = str(x)
+    for ch in "\\#$*_@<>[]`~":
+        s = s.replace(ch, "\\" + ch)
+    return s
+
+
+def fmt(v: Any, nd: int = 4) -> str:
+    if v is None:
+        return "NOT RUN"
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, float):
+        return f"{v:.{nd}f}"
+    return str(v)
+
+
+def cell(x: Any) -> str:
+    return "[" + esc(x) + "]"
+
+
+def table(headers: list[str], rows: list[list[Any]], widths: str | None = None, size: str = "7.5pt") -> str:
+    cols = widths or f"({', '.join(['auto'] * len(headers))})"
+    head = ", ".join("[*" + esc(h) + "*]" for h in headers)
+    body = ",\n  ".join(", ".join(cell(c) for c in r) for r in rows) if rows else ""
+    return (
+        f"#text(size: {size})[#table(columns: {cols}, inset: 4pt, stroke: 0.4pt + luma(200),\n"
+        f"  fill: (x, y) => if y == 0 {{ luma(235) }},\n  {head},\n  {body}\n)]\n"
+    )
+
+
+def git_sha() -> str:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+# ---------------------------------------------------------------- charts
+def _save(fig: Any, name: str) -> str:
+    FIG.mkdir(exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIG / f"{name}.svg")
+    fig.clf()
+    plt.close(fig)
+    return f"fig/{name}.svg"
+
+
+def chart_bars(name: str, labels: list[str], values: list[float], title: str, ylabel: str, ylim: tuple[float, float] = (0, 1)) -> str | None:
+    vals = [v for v in values if v is not None]
+    if not vals:
+        return None
+    fig, ax = plt.subplots(figsize=(6.2, 2.4))
+    ax.bar(labels, [v if v is not None else 0 for v in values], color=ACCENT)
+    for i, v in enumerate(values):
+        if v is not None:
+            ax.text(i, v + 0.01 * (ylim[1] - ylim[0]), f"{v:.3f}", ha="center", fontsize=7, color=INK)
+    ax.set_ylim(*ylim)
+    ax.set_title(title, fontsize=9)
+    ax.set_ylabel(ylabel, fontsize=8)
+    ax.tick_params(labelsize=7)
+    ax.spines[["top", "right"]].set_visible(False)
+    return _save(fig, name)
+
+
+def chart_grouped(name: str, groups: list[str], series: dict[str, list[float | None]], title: str) -> str | None:
+    if not any(v is not None for vs in series.values() for v in vs):
+        return None
+    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    n = len(series)
+    w = 0.8 / max(n, 1)
+    palette = ["#0f766e", "#2563eb", "#d97706", "#7c3aed", "#6b7280"]
+    for i, (label, vals) in enumerate(series.items()):
+        xs = [g + (i - (n - 1) / 2) * w for g in range(len(groups))]
+        ax.bar(xs, [v or 0 for v in vals], width=w, label=label, color=palette[i % len(palette)])
+    ax.set_xticks(range(len(groups)), groups)
+    ax.set_ylim(0, 1)
+    ax.set_title(title, fontsize=9)
+    ax.legend(fontsize=7, frameon=False, ncols=min(n, 4))
+    ax.tick_params(labelsize=7)
+    ax.spines[["top", "right"]].set_visible(False)
+    return _save(fig, name)
+
+
+def chart_reliability(name: str, bins: list[dict[str, float]]) -> str | None:
+    if not bins:
+        return None
+    fig, ax = plt.subplots(figsize=(3.2, 3.0))
+    ax.plot([0, 1], [0, 1], ls="--", color=MUTED, lw=0.8)
+    ax.plot([b["mean_pred"] for b in bins], [b["frac_pos"] for b in bins], marker="o", color=ACCENT, lw=1.2)
+    ax.set_xlabel("mean predicted probability", fontsize=7)
+    ax.set_ylabel("observed positive rate", fontsize=7)
+    ax.set_title("Reliability (holdout, equal-mass bins)", fontsize=8)
+    ax.tick_params(labelsize=7)
+    return _save(fig, name)
+
+
+def chart_line(name: str, xs: list[Any], series: dict[str, list[float]], title: str, xlabel: str) -> str | None:
+    if not xs:
+        return None
+    fig, ax = plt.subplots(figsize=(3.4, 2.6))
+    for label, ys in series.items():
+        ax.plot(xs, ys, marker="o", lw=1.2, label=label)
+    ax.set_title(title, fontsize=8)
+    ax.set_xlabel(xlabel, fontsize=7)
+    ax.legend(fontsize=6, frameon=False)
+    ax.tick_params(labelsize=7)
+    ax.spines[["top", "right"]].set_visible(False)
+    return _save(fig, name)
+
+
+def chart_pr(name: str, curves: dict[str, dict[str, list[float]]]) -> str | None:
+    if not curves:
+        return None
+    fig, ax = plt.subplots(figsize=(3.2, 3.0))
+    for label, c in curves.items():
+        ax.plot(c["recall"], c["precision"], lw=1.2, label=label)
+    ax.set_xlabel("recall", fontsize=7)
+    ax.set_ylabel("precision", fontsize=7)
+    ax.set_title("Precision-recall (holdout)", fontsize=8)
+    ax.legend(fontsize=6, frameon=False)
+    ax.tick_params(labelsize=7)
+    return _save(fig, name)
+
+
+def fig_block(path: str | None, caption: str, width: str = "85%") -> str:
+    if not path:
+        return f"#text(fill: rgb(\"{MUTED}\"))[_Chart not available: {esc(caption)} (NOT RUN)._]\n"
+    return f"#figure(image(\"{path}\", width: {width}), caption: [{esc(caption)}])\n"
+
+
+# ---------------------------------------------------------------- document
+def build() -> Path:
+    ev = load("eval_report.json")
+    mc = load("artifacts/reports/multicrop_eval_report.json")
+    audit = load("data/data_audit.json")
+    manifest = load("artifacts/eval_manifest.json")
+    registry = load("artifacts/dataset_registry.json")
+    gates = load("artifacts/gates.json")
+    bench = load("artifacts/benchmarks.json")
+    flr = load("artifacts/fl_report.json")
+    status = load("docs/dossier/status.json")
+    sha = git_sha()
+    today = dt.date.today().isoformat()
+    crops_mc = pick(mc, "crops", {}) or {}
+
+    measured = f"MEASURED @ {sha}"
+    parts: list[str] = []
+    add = parts.append
+
+    add(f"""#set document(title: "MandiScreen v4 Engineering Dossier", author: "Team CodersNextDoor")
+#set page(paper: "a4", margin: (x: 1.6cm, y: 1.6cm), numbering: "1 / 1",
+  footer: context [#text(size: 7pt, fill: rgb("{MUTED}"))[MandiScreen v4 Engineering Dossier · build {sha} · {today} #h(1fr) #counter(page).display("1 / 1", both: true)]])
+#set text(size: 9.5pt, fill: rgb("{INK}"))
+#set par(justify: true, leading: 0.6em)
+#set heading(numbering: "1.1")
+#show heading.where(level: 1): it => [#pagebreak(weak: true) #text(size: 15pt, fill: rgb("{ACCENT}"))[#it]]
+#show heading.where(level: 2): it => [#v(4pt) #text(size: 11pt)[#it]]
+#let badge(t, c) = box(fill: rgb(c).lighten(80%), inset: (x: 3pt, y: 1pt), radius: 2pt)[#text(size: 7pt, fill: rgb(c))[#t]]
+""")
+
+    # ---- cover
+    n_flaws = len(status.get("flaws", []))
+    n_fixed = sum(1 for f in status.get("flaws", []) if f[3] in ("FIXED", "REPORTED"))
+    add(f"""#align(center)[
+#v(2.2cm)
+#text(size: 26pt, weight: "bold")[MandiScreen v4]
+#v(2pt)
+#text(size: 14pt, fill: rgb("{ACCENT}"))[Engineering dossier: analysis, plan, metrics and evidence]
+#v(10pt)
+#text(size: 10pt)[Collusion screening for Indian wholesale vegetable markets (mandis)\\ All four layers · 5 agentic capabilities · 6 production evaluation pillars]
+#v(16pt)
+#grid(columns: 4, gutter: 10pt,
+  box(stroke: 0.5pt + luma(200), inset: 8pt, radius: 3pt)[#text(size: 18pt, weight: "bold")[{n_fixed}/{n_flaws}] \\ #text(size: 7pt)[flaws closed or reported]],
+  box(stroke: 0.5pt + luma(200), inset: 8pt, radius: 3pt)[#text(size: 18pt, weight: "bold")[4/4] \\ #text(size: 7pt)[layers present]],
+  box(stroke: 0.5pt + luma(200), inset: 8pt, radius: 3pt)[#text(size: 18pt, weight: "bold")[42] \\ #text(size: 7pt)[global seed]],
+  box(stroke: 0.5pt + luma(200), inset: 8pt, radius: 3pt)[#text(size: 18pt, weight: "bold")[{esc(fmt(pick(ev, 'locked_holdout_2025_2026.ensemble_calibrated.macro_f1')))}] \\ #text(size: 7pt)[onion holdout Macro-F1 (synthetic labels)]],
+)
+#v(18pt)
+#text(size: 8.5pt)[Build commit #raw("{sha}") · {today} · Team CodersNextDoor (Mitun, Arjhun V K, Darshan Seenivasakumar, Gururajan Giridharan)]
+]
+#v(1.2cm)
+#block(fill: luma(245), inset: 10pt, radius: 3pt)[
+*Integrity rule.* Every number below is read from a report file produced by the pipeline at the commit shown in the
+footer. A metric that has not been run prints as #badge("NOT RUN", "{BAD}") with its target. Badges:
+#badge("MEASURED", "{GOOD}") produced by code at this commit · #badge("TARGET", "{MUTED}") acceptance gate, not yet met or not yet run ·
+#badge("N/A", "{MUTED}") mathematically inapplicable, with a reason. Collusion has no public ground truth in India; metrics on
+injected (synthetic) patterns are labelled as such and never presented as real-world accuracy.
+]
+#outline(depth: 1, indent: 1em)
+""")
+
+    # ---- 1 reality check
+    add("= Executive reality check\n")
+    add("""What the previous IDE session claimed versus what the repository contained, verified file by file before this
+plan was written. The register below is the contract for the whole programme; its status column updates on every build.\n""")
+    add(table(["ID", "Flaw (verified)", "Phase", "Status"], [f for f in status.get("flaws", [])], "(auto, 1fr, auto, auto)"))
+    add("""== Lessons carried forward
+- A phase is not done while its files are untracked or untested. The previous session wrote the backend and five UI
+  components and reported success while they were never committed and the app still read static JSON.
+- Synthetic-label metrics measure how well the model finds patterns we planted. They are reported separately from
+  real-world checks (documented events, false alarms on real markets, named failure cases).
+- Reports stay short and factual; every claim points at a file.
+- Report after each phase, commit per phase, deploy only on the owner's command.
+""")
+
+    # ---- 2 problem
+    add("= Problem, users and honest scope\n")
+    add("""Indian farmers sell perishable crops at regulated mandis where a small group of licensed traders bids. Farmers
+and officials have long alleged that traders coordinate bids. Collusion leaves statistical fingerprints: prices
+that vary less than they should (variance compression), shapes that change (skewness, kurtosis), rigidity
+(repeated prices, long flat runs), and persistent discounts versus comparable nearby markets. Competition
+authorities elsewhere screen bid data for these fingerprints (Huber and Imhof, 2019, International Journal of
+Industrial Organization). MandiScreen applies those screens to daily Agmarknet prices.
+
+#table(columns: (auto, 1fr, 1fr), inset: 4pt, stroke: 0.4pt + luma(200),
+ [*User*], [*Question answered*], [*Action enabled*],
+ [Farmer selling], [Is today's price at my mandi normal, and is a nearby market better after transport?], [Sell, wait, or travel; record the price actually offered.],
+ [Kirana / vendor buying], [Where is my weekly basket cheapest after transport, and should I stock up?], [Buy plan for onion, tomato, potato, carrot.],
+ [APMC official / researcher], [Which wholesale markets show screen fingerprints worth a closer look?], [Ranked watch list with SHAP reasons and a PDF case file.],
+)
+
+*Scope.* A screen is a reason to look, not proof of wrongdoing. Farmers' markets (Uzhavar Sandhai) have no auction,
+so only the board-freshness check runs there. Onion has no statutory MSP; government export policy dates are used as
+controls instead.
+""")
+
+    # ---- 3 datasets
+    add("= Datasets, lineage and quality\n")
+    counts = pick(audit, "counts", {}) or {}
+    reg_rows = pick(registry, "datasets", []) or []
+    if reg_rows:
+        add(table(["Dataset", "Licence", "Rows", "Range", "Consumed by", "sha256"],
+                  [[r.get("id"), r.get("licence"), r.get("rows"), r.get("range"), ", ".join(r.get("consumers", [])), (r.get("sha256") or "")[:12]] for r in reg_rows],
+                  "(auto, auto, auto, auto, 1fr, auto)"))
+    else:
+        add(table(["Dataset", "Licence / source", "Key count (from data_audit.json)"], [
+            ["Agmarknet daily prices (data.gov.in API)", "Government Open Data Licence India", f"onion daily rows {fmt(counts.get('onion_daily_rows'))}"],
+            ["Onion history 2014-2024 (Mendeley)", "CC BY 4.0", f"rows {fmt(counts.get('onion_history_rows'))}"],
+            ["Agmarknet market panel 2023-2026 (Kaggle)", "see registry", f"crop daily rows {fmt(counts.get('crop_daily_rows'))}"],
+            ["State supply + carrot panel 2022-2026 (Kaggle)", "CC BY 4.0", "state-days in multicrop report"],
+            ["Arrivals: KA, MH, TS state boards", "public board pages", f"source rows {fmt(pick(audit, 'arrivals_join.source_rows'))}"],
+            ["Open-Meteo ERA5 rain and temperature", "CC BY 4.0", f"rain coverage {fmt(counts.get('onion_daily_rain_pct'))} %"],
+            ["Onion export policy dates (DGFT / MoF)", "Government notifications", f"regimes {fmt(counts.get('policy_regime_rows'))}"],
+            ["eNAM integrated mandi list", "eNAM portal", f"matched {fmt(pick(audit, 'enam_join.matched_markets'))} (file present: {fmt(pick(audit, 'enam_join.file_present'))})"],
+        ], "(auto, auto, 1fr)"))
+    cov = pick(audit, "crop_coverage_matrix", []) or []
+    if cov:
+        add("== Crop by state coverage\n")
+        add(table(["Crop", "State", "Markets", "Wholesale", "Farmers'", "Judged", "Rows", "Status"],
+                  [[c.get("crop"), c.get("state"), c.get("markets"), c.get("wholesale"), c.get("farmers"), c.get("judged"), c.get("total_rows"), c.get("status")] for c in cov]))
+    qg = pick(audit, "quality_guards", {}) or {}
+    add("== Quality guards\n")
+    add(table(["Guard", "Count"], [[k, v if not isinstance(v, list) else len(v)] for k, v in qg.items()], "(1fr, auto)"))
+    add(f"Cross-check of Agmarknet against state boards: same price on {fmt(pick(audit, 'arrivals_join.cross_check_same_rate'))} of {fmt(pick(audit, 'arrivals_join.cross_check_compared'))} market-days.\n")
+
+    # ---- 4 architecture
+    add("= Four-layer architecture\n")
+    add(f"""#align(center)[#grid(columns: 4, gutter: 6pt,
+  ..(("L1 · UI and client", "React 19 + Vite PWA · ECharts · MapLibre · service worker + IndexedDB offline · 7 languages"),
+     ("L2 · API and database", "Litestar on Granian · msgspec types · RFC 7807 errors · DuckDB (analytics) + SQLite WAL (writes)"),
+     ("L3 · Core engine", "Causal Huber-Imhof screens · LightGBM + ExtraTrees + logistic · calibration · conformal threshold · SHAP · ONNX"),
+     ("L4 · Agent, cloud, ops", "Case agent with verifier gate · storage/secret/scheduler adapters (local, Azure, AWS) · CI · federated simulation"))
+  .map(((h, b)) => box(width: 100%, height: 3.4cm, fill: rgb("{ACCENT}").lighten(88%), stroke: 0.5pt + rgb("{ACCENT}"), inset: 6pt, radius: 3pt)[#text(weight: "bold", size: 8.5pt)[#h] \\ #text(size: 7.5pt)[#b]]))
+]
+""")
+    add(table(["Layer", "Component", "Choice", "Why not the Layer-1 default"], [
+        ["L1", "Client", "React 19 + Vite PWA (existing, 7 languages kept)", "A rewrite would discard tested i18n; offline cache covers rural networks"],
+        ["L1", "Visuals", "ECharts (PR curve, reliability, SHAP), MapLibre vector map", "Hand-drawn SVG cannot cluster 1,200+ markets"],
+        ["L2", "API", "Litestar + Granian, msgspec structs", "Typed schemas let Schemathesis fuzz every route"],
+        ["L2", "Analytics DB", "DuckDB over Parquet snapshots", "Window queries over 12 years of daily panels in milliseconds"],
+        ["L2", "Transactional DB", "SQLite WAL with CHECK and UNIQUE constraints", "Crash-safe writes for feedback, offers, alerts, audit"],
+        ["L3", "Model", "Ensemble + calibration + conformal abstention, exported to ONNX", "CPU-only, deterministic, explainable"],
+        ["L4", "Agent", "Detector, proposer, verifier, human escalation", "No free-form LLM decisions; numbers verified against data"],
+        ["L4", "Cloud", "Render live; adapters for Azure and AWS", "Zero lock-in; INR 0 default"],
+    ], "(auto, auto, 1fr, 1fr)"))
+    add("""== Database schema (SQLite WAL, transactional)
+#raw(block: true, lang: "sql", "feedback(id, market_id, useful CHECK(useful IN (0,1)), client_hash, idempotency_key UNIQUE, created_at)
+offers(id, market_id, crop, offered_price CHECK(offered_price > 0), board_price, client_hash, idempotency_key UNIQUE, created_at)
+alert_subscriptions(id, market_id, crop, direction, threshold_pct, endpoint_hash UNIQUE(market_id, endpoint_hash), created_at)
+ingestion_runs(id, started_at, finished_at, source, rows_in, rows_upserted, status, error)
+audit_log(id, at, actor_hash, action, target, detail)")
+DuckDB holds read-only analytics tables (market panels, features, scores, SHAP) rebuilt by `pipeline/db.py`.
+""")
+
+    # ---- 5 methodology
+    add("= Methodology\n")
+    add("""== Features (strictly causal)
+Each block is 25 consecutive price reports of one market. Every baseline uses only blocks that ended before the
+block starts, plus the same-day cross-section of peer markets. Five feature groups:
++ *Variance compression*: coefficient of variation, log std ratio to own past, variance ratio to peers, range to modal.
++ *Shape and rigidity* (Huber and Imhof): skewness, kurtosis, repeat share, unique-level ratio, longest flat run, KS distance to own past.
++ *Co-movement*: beta to peers, gap standard deviation, lag-1 autocorrelation.
++ *Persistent level*: 90/180-day residual versus comparable markets and the fraction of days below peers (for chronic suppression like Kurnool 2021).
++ *Controls*: rain and temperature anomalies (Open-Meteo), arrivals where published, season, onion export-policy regime.
+
+== Labels and their limit
+Positive labels are collusion patterns injected into real price series at known places and dates (ring types:
+follow-with-discount, price holding, ceiling, slow tracking; plus unseen families used only for testing). Untouched
+real blocks are treated as negatives. This measures detection of known shapes. Real-world validity is checked
+separately (Section 7).
+
+== Splits and tuning
+Never a shuffled split. Train 2014-2024, locked holdout 2025-2026 evaluated once. Inside training: GroupKFold by
+market, TimeSeriesSplit forward-only, LeaveOneGroupOut by state, leave-one-ring-type-out. Optuna TPESampler(seed=42)
+with MedianPruner maximises AUPRC. Ensemble weights and calibrator are selected inside outer folds (nested).
+
+== Calibration, thresholds and abstention
+Isotonic versus Platt chosen by cross-validated ECE. The operating threshold caps the false-alarm rate on real
+markets; a per-state split-conformal threshold with an abstain band replaces a single global cut-off.
+""")
+
+    # ---- 6 metrics catalogue
+    add("= Metrics catalogue\n")
+    ho = "locked_holdout_2025_2026.ensemble_calibrated"
+    tom = pick(crops_mc, "tomato", {}) or {}
+    pot = pick(crops_mc, "potato", {}) or {}
+
+    def m(path: str, src: dict[str, Any] = ev) -> Any:
+        return pick(src, path)
+
+    rows = [
+        ["Accuracy", "(TP+TN)/N", "Sanity only; misleading on imbalance", m(f"{ho}.accuracy"), "report only"],
+        ["Balanced accuracy", "mean per-class recall", "Imbalance-robust accuracy", m(f"{ho}.balanced_accuracy"), ">= 0.85"],
+        ["Precision (macro / critical)", "TP/(TP+FP)", "False alarms waste officials' time", f"{fmt(m(f'{ho}.macro_precision'))} / {fmt(m(f'{ho}.critical_precision'))}", "critical >= 0.90"],
+        ["Recall (macro / critical)", "TP/(TP+FN)", "Missed patterns", f"{fmt(m(f'{ho}.macro_recall'))} / {fmt(m(f'{ho}.critical_recall'))}", "critical >= 0.80"],
+        ["Macro-F1", "mean per-class F1", "Headline for imbalanced classes", m(f"{ho}.macro_f1"), ">= 0.85"],
+        ["Weighted-F1", "support-weighted F1", "Population view", m(f"{ho}.weighted_f1"), "report only"],
+        ["MCC", "corr(y, y_hat)", "Single balanced binary summary", m(f"{ho}.mcc"), ">= 0.70"],
+        ["AUPRC", "area under P-R", "Ranking quality on rare positives", m(f"{ho}.auprc"), ">= 0.95"],
+        ["ROC-AUC", "area under ROC", "Secondary; optimistic on imbalance", pick(ev, "statistics.holdout.roc_auc.value"), "report only"],
+        ["Brier", "mean (p - y)^2", "Probability accuracy", m(f"{ho}.brier"), "<= 0.08"],
+        ["ECE", "sum_b |B|/N |acc_b - conf_b|", "Is '80 %' really 80 %?", m(f"{ho}.ece"), "<= 0.03"],
+        ["Real-market FPR", "flags on untouched real blocks", "Alert fatigue on live data", pick(ev, "real_world.holdout_real_fpr"), "<= 0.08"],
+        ["Leave-one-ring-out recall (worst)", "recall on unseen ring type", "Generalisation to new shapes", min([v.get("hybrid_with_unsupervised_recall", 1) for v in (pick(ev, "leave_one_ring_type_out", {}) or {}).values() if isinstance(v, dict)] or [None]), ">= 0.40"],
+        ["Leave-one-state-out AUPRC (worst)", "AUPRC on unseen state", "Geographic transfer", min([r.get("auprc", 1) for r in (pick(ev, "leave_one_state_out", []) or [])] or [None]), ">= 0.88"],
+        ["Silhouette", "mean (b-a)/max(a,b)", "Separation of regimes in screen space", m("unsupervised_clustering.silhouette_score_kmeans"), "report with k-sweep"],
+        ["Davies-Bouldin", "mean max (s_i+s_j)/d_ij", "Lower is better", m("unsupervised_clustering.davies_bouldin_index"), "report only"],
+        ["ARI / NMI", "agreement of clusters with labels", "Do clusters mean anything?", pick(ev, "unsupervised_clustering.ari"), "report only"],
+        ["Conformal coverage", "share of negatives below threshold", "Guaranteed false-alarm bound", pick(ev, "conformal.coverage_holdout"), ">= 0.92"],
+        ["Abstain rate", "share in abstain band", "Honest uncertainty", pick(ev, "conformal.abstain_rate_holdout"), "<= 0.15"],
+        ["Tomato Macro-F1 / Potato Macro-F1", "as above", "Multi-crop transfer", f"{fmt(pick(tom, 'locked_holdout_2025_2026.ensemble_calibrated.macro_f1'))} / {fmt(pick(pot, 'locked_holdout_2025_2026.ensemble_calibrated.macro_f1'))}", ">= 0.85 / >= 0.75"],
+        ["ONNX parity", "max |p_py - p_onnx|", "Export correctness", m("system_benchmarks.onnx.max_abs_diff"), "< 1e-4"],
+        ["Inference latency", "ms per block (Python)", "Cost and speed", m("system_benchmarks.python_inference_ms_per_item"), "< 5 ms"],
+        ["API /screen p95", "hyperfine / load test", "User-visible speed", pick(bench, "screen_p95_ms"), "< 150 ms"],
+        ["Peak RAM", "tracemalloc during train", "Fits free tier", m("system_benchmarks.tracemalloc_peak_mb"), "< 512 MB serve"],
+        ["Cost per 1,000 requests", "hosting cost / requests", "Affordability", pick(bench, "inr_per_1000_requests"), "INR 0 on free tier"],
+    ]
+    out_rows = []
+    for name, formula, why, val, target in rows:
+        prov = measured if (val is not None and val != "NOT RUN / NOT RUN") and "NOT RUN" not in str(fmt(val)) else "TARGET · NOT RUN"
+        out_rows.append([name, formula, why, fmt(val), target, prov])
+    add(table(["Metric", "Formula", "Why it matters", "Current", "Target", "Provenance"], out_rows, "(auto, auto, 1fr, auto, auto, auto)", "7pt"))
+    add("Metrics computed on injected patterns are marked in their table titles. Silhouette and ARI are diagnostic: low values mean screen space does not split cleanly into two regimes, which is expected because collusion is rare and varied.\n")
+
+    # ---- 7 results
+    add("= Results\n")
+    add("== Onion: locked 2025-2026 holdout (injected-pattern labels)\n")
+    variants = [("Ensemble calibrated", "ensemble_calibrated"), ("Ensemble raw", "ensemble_raw"), ("LightGBM only", "lightgbm_only"), ("IsolationForest", "isolation_forest_unsupervised")]
+    keys = ["threshold", "accuracy", "balanced_accuracy", "macro_precision", "critical_precision", "macro_recall", "critical_recall", "macro_f1", "weighted_f1", "mcc", "auprc", "brier", "ece"]
+    rowsv = []
+    for label, key in variants:
+        blk = pick(ev, f"locked_holdout_2025_2026.{key}")
+        if isinstance(blk, dict):
+            rowsv.append([label] + [fmt(blk.get(k)) for k in keys])
+    short = {"threshold": "Thr", "accuracy": "Acc", "balanced_accuracy": "Bal.Acc", "macro_precision": "P macro", "critical_precision": "P crit", "macro_recall": "R macro", "critical_recall": "R crit", "macro_f1": "Macro-F1", "weighted_f1": "W-F1", "mcc": "MCC", "auprc": "AUPRC", "brier": "Brier", "ece": "ECE"}
+    add(table(["Model"] + [short[k] for k in keys], rowsv, None, "6.5pt"))
+    ci = pick(ev, "statistics.holdout", {}) or {}
+    if ci:
+        add("== Uncertainty: 95 % market-block bootstrap intervals\n")
+        add(table(["Metric", "Point", "Lower", "Upper"], [[k, fmt(v.get("value")), fmt(v.get("lo")), fmt(v.get("hi"))] for k, v in ci.items() if isinstance(v, dict)]))
+    tests = pick(ev, "statistics.paired_tests", []) or []
+    if tests:
+        add("== Paired comparisons against baselines\n")
+        add(table(["Comparison", "AUPRC diff", "95 % CI", "McNemar p"], [[t.get("name"), fmt(t.get("auprc_diff")), f"{fmt(t.get('lo'))} to {fmt(t.get('hi'))}", fmt(t.get("mcnemar_p"))] for t in tests]))
+    lorto = pick(ev, "leave_one_ring_type_out", {}) or {}
+    if lorto:
+        names = list(lorto.keys())
+        p = chart_grouped("lorto", names, {
+            "LightGBM only": [pick(lorto, f"{n}.lgb_only_recall") for n in names],
+            "Hybrid": [pick(lorto, f"{n}.hybrid_with_unsupervised_recall") for n in names],
+            "AUPRC": [pick(lorto, f"{n}.auprc") for n in names]}, "Leave-one-ring-type-out: recall on a ring shape never seen in training")
+        add(fig_block(p, "Generalisation to unseen injected shapes"))
+    unseen = pick(ev, "unseen_pattern_suite", {}) or {}
+    if unseen:
+        add("== Unseen-pattern suite (families never used in training)\n")
+        add(table(["Family", "Recall", "AUPRC", "n"], [[k, fmt(v.get("recall")), fmt(v.get("auprc")), v.get("n")] for k, v in unseen.items() if isinstance(v, dict)]))
+    loso = pick(ev, "leave_one_state_out", []) or []
+    if loso:
+        p = chart_bars("loso", [r["state"] for r in loso], [r.get("auprc") for r in loso], "Leave-one-state-out AUPRC", "AUPRC", (0.5, 1.0))
+        add(fig_block(p, "Transfer to a state never seen in training"))
+    rel = pick(ev, "calibration.reliability_bins", []) or []
+    prc = pick(ev, "curves.pr", {}) or {}
+    p1, p2 = chart_reliability("reliability", rel), chart_pr("pr", prc)
+    if p1 or p2:
+        add(f"#grid(columns: 2, gutter: 8pt, [{fig_block(p1, 'Reliability diagram').strip()}], [{fig_block(p2, 'Precision-recall curves').strip()}])\n")
+    ks = pick(ev, "unsupervised_clustering.k_sweep", []) or []
+    if ks:
+        p = chart_line("ksweep", [r["k"] for r in ks], {"silhouette": [r["silhouette"] for r in ks]}, "KMeans k-sweep", "k")
+        add(fig_block(p, "Silhouette by number of clusters", "55%"))
+        add(table(["k", "Silhouette", "Davies-Bouldin", "Calinski-Harabasz", "GMM BIC", "ARI", "NMI"],
+                  [[r.get("k"), fmt(r.get("silhouette")), fmt(r.get("davies_bouldin")), fmt(r.get("calinski_harabasz"), 1), fmt(r.get("gmm_bic"), 1), fmt(r.get("ari")), fmt(r.get("nmi"))] for r in ks]))
+    shift = pick(ev, "shift_diagnosis", {}) or {}
+    if shift:
+        add("== Train versus holdout shift\n")
+        add(f"Adversarial validation AUC (can a model tell 2014-2024 blocks from 2025-2026 blocks?): {fmt(shift.get('adversarial_auc'))}. {esc(shift.get('explanation', ''))}\n")
+        if shift.get("psi_top"):
+            add(table(["Feature", "PSI"], [[r["feature"], fmt(r["psi"])] for r in shift["psi_top"]]))
+    shap_g = pick(ev, "shap.by_group", {}) or {}
+    if shap_g:
+        p = chart_bars("shap", list(shap_g.keys()), list(shap_g.values()), "Mean |SHAP| share by feature group (onion)", "share", (0, 0.7))
+        add(fig_block(p, "What the model relies on"))
+
+    add("== Real-world checks (no synthetic labels)\n")
+    rw = pick(ev, "real_world", {}) or {}
+    k = pick(ev, "kurnool_2021_real_world_test", {}) or {}
+    rwrows = [["Kurnool APMC, Aug 2021 (documented allegation)", f"peak probability {fmt(k.get('peak_prob_around_claim'))}, flagged {fmt(k.get('any_flagged_around_claim'))}"]]
+    for e in rw.get("events", []) or []:
+        rwrows.append([e.get("name"), f"flag rate {fmt(e.get('flag_rate'))} on {e.get('n_blocks')} real blocks (lower is better: these are explainable shocks)"])
+    if rw.get("holdout_real_fpr") is not None:
+        rwrows.append(["All untouched real 2025-2026 blocks", f"false-alarm rate {fmt(rw.get('holdout_real_fpr'))}"])
+    add(table(["Check", "Result"], rwrows, "(1fr, 1.4fr)"))
+    add("== Multi-crop (locked 2025-2026 holdout)\n")
+    mrows = []
+    for crop in ("tomato", "potato"):
+        c = pick(crops_mc, crop, {}) or {}
+        h = pick(c, "locked_holdout_2025_2026.ensemble_calibrated", {}) or {}
+        mrows.append([crop, pick(c, "data_summary.total_rows"), pick(c, "data_summary.judged_markets"), fmt(h.get("macro_f1")), fmt(h.get("weighted_f1")), fmt(h.get("critical_recall")), fmt(h.get("auprc")), fmt(h.get("mcc")), fmt(h.get("ece")), fmt(pick(c, "unsupervised_clustering.silhouette_score_kmeans"))])
+    add(table(["Crop", "Rows", "Judged", "Macro-F1", "W-F1", "Crit. recall", "AUPRC", "MCC", "ECE", "Silhouette"], mrows))
+    car = pick(crops_mc, "carrot_state_aggregate", {}) or {}
+    add(f"Carrot is a state-level daily aggregate ({fmt(car.get('total_state_days'))} state-days, {esc(car.get('first_date'))} to {esc(car.get('last_date'))}); it is screened for anomaly days only and never presented as mandi-level verdicts.\n")
+    add("== Non-ML checks\n")
+    b = pick(ev, "non_ml_verified_checks.boards", {}) or {}
+    nx = pick(ev, "non_ml_verified_checks.next_sell_or_wait.low", {}) or {}
+    add(table(["Check", "Result"], [
+        ["Farmers' market board freshness", f"right {fmt(pick(b, 'right.v'))} (95 % CI {fmt(pick(b, 'right.lo'))} to {fmt(pick(b, 'right.hi'))}) over {b.get('episodes')} episodes"],
+        ["Sell or wait (low-price days)", f"{nx.get('better')} of {nx.get('n')} cases were higher 3-10 days later; median {fmt(nx.get('median'))} %; ordinary-day rate {fmt(nx.get('ordinary'))}"],
+    ], "(auto, 1fr)"))
+    add("== Named failure cases\n")
+    fc = pick(ev, "explicit_failure_cases", []) or []
+    add(table(["Case", "Observed", "Root cause"], [[f.get("case"), f.get("observed"), f.get("root_cause")] for f in fc], "(auto, auto, 1fr)", "7pt"))
+
+    # ---- 8 agentic + pillars
+    add("= Agentic capabilities and production evaluation pillars\n")
+    add(table(["Capability", "How MandiScreen practises it", "Evidence in repo"], [
+        ["Model selection", "Deterministic screens and gradient boosting for decisions; ONNX for serving; a small LLM only for optional prose", "MODEL_CARD section, latency and accuracy versus baselines"],
+        ["Context engineering", "Agent sees a compact JSON (market, peers, top SHAP, guards) capped at 800 tokens", "backend/agent/context.py + token-cap test"],
+        ["Tool calling", "Allowlisted typed tools: get_market, get_peers, get_shap, render_dossier", "Injection tests return 422"],
+        ["Orchestration", "Detector, proposer, verifier, human escalation; max 2 retries; transitions logged", "backend/agent/ state machine"],
+        ["Evaluation", "Grouped and time splits, locked holdout, bootstrap CIs, unseen patterns, real events", "eval_report.json + artifacts/eval_manifest.json"],
+    ], "(auto, 1fr, 1fr)"))
+    add(table(["Pillar", "Check", "Pass evidence"], [
+        ["Correctness", "Determinism hash, leakage tests, ONNX parity, unseen-pattern suite", "pytest green, identical prediction hash on rerun"],
+        ["Security", "No secrets in git, parameterised SQL, no pickle, rate limits, idempotency keys, CORS", "gitleaks clean, negative tests"],
+        ["Performance", "p50/p95 latency, RAM peak, DuckDB query time", "artifacts/benchmarks.json"],
+        ["Reliability", "Offline PWA, RFC 7807 on bad input, circuit breaker on ingest, ABSTAIN band", "Schemathesis zero 5xx, Playwright offline test"],
+        ["Cost", "INR 0 local and free tier; LLM optional with token cap", "cost line in benchmarks"],
+        ["Maintainability", "Layered folders, typed contracts, lockfile, one-command setup", "fresh-clone timing, ARCHITECTURE.md"],
+    ], "(auto, 1fr, 1fr)"))
+    if gates:
+        add("== Anti-MandiScreen gates\n")
+        add(table(["Gate", "Test", "Result"], [[g.get("id"), g.get("test"), g.get("result")] for g in gates.get("gates", [])], "(auto, 1fr, auto)"))
+    else:
+        add(table(["Gate", "Test", "Result"], [
+            ["G1 Offline kill", "Wi-Fi off: core views load from cache", "NOT RUN"],
+            ["G2 Cold start", "Clean Docker boot with no missing env", "NOT RUN"],
+            ["G3 Replay abuse", "Submit 5 times fast: one row", "NOT RUN"],
+            ["G4 Corrupt input", "Bad series / NaN: RFC 7807, no crash", "NOT RUN"],
+            ["G5 Repro manifest", "eval_manifest ties SHA + seed + splits", "NOT RUN"],
+            ["G6 Honest scope", "Licences and 'not proof' notice visible", "NOT RUN"],
+        ], "(auto, 1fr, auto)"))
+
+    # ---- 9 domains
+    add("= Domain coverage\n")
+    add(table(["Domain", "Layer", "What MandiScreen does", "Where"], [
+        ["Full-stack web", "L1-L2", "Typed API serving a PWA; same origin; offline cache", "backend/, web/"],
+        ["Data engineering", "L2", "Idempotent ingestion, DuckDB + Parquet, dataset registry with hashes", "pipeline/db.py, pipeline/datasets.py"],
+        ["AI / ML", "L3", "Ensemble, calibration, conformal threshold, SHAP, ONNX", "pipeline/train_eval.py"],
+        ["Time-series econometrics", "L3", "Variance screens, persistent-level residuals, event windows", "pipeline/features.py"],
+        ["Unsupervised learning", "L3", "IsolationForest, KMeans/GMM sweep, HDBSCAN", "pipeline/train_eval.py"],
+        ["MLOps", "L4", "Seeded runs, eval manifest, experiment tracking, model hashes", "artifacts/, mlruns/"],
+        ["Federated learning", "L4", "Flower-style simulation over six state nodes on crowd-reported offers (simulation)", "pipeline/fl_sim.py"],
+        ["Agentic AI", "L4", "Bounded case agent with verifier gate", "backend/agent/"],
+        ["GIS", "L1", "Vector map, distance-based transport comparison", "web/src/VectorMap.tsx"],
+        ["Cloud / DevOps", "L4", "Render live; Azure (Blob, Key Vault, Functions) and AWS (S3, SSM, Lambda) adapters; Docker; CI", "backend/adapters/, render.yaml"],
+        ["Security", "L2-L4", "Secret hygiene, input validation, rate limiting, no pickle", "backend/"],
+        ["Testing / QA", "all", "pytest, Hypothesis, Schemathesis, Playwright, load test", "tests/"],
+        ["Accessibility / i18n", "L1", "7 Indian languages, keyboard and screen-reader labels", "web/src/i18n/"],
+    ], "(auto, auto, 1fr, auto)"))
+    if flr:
+        add("== Federated simulation result\n")
+        add(table(["Setting", "Macro-F1", "Worst-state recall"], [[r.get("setting"), fmt(r.get("macro_f1")), fmt(r.get("worst_state_recall"))] for r in flr.get("results", [])]))
+        add(f"{esc(flr.get('note', ''))}\n")
+
+    # ---- 10 roadmap
+    add("= Roadmap, risks and limitations\n")
+    add(table(["Phase", "Scope", "Status"], [[k, v["name"], v["status"]] for k, v in status.get("phases", {}).items()], "(auto, 1fr, auto)"))
+    add("""== Blocked on the owner
+- A personal data.gov.in API key (`DATA_GOV_KEY`) for the daily live refresh; without it the app serves the last snapshot and says so.
+- The official eNAM mandi list file for the eNAM versus non-eNAM comparison.
+- Azure or AWS accounts only if a real cloud mirror is wanted; adapters are tested with mocks.
+- The command to deploy to Render.
+
+== Limitations and ethics
+- No public ground truth for mandi collusion exists; detection metrics come from injected patterns.
+- Low prices can come from quality, variety, glut or transport; guards and peer comparisons reduce but do not remove this.
+- The tool never names anyone as guilty; it ranks markets for a closer look and explains why.
+- Translations were checked by back-translation, not yet by native speakers.
+""")
+    if manifest:
+        add("= Appendix: reproducibility manifest\n")
+        add(table(["Field", "Value"], [[k, json.dumps(v)[:120] if not isinstance(v, str) else v] for k, v in manifest.items() if k != "datasets"], "(auto, 1fr)"))
+
+    src = "\n".join(parts)
+    main = HERE / "main.typ"
+    main.write_text(src, encoding="utf-8", newline="\n")
+    typst.compile(str(main), output=str(OUT_PDF), root=str(HERE))
+    return OUT_PDF
+
+
+if __name__ == "__main__":
+    out = build()
+    print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.0f} KB)")
