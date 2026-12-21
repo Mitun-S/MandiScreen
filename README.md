@@ -183,6 +183,8 @@ python -m pytest -q tests
 node --test tests/names.test.mjs
 ```
 
+To run the website as it runs on Render: build the app (`cd web; npm run build`), then `granian --interface asgi --port 8000 server.site:app` and open http://localhost:8000.
+
 For the newest prices, run `python pipeline/ingest_daily.py`: it fetches new days, rebuilds the database and records the run, and stops with status BLOCKED if no `DATA_GOV_KEY` is set (a free personal key from data.gov.in, kept in `.env`; there is no fallback to a shared key). For whole histories, `python pipeline/fetch.py`, then `python pipeline/refresh.py`, which rebuilds everything and runs the tests. `python pipeline/datasets.py` writes the dataset registry with licences, hashes and the code that uses each dataset.
 
 ## How it's built
@@ -196,7 +198,7 @@ data.gov.in (today) --------------------------------------> /api/live, a Cloudfl
 
 - **Pipeline:** Python, pandas, NumPy, LightGBM
 - **Website:** React, TypeScript, Vite. Charts and map are hand-written SVG
-- **Hosting:** this repository's version runs as a Render static site (saved files only, so it keeps working when the government API is down). The original team's Cloudflare Pages copy also runs two small functions, today's price and the "Was this useful?" votes; where they are missing the app hides those parts. A typed API that brings them to every host is planned in [docs/PHASE4_PLAN.md](docs/PHASE4_PLAN.md)
+- **Hosting:** this repository's version runs as a Render web service (`deploy/site.Dockerfile`): `server/site.py` serves the built app and its two live features, today's price from data.gov.in (`/api/live`, with your own `DATA_GOV_KEY` set in Render, never a shared key) and the "Was this useful?" votes (`/api/feedback`, kept only when `FEEDBACK_DB` points at a lasting disk; otherwise the app hides the buttons). Everything else is saved files, so the site keeps working when the government API is down. The typed `/api/v1` server is planned in [docs/PHASE4_PLAN.md](docs/PHASE4_PLAN.md)
 - **Data format:** [docs/data-format.md](docs/data-format.md)
 
 ## Data and licences

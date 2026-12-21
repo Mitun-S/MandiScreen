@@ -27,7 +27,8 @@ Short reference for anyone extending the project. Details live in the code and i
    `pipeline/enam.py` joins the Ministry's eNAM lists (data.gov.in) and measures the eNAM slice.
    `pipeline/refresh.py` runs the whole chain and the tests; `pipeline/ingest_daily.py` fetches new days, merges them into
    the crop panels and records each run.
-5. Today the web app reads those JSON files (`web/public/data/`), kept offline by its service worker. Phase 4 adds the
+5. Today the web app reads those JSON files (`web/public/data/`), kept offline by its service worker. On Render, `server/site.py`
+   serves the app plus `/api/live` (today's price) and `/api/feedback` (votes, only with lasting storage). Phase 4 adds the
    typed API (`backend/`, `/api/v1/*`) and Phase 5 switches the app to it, with the JSON files as the offline copy.
 
 ## Commands

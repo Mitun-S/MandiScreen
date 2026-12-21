@@ -1,0 +1,4 @@
+# The dynamic website (server/site.py). Installed with -c requirements-v3.txt so every dependency keeps the tested version.
+litestar==2.25.0
+granian==2.8.10
+httpx==0.29.0

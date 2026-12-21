@@ -1,0 +1,13 @@
+# Kept out of every image: secrets, local state, raw downloads and build output.
+.git
+.env
+.env.*
+.venv
+**/__pycache__
+**/node_modules
+web/dist
+data/bulk
+data/*.duckdb
+data/*.duckdb.wal
+data/*.sqlite
+data/*.sqlite-*
