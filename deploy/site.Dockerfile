@@ -1,4 +1,4 @@
-# MandiScreen dynamic website: the built app + /api/live + /api/feedback (server/site.py). Render web service.
+# MandiScreen dynamic website: the built app + /api/live + /api/feedback (server/site.py). Render web service or Hugging Face Docker Space (deploy/hf_space.py).
 # Build context: the repository root.  docker build -f deploy/site.Dockerfile .
 
 FROM node:24-slim AS web
@@ -16,8 +16,8 @@ RUN pip install --no-cache-dir -r requirements-site.txt -c requirements-v3.txt
 COPY pipeline/names.py pipeline/names.py
 COPY server/ server/
 COPY --from=web /src/web/dist web/dist
-# Votes are kept only when FEEDBACK_DB points at lasting storage (a Render disk mounted at /var/data).
-RUN useradd --create-home --uid 10001 site && mkdir -p /var/data && chown site /var/data
+# uid 1000: Hugging Face runs Docker Spaces as user 1000. Votes are kept only when FEEDBACK_DB points at lasting storage (a Render disk at /var/data).
+RUN useradd --create-home --uid 1000 site && mkdir -p /var/data && chown site /var/data
 USER site
 EXPOSE 10000
 CMD ["sh", "-c", "exec granian --interface asgi --host 0.0.0.0 --port ${PORT} --workers 1 server.site:app"]
