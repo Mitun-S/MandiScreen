@@ -27,6 +27,7 @@
   "price.quintal": "100 కిలోలకు {price}",
   "price.date": "ధర తేదీ: {date}",
   "price.today": "ఈ రోజు కొత్త ధర: {price}",
+  "price.newOn": "{date} నాటి కొత్త ధర: {price}",
   "price.old": "ఇది {n} రోజుల కిందటి ధర",
   "price.below": "దగ్గరి మార్కెట్ల కంటే {n}% తక్కువ",
   "price.above": "దగ్గరి మార్కెట్ల కంటే {n}% ఎక్కువ",

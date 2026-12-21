@@ -27,7 +27,7 @@ jobs:
       - name: Run Python tests
         run: python -m pytest -q tests
       - name: Run JS name tests
-        run: node --test tests/names.test.mjs
+        run: node --test tests/names.test.mjs tests/today.test.mjs
       - name: Build React PWA
         working-directory: web
         run: npm ci && npm run build

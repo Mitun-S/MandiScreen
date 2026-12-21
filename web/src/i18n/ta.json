@@ -27,6 +27,7 @@
   "price.quintal": "100 கிலோ {price}",
   "price.date": "{date} அன்றைய விலை",
   "price.today": "இன்றைய புதிய விலை: {price}",
+  "price.newOn": "{date} அன்றைய புதிய விலை: {price}",
   "price.old": "இது {n} நாள் பழைய விலை",
   "price.below": "பக்கத்துச் சந்தைகளை விட {n}% குறைவு",
   "price.above": "பக்கத்துச் சந்தைகளை விட {n}% அதிகம்",

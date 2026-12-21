@@ -1,0 +1,43 @@
+// web/scripts/today.ts (today's price for the static site, fetched at build time) follows the same rules as
+// server/site.py /api/live: tests/test_site_server.py has the same cases.
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { newest, published } from '../web/scripts/today.ts'
+
+const row = (price, day, market = 'Kadur', commodity = 'Tomato', variety = 'Local') => ({ market, commodity, variety, arrival_date: day, modal_price: String(price) })
+const tomatoes = published().find((p) => p.crop === 'tomato')
+const kadur = tomatoes.markets.find((m) => m.id === 'tomato-ka-kadur')
+
+test('every published crop and state is asked for, with the feed names', () => {
+  const crops = published()
+  assert.deepEqual(crops.map((c) => c.crop), ['onion', 'tomato', 'potato', 'carrot'])
+  for (const c of crops) assert.equal(c.states.get('KA'), 'Karnataka')
+  const jobs = crops.reduce((n, c) => n + new Set(c.markets.map((m) => m.state)).size, 0)
+  assert.equal(jobs, 24, '6 states x 4 crops')
+})
+
+test('newest price keeps only our market and the newest day', () => {
+  const base = kadur.price
+  const rows = [row(base, '18/12/2026'), row(base * 1.1, '20/12/2026'), row(base * 1.3, '20/12/2026'), row(base, '20/12/2026', 'Kadiri'),
+    row(base, '20/12/2026', 'Kadur', 'Potato'), row(base * 3, '21/12/2026')] // three times the price: a typing error, ignored
+  assert.deepEqual(newest(rows, kadur, 'Tomato'), { price: Math.round(base * 1.2), date: '2026-12-20' })
+  assert.equal(newest([row(base, '20/12/2026', 'Kadiri')], kadur, 'Tomato'), null)
+  assert.equal(newest([row('', '20/12/2026')], kadur, 'Tomato'), null, 'a blank price is no price')
+})
+
+test('Kerala onion: small onion rows only for small-onion markets', () => {
+  const onion = published().find((p) => p.crop === 'onion')
+  const small = onion.markets.find((m) => m.state === 'KL' && m.onion === 'small')
+  if (!small) return
+  const name = small.name
+  assert.equal(newest([row(small.price, '21/12/2026', name, 'Onion', 'Big')], small, 'Onion'), null)
+  assert.deepEqual(newest([row(small.price, '21/12/2026', name, 'Onion', 'Small')], small, 'Onion'), { price: Math.round(small.price), date: '2026-12-21' })
+})
+
+test('the key is read from the build environment only, never written into the site', () => {
+  const src = readFileSync(new URL('../web/scripts/today.ts', import.meta.url), 'utf8')
+  assert.match(src, /process\.env\.DATA_GOV_KEY/)
+  assert.doesNotMatch(src, /579b464db66ec23bdd/, 'no shared sample key')
+  assert.doesNotMatch(src.slice(src.indexOf('const result')), /result\.[a-z]+ = key|key:/, 'the key is not stored in today.json')
+})

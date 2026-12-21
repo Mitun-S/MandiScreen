@@ -5,7 +5,7 @@ import { CropSwitch } from './Crops'
 import { Finder, RoleSwitch } from './Finder'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
-import { load, serverFeatures, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { livePrice, load, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
@@ -23,9 +23,8 @@ function useFor<T>(id: string, get: (id: string) => Promise<T>) {
 }
 
 const getSeries = (id: string) => load<Series>(`/data/series/${id}.json`)
-/** Today's price, if the market has reported one since our last download. The page works without it. */
-const getLive = async (id: string): Promise<{ price?: number; date?: string }> =>
-  (await serverFeatures()).live ? ((await (await fetch(`/api/live?market=${id}`)).json()) as { price?: number; date?: string }) : {}
+/** Today's price, if the market has reported one since our last download (server, or the build's today.json). The page works without it. */
+const getLive = livePrice
 
 /** The 25 prices that were judged, or simply the newest 25. */
 function recentOf(m: Market, s: Series) {
@@ -74,7 +73,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
 
       {crop !== 'onion' && m.days < 30 && <p className="crop-note">{t('crop.note', { crop: word(crop), n: m.days })}</p>}
       <div className="cards">
-        <PriceCard market={m} role={role} live={live?.price && live.date && live.date > m.date ? live.price : null} />
+        <PriceCard market={m} role={role} live={live?.price && live.date && live.date > m.date ? { price: live.price, date: live.date } : null} />
         <PatternCard market={m} index={index} recent={series.value && recentOf(m, series.value)} />
         <BetterCard market={m} index={index} role={role} trip={trip} setTrip={setTrip} />
       </div>

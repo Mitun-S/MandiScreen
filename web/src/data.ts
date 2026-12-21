@@ -137,6 +137,27 @@ export const serverFeatures = () =>
     })
     .catch(() => ({ live: false, votes: false })))
 
+/**
+ * Where there is no server (a static site), today's prices are fetched while the site is built, with the owner's key
+ * kept on the build machine (web/scripts/today.ts), and published as data/today.json. Without that file: none.
+ */
+export type LivePrice = { price?: number; date?: string }
+let today: Promise<Record<string, LivePrice>> | null = null
+export const todaysPrices = () =>
+  (today ??= fetch('/data/today.json')
+    .then(async (r) => {
+      if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return {} as Record<string, LivePrice>
+      const d = (await r.json()) as { markets?: Record<string, LivePrice> }
+      return d.markets ?? {}
+    })
+    .catch((): Record<string, LivePrice> => ({})))
+
+/** Today's price for one market: from the site's server when it has one switched on, else from the build's file. */
+export const livePrice = async (id: string): Promise<LivePrice> =>
+  (await serverFeatures()).live
+    ? ((await (await fetch(`/api/live?market=${encodeURIComponent(id)}`)).json()) as LivePrice)
+    : ((await todaysPrices())[id] ?? {})
+
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
 /** Price per kilo: 2400 becomes ₹24, 2151 becomes ₹21.5. */
 export const kilo = (per100: number) => `₹${(per100 / 100).toLocaleString('en-IN', { maximumFractionDigits: 1 })}`

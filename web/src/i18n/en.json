@@ -27,6 +27,7 @@
   "price.quintal": "{price} for 100 kg",
   "price.date": "Price on {date}",
   "price.today": "New today: {price}",
+  "price.newOn": "New price on {date}: {price}",
   "price.old": "This price is {n} days old",
   "price.below": "{n}% below nearby markets",
   "price.above": "{n}% above nearby markets",

@@ -48,7 +48,7 @@ function NextTime({ market: m, role }: { market: Market; role: Role }) {
   )
 }
 
-export function PriceCard({ market: m, role, live }: { market: Market; role: Role; live: number | null }) {
+export function PriceCard({ market: m, role, live }: { market: Market; role: Role; live: { price: number; date: string } | null }) {
   const { t, rich, day } = useWords()
   const gapText = useGapText()
   const usual = Math.round(Math.abs(m.usualGapPct ?? 0))
@@ -76,8 +76,15 @@ export function PriceCard({ market: m, role, live }: { market: Market; role: Rol
       <p className="soft">
         {t('price.quintal', { price: rupees(m.price) })}. {t('price.date', { date: day(m.date) })}.
       </p>
-      {live != null && <p className="fresh">{t('price.today', { price: t('price.kilo', { price: kilo(live) }) })}</p>}
-      {live != null && live !== m.price && <p className="soft">{t('price.basis', { date: day(m.date, false) })}</p>}
+      {live != null && (
+        <p className="fresh">
+          {/* "today" only when it is: a static site's price comes from its last build (web/scripts/today.ts) */}
+          {live.date === new Date().toLocaleDateString('en-CA')
+            ? t('price.today', { price: t('price.kilo', { price: kilo(live.price) }) })
+            : t('price.newOn', { date: day(live.date, false), price: t('price.kilo', { price: kilo(live.price) }) })}
+        </p>
+      )}
+      {live != null && live.price !== m.price && <p className="soft">{t('price.basis', { date: day(m.date, false) })}</p>}
       {m.daysOld > 7 && <p className="stale">{t('price.old', { n: m.daysOld })}</p>}
       <NextTime market={m} role={role} />
     </Card>

@@ -27,6 +27,7 @@
   "price.quintal": "100 किलो के {price}",
   "price.date": "{date} का भाव",
   "price.today": "आज का नया भाव: {price}",
+  "price.newOn": "{date} का नया भाव: {price}",
   "price.old": "यह भाव {n} दिन पुराना है",
   "price.below": "आसपास की मंडियों से {n}% कम",
   "price.above": "आसपास की मंडियों से {n}% ज्यादा",

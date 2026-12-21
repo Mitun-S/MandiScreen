@@ -27,6 +27,7 @@
   "price.quintal": "100 ಕೆಜಿಗೆ {price}",
   "price.date": "{date}ರ ಬೆಲೆ",
   "price.today": "ಇವತ್ತಿನ ಹೊಸ ಬೆಲೆ: {price}",
+  "price.newOn": "{date} ರ ಹೊಸ ಬೆಲೆ: {price}",
   "price.old": "ಇದು {n} ದಿನಗಳ ಹಿಂದಿನ ಬೆಲೆ",
   "price.below": "ಹತ್ತಿರದ ಮಾರುಕಟ್ಟೆಗಳಿಗಿಂತ {n}% ಕಡಿಮೆ",
   "price.above": "ಹತ್ತಿರದ ಮಾರುಕಟ್ಟೆಗಳಿಗಿಂತ {n}% ಹೆಚ್ಚು",

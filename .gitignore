@@ -26,3 +26,6 @@ data/bulk/*/*_fetch.json
 .ruff_cache/
 docs/dossier/main.typ
 docs/dossier/fig/
+
+# Today's prices, fetched at build time by web/scripts/today.ts (never committed)
+web/public/data/today.json
