@@ -124,3 +124,17 @@ def test_the_app_is_served_with_its_headers(dist: Path) -> None:
     health = call(app, "GET", "/healthz").json()
     assert health["ok"] and health["app"] and health["markets"] > 1500
     assert json.loads(call(app, "GET", "/healthz").text)["markets"] == len(site.MARKETS)
+
+
+def test_the_app_learns_what_is_switched_on(dist: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """web/src/data.ts serverFeatures reads livePrices and votes from /api/health, each on its own."""
+    app = site.build_app(dist)
+    monkeypatch.delenv("DATA_GOV_KEY", raising=False)
+    monkeypatch.setattr(site, "VOTES", None)
+    off = call(app, "GET", "/api/health")
+    assert off.status_code == 200 and "json" in off.headers["content-type"] and off.headers["cache-control"] == "no-store"
+    assert off.json()["livePrices"] is False and off.json()["votes"] is False
+    monkeypatch.setenv("DATA_GOV_KEY", "test-key-not-real")
+    live_only = call(app, "GET", "/api/health").json()
+    assert live_only["livePrices"] is True and live_only["votes"] is False, "today's price must not wait for votes"
+    assert call(app, "GET", "/healthz").json() == live_only

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon, type IconName } from './Icon'
-import { FRESH_DAYS, hasServer, kilo, verdictOf, type Market } from './data'
+import { FRESH_DAYS, kilo, serverFeatures, verdictOf, type Market } from './data'
 import { HELPLINE, REPORT_OFFICE, REPORT_URL } from './help'
 import { useWords, type Key } from './i18n'
 import { arrivalsKey, flagKey, rainKey, useGapText, useNames, useReasons, VERDICT } from './sentences'
@@ -51,7 +51,7 @@ function Feedback({ market }: { market: Market }) {
   // Only where the site can store the vote: otherwise the buttons would thank people for a vote that was never saved.
   const [server, setServer] = useState(false)
   useEffect(() => {
-    hasServer().then(setServer)
+    serverFeatures().then((f) => setServer(f.votes))
   }, [])
   const [sent, setSent] = useState(() => {
     try {

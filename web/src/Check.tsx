@@ -5,7 +5,7 @@ import { CropSwitch } from './Crops'
 import { Finder, RoleSwitch } from './Finder'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
-import { hasServer, load, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { load, serverFeatures, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
@@ -25,7 +25,7 @@ function useFor<T>(id: string, get: (id: string) => Promise<T>) {
 const getSeries = (id: string) => load<Series>(`/data/series/${id}.json`)
 /** Today's price, if the market has reported one since our last download. The page works without it. */
 const getLive = async (id: string): Promise<{ price?: number; date?: string }> =>
-  (await hasServer()) ? ((await (await fetch(`/api/live?market=${id}`)).json()) as { price?: number; date?: string }) : {}
+  (await serverFeatures()).live ? ((await (await fetch(`/api/live?market=${id}`)).json()) as { price?: number; date?: string }) : {}
 
 /** The 25 prices that were judged, or simply the newest 25. */
 function recentOf(m: Market, s: Series) {

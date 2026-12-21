@@ -121,14 +121,21 @@ export function load<T>(path: string): Promise<T> {
 }
 
 /**
- * Today's price and the "Was this useful?" votes need the site's small server endpoints (/api/live, /api/feedback).
- * A copy of the site served as plain files has none, so those parts stay hidden there instead of failing quietly.
+ * Today's price and the "Was this useful?" votes need the site's server (server/site.py), and each is switched on
+ * separately there: today's price with the owner's data.gov.in key, votes with lasting storage. /api/health says
+ * which are on (under /api/, so the service worker never keeps an old answer). A copy of the site served as plain
+ * files has no such reply, so both parts stay hidden there instead of failing quietly.
  */
-let server: Promise<boolean> | null = null
-export const hasServer = () =>
-  (server ??= fetch('/api/feedback')
-    .then((r) => r.ok && (r.headers.get('content-type') ?? '').includes('json'))
-    .catch(() => false))
+export type ServerFeatures = { live: boolean; votes: boolean }
+let features: Promise<ServerFeatures> | null = null
+export const serverFeatures = () =>
+  (features ??= fetch('/api/health')
+    .then(async (r) => {
+      if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return { live: false, votes: false }
+      const h = (await r.json()) as { livePrices?: unknown; votes?: unknown }
+      return { live: h.livePrices === true, votes: h.votes === true }
+    })
+    .catch(() => ({ live: false, votes: false })))
 
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
 /** Price per kilo: 2400 becomes ₹24, 2151 becomes ₹21.5. */

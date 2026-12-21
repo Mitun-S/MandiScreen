@@ -7,7 +7,7 @@
   GET  /api/feedback           vote per person, market and day, a one-way hash of the address is kept for two days.
                                Only when FEEDBACK_DB points at a file on lasting storage; otherwise both answer 404,
                                and the app hides the vote buttons rather than thank people for votes it cannot keep.
-  GET  /healthz                what is switched on.
+  GET  /healthz, /api/health   what is switched on (livePrices, votes); the app reads /api/health to know what to show.
   everything else              the built app (web/dist), with the same cache and security headers as web/public/_headers.
 
 A port of the original Cloudflare functions (web/functions/api/live.ts, feedback.ts), with two changes: no shared
@@ -217,10 +217,11 @@ async def vote_totals() -> Response[Any]:
     return Response(VOTES.totals(), headers={"Cache-Control": "public, max-age=300"})
 
 
-@get("/healthz")
-async def health() -> dict[str, Any]:
-    return {"ok": True, "markets": len(MARKETS), "livePrices": bool(os.environ.get("DATA_GOV_KEY", "").strip()),
+@get(["/healthz", "/api/health"])  # /healthz for Render's check; the app reads /api/health to know what to show
+async def health() -> Response[dict[str, Any]]:
+    body = {"ok": True, "markets": len(MARKETS), "livePrices": bool(os.environ.get("DATA_GOV_KEY", "").strip()),
             "votes": VOTES is not None, "app": (SERVED["dist"] / "index.html").exists()}
+    return Response(body, headers={"Cache-Control": "no-store"})
 
 
 # ── Headers (web/public/_headers) ────────────────────────────────────────────
