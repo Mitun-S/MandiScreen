@@ -4,9 +4,29 @@ import { Lines } from './Lines'
 import { Meter } from './Meter'
 import { PlantRing } from './PlantRing'
 import { load, type Example, type Index, type Market, type Rate, type Rings, type Validation } from './data'
-import { LANGUAGES, useWords } from './i18n'
+import { LANGUAGES, useWords, type Key } from './i18n'
 
 const pc = (r: Rate) => `${Math.round(r.v * 100)}%`
+
+/** One crop's model, tested on locked 2025-2026 prices (from data/model/multicrop_eval_report.json). */
+type CropAi = {
+  trained: string
+  tested: string
+  blocks: number
+  trainBlocks: number
+  markets: number
+  ringsFound: Rate
+  flagsRight: Rate
+  macroF1: Rate
+  auprc: number
+  ece: number
+  realFlagged: number
+  abstain?: number
+  byState: { state: string; markets?: number; ringsFound: number }[]
+  thin: string[]
+}
+type CropTest = { id: string; markets?: number; judged?: number; first?: string; ai?: CropAi; check?: { boards?: Validation['boards']; next?: Validation['next'] } }
+const range = (r: Rate) => `${Math.round(r.lo * 100)} to ${Math.round(r.hi * 100)}%`
 const METHOD = { old: 'Old method', rule: 'Our first rule', ai: 'MandiScreen AI' }
 const ABOUT = { old: 'Looks only at how much a price swings', rule: 'Asks three fixed questions', ai: 'Learned to tell rings from harmless changes' }
 
@@ -32,8 +52,8 @@ export function How({ index }: { index: Index }) {
   useEffect(() => {
     Promise.all([load<Example>('/data/example.json'), load<Validation>('/data/validation.json')]).then(([example, test]) => setGot({ example, test }), () => setGot('failed'))
   }, [])
-  // The same checks, run again on other crops once they have enough history (written by pipeline/crops.py).
-  const [again, setAgain] = useState<{ id: string; check?: { boards?: Validation['boards']; next?: Validation['next'] } }[]>([])
+  // Tomato, potato and carrot: the same checks and each crop's own AI, tested on prices it never saw (pipeline/publish_crops.py).
+  const [again, setAgain] = useState<CropTest[]>([])
   useEffect(() => {
     load<{ crops: typeof again }>('/data/crops/available.json').then((x) => setAgain(x.crops ?? []), () => {})
   }, [])
@@ -126,6 +146,52 @@ export function How({ index }: { index: Index }) {
         {tested.map((s) => <Bars key={s.state} name={s.name} about={`${n(s.markets)} markets, ${n(s.blocks)} stretches`} rings={s} />)}
         <p className="callout">We planted these rings ourselves. This shows what MandiScreen can notice, not that any real market is cheating.</p>
       </section>
+
+      {again.some((c) => c.ai) && (
+        <section className="panel">
+          <h2>Tomato, potato and carrot: each crop has its own AI</h2>
+          <p className="soft">The onion AI is never reused. Each crop's AI learned from its own prices, {again.find((c) => c.ai)?.ai?.trained}, and was then tested the same way on 2025 and 2026 prices it had never seen, with the same kinds of planted rings.</p>
+          <div className="scroll">
+            <table>
+              <thead><tr><th>Crop</th><th className="num">Markets judged</th><th className="num">Stretches tested</th><th className="num">Rings found</th><th className="num">Flags that were rings</th><th className="num">Real prices flagged</th><th className="num">Macro-F1</th></tr></thead>
+              <tbody>
+                {again.flatMap((c) => (c.ai ? [
+                  <tr key={c.id}>
+                    <td>{t(`crop.${c.id}` as Key)}</td>
+                    <td className="num">{n(c.judged ?? 0)}<small>of {n(c.markets ?? 0)}</small></td>
+                    <td className="num">{n(c.ai.blocks)}</td>
+                    <td className="num">{pc(c.ai.ringsFound)}<small>{range(c.ai.ringsFound)}</small></td>
+                    <td className="num">{pc(c.ai.flagsRight)}<small>{range(c.ai.flagsRight)}</small></td>
+                    <td className="num">{share(c.ai.realFlagged)}</td>
+                    <td className="num">{c.ai.macroF1.v.toFixed(2)}<small>{c.ai.macroF1.lo.toFixed(2)} to {c.ai.macroF1.hi.toFixed(2)}</small></td>
+                  </tr>,
+                ] : []))}
+              </tbody>
+            </table>
+          </div>
+          <details>
+            <summary>Rings found in each state</summary>
+            <div className="scroll">
+              <table>
+                <thead><tr><th>Crop</th>{index.states.map((s) => <th key={s.id} className="num">{s.name}</th>)}</tr></thead>
+                <tbody>
+                  {again.flatMap((c) => (c.ai ? [
+                    <tr key={c.id}>
+                      <td>{t(`crop.${c.id}` as Key)}</td>
+                      {index.states.map((s) => {
+                        const got = c.ai!.byState.find((x) => x.state === s.id)
+                        return <td key={s.id} className="num">{c.ai!.thin.includes(s.id) ? <small>not sure</small> : got ? share(got.ringsFound) : '-'}</td>
+                      })}
+                    </tr>,
+                  ] : []))}
+                </tbody>
+              </table>
+            </div>
+            <p className="soft">"Not sure": the state has too few wholesale markets for its own limit, so the AI abstains there instead of guessing. Farmers' markets get the price board check.</p>
+          </details>
+          <p className="callout">We planted these rings ourselves. This shows what MandiScreen can notice, not that any real market is cheating.</p>
+        </section>
+      )}
 
       {proofs.length > 0 && (
         <section>

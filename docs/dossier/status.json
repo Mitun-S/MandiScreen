@@ -38,7 +38,7 @@
       "F1",
       "Frontend reads static JSON; backend never committed",
       "P4/P5",
-      "OPEN"
+      "OPEN (app reads static JSON; every crop now has full checks in it; live API is P4, client switch P5)"
     ],
     [
       "F2",
@@ -242,7 +242,7 @@
       "F35",
       "Tomato, potato and carrot pages refresh only when their models are retrained (daily rows reach the panels, not the pages)",
       "P6",
-      "OPEN"
+      "FIXED (pipeline/publish_crops.py rescores every crop with its saved model on each refresh; no retraining)"
     ],
     [
       "F36",
@@ -255,6 +255,36 @@
       "GitHub language bar shows the project as mostly HTML (scraped source pages)",
       "P3",
       "FIXED (data marked linguist-vendored)"
+    ],
+    [
+      "F38",
+      "Crop pages judged markets that had stopped reporting (175 tomato markets more than 30 days old, some for years)",
+      "P3",
+      "FIXED (stopped rule as for onion; tested)"
+    ],
+    [
+      "F39",
+      "Crop 'price not updated' count stored as a fraction (0.71) where the app expects a count",
+      "P3",
+      "FIXED (count of the judged 25, as for onion; tested)"
+    ],
+    [
+      "F40",
+      "Legacy crops.py build could overwrite crop pages with the 3-day 'ring check is for onions only' version; bulk import re-read history downloads",
+      "P3",
+      "FIXED (build delegates to publish_crops.py; history files skipped; tested)"
+    ],
+    [
+      "F41",
+      "Crop pages lacked onion parity: no judged-stretch chart, no earlier flagged stretches, 6-month charts, onion-only wording, no crop results on How page",
+      "P3",
+      "FIXED (same fields and charts as onion, crop wording in 7 languages, per-crop results with 95% ranges)"
+    ],
+    [
+      "F42",
+      "No deployment of this fork: mandiscreen.pages.dev is the original team's site (data of 16 Dec, old crop pages)",
+      "P7",
+      "OPEN (Render deploy on the owner's command)"
     ]
   ]
 }

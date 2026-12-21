@@ -10,7 +10,7 @@
         "source": "market_panel_2023_2026 + feed_panel_tomato",
         "total_rows": 568869,
         "total_markets": 553,
-        "judged_markets": 411,
+        "judged_markets": 366,
         "wholesale_ai_scored": 213,
         "farmers_boards_checked": 198,
         "train_years": "2014-2024",
@@ -707,7 +707,7 @@
         "sha256": {
           "lgb.txt": "270c08d583fbb592e162db16dba65e381f8bf9012672fe012fa0f6806e080bd7",
           "stack.npz": "dbbe97101844f932b588ec0f4b5ea04702636ccb67da9525ac19eea64486ed1d",
-          "stack.json": "cd587b3abb3ee95b9005e0ca9422b3da216323c398d89c2840bc03a3931c7d21"
+          "stack.json": "e1578d15f9a8ecd5501b799404bab5fd6b73b1376bd2ddaba1d53b81356d0cf5"
         },
         "sklearn_parity_max_abs_diff": 1.4654943925052066e-14,
         "reload_max_abs_diff": 0.0,
@@ -736,7 +736,7 @@
           "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
         }
       ],
-      "elapsed_seconds": 1092.8,
+      "elapsed_seconds": 1118.63,
       "state_supply_summary": {
         "available": true,
         "crop": "tomato",
@@ -923,7 +923,7 @@
         "source": "market_panel_2023_2026 + feed_panel_potato",
         "total_rows": 412035,
         "total_markets": 469,
-        "judged_markets": 335,
+        "judged_markets": 294,
         "wholesale_ai_scored": 160,
         "farmers_boards_checked": 175,
         "train_years": "2014-2024",
@@ -1550,7 +1550,7 @@
         "sha256": {
           "lgb.txt": "45b949c2102d4067b7b2cd85c0b511ad59fa5a713c0826bc8b33f55371f5ec50",
           "stack.npz": "f3665cf1aff42f8989a03be32fb4d2f395ce27f5fee9eaa0712470a33985784d",
-          "stack.json": "37f4a1fb563d5ae7971fd8cd2def159ad1aff85e795830d87c84fdefe7bac8a4"
+          "stack.json": "3e61d49c0e55ce923c33200989bbf4d1ef5d36a301f17c518f57cf7eebd3a611"
         },
         "sklearn_parity_max_abs_diff": 1.1657341758564144e-14,
         "reload_max_abs_diff": 0.0,
@@ -1579,7 +1579,7 @@
           "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
         }
       ],
-      "elapsed_seconds": 678.01,
+      "elapsed_seconds": 741.84,
       "state_supply_summary": {
         "available": true,
         "crop": "potato",
@@ -1766,7 +1766,7 @@
         "source": "feed_panel_carrot (data.gov.in daily feed, complete paged history)",
         "total_rows": 413661,
         "total_markets": 425,
-        "judged_markets": 314,
+        "judged_markets": 277,
         "wholesale_ai_scored": 148,
         "farmers_boards_checked": 166,
         "train_years": "2014-2024",
@@ -2424,7 +2424,7 @@
         "sha256": {
           "lgb.txt": "af235a8da34621561d53a03b62c563ff076f340100a762be71030260ddb48974",
           "stack.npz": "44b5173ff677f7f9c854e44a81907abcb8809f4d99fc391d49a83db58844aec7",
-          "stack.json": "c772dbe141ebe3ab8401555497eaefe51bcdf217c2bf33684cb38cc431e62312"
+          "stack.json": "851187820cfe14f744d13734f26d02e738e3fd7b4b58bf5c6ae9de4869d177e0"
         },
         "sklearn_parity_max_abs_diff": 6.994405055138486e-15,
         "reload_max_abs_diff": 0.0,
@@ -2453,7 +2453,7 @@
           "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report."
         }
       ],
-      "elapsed_seconds": 588.62,
+      "elapsed_seconds": 676.27,
       "state_supply_summary": {
         "available": true,
         "crop": "carrot",

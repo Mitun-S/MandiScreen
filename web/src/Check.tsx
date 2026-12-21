@@ -71,7 +71,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
         )}
       </section>
 
-      {crop !== 'onion' && m.days < 30 && <p className="crop-note">{t('crop.note', { crop: word(crop) })}</p>}
+      {crop !== 'onion' && m.days < 30 && <p className="crop-note">{t('crop.note', { crop: word(crop), n: m.days })}</p>}
       <div className="cards">
         <PriceCard market={m} role={role} live={live?.price && live.date && live.date > m.date ? live.price : null} />
         <PatternCard market={m} index={index} recent={series.value && recentOf(m, series.value)} />

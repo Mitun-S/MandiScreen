@@ -95,13 +95,19 @@ def _clean_frame(df: pd.DataFrame, crop: str) -> tuple[pd.DataFrame, int]:
     return df[cols].drop_duplicates(), rejected
 
 
+def is_history_download(path: Path) -> bool:
+    """`crops.py history` writes data/bulk/<crop>/<crop>.jsonl with its counts in <crop>_fetch.json. That file is cleaned
+    into feed_panel_<crop>.parquet by ingest_kaggle_verified.py, so it is not a manual drop and is not imported again here."""
+    return path.suffix == ".jsonl" and path.with_name(f"{path.stem}_fetch.json").exists()
+
+
 def ingest_bulk() -> dict[str, Any]:
     BULK_DIR.mkdir(parents=True, exist_ok=True)
     report: dict[str, Any] = {}
     for crop in SUPPORTED_CROPS:
         crop_dir = BULK_DIR / crop
         crop_dir.mkdir(parents=True, exist_ok=True)
-        files = sorted(crop_dir.glob("*.csv")) + sorted(crop_dir.glob("*.jsonl"))
+        files = [f for f in sorted(crop_dir.glob("*.csv")) + sorted(crop_dir.glob("*.jsonl")) if not is_history_download(f)]
         if not files:
             report[crop] = {"files": 0, "added_rows": 0, "note": f"Drop CSV/JSONL files into data/bulk/{crop}/"}
             continue

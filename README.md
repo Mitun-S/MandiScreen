@@ -1,8 +1,8 @@
 # MandiScreen
 
-**Is today's onion price fair?** Pick any of 393 onion markets in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
+**Is today's price fair?** Pick any of 393 onion, 553 tomato, 469 potato or 425 carrot markets in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
 
-**Live:** https://mandiscreen.pages.dev (mirror: https://mandiscreen.vercel.app)
+**Live (the original team's version):** https://mandiscreen.pages.dev (mirror: https://mandiscreen.vercel.app). It still shows prices up to 16 December 2026 and the earlier tomato, potato and carrot pages with only a few days of prices. This repository's version, with every crop's full history and its own AI, is not deployed yet: run it yourself as below.
 
 **Demo video:** https://mandiscreen.pages.dev/demo.mp4
 
@@ -44,7 +44,7 @@ It also shows what else could explain the price (rain, supply, repeated reports)
 | **Watch list for officials** | One tap on the map lists the markets to check today: boards out of date, repeated prices, quiet prices. Another tap shares the list on WhatsApp. |
 | **Works offline, installs like an app** | Rural signal drops. The last prices stay on the phone, and the site can be added to the home screen. |
 | **Prices up to 15-12-2026** | A new updater adds the newest days in about 3 minutes (`pipeline/update.py`), instead of downloading whole histories again. |
-| **Tomato, potato and carrot** | Every tomato, potato and carrot price the government feed holds for the six states, from 2001 to December 2026: 1.83 million reports (tomato 770,237, potato 543,945, carrot 516,810), downloaded page by page with each state's count checked against the feed's own total. Each crop has its own AI, trained on 2014 to 2024 and tested on 2025 and 2026: tomato judges 411 markets, potato 335, carrot 314. The onion AI is never reused for other crops. |
+| **Tomato, potato and carrot** | Every tomato, potato and carrot price the government feed holds for the six states, from 2001 to December 2026: 1.83 million reports (tomato 770,237, potato 543,945, carrot 516,810), downloaded page by page with each state's count checked against the feed's own total. Each crop has its own AI, trained on 2014 to 2024 and tested on 2025 and 2026: tomato judges 366 markets, potato 294, carrot 277 (a market that stopped reporting is listed but not judged, as for onion). The pages are rescored with the saved models on every refresh, without retraining. The onion AI is never reused for other crops. |
 | **Map for every crop** | The map has its own Onion, Tomato, Potato and Carrot switch, and lists the cheapest markets first for the new crops. |
 | **Was this useful?** | Two buttons on every market. Each answer is stored as an anonymous yes or no with the market, and nothing about the person. The "How it works" page shows the share once at least 10 people have answered. |
 | **Realistic loads** | Farmers at an Uzhavar Sandhai bring small loads, so "extra after transport" starts at 200 kg there, and 1,000 kg at wholesale markets. Both can be changed. |
@@ -111,9 +111,9 @@ Tamil Nadu is not in this table. All its onion markets in the feed are farmers' 
 
 | Crop | Markets judged | Stretches tested | Rings found | Flags that were rings | Macro-F1 | Real prices flagged |
 |---|---|---|---|---|---|---|
-| Tomato | 411 | 2,894 | 86% | 97% | 0.88 | 7% |
-| Carrot | 314 | 2,126 | 82% | 97% | 0.86 | 5% |
-| Potato | 335 | 2,031 | 59% | 98% | 0.72 | 3% |
+| Tomato | 366 | 2,894 | 86% | 97% | 0.88 | 7% |
+| Carrot | 277 | 2,126 | 82% | 97% | 0.86 | 5% |
+| Potato | 294 | 2,031 | 59% | 98% | 0.72 | 3% |
 
 Potato is the weakest: cold-stored potato prices move slowly anyway, so a quiet ring looks much like an ordinary month. Where a state has too few wholesale markets to set its own limit (Tamil Nadu for all three, Andhra Pradesh for potato and carrot), the AI says "not sure" instead of guessing.
 

@@ -96,15 +96,24 @@ Every rate is `{ "v": 0.93, "lo": 0.89, "hi": 0.97 }` (0-1, with the 95% range).
 
 ## crops/&lt;crop&gt;.json and crops/available.json
 
-Tomato, potato and carrot, written by `pipeline/crops.py build`. Each file has the same shape as index.json, plus `"crop"`.
-Market ids start with the crop (`tomato-tn-kurichi`) and `onion` holds the crop's name. The onion AI is never used for them:
-wholesale markets are `flag: "weak"` with `why: ["crop"]`. Each other check switches on by itself once a market has the history
-it needs: the usual gap (`rank`) after 30 earlier days, the price-board check for farmers' markets after 40 reports (until then
-`why: ["days"]`), and "Sell today or wait?" (`next`) after 5 past cases. Each market keeps only its own recent unbroken run of
-days, and a market whose newest price is more than 7 days older than the crop's newest day is left out. The file's
-`check` holds that crop's own board and sell-or-wait validation.
-Their price series are `series/<crop>-<place>.json`. `available.json` lists the crops that have a file:
-`{ "crops": [ { "id": "tomato", "markets": 260, "rows": 1097, "asOf": "2026-12-15" } ] }`.
+Tomato, potato and carrot, written by `pipeline/crop_publish.py`: after training (`pipeline/train_multicrop.py`) and on every
+refresh without training (`pipeline/publish_crops.py`, which uses the saved models in `data/model/<crop>/`). Each file has the
+same shape as index.json, plus `"crop"`, `"source"` and `"needDays"`. Market ids start with the crop (`tomato-ka-kadur`) and
+`onion` holds the crop's name. Each crop has its own model, trained on its own 2014-2024 prices; the onion model is never used.
+
+- Wholesale markets: `flag`, `why`, `quiet`, `repeats` (copied prices in the judged 25), `block` and `past` (earlier flagged
+  stretches) from the crop's model, exactly as for onion. `borderline: true` when the score sits between the 10% and 5% limits,
+  and `guards` when a "look" was turned into "normal" (`above_peers`, or `thin_state`: the state has too few wholesale
+  markets for its own limit, so the screen abstains there).
+- Farmers' markets: the price-board check (`sameFor`, `drift`), or `why: ["days"]` with `need` until 40 reports.
+- A market whose newest price is more than 30 days older than its state's newest is `flag: "weak"`, `why: ["stopped"]`.
+- `next` ("Sell today or wait?") after 5 past cases; `rank` and `usualGapPct` after 30 earlier days.
+
+Their price series are `series/<crop>-<place>.json`: the last year, or the last 180 reports when a market reports rarely.
+`available.json` lists the crops the app offers. Each entry has `markets`, `judged`, `rows`, `asOf`, `first`, `check` (the crop's
+own board and sell-or-wait validation) and `ai`, the crop model's results on locked 2025-2026 prices it never saw
+(`ringsFound`, `flagsRight`, `macroF1` with 95% ranges, `realFlagged`, `byState`, `thin`), copied from
+`data/model/multicrop_eval_report.json`.
 
 ## /api/feedback
 

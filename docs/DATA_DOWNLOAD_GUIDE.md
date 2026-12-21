@@ -26,9 +26,9 @@
    ```
 3. Run:
    ```powershell
-   .\.venv\Scripts\python.exe pipeline/crops.py fetch --days 365 --minutes 20
-   .\.venv\Scripts\python.exe pipeline/crops.py build
-   .\.venv\Scripts\python.exe pipeline/db.py
+   .\.venv\Scripts\python.exe pipeline/crops.py history          # full history, once (about 3 hours)
+   .\.venv\Scripts\python.exe pipeline/crops.py fetch --days 5    # the newest days
+   .\.venv\Scripts\python.exe pipeline/refresh.py                 # rebuild, rescore every crop, run the tests
    ```
    *(With your own key, each API call returns **1,000 rows instead of 10** — 100× faster!)*
 
@@ -44,8 +44,7 @@
 3. Run:
    ```powershell
    .\.venv\Scripts\python.exe pipeline/ingest_bulk_csv.py
-   .\.venv\Scripts\python.exe pipeline/crops.py build
-   .\.venv\Scripts\python.exe pipeline/db.py
+   .\.venv\Scripts\python.exe pipeline/refresh.py
    ```
    *(Automatically maps column aliases, normalizes `Keralam → Kerala`, drops invalid `low > high` / zero-price rows, deduplicates, and rebuilds DuckDB + Parquet + `data_audit.json`!)*
 

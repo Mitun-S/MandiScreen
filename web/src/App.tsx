@@ -58,6 +58,12 @@ export default function App() {
   useEffect(() => {
     if (crop !== 'onion') load<Index>(`/data/crops/${crop}.json`).then((i) => setIndexes((x) => ({ ...x, [crop]: i })), () => setIndexes((x) => ({ ...x, [crop]: 'failed' })))
   }, [crop])
+  // The browser tab and shared links name the crop being checked, in the chosen language.
+  useEffect(() => {
+    const name = t(`crop.${crop}` as Key)
+    const asked = crop === 'onion' ? t('hero.title') : t('hero.crop', { crop: lang === 'en' ? name.toLowerCase() : name })
+    document.title = `MandiScreen: ${lang === 'en' ? asked.charAt(0).toLowerCase() + asked.slice(1) : asked}`
+  }, [crop, lang, t])
   const pickCrop = (c: Crop) => {
     setCrop(c)
     if (location.hash !== '#/') location.hash = '#/'

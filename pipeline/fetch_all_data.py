@@ -8,9 +8,9 @@ into `data/bulk/<crop>/`, and/or drop `data/raw/enam_mandis.csv`), then run:
 What it does automatically (zero silent failures, zero fake data):
   1. Loads `.env` into environment without external dependencies.
   2. If `DATA_GOV_KEY` is configured: fetches up to 365 days for Tomato, Potato & Carrot
-     (1,000 rows/call!) + refreshes Onion (`update.py`) + rebuilds crop JSONs (`crops.py build`).
+     (1,000 rows/call!) + refreshes Onion (`update.py`) + rescores crop pages (`publish_crops.py`).
   3. If any CSV/JSONL files exist in `data/bulk/{onion,tomato,potato,carrot}/`:
-     runs `ingest_bulk_csv.py` + `crops.py build`.
+     runs `ingest_bulk_csv.py` (history downloads from `crops.py history` are skipped) + `publish_crops.py`.
   4. Verifies Open-Meteo weather cache (`fetch_weather_full.py` — instant no-op when cached).
   5. Rebuilds DuckDB + Parquet + SQLite WAL + `crop_coverage` + `enam_verified` (`db.py`).
   6. Runs `pytest tests/test_phase2_db.py` to assert all integrity invariants pass.
@@ -26,6 +26,11 @@ ROOT = Path(__file__).resolve().parent.parent
 ENV_PATH = ROOT / ".env"
 BULK_DIR = ROOT / "data" / "bulk"
 PY = sys.executable
+
+
+def is_history_download(path: Path) -> bool:
+    """A full-history download from `crops.py history` (it has a <crop>_fetch.json beside it): not a manual bulk drop."""
+    return path.with_name(f"{path.stem}_fetch.json").exists()
 
 
 def _load_dotenv(path: Path = ENV_PATH) -> None:
@@ -61,6 +66,7 @@ def main() -> int:
         p
         for crop in ("onion", "tomato", "potato", "carrot")
         for p in ((BULK_DIR / crop).glob("*.jsonl") if (BULK_DIR / crop).exists() else [])
+        if not is_history_download(p)
     ]
 
     enam_exists = (ROOT / "data" / "raw" / "enam_mandis.csv").exists()
@@ -80,13 +86,13 @@ def main() -> int:
         _run("Ingest bulk CSV/JSONL drops", ["pipeline/ingest_bulk_csv.py"])
         ran_crop_fetch = True
 
-    if ran_crop_fetch:
-        _run("Rebuild multi-crop JSON & board checks", ["pipeline/crops.py", "build"])
-
     _run("Verify Open-Meteo weather cache", ["pipeline/fetch_weather_full.py"])
     rc_db = _run("Rebuild DuckDB + Parquet + SQLite WAL + Audit", ["pipeline/db.py"])
     if rc_db != 0:
         return rc_db
+    if ran_crop_fetch:
+        # New rows reach the crop panels through db.py; the saved models then rescore every crop market.
+        _run("Rescore tomato, potato and carrot pages", ["pipeline/publish_crops.py"])
     return _run("Verify Phase 2 invariants (pytest)", ["-m", "pytest", "tests/test_phase2_db.py", "-v"])
 
 

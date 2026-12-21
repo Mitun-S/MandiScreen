@@ -21,27 +21,22 @@ import json
 import time
 from typing import Any
 
-import boards
+import crop_publish as cp
 import duckdb
 import features as feat
 import ml_stats as ms
-import next as next_check
 import numpy as np
 import pandas as pd
 import score_markets as smk
-import screen as legacy_s
 import stack as stk
 import train_eval as te
 from config import (
     DOCS_DIR,
     DUCKDB_PATH,
     MODEL_DIR,
-    PARQUET_DIR,
-    REPEAT_RULE_THRESHOLD,
     REPORTS_DIR,
     ROOT,
     SEED,
-    WEB_DIR,
     ensure_dirs,
     seed_everything,
 )
@@ -55,41 +50,14 @@ from sklearn.metrics import (
 from sklearn.model_selection import LeaveOneGroupOut, TimeSeriesSplit
 from sklearn.preprocessing import StandardScaler
 
-STATE_INFO = {
-    "TN": ("Tamil Nadu", "ta"),
-    "KL": ("Kerala", "ml"),
-    "KA": ("Karnataka", "kn"),
-    "AP": ("Andhra Pradesh", "te"),
-    "TS": ("Telangana", "te"),
-    "MH": ("Maharashtra", "mr"),
-}
-
-WEB_DATA = WEB_DIR / "public" / "data"
-
 TRAIN_END = pd.Timestamp("2024-12-31")
 HOLDOUT_START = pd.Timestamp("2025-01-01")
 MULTICROP_OPTUNA_TRIALS = 20
-SERIES_KEEP_DAYS = 180
 RECENT_FROM = "2024-07-01"   # untouched blocks ending from here calibrate the per-state limits
 THIN_STATE_MARKETS = 5       # fewer training markets than this in a state: the screen abstains there
-
-MULTICROP_SCORES_PQ = PARQUET_DIR / "multicrop_market_scores.parquet"
-CARROT_STATS_PQ = PARQUET_DIR / "carrot_state_daily_stats.parquet"
+MIN_MODEL_MARKETS = 20  # fewer wholesale markets with history than this: no model, the crop keeps rule checks only
 # Fixed per-crop offsets for the planted-ring generator (train, holdout), so every crop is reproducible.
 CROP_SEED_OFFSET = {"tomato": (101, 601), "potato": (202, 702), "carrot": (303, 803)}
-# Market-level sources per crop: the Kaggle 2023-2026 panel and the government feed's full history
-# (pipeline/crops.py history). Both pass the same cleaning; days present in both are merged by median.
-PANEL_TABLES = {"tomato": ("market_panel_2023_2026", "feed_panel_tomato"),
-                "potato": ("market_panel_2023_2026", "feed_panel_potato"),
-                "carrot": ("feed_panel_carrot",)}
-# History used for training: the same 2014 start as onion. Crops fall back to 2023 when only the Kaggle panel is present.
-TRAIN_FROM = {"tomato": "2014-01-01", "potato": "2014-01-01", "carrot": "2014-01-01"}
-SOURCE = {
-    "tomato": ("market_panel_2023_2026 + feed_panel_tomato", "data.gov.in Agmarknet daily feed history merged with the Kaggle Agmarknet 2023-2026 panel"),
-    "potato": ("market_panel_2023_2026 + feed_panel_potato", "data.gov.in Agmarknet daily feed history merged with the Kaggle Agmarknet 2023-2026 panel"),
-    "carrot": ("feed_panel_carrot (data.gov.in daily feed, complete paged history)", "data.gov.in Agmarknet daily feed, full market history (pipeline/crops.py history)"),
-}
-MIN_MODEL_MARKETS = 20  # fewer wholesale markets with history than this: no model, the crop keeps rule checks only
 
 
 def _season(crop: str, month: int) -> str:
@@ -97,202 +65,6 @@ def _season(crop: str, month: int) -> str:
     if crop == "potato":
         return "cold_storage_release" if 4 <= month <= 11 else "fresh_harvest"
     return f"Q{(month - 1) // 3 + 1}"
-
-
-def _title_from_slug(slug: str) -> str:
-    """Turn 'ka-binny-mill-ff-v-bengaluru' or 'ap-kurnool' into clean readable title."""
-    parts = slug.split("-", 1)
-    body = parts[1] if len(parts) == 2 else slug
-    return " ".join(w.upper() if len(w) <= 2 and w in {"i", "ii", "ap", "ts"} else w.capitalize() for w in body.split("-"))
-
-
-def _build_places_with_district_fallback(
-    panel_meta: pd.DataFrame,
-    base_places: dict[str, dict[str, Any]],
-) -> tuple[dict[str, dict[str, Any]], dict[str, bool]]:
-    """Use verified places.json coordinates first; fall back to district centroid of verified places."""
-    places = dict(base_places)
-    exact_map: dict[str, bool] = {k: bool(v.get("exact", True)) for k, v in base_places.items()}
-
-    # Compute district centroids strictly from already-verified real coordinates.
-    dist_pts: dict[tuple[str, str], list[tuple[float, float]]] = {}
-    for _, r in panel_meta.iterrows():
-        p = str(r["place"])
-        if p in base_places and "lat" in base_places[p] and "lon" in base_places[p]:
-            key = (str(r["state"]), str(r["district"]).strip().lower())
-            dist_pts.setdefault(key, []).append((float(base_places[p]["lat"]), float(base_places[p]["lon"])))
-
-    for _, r in panel_meta.iterrows():
-        p = str(r["place"])
-        if p in places:
-            continue
-        key = (str(r["state"]), str(r["district"]).strip().lower())
-        pts = dist_pts.get(key)
-        if pts:
-            places[p] = {
-                "lat": round(float(np.mean([pt[0] for pt in pts])), 4),
-                "lon": round(float(np.mean([pt[1] for pt in pts])), 4),
-                "exact": False,
-            }
-            exact_map[p] = False
-    return places, exact_map
-
-
-def _build_market_meta_lookup(crop: str) -> dict[str, dict[str, Any]]:
-    """Carry over verified names/local scripts from existing data/clean/crops or markets.json."""
-    lookup: dict[str, dict[str, Any]] = {}
-    crop_json = WEB_DATA / "crops" / f"{crop}.json"
-    if crop_json.exists():
-        raw = json.loads(crop_json.read_text(encoding="utf-8"))
-        for m in raw.get("markets", []):
-            lookup[str(m["id"])] = m
-            # Also index by place so renamed variants can reuse local script + districtLocal.
-            lookup.setdefault(f"place:{m['place']}", m)
-    return lookup
-
-
-def _load_crop_panel(con: duckdb.DuckDBPyConnection, crop: str) -> pd.DataFrame:
-    present = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
-    tables = [t for t in PANEL_TABLES[crop] if t in present]
-    if not tables:
-        return pd.DataFrame()
-    source = " UNION ALL ".join(f"SELECT id, crop, state, place, district, kind, onion_type, date, price, low, high, reports FROM {t}" for t in tables)
-    df = con.execute(
-        f"""
-        SELECT
-            id,
-            crop,
-            state,
-            place,
-            district,
-            kind,
-            onion_type,
-            CAST(date AS DATE) AS date,
-            MEDIAN(price) AS price,
-            MIN(low) AS low,
-            MAX(high) AS high,
-            SUM(reports) AS reports
-        FROM ({source})
-        WHERE crop = ? AND price > 0
-        GROUP BY id, crop, state, place, district, kind, onion_type, CAST(date AS DATE)
-        ORDER BY id, date
-        """,
-        [crop],
-    ).df()
-    # Final safety guard if the same market id appears with multiple onion_type labels on the same day.
-    df = (
-        df.groupby(["id", "date"], as_index=False)
-        .agg(
-            {
-                "crop": "first",
-                "state": "first",
-                "place": "first",
-                "district": "first",
-                "kind": "first",
-                "onion_type": "first",
-                "price": "median",
-                "low": "min",
-                "high": "max",
-                "reports": "sum",
-            }
-        )
-        .sort_values(["id", "date"], ignore_index=True)
-    )
-    df["date"] = pd.to_datetime(df["date"])
-    return df
-
-
-def _load_state_supply(con: duckdb.DuckDBPyConnection, crop: str) -> pd.DataFrame:
-    df = con.execute(
-        """
-        SELECT crop, state, date, arrivals_tonnes, state_modal_price
-        FROM state_supply_daily_2022_2026
-        WHERE crop = ?
-        ORDER BY state, date
-        """,
-        [crop],
-    ).df()
-    df["date"] = pd.to_datetime(df["date"])
-    return df
-
-
-def _build_state_supply_stats(df: pd.DataFrame, crop: str) -> dict[str, Any]:
-    """Compute real state-level aggregate statistics (honestly tagged state_aggregate)."""
-    if df.empty:
-        return {"available": False, "granularity": "state_aggregate"}
-
-    by_state: list[dict[str, Any]] = []
-    anomaly_days: list[dict[str, Any]] = []
-    series_by_state: dict[str, dict[str, list[Any]]] = {}
-
-    for st, g in df.groupby("state", sort=True):
-        g = g.sort_values("date").copy()
-        pr = g["state_modal_price"].astype(float)
-        arr = g["arrivals_tonnes"].astype(float)
-        valid_both = pr.notna() & arr.notna() & (pr > 0) & (arr > 0)
-        corr = float(np.corrcoef(np.log(arr[valid_both]), np.log(pr[valid_both]))[0, 1]) if valid_both.sum() >= 30 else None
-
-        # Causal rolling 30-report z-score for anomaly days (strictly past window via shift(1)).
-        rm = pr.shift(1).rolling(30, min_periods=15).mean()
-        rs = pr.shift(1).rolling(30, min_periods=15).std().replace(0, np.nan)
-        z = (pr - rm) / rs
-        g["z"] = z
-        anom_g = g[z.abs() >= 3.0].tail(5)
-        for _, ar in anom_g.iterrows():
-            anomaly_days.append(
-                {
-                    "state": str(st),
-                    "date": str(pd.Timestamp(ar["date"]).date()),
-                    "price": round(float(ar["state_modal_price"]), 0),
-                    "arrivals_t": round(float(ar["arrivals_tonnes"]), 1),
-                    "z_score": round(float(ar["z"]), 2),
-                }
-            )
-
-        cv = float(pr.std() / (pr.mean() + 1e-9)) if len(pr) >= 5 else 0.0
-        by_state.append(
-            {
-                "state": str(st),
-                "name": STATE_INFO.get(str(st), (str(st), "en"))[0],
-                "days": len(g),
-                "first_date": str(g["date"].min().date()),
-                "last_date": str(g["date"].max().date()),
-                "median_price": round(float(pr.median()), 0),
-                "latest_price": round(float(pr.iloc[-1]), 0),
-                "mean_arrivals_t": round(float(arr.mean()), 1),
-                "price_cv": round(cv, 4),
-                "log_arrival_price_corr": round(corr, 4) if corr is not None and np.isfinite(corr) else None,
-                "anomaly_days_3sigma": int((z.abs() >= 3.0).sum()),
-            }
-        )
-
-        # Keep last 120 weekly-ish/latest state observations compact for frontend chart.
-        tail = g.tail(180)
-        series_by_state[str(st)] = {
-            "d": [str(pd.Timestamp(d).date()) for d in tail["date"]],
-            "p": [round(float(v), 0) for v in tail["state_modal_price"]],
-            "a": [round(float(v), 1) for v in tail["arrivals_tonnes"]],
-        }
-
-    # Cross-state modal price spread (only on overlapping days with >=3 states).
-    piv = df.pivot_table(index="date", columns="state", values="state_modal_price", aggfunc="median")
-    overlap = piv.dropna(thresh=3)
-    spread_pct = ((overlap.max(axis=1) - overlap.min(axis=1)) / (overlap.median(axis=1) + 1e-9) * 100.0) if not overlap.empty else pd.Series(dtype=float)
-
-    return {
-        "available": True,
-        "crop": crop,
-        "granularity": "state_aggregate",
-        "source": "Kaggle CC BY 4.0 (manishchopraa/indian-agriculture-dataset-2022-2026)",
-        "note": "State-level daily aggregate (price + arrival tonnes). Never mixed into individual mandi series.",
-        "total_state_days": len(df),
-        "first_date": str(df["date"].min().date()),
-        "last_date": str(df["date"].max().date()),
-        "median_cross_state_spread_pct": round(float(spread_pct.median()), 1) if not spread_pct.empty else None,
-        "by_state": by_state,
-        "recent_anomalies": sorted(anomaly_days, key=lambda x: x["date"], reverse=True)[:12],
-        "series": series_by_state,
-    }
 
 
 def _train_and_export_crop(
@@ -307,43 +79,8 @@ def _train_and_export_crop(
     seed_everything(SEED)
     print(f"\n=== [{crop.upper()}] Loading & building peer baselines ({len(df_raw):,} rows) ===", flush=True)
 
-    # Deduplicate market metadata & assign real coordinates (district fallback marked exact=False).
-    meta_rows = df_raw.sort_values("date").groupby("id", as_index=False).last()
-    places, exact_map = _build_places_with_district_fallback(meta_rows, base_places)
-    prev_lookup = _build_market_meta_lookup(crop)
-
-    markets: dict[str, dict[str, Any]] = {}
-    for _, r in meta_rows.iterrows():
-        ident = str(r["id"])
-        st = str(r["state"])
-        pl = str(r["place"])
-        prev = prev_lookup.get(ident) or prev_lookup.get(f"place:{pl}") or {}
-        name = prev.get("name") or _title_from_slug(ident.removeprefix(f"{crop}-"))
-        markets[ident] = {
-            "id": ident,
-            "place": pl,
-            "name": name,
-            "local": prev.get("local"),
-            "state": st,
-            "district": str(r["district"]) or prev.get("district", ""),
-            "districtLocal": prev.get("districtLocal"),
-            "kind": str(r["kind"]),
-            "onion": crop,
-        }
-
-    # Build real nearest-peer medians across ALL 6 states using screen.add_nearby().
-    full = legacy_s.add_nearby(df_raw[["id", "date", "price", "low", "high"]].copy(), markets, places)
-    full["state"] = full["id"].map(lambda i: markets[i]["state"])
-    full["kind"] = full["id"].map(lambda i: markets[i]["kind"])
-
-    # Join real state-level supply arrivals (z-score computed strictly causally inside blocks!).
-    if not state_supply_df.empty:
-        sup = state_supply_df[["state", "date", "arrivals_tonnes"]].rename(columns={"arrivals_tonnes": "arrivals"})
-        full = full.merge(sup, on=["state", "date"], how="left")
-    else:
-        full["arrivals"] = np.nan
-
-    full = full[full["date"] >= pd.Timestamp(TRAIN_FROM[crop])].copy()
+    ctx = cp.prepare(crop, df_raw, base_places, state_supply_df)
+    markets, full, meta_rows = ctx.markets, ctx.full, ctx.meta_rows
     train_years = f"{full['date'].min().year}-{TRAIN_END.year}"
     # Split STRICTLY by time: train ONLY on <= 2024-12-31; evaluate 2025-2026 holdout blocks
     # (which use strictly trailing earlier blocks as causal baselines, zero future leakage!).
@@ -404,7 +141,7 @@ def _train_and_export_crop(
     nested_bands = stk.decide(fit.nested_cal, st_tr, S.limits)
     oof_real_fpr = float(np.mean(oof_bands[k_tr == "real"] == "look"))
     train_markets_by_state = train_df.groupby("state")["id"].nunique().to_dict()
-    thin_states = sorted(st for st in STATE_INFO if train_markets_by_state.get(st, 0) < THIN_STATE_MARKETS)
+    thin_states = sorted(st for st in cp.STATE_INFO if train_markets_by_state.get(st, 0) < THIN_STATE_MARKETS)
     print(f"[{crop}] weights={S.weights} calibrator={S.calibrator['kind']} pooled look limit={S.limits['pooled']['look']:.4f} thin states={thin_states}", flush=True)
 
     # 3. TimeSeriesSplit check.
@@ -494,69 +231,13 @@ def _train_and_export_crop(
     sh_norm = mean_abs / (float(mean_abs.sum()) + 1e-12)
     shap_groups = {grp: round(float(sum(sh_norm[feat_cols.index(c)] for c in cols if c in feat_cols)), 4) for grp, cols in feat.FEATURE_GROUPS.items()}
 
-    latest_scores: dict[str, dict[str, Any]] = {}
-    score_rows_db: list[dict[str, Any]] = []
-    for ident in sorted(new_blocks_all):
-        cb = new_blocks_all[ident][-1]
-        vec = feat.vector_for_block(cb)
-        rx = np.array([[vec[c] for c in feat_cols]], dtype=np.float64)
-        parts = S.components(rx)
-        prob = float(parts["cal"][0])
-        band = str(S.decide(parts["cal"], np.array([cb["state"]]))[0])
-        svr = S.contributions(rx)[0]
-        top_shap = sorted(({"feature": c, "value": round(float(vec[c]), 4), "shap": round(float(svr[i]), 4)} for i, c in enumerate(feat_cols)), key=lambda d: -abs(d["shap"]))[:6]
-        repeated = bool(vec["raw_repeats"] >= REPEAT_RULE_THRESHOLD)
-        gap = float(vec["raw_gap_level"])
-        guards = []
-        if band == "look" and gap > 0:
-            guards.append("above_peers")
-        if band == "look" and cb["state"] in thin_states:
-            guards.append("thin_state")
-        flag = "repeat" if repeated else ("look" if band == "look" and not guards else "normal")
-        pct = int(S.percentile(parts["cal"])[0])
-        entry = {
-            "id": ident,
-            "crop": crop,
-            "state": cb["state"],
-            "block_from": cb["start_iso"],
-            "block_to": cb["end_iso"],
-            "risk_prob": round(prob, 4),
-            "risk_score_100": int(np.clip(round(prob * 100), 0, 100)),
-            "quiet": smk.quiet_meter(pct, "look" if flag == "look" else "normal"),
-            "band": band,
-            "guards": guards,
-            "flag": flag,
-            "why": smk.reasons(svr, feat_cols, gap) if flag == "look" else (["repeat"] if flag == "repeat" else ["normal"]),
-            "repeated": repeated,
-            "persistent_gap_mean": round(float(vec["persistent_gap_mean"]), 4),
-            "top_shap": top_shap,
-            "components": {"lgb": round(float(parts["lgb"][0]), 4), "extra_trees": round(float(parts["et"][0]), 4), "logistic": round(float(parts["lr"][0]), 4), "isolation_forest": round(float(parts["iso"][0]), 4)},
-        }
-        latest_scores[ident] = entry
-        score_rows_db.append({"crop": crop, "id": ident, "state": cb["state"], "block_from": cb["start_iso"], "block_to": cb["end_iso"], "risk_prob": entry["risk_prob"],
-                              "risk_score_100": entry["risk_score_100"], "flag": flag, "repeated": repeated, "persistent_gap_mean": entry["persistent_gap_mean"],
-                              "top_shap_json": json.dumps(top_shap)})
+    latest_scores, score_rows_db = cp.score_latest(S, crop, new_blocks_all, thin_states)
 
     # 10. Farmers' market board check & "Sell today or wait?" on real 2023-2026 history!
-    board_map = boards.judge_all(full, markets)
-    board_eps = pd.DataFrame([x for g in board_map.values() for x in boards.episodes(g)])
-    ord_chg = boards.ordinary_changes(board_map)
-    if not board_eps.empty:
-        r_mean = float(board_eps["right"].mean())
-        rng_b = np.random.default_rng(SEED)
-        bs = [float(board_eps.sample(frac=1.0, replace=True, random_state=int(rng_b.integers(0, 1_000_000)))["right"].mean()) for _ in range(300)]
-        board_check: dict[str, Any] = {
-            "markets": len(board_map),
-            "episodes": len(board_eps),
-            "right": {"v": round(r_mean, 4), "lo": round(float(np.quantile(bs, 0.025)), 4), "hi": round(float(np.quantile(bs, 0.975)), 4)},
-            "ordinary": round(float(ord_chg.mean()), 4) if len(ord_chg) else None,
-        }
-    else:
-        board_check = {"markets": 0, "episodes": 0, "right": None, "ordinary": None}
-
-    next_per, next_summary = next_check.build(full, markets)
+    board_map, board_check, next_per, next_summary = cp.run_checks(full, markets)
 
     # 11. Save the ensemble without pickle (reload-checked) and export the LightGBM member to ONNX.
+    S.meta["thin_states"] = thin_states   # publish_crops.py abstains in the same states without retraining
     hashes = S.save(MODEL_DIR / crop)
     reload_diff = float(np.max(np.abs(stk.Stack.load(MODEL_DIR / crop).components(X_ho)["cal"] - p_cal_h)))
     parity = stk.parity(S, fit.members, X_ho)
@@ -596,186 +277,14 @@ def _train_and_export_crop(
         {
             "case": f"Thin state coverage & unverified variety ({crop.capitalize()} AP)",
             "market_id": f"{crop}-ap",
-            "window": f"{TRAIN_FROM[crop][:4]}-2026 market history",
+            "window": f"{cp.TRAIN_FROM[crop][:4]}-2026 market history",
             "observed": f"AP markets={int((meta_rows['state'] == 'AP').sum())}",
             "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report.",
         }
     )
 
-    # 13. Export REAL web/public/data/crops/<crop>.json & web/public/data/series/<crop>-*.json!
-    as_of = full["date"].max()
-    as_of_iso = str(as_of.date())
-    first_iso = str(full["date"].min().date())
-    web_markets: list[dict[str, Any]] = []
-    state_stats_web: list[dict[str, Any]] = []
-    series_dir = WEB_DATA / "series"
-    series_dir.mkdir(parents=True, exist_ok=True)
-
-    # State-level supply lookup for optional latest arrivals display.
-    sup_latest = {}
-    if not state_supply_df.empty:
-        for st, sg in state_supply_df.sort_values("date").groupby("state"):
-            last_s = sg.iloc[-1]
-            sup_latest[str(st)] = {"t": round(float(last_s["arrivals_tonnes"]), 1), "date": str(pd.Timestamp(last_s["date"]).date())}
-
-    for ident, g in full.groupby("id", sort=True):
-        g = g.sort_values("date").reset_index(drop=True)
-        m = markets[ident]
-        last = g.iloc[-1]
-        days_old = int((as_of - last["date"]).days)
-        days_cnt = len(g)
-        pl = m["place"]
-        spot = places.get(pl)
-
-        # Compute gapPct, usualGapPct, rank strictly from real history.
-        gap_pct = round(float(np.expm1(last["gap"]) * 100.0), 1) if pd.notna(last["gap"]) else None
-        g_valid = g["gap"].dropna()
-        usual_gap_pct = round(float(np.expm1(g_valid.iloc[:-1].median()) * 100.0), 1) if len(g_valid) >= 15 else None
-        rank = round(float(np.mean(g_valid.iloc[:-1].to_numpy() > float(last["gap"]))), 3) if pd.notna(last["gap"]) and len(g_valid) >= 30 else None
-
-        # Decide honest flag & why.
-        why: list[str] = []
-        flag = "weak"
-        quiet: int | None = None
-        repeats_val: float | None = None
-        same_for: int | None = None
-        drift_val: float | None = None
-        need: int | None = None
-
-        if m["kind"] == "farmers":
-            if ident in board_map:
-                bg = board_map[ident]
-                bl = bg.iloc[-1]
-                same_for = int(bl["same"])
-                drift_val = round(float(bl["drift"]), 1) if pd.notna(bl["drift"]) else None
-                if bool(bl["old"]):
-                    flag = "stale"
-                    why = ["same", "up" if (drift_val or 0) > 0 else "down"]
-                else:
-                    flag = "normal"
-                    why = ["updated"]
-            else:
-                flag = "weak"
-                need = max(1, boards.MIN_REPORTS - days_cnt)
-                why = ["days"]
-        elif ident in latest_scores:
-            sc = latest_scores[ident]
-            flag = str(sc["flag"])
-            quiet = int(sc["quiet"])
-            if flag == "repeat":
-                why = ["repeat"]
-                repeats_val = round(float(new_blocks_all[ident][-1]["raw"]["repeats"]), 3)
-            else:
-                why = list(sc["why"])
-        else:
-            flag = "weak"
-            need = max(1, 125 - days_cnt)
-            why = ["days"] if days_old <= 14 else ["stopped"]
-
-        # Overnight spike guard (>=25% 1-day jump).
-        if len(g) >= 2 and g["price"].iloc[-2] > 0:
-            pct_1d = abs(float(last["price"] / g["price"].iloc[-2] - 1.0) * 100.0)
-            if pct_1d >= 25.0 and "spike" not in why:
-                pass  # Frontend & API read quality guards directly from DuckDB metadata.
-
-        # Pick sell-or-wait next lookup matching current verdict.
-        nxt_obj = None
-        if rank is not None and gap_pct is not None:
-            v_kind = "low" if (rank >= 0.9 and gap_pct <= -3) else ("high" if (rank <= 0.1 and gap_pct >= 3) else None)
-            if v_kind and (ident, v_kind) in next_per:
-                np_r = next_per[(ident, v_kind)]
-                if np_r.get("n", 0) > 0:
-                    nxt_obj = {"kind": v_kind, **np_r}
-
-        m_obj: dict[str, Any] = {
-            "id": ident,
-            "place": pl,
-            "name": m["name"],
-            "state": m["state"],
-            "district": m["district"],
-            "kind": m["kind"],
-            "onion": crop,
-            "price": round(float(last["price"]), 0),
-            "low": round(float(last["low"]), 0) if pd.notna(last["low"]) else round(float(last["price"]), 0),
-            "high": round(float(last["high"]), 0) if pd.notna(last["high"]) else round(float(last["price"]), 0),
-            "date": str(last["date"].date()),
-            "daysOld": days_old,
-            "days": days_cnt,
-            "first": str(g["date"].min().date()),
-            "flag": flag,
-            "why": why,
-        }
-        if m.get("local"):
-            m_obj["local"] = m["local"]
-        if m.get("districtLocal"):
-            m_obj["districtLocal"] = m["districtLocal"]
-        if spot and "lat" in spot and "lon" in spot:
-            m_obj["lat"] = float(spot["lat"])
-            m_obj["lon"] = float(spot["lon"])
-            m_obj["exact"] = bool(exact_map.get(pl, False))
-        if pd.notna(last["near"]):
-            m_obj["near"] = round(float(np.exp(last["near"])), 0)
-            m_obj["nearCount"] = int(last["near_count"]) if pd.notna(last["near_count"]) else 0
-            if pd.notna(last["near_km"]):
-                m_obj["nearKm"] = round(float(last["near_km"]))
-        if gap_pct is not None:
-            m_obj["gapPct"] = gap_pct
-        if usual_gap_pct is not None:
-            m_obj["usualGapPct"] = usual_gap_pct
-        if rank is not None:
-            m_obj["rank"] = rank
-        if quiet is not None:
-            m_obj["quiet"] = quiet
-        if repeats_val is not None:
-            m_obj["repeats"] = repeats_val
-        if same_for is not None:
-            m_obj["sameFor"] = same_for
-        if drift_val is not None:
-            m_obj["drift"] = drift_val
-        if need is not None:
-            m_obj["need"] = need
-        if nxt_obj is not None:
-            m_obj["next"] = nxt_obj
-        if ident in latest_scores:
-            m_obj["block"] = {"from": latest_scores[ident]["block_from"], "to": latest_scores[ident]["block_to"]}
-        web_markets.append(m_obj)
-
-        # Write compact series JSON (last 180 real trading days!).
-        tail = g.tail(SERIES_KEEP_DAYS)
-        s_obj = {
-            "d": [str(pd.Timestamp(d).date()) for d in tail["date"]],
-            "p": [round(float(v), 0) for v in tail["price"]],
-            "n": [round(float(np.exp(v)), 0) if pd.notna(v) else None for v in tail["near"]],
-        }
-        (series_dir / f"{ident}.json").write_text(json.dumps(s_obj, separators=(",", ":")), encoding="utf-8")
-
-    for st_code in ("TN", "KL", "KA", "AP", "TS", "MH"):
-        sm = [m for m in web_markets if m["state"] == st_code]
-        st_name, st_lang = STATE_INFO[st_code]
-        judged = sum(1 for m in sm if m["flag"] in ("look", "repeat", "stale", "normal"))
-        state_stats_web.append({"id": st_code, "name": st_name, "lang": st_lang, "markets": len(sm), "judged": judged, "thin": len(sm) < 5})
-
-    crop_index_obj = {
-        "asOf": as_of_iso,
-        "crop": crop,
-        "source": SOURCE[crop][1],
-        "totals": {
-            "rows": len(full),
-            "names": len(web_markets),
-            "markets": len(web_markets),
-            "firstDate": first_iso,
-            "lastDate": as_of_iso,
-            "rejected": 0,
-        },
-        "states": state_stats_web,
-        "quietLimit": 95,
-        "boardLimit": boards.LIMIT,
-        "needDays": 125,
-        "check": {"boards": board_check, "next": next_summary},
-        "markets": web_markets,
-    }
-    (WEB_DATA / "crops").mkdir(parents=True, exist_ok=True)
-    (WEB_DATA / "crops" / f"{crop}.json").write_text(json.dumps(crop_index_obj, separators=(",", ":")), encoding="utf-8")
+    # 13. Write the app's files for this crop (shared with pipeline/publish_crops.py, which rescores without training).
+    web_markets, as_of_iso, first_iso = cp.write_app(crop, ctx, latest_scores, new_blocks_all, board_map, board_check, next_per, next_summary)
 
     pred_digest = hashlib.sha256(np.round(p_cal_h, 6).tobytes()).hexdigest()[:16]
     report = {
@@ -783,7 +292,7 @@ def _train_and_export_crop(
         "seed": SEED,
         "prediction_sha256_prefix": pred_digest,
         "data_summary": {
-            "source": SOURCE[crop][0],
+            "source": cp.SOURCE[crop][0],
             "total_rows": len(full),
             "total_markets": len(web_markets),
             "judged_markets": int(sum(1 for m in web_markets if m["flag"] in ("look", "repeat", "stale", "normal"))),
@@ -838,17 +347,10 @@ def _train_and_export_crop(
                         "reload_max_abs_diff": reload_diff, "pickle_free": True},
         "explicit_failure_cases": fcases,
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
-        "state_supply_summary": {k: v for k, v in _build_state_supply_stats(state_supply_df, crop).items() if k != "series"},
-        "available_meta": {
-            "id": crop,
-            "markets": len(web_markets),
-            "rows": len(full),
-            "asOf": as_of_iso,
-            "judged": int(sum(1 for m in web_markets if m["flag"] in ("look", "repeat", "stale", "normal"))),
-            "first": first_iso,
-            "check": {"boards": board_check, "next": next_summary},
-        },
+        "state_supply_summary": {k: v for k, v in cp.state_supply_stats(state_supply_df, crop).items() if k != "series"},
+        "available_meta": cp.available_meta(crop, len(full), web_markets, as_of_iso, first_iso, board_check, next_summary),
     }
+    report["available_meta"]["ai"] = cp.ai_summary(report)
     print(
         f"[{crop.upper()}] DONE in {report['elapsed_seconds']}s | "
         f"Holdout Macro-F1={ho_cal['macro_f1']:.4f} | AUPRC={ho_cal['auprc']:.4f} | "
@@ -867,18 +369,18 @@ def main() -> None:
 
     con = duckdb.connect(str(DUCKDB_PATH), read_only=True)
     try:
-        tomato_df = _load_crop_panel(con, "tomato")
-        potato_df = _load_crop_panel(con, "potato")
-        tomato_sup = _load_state_supply(con, "tomato")
-        potato_sup = _load_state_supply(con, "potato")
-        carrot_sup = _load_state_supply(con, "carrot")
-        carrot_df = _load_crop_panel(con, "carrot")
+        tomato_df = cp.load_crop_panel(con, "tomato")
+        potato_df = cp.load_crop_panel(con, "potato")
+        tomato_sup = cp.load_state_supply(con, "tomato")
+        potato_sup = cp.load_state_supply(con, "potato")
+        carrot_sup = cp.load_state_supply(con, "carrot")
+        carrot_df = cp.load_crop_panel(con, "carrot")
     finally:
         con.close()
 
     tom_rep, tom_rows = _train_and_export_crop("tomato", tomato_df, base_places, tomato_sup)
     pot_rep, pot_rows = _train_and_export_crop("potato", potato_df, base_places, potato_sup)
-    carrot_stats = _build_state_supply_stats(carrot_sup, "carrot")
+    carrot_stats = cp.state_supply_stats(carrot_sup, "carrot")
     car_rep: dict[str, Any] | None = None
     car_rows: list[dict[str, Any]] = []
     carrot_wholesale = int(carrot_df.loc[carrot_df["kind"] == "wholesale", "id"].nunique()) if not carrot_df.empty else 0
@@ -887,49 +389,9 @@ def main() -> None:
     else:
         print(f"[carrot] {carrot_wholesale} wholesale markets with history (< {MIN_MODEL_MARKETS}): no model; rule checks only", flush=True)
 
-    # Attach the 6-state aggregate supply panel to carrot.json (state level, never mixed into market series).
-    carrot_path = WEB_DATA / "crops" / "carrot.json"
-    carrot_json = json.loads(carrot_path.read_text(encoding="utf-8")) if carrot_path.exists() else {"markets": [], "states": [], "totals": {}}
-    carrot_json["granularity_note"] = (
-        "Market prices: data.gov.in daily feed, full history (pipeline/crops.py history), modelled from 2014. "
-        "State supply 2022-2026: CC BY 4.0 state-level aggregates, shown separately and never mixed into market series."
-        if car_rep else
-        "Market prices: data.gov.in short spot window only. State supply 2022-2026: CC BY 4.0 state-level aggregates, never mixed into market series.")
-    carrot_json["stateSupply"] = carrot_stats
-    # Ensure all 6 states are represented in stateSupply summary cleanly.
-    carrot_path.write_text(json.dumps(carrot_json, separators=(",", ":")), encoding="utf-8")
-
-    # Update web/public/data/crops/available.json for ALL crops!
-    avail_path = WEB_DATA / "crops" / "available.json"
-    avail_prev = json.loads(avail_path.read_text(encoding="utf-8")) if avail_path.exists() else {"crops": []}
-    carrot_entry = car_rep["available_meta"] if car_rep else next((c for c in avail_prev.get("crops", []) if c["id"] == "carrot"), {"id": "carrot", "markets": len(carrot_json.get("markets", [])), "rows": int(carrot_json.get("totals", {}).get("rows", 0)), "asOf": str(carrot_json.get("asOf", "2026-12-15")), "judged": 0, "first": "2026-12-13", "check": carrot_json.get("check", {})})
-    carrot_entry["stateSupplyDays"] = int(carrot_stats.get("total_state_days", 0))
-    carrot_entry["stateSupplyStates"] = len(carrot_stats.get("by_state", []))
-    avail_out = {"crops": [tom_rep["available_meta"], pot_rep["available_meta"], carrot_entry]}
-    avail_path.write_text(json.dumps(avail_out, separators=(",", ":")), encoding="utf-8")
-
-    # Persist multicrop scores + carrot state panel into DuckDB, and as Parquet so pipeline/db.py
-    # can restore both tables whenever it rebuilds the database without retraining.
     all_score_rows = tom_rows + pot_rows + car_rows
-    if all_score_rows:
-        pd.DataFrame(all_score_rows).to_parquet(MULTICROP_SCORES_PQ, index=False)
-    if not carrot_sup.empty:
-        carrot_sup.to_parquet(CARROT_STATS_PQ, index=False)
-    con_w = duckdb.connect(str(DUCKDB_PATH))
-    try:
-        if all_score_rows:
-            sc_df = pd.DataFrame(all_score_rows)
-            con_w.register("sc_df_reg", sc_df)
-            con_w.execute("DROP TABLE IF EXISTS multicrop_market_scores")
-            con_w.execute("CREATE TABLE multicrop_market_scores AS SELECT * FROM sc_df_reg")
-            con_w.unregister("sc_df_reg")
-        if not carrot_sup.empty:
-            con_w.register("carrot_sup_reg", carrot_sup)
-            con_w.execute("DROP TABLE IF EXISTS carrot_state_daily_stats")
-            con_w.execute("CREATE TABLE carrot_state_daily_stats AS SELECT * FROM carrot_sup_reg")
-            con_w.unregister("carrot_sup_reg")
-    finally:
-        con_w.close()
+    cp.write_shared({"tomato": tom_rep["available_meta"], "potato": pot_rep["available_meta"], "carrot": car_rep["available_meta"] if car_rep else None},
+                    all_score_rows, carrot_stats, carrot_sup)
 
     # Save multicrop eval report cleanly.
     multi_report = {
@@ -952,7 +414,7 @@ def main() -> None:
         extra = [
             "",
             "",
-            "## Multi-Crop Verified Evaluation (train to 2024 → locked 2025–2026 holdout; tomato and potato from 2023, carrot from 2014)",
+            "## Multi-Crop Verified Evaluation (trained 2014–2024 → locked 2025–2026 holdout; full government-feed history for every crop)",
             "",
             "| Crop | Markets (Judged) | Holdout Macro-F1 | Weighted-F1 | Critical Recall | AUPRC | MCC | ECE ↓ | Silhouette | ONNX Parity |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",

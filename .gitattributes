@@ -14,3 +14,5 @@ data/** linguist-vendored
 artifacts/** linguist-generated
 web/public/data/** linguist-generated
 docs/*.pdf linguist-generated
+# The state market-board pages saved as raw evidence for arrivals: data, never counted as a language.
+data/arrivals/raw/*.html linguist-vendored linguist-detectable=false

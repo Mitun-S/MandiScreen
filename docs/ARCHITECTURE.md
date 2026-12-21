@@ -7,7 +7,7 @@ Short reference for anyone extending the project. Details live in the code and i
 |---|---|---|
 | L1 client | React 19 + Vite PWA, ECharts, MapLibre, service worker offline cache, 7 languages | `web/src/`, `web/public/sw.js` |
 | L2 API / DB | Litestar on Granian, msgspec types, DuckDB (analytics, read-only) + SQLite WAL (feedback, offers, alerts, audit) | `backend/`, `pipeline/db.py` |
-| L3 engine | Causal Huber–Imhof screens, LightGBM/ExtraTrees/logistic/IsolationForest ensemble, isotonic/Platt calibration, per-state split-conformal limits, TreeSHAP, pickle-free saved models, ONNX | `pipeline/features.py`, `pipeline/injections.py`, `pipeline/stack.py`, `pipeline/ml_stats.py`, `pipeline/train_eval.py`, `pipeline/train_multicrop.py`, `pipeline/score_markets.py` |
+| L3 engine | Causal Huber–Imhof screens, LightGBM/ExtraTrees/logistic/IsolationForest ensemble, isotonic/Platt calibration, per-state split-conformal limits, TreeSHAP, pickle-free saved models, ONNX | `pipeline/features.py`, `pipeline/injections.py`, `pipeline/stack.py`, `pipeline/ml_stats.py`, `pipeline/train_eval.py`, `pipeline/train_multicrop.py`, `pipeline/score_markets.py`, `pipeline/crop_publish.py`, `pipeline/publish_crops.py` |
 | L4 agent / cloud / ops | Case agent with verifier gate, storage/secret/scheduler adapters (local, Azure, AWS), CI, federated simulation | `backend/agent/`, `backend/adapters/`, `.github/workflows/`, `pipeline/fl_sim.py` |
 
 ## Data flow
@@ -21,10 +21,13 @@ Short reference for anyone extending the project. Details live in the code and i
 3. `pipeline/train_eval.py` (onion) and `pipeline/train_multicrop.py` (tomato, potato, carrot) write models to
    `data/model/<crop>/` (LightGBM text + `stack.npz` + `stack.json` with sha256), reports to `eval_report.json`,
    `artifacts/eval_report.json` and `artifacts/eval_manifest.json`.
-4. `pipeline/score_markets.py` rescores the newest prices with the saved model (no training) and
-   `pipeline/score.py` writes the app's JSON. `pipeline/refresh.py` runs the whole chain and the tests;
-   `pipeline/ingest_daily.py` fetches new days first and records each run.
-5. `backend/app.py` serves everything under `/api/v1/*`; the web app reads only the API and keeps an offline copy.
+4. `pipeline/score_markets.py` rescores the newest onion prices with the saved model (no training) and
+   `pipeline/score.py` writes the onion JSON. `pipeline/publish_crops.py` does the same for tomato, potato and carrot with
+   their own saved models (`pipeline/crop_publish.py`, shared with training, writes the crop JSON and price series).
+   `pipeline/refresh.py` runs the whole chain and the tests; `pipeline/ingest_daily.py` fetches new days, merges them into
+   the crop panels and records each run.
+5. Today the web app reads those JSON files (`web/public/data/`), kept offline by its service worker. Phase 4 adds the
+   typed API (`backend/`, `/api/v1/*`) and Phase 5 switches the app to it, with the JSON files as the offline copy.
 
 ## Commands
 

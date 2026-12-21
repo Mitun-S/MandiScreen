@@ -169,7 +169,7 @@
   "onion.potato": "Potato",
   "onion.carrot": "Carrot",
   "hero.crop": "Is today's {crop} price fair?",
-  "crop.note": "New: only a few days of {crop} prices so far. You get the price check, where it is better, and the price history. The other checks need more weeks of prices.",
+  "crop.note": "Only {n} days of {crop} prices from this market so far. Its checks switch on once it has enough of its own history.",
   "map.title.crop": "Latest {crop} prices",
   "share.text.crop": "{market} {crop} price: {price} per kilo on {date}. {gap}.",
   "slip.title.crop": "{crop} price slip",
@@ -182,5 +182,6 @@
   "fb.yes": "Yes",
   "fb.no": "No",
   "fb.thanks": "Thank you. Your answer helps us improve MandiScreen.",
-  "why.crop": "The ring check is for onions only: it learned from ten years of onion prices."
+  "next.note.crop": "This is what happened before, not a promise. Fresh produce loses quality while it waits.",
+  "state.thin.crop": "The government feed has {crop} prices from only {n} markets here."
 }

@@ -59,13 +59,13 @@ Out-of-fold with nested selection: Macro-F1 0.8028, critical recall 0.6184 (sele
 - India has no statutory MSP for onion; DGFT/MoF export-duty, MEP and ban periods are used as controls instead.
 - eNAM status stays unknown until the official eNAM mandi list is provided.
 
-## Multi-Crop Verified Evaluation (train to 2024 → locked 2025–2026 holdout; tomato and potato from 2023, carrot from 2014)
+## Multi-Crop Verified Evaluation (trained 2014–2024 → locked 2025–2026 holdout; full government-feed history for every crop)
 
 | Crop | Markets (Judged) | Holdout Macro-F1 | Weighted-F1 | Critical Recall | AUPRC | MCC | ECE ↓ | Silhouette | ONNX Parity |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **Tomato** | 553 (411) | 0.8822 | 0.8926 | 0.8649 | 0.9819 | 0.7746 | 0.01353 | 0.2417 | `True` |
-| **Potato** | 469 (335) | 0.7200 | 0.7267 | 0.5944 | 0.9681 | 0.5475 | 0.02961 | 0.2251 | `True` |
-| **Carrot** | 425 (314) | 0.8561 | 0.8670 | 0.8173 | 0.9819 | 0.7341 | 0.01140 | 0.2253 | `True` |
+| **Tomato** | 553 (366) | 0.8822 | 0.8926 | 0.8649 | 0.9819 | 0.7746 | 0.01353 | 0.2417 | `True` |
+| **Potato** | 469 (294) | 0.7200 | 0.7267 | 0.5944 | 0.9681 | 0.5475 | 0.02961 | 0.2251 | `True` |
+| **Carrot** | 425 (277) | 0.8561 | 0.8670 | 0.8173 | 0.9819 | 0.7341 | 0.01140 | 0.2253 | `True` |
 
 ### Carrot — Verified State-Level Daily Panel (`state_aggregate`, NOT individual mandis)
 - **Source:** Kaggle CC BY 4.0 (manishchopraa/indian-agriculture-dataset-2022-2026)

@@ -939,6 +939,10 @@
    "reg_lambda": 3.384461208645715,
    "num_boost_round": 311,
    "subsample_freq": 1
-  }
+  },
+  "thin_states": [
+   "AP",
+   "TN"
+  ]
  }
 }

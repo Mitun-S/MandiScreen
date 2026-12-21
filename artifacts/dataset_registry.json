@@ -26,7 +26,8 @@
       "present": true,
       "status": "PRESENT",
       "consumers": [
-        "pipeline/crops.py"
+        "pipeline/crops.py",
+        "pipeline/ingest_kaggle_verified.py"
       ],
       "consumers_verified": true,
       "notes": "",
@@ -45,7 +46,7 @@
       "consumers": [
         "pipeline/crops.py",
         "pipeline/ingest_kaggle_verified.py",
-        "pipeline/train_multicrop.py"
+        "pipeline/crop_publish.py"
       ],
       "consumers_verified": true,
       "notes": "Bulk download kept out of git; its cleaned panel data/parquet/feed_panel_<crop>.parquet is tracked.",
@@ -64,7 +65,7 @@
       "consumers": [
         "pipeline/crops.py",
         "pipeline/ingest_kaggle_verified.py",
-        "pipeline/train_multicrop.py"
+        "pipeline/crop_publish.py"
       ],
       "consumers_verified": true,
       "notes": "Bulk download kept out of git; its cleaned panel data/parquet/feed_panel_<crop>.parquet is tracked.",
@@ -83,7 +84,7 @@
       "consumers": [
         "pipeline/crops.py",
         "pipeline/ingest_kaggle_verified.py",
-        "pipeline/train_multicrop.py"
+        "pipeline/crop_publish.py"
       ],
       "consumers_verified": true,
       "notes": "Bulk download kept out of git; its cleaned panel data/parquet/feed_panel_<crop>.parquet is tracked.",
@@ -119,7 +120,7 @@
       "status": "PRESENT",
       "consumers": [
         "pipeline/ingest_kaggle_verified.py",
-        "pipeline/train_multicrop.py"
+        "pipeline/crop_publish.py"
       ],
       "consumers_verified": true,
       "notes": "",
@@ -137,7 +138,7 @@
       "status": "PRESENT",
       "consumers": [
         "pipeline/ingest_kaggle_verified.py",
-        "pipeline/train_multicrop.py"
+        "pipeline/crop_publish.py"
       ],
       "consumers_verified": true,
       "notes": "",

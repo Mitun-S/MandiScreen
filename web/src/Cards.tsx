@@ -43,7 +43,7 @@ function NextTime({ market: m, role }: { market: Market; role: Role }) {
       <b>{t(role === 'sell' ? 'next.title.sell' : 'next.title.buy')}</b>
       <p>{t(`next.${x.kind}${x.from === 'state' ? '.state' : ''}`, { n: x.n, k: x.better })}</p>
       <div className="dots" role="img" aria-label={`${x.better} / ${x.n}`}>{Array.from({ length: Math.min(x.n, 40) }, (_, i) => <i key={i} className={i < Math.round((x.better / x.n) * Math.min(x.n, 40)) ? 'on' : ''} />)}</div>
-      <small>{t('next.median', { n: change })}. {t('next.note')}</small>
+      <small>{t('next.median', { n: change })}. {t(m.onion === 'big' || m.onion === 'small' ? 'next.note' : 'next.note.crop')}</small>
     </div>
   )
 }
@@ -106,8 +106,7 @@ export function PatternCard({ market: m, index, recent }: { market: Market; inde
         </>
       )}
       <div className="recent">
-        {/* The new crops have only a few days: their full history is in the chart below, so no second chart here. */}
-        {recent && recent.p.length > 4 && (m.onion === 'big' || m.onion === 'small') && <Lines price={recent.p} near={recent.n} label={`${t('chart.judged')}: ${t('chart.this')}, ${t('chart.near')}`} />}
+        {recent && recent.p.length > 4 && <Lines price={recent.p} near={recent.n} label={`${t('chart.judged')}: ${t('chart.this')}, ${t('chart.near')}`} />}
       </div>
       {reasons.slice(0, 2).map((r) => <p key={r}>{r}</p>)}
       {board ? !isFlagged(m) && <p className="soft">{t('board.explain')}</p> : isFlagged(m) && <p className="soft">{t('why.notproof')}</p>}
