@@ -2,7 +2,9 @@
 
 **Is today's price fair?** Pick any of 393 onion, 553 tomato, 469 potato or 425 carrot markets in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
 
-**Live (the original team's version):** https://mandiscreen.pages.dev (mirror: https://mandiscreen.vercel.app). It still shows prices up to 16 December 2026 and the earlier tomato, potato and carrot pages with only a few days of prices. This repository's version, with every crop's full history and its own AI, is not deployed yet: run it yourself as below.
+**Live (this repository):** https://mandiscreen.onrender.com, a Render web service with onion, tomato, potato and carrot, each with its full price history and its own AI. It runs on Render's free plan, so the first visit after a quiet spell takes about a minute to wake it.
+
+**The original team's version:** https://mandiscreen.pages.dev (mirror: https://mandiscreen.vercel.app). It still shows prices up to 16 December 2026 and the earlier tomato, potato and carrot pages with only a few days of prices.
 
 **Demo video:** https://mandiscreen.pages.dev/demo.mp4
 
@@ -193,12 +195,12 @@ For the newest prices, run `python pipeline/ingest_daily.py`: it fetches new day
 data.gov.in ----> fetch, pack --> clean --> screen --+--> model  (AI, wholesale) ------+--> score --> JSON files --> React site
 state boards ---> arrivals ---------------------------+--> boards (farmers' markets) --+                               ^
 Open-Meteo -----> rain, places                                                                                         |
-data.gov.in (today) --------------------------------------> /api/live, a Cloudflare function ---------------------------+
+data.gov.in (today) --------------------------------------> /api/live, server/site.py on Render ------------------------+
 ```
 
 - **Pipeline:** Python, pandas, NumPy, LightGBM
 - **Website:** React, TypeScript, Vite. Charts and map are hand-written SVG
-- **Hosting:** this repository's version runs as a Render web service (`deploy/site.Dockerfile`): `server/site.py` serves the built app and its two live features, today's price from data.gov.in (`/api/live`, with your own `DATA_GOV_KEY` set in Render, never a shared key) and the "Was this useful?" votes (`/api/feedback`, kept only when `FEEDBACK_DB` points at a lasting disk; otherwise the app hides the buttons). Everything else is saved files, so the site keeps working when the government API is down. The typed `/api/v1` server is planned in [docs/PHASE4_PLAN.md](docs/PHASE4_PLAN.md)
+- **Hosting:** this repository's version runs as a Render web service (`deploy/site.Dockerfile`): `server/site.py` serves the built app and its two live features, today's price from data.gov.in (`/api/live`, with your own `DATA_GOV_KEY` set in Render, never a shared key) and the "Was this useful?" votes (`/api/feedback`, kept only when `FEEDBACK_DB` points at a lasting disk; otherwise the app hides the buttons). The app reads `/api/health` to see which of the two are switched on. Everything else is saved files, so the site keeps working when the government API is down. The typed `/api/v1` server is planned in [docs/PHASE4_PLAN.md](docs/PHASE4_PLAN.md)
 - **Data format:** [docs/data-format.md](docs/data-format.md)
 
 ## Data and licences

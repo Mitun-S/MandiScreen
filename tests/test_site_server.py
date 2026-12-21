@@ -126,6 +126,16 @@ def test_the_app_is_served_with_its_headers(dist: Path) -> None:
     assert json.loads(call(app, "GET", "/healthz").text)["markets"] == len(site.MARKETS)
 
 
+def test_head_is_answered_like_get_without_a_body(dist: Path) -> None:
+    """Uptime monitors and link checkers ask with HEAD; Litestar alone would refuse it with 405."""
+    app = site.build_app(dist)
+    for path in ("/", "/data/states.json", "/api/health"):
+        got, head = call(app, "GET", path), call(app, "HEAD", path)
+        assert head.status_code == 200 and head.content == b"", path
+        assert head.headers["content-type"] == got.headers["content-type"], path
+        assert head.headers.get("cache-control") == got.headers.get("cache-control"), path
+
+
 def test_the_app_learns_what_is_switched_on(dist: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """web/src/data.ts serverFeatures reads livePrices and votes from /api/health, each on its own."""
     app = site.build_app(dist)

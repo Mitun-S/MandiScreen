@@ -236,7 +236,11 @@ def cache_for(path: str) -> str | None:
 
 
 class SiteHeaders:
-    """ASGI middleware: security headers on every reply, cache headers by path unless a route set its own."""
+    """ASGI middleware: security headers on every reply, cache headers by path unless a route set its own.
+
+    It also answers HEAD (used by uptime monitors and link checkers) as GET without the body, as HTTP requires:
+    Litestar's routes, the static files among them, answer only GET and would refuse HEAD with 405.
+    """
 
     def __init__(self, inner: Any) -> None:
         self.inner = inner
@@ -246,8 +250,13 @@ class SiteHeaders:
             await self.inner(scope, receive, send)
             return
         cache = cache_for(scope.get("path", ""))
+        head = scope.get("method") == "HEAD"
+        if head:
+            scope = {**scope, "method": "GET"}
 
         async def send_with_headers(message: dict[str, Any]) -> None:
+            if head and message["type"] == "http.response.body":
+                message = {**message, "body": b""}
             if message["type"] == "http.response.start":
                 headers = list(message.get("headers", []))
                 have = {k.lower() for k, _ in headers}
