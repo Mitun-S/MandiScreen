@@ -1,4 +1,4 @@
-// Today's price for a site served as plain files (a Render static site): fetched while the site is built, with the
+// Today's price for a site served as plain files (a Hugging Face static Space, docs/DEPLOY_FREE.md): fetched while the site is built, with the
 // owner's DATA_GOV_KEY from the build's environment, and written to public/data/today.json. The key is used only here,
 // on the build machine, and never reaches the browser.
 //

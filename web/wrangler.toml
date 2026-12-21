@@ -4,6 +4,9 @@ pages_build_output_dir = "dist"
 compatibility_date = "2024-09-23"
 
 # "Was this useful?": one anonymous yes or no per vote, with the market. No names, phone numbers, addresses or IP addresses.
-[[kv_namespaces]]
-binding = "FEEDBACK"
-id = "34593448a6a846ae8b9e9ff60e2f5172"
+# Votes need a KV namespace in YOUR Cloudflare account (the id that was here belonged to the original team's account).
+# Create one with "npx wrangler kv namespace create FEEDBACK", then uncomment these lines with its id.
+# Without it, /api/health says votes are off and the app hides the buttons. Guide: docs/DEPLOY_FREE.md
+# [[kv_namespaces]]
+# binding = "FEEDBACK"
+# id = "<your namespace id>"

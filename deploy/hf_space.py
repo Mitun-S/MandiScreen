@@ -54,8 +54,9 @@ def env_value(*names: str) -> str:
             return os.environ[n].strip()
     env = ROOT / ".env"
     if env.exists():
-        pairs = dict(line.split("=", 1) for line in env.read_text(encoding="utf-8").splitlines()
-                     if "=" in line and not line.lstrip().startswith("#"))
+        # Like pipeline/fetch.py read_key: spaces around the name or value and a BOM are fine.
+        pairs = {k.strip(): v for k, _, v in (line.partition("=") for line in env.read_text(encoding="utf-8-sig").splitlines()
+                                              if "=" in line and not line.lstrip().startswith("#"))}
         for n in names:
             v = pairs.get(n, "").strip().strip('"').strip("'")
             if v:

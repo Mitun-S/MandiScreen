@@ -1,0 +1,108 @@
+# Free hosting, refreshed twice a day on GitHub's machines (not yours). Guide: docs/DEPLOY_FREE.md
+#
+# 1. Build: fetch today's prices for all 4 crops in all 6 states with DATA_GOV_KEY (web/scripts/today.ts), then build.
+# 2. Hugging Face static Space (free on every account): upload the build (deploy/hf_static.py). Needs HF_TOKEN.
+# 3. Cloudflare Pages (free plan, optional): the same build plus its functions, so today's price is also asked for
+#    live and votes can be kept. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# A host whose secrets are missing is skipped with a note; nothing here ever prints a secret.
+name: Deploy free website
+
+on:
+  schedule:
+    - cron: "30 6 * * *" # 12:00 India time
+    - cron: "30 11 * * *" # 17:00 India time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-free
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        working-directory: web
+        run: npm ci --no-audit --no-fund
+      - name: Today's prices (all crops, all states)
+        working-directory: web
+        env:
+          DATA_GOV_KEY: ${{ secrets.DATA_GOV_KEY }}
+        run: node scripts/today.ts
+      - name: Build
+        working-directory: web
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: web/dist
+          retention-days: 3
+
+  huggingface:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - name: Skip without a token
+        if: env.HF_TOKEN == ''
+        run: echo "HF_TOKEN is not set, so the Hugging Face Space is not updated. See docs/DEPLOY_FREE.md."
+      - uses: actions/checkout@v4
+        if: env.HF_TOKEN != ''
+      - uses: actions/download-artifact@v4
+        if: env.HF_TOKEN != ''
+        with:
+          name: site
+          path: site
+      - uses: actions/setup-python@v5
+        if: env.HF_TOKEN != ''
+        with:
+          python-version: "3.12"
+      - name: Upload to the Space
+        if: env.HF_TOKEN != ''
+        env:
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+          HF_SPACE: ${{ vars.HF_SPACE }} # optional repository variable, owner/name; empty means <token's account>/mandiscreen
+        run: |
+          pip install --quiet "huggingface_hub>=1.0"
+          python deploy/hf_static.py --dist site --space "$HF_SPACE"
+
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Skip without a token
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "Cloudflare secrets are not set, so Cloudflare Pages is not updated. See docs/DEPLOY_FREE.md."
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+      - uses: actions/download-artifact@v4
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        with:
+          name: site
+          path: web/dist
+      - uses: actions/setup-node@v4
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        with:
+          node-version: "24"
+      - name: Deploy to Cloudflare Pages (with web/functions)
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        working-directory: web
+        run: |
+          npx --yes wrangler@4 pages project create mandiscreen --production-branch=main 2>/dev/null || echo "Project already exists."
+          npx --yes wrangler@4 pages deploy dist --project-name=mandiscreen --branch=main

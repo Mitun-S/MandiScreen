@@ -41,3 +41,13 @@ test('the key is read from the build environment only, never written into the si
   assert.doesNotMatch(src, /579b464db66ec23bdd/, 'no shared sample key')
   assert.doesNotMatch(src.slice(src.indexOf('const result')), /result\.[a-z]+ = key|key:/, 'the key is not stored in today.json')
 })
+
+test('Cloudflare functions: own key only, and a health answer in the server shape', () => {
+  const live = readFileSync(new URL('../web/functions/api/live.ts', import.meta.url), 'utf8')
+  assert.doesNotMatch(live, /579b464db66ec23bdd|SAMPLE_KEY/, 'never the shared sample key')
+  assert.match(live, /if \(!env\.DATA_GOV_KEY\?\.trim\(\)\) return reply\(\{ price: null, unavailable: true \}/)
+  const health = readFileSync(new URL('../web/functions/api/health.ts', import.meta.url), 'utf8')
+  for (const field of ['livePrices', 'votes', "'no-store'"]) assert.ok(health.includes(field), field)
+  const wrangler = readFileSync(new URL('../web/wrangler.toml', import.meta.url), 'utf8')
+  assert.doesNotMatch(wrangler, /^\s*id\s*=\s*"34593448/m, "not bound to the original team's KV namespace")
+})

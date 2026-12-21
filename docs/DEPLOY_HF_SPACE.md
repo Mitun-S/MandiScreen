@@ -5,7 +5,7 @@ Hugging Face **Docker Space**, built from the same `deploy/site.Dockerfile` as t
 
 **Cost:** as of 21 December 2026 Hugging Face answers `402 Payment Required` for a Docker Space on a free account
 ("hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription"); only static Spaces are free.
-Without PRO, use the Render static site instead (`docs/DEPLOY_RENDER_STATIC.md`), which also shows today's price.
+Without PRO, use the free hosting in `docs/DEPLOY_FREE.md` (Hugging Face static Space, Cloudflare Pages), which also shows today's price.
 
 What goes up: only the website, from the last commit (`web/`, `server/`, `pipeline/names.py`, the two requirements
 files, `.dockerignore`, the Dockerfile and a short Space README). The pipeline, models, raw data, `.env` and any

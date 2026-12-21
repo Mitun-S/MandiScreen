@@ -8,8 +8,8 @@ type Market = { id: string; place: string; name: string; state: string; onion: s
 type Context = { request: Request; env: { DATA_GOV_KEY?: string }; waitUntil(work: Promise<unknown>): void }
 
 const FEED = 'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070'
-// The shared sample key published in data.gov.in's API docs. Set DATA_GOV_KEY to use your own.
-const SAMPLE_KEY = '579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b'
+// Only the owner's own key (DATA_GOV_KEY, a Pages secret). Never the shared sample key from data.gov.in's docs:
+// without a key the answer is "unavailable" and the page works from the saved data (the same as server/site.py).
 // The feed's own name for a state, where it differs from ours.
 const FEED_STATE: Record<string, string> = { KL: 'Keralam' }
 // The other crops: their market ids start with the crop, and the feed spells the crop like this.
@@ -37,6 +37,8 @@ export async function onRequestGet({ request, env, waitUntil }: Context) {
   const id = url.searchParams.get('market') ?? url.searchParams.get('mandi') ?? ''
   if (!/^[a-z0-9-]{2,120}$/.test(id)) return reply({ error: 'Unknown market' }, 0, 400)
 
+  if (!env.DATA_GOV_KEY?.trim()) return reply({ price: null, unavailable: true }, 300)
+
   const saved = (await caches.open('live')) as Cache
   const key = new Request(`${url.origin}/api/live?market=${id}`)
   const hit = await saved.match(key)
@@ -52,7 +54,7 @@ export async function onRequestGet({ request, env, waitUntil }: Context) {
 
   const ask = new URL(FEED)
   ask.search = new URLSearchParams({
-    'api-key': env.DATA_GOV_KEY || SAMPLE_KEY,
+    'api-key': env.DATA_GOV_KEY.trim(),
     format: 'json',
     limit: '10',
     'filters[state.keyword]': state,
