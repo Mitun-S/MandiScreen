@@ -243,7 +243,7 @@ def _attach_weather_controls(
 
 
 def _attach_enam_status(meta_df: pd.DataFrame, enam_path: Path | None = None) -> tuple[pd.DataFrame, dict[str, int]]:
-    """Attach verified eNAM integration boolean when `data/raw/enam_mandis.csv` is provided.
+    """Mark markets on the official eNAM list (`data/raw/enam_mandis.csv`, written by pipeline/enam.py).
 
     CSV format: state,market (state accepts 2-letter code like TN/MH or full name).
     Leaves `enam_verified` honestly as None/NULL when no official file is present.
@@ -269,9 +269,11 @@ def _attach_enam_status(meta_df: pd.DataFrame, enam_path: Path | None = None) ->
         if st_code in name_mod.STATE_NAMES and mk_raw.strip():
             enam_places.add(f"{st_code.lower()}-{name_mod.market_key(mk_raw.strip(), st_code)}")
 
-    df["enam_verified"] = df["place"].isin(enam_places)
-    matched = int(df["enam_verified"].sum())
-    return df, {"file_present": 1, "matched_markets": matched, "total_markets": len(df)}
+    # Listed -> True. Not listed -> unknown (None), never False: the official lists are older and shorter than today's eNAM
+    # (pipeline/enam.py: 56 named markets in 2016, while by 2024 there were 391 in our six states).
+    df["enam_verified"] = [True if p in enam_places else None for p in df["place"]]
+    matched = int(sum(v is True for v in df["enam_verified"]))
+    return df, {"file_present": 1, "matched_markets": matched, "total_markets": len(df), "listed_in_our_states": len(enam_places)}
 
 
 def _build_crop_coverage_table(meta_df: pd.DataFrame, crop_daily_df: pd.DataFrame) -> pd.DataFrame:
@@ -622,7 +624,7 @@ def build_storage() -> dict[str, Any]:
             "duckdb": round(DUCKDB_PATH.stat().st_size / 1024, 1),
         },
         "msp_note": "India has no statutory MSP for onion; verified DGFT/MoF export-duty/MEP/ban policy regimes stored in policy_regimes table.",
-        "enam_note": "eNAM status kept NULL/unverified until linked to an official eNAM mandi directory.",
+        "enam_note": "eNAM status from the Ministry of Agriculture list on data.gov.in (pipeline/enam.py): listed markets true, all others NULL (unknown), never false.",
     }
     (DATA_DIR / "data_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps(audit, indent=2))

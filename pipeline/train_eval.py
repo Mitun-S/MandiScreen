@@ -89,6 +89,7 @@ _build_dataset = inj.build_dataset
 _fit_lgb = stk.fit_lgb
 
 RECENT_FROM = "2024-01-01"          # untouched blocks from here on calibrate the per-state limits
+ENAM_SLICE = ROOT / "artifacts" / "reports" / "enam_slice.json"  # from data/raw/enam_mandis.csv and enam_state_counts.csv
 GLOBAL_FPR_CAP = 0.06               # the v3 single-threshold policy, kept as a reference
 KURNOOL = {"market": "ap-kurnool", "state": "AP", "around": ("2021-06-01", "2021-10-31"),
            "claim": {"date": "2021-08-11", "source": "Deccan Chronicle",
@@ -437,7 +438,9 @@ def run_all(n_trials: int = DEFAULT_OPTUNA_TRIALS, use_saved_optuna: bool = Fals
         "oof_real_fpr": round(float(real_oof["look"].mean()), 4), "flag_rate_by_policy_regime": by_regime,
         "flag_rate_in_shocks": {k: {"blocks": len(v), **ms.market_rate(v["look"].to_numpy(), v["id"].to_numpy())} for k, v in shocks.items() if len(v)},
         "precision_at_k": {"status": "N/A", "reason": "no reviewed field labels for live flags yet; feedback votes are collected in the app for this"},
-        "enam_slice": {"status": "BLOCKED", "reason": "no machine-readable official list: on 2026-12-20 enam.gov.in's APMC list calls (Ajax_ctrl/state_namedetail, Ajax_ctrl/mandi_count) returned HTTP 500 and its directory PDF (eNAM_Directory_20210720.pdf) returned 404. Put the list at data/raw/enam_mandis.csv to enable this slice"},
+        # Measured by pipeline/enam.py slice from the Ministry's eNAM list (data/raw/enam_mandis.csv) on 2025-2026 stretches.
+        "enam_slice": (json.loads(ENAM_SLICE.read_text(encoding="utf-8")) if ENAM_SLICE.exists() else
+                       {"status": "NOT RUN", "reason": "run pipeline/enam.py then pipeline/enam.py slice (official list: data.gov.in 3b13a9de-bbcf-4408-8096-d93e8ab3e950)"}),
     }
 
     # Kurnool 2021: a market where an official spoke of collusion. Trained without any Andhra Pradesh market.

@@ -1,0 +1,202 @@
+{
+ "title": "State/UT-wise Number of Mandis Integrated with e-National Agriculture Market (e-NAM) Platform as on 31-10-2024",
+ "desc": "State/UT-wise Number of Mandis Integrated with e-National Agriculture Market (e-NAM) Platform as on 31-10-2024",
+ "org": [
+  "Rajya Sabha"
+ ],
+ "updated_date": "2026-02-26T13:03:57Z",
+ "total": 28,
+ "field": [
+  {
+   "id": "sl__no_",
+   "name": "Sl. No.",
+   "type": "keyword"
+  },
+  {
+   "id": "state_ut",
+   "name": "State/UT",
+   "type": "keyword"
+  },
+  {
+   "id": "category",
+   "name": "Category",
+   "type": "keyword"
+  },
+  {
+   "id": "number_of_mandis_integrated_with_e_nam_platform",
+   "name": "Number of Mandis Integrated with e-NAM Platform",
+   "type": "double"
+  }
+ ],
+ "records": [
+  {
+   "sl__no_": "1",
+   "state_ut": "Andhra Pradesh",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 33
+  },
+  {
+   "sl__no_": "2",
+   "state_ut": "Assam",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 3
+  },
+  {
+   "sl__no_": "3",
+   "state_ut": "Bihar",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 20
+  },
+  {
+   "sl__no_": "4",
+   "state_ut": "Chhattisgarh",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 20
+  },
+  {
+   "sl__no_": "5",
+   "state_ut": "Gujarat",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 144
+  },
+  {
+   "sl__no_": "6",
+   "state_ut": "Goa",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 7
+  },
+  {
+   "sl__no_": "7",
+   "state_ut": "Haryana",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 108
+  },
+  {
+   "sl__no_": "8",
+   "state_ut": "Himachal Pradesh",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 38
+  },
+  {
+   "sl__no_": "9",
+   "state_ut": "Jharkhand",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 19
+  },
+  {
+   "sl__no_": "10",
+   "state_ut": "Karnataka",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 5
+  },
+  {
+   "sl__no_": "11",
+   "state_ut": "Kerala",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 6
+  },
+  {
+   "sl__no_": "12",
+   "state_ut": "Madhya Pradesh",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 139
+  },
+  {
+   "sl__no_": "13",
+   "state_ut": "Maharashtra",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 133
+  },
+  {
+   "sl__no_": "14",
+   "state_ut": "Nagaland",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 19
+  },
+  {
+   "sl__no_": "15",
+   "state_ut": "Odisha",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 66
+  },
+  {
+   "sl__no_": "16",
+   "state_ut": "Punjab",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 79
+  },
+  {
+   "sl__no_": "17",
+   "state_ut": "Rajasthan",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 145
+  },
+  {
+   "sl__no_": "18",
+   "state_ut": "Tamil Nadu",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 157
+  },
+  {
+   "sl__no_": "19",
+   "state_ut": "Telangana",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 57
+  },
+  {
+   "sl__no_": "20",
+   "state_ut": "Tripura",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 7
+  },
+  {
+   "sl__no_": "21",
+   "state_ut": "Uttar Pradesh",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 125
+  },
+  {
+   "sl__no_": "22",
+   "state_ut": "Uttarakhand",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 20
+  },
+  {
+   "sl__no_": "23",
+   "state_ut": "West Bengal",
+   "category": "State",
+   "number_of_mandis_integrated_with_e_nam_platform": 18
+  },
+  {
+   "sl__no_": "24",
+   "state_ut": "Andaman and Nicobar Islands",
+   "category": "Union Territory",
+   "number_of_mandis_integrated_with_e_nam_platform": 1
+  },
+  {
+   "sl__no_": "25",
+   "state_ut": "Chandigarh",
+   "category": "Union Territory",
+   "number_of_mandis_integrated_with_e_nam_platform": 1
+  },
+  {
+   "sl__no_": "26",
+   "state_ut": "Jammu and Kashmir",
+   "category": "Union Territory",
+   "number_of_mandis_integrated_with_e_nam_platform": 17
+  },
+  {
+   "sl__no_": "27",
+   "state_ut": "Puducherry",
+   "category": "Union Territory",
+   "number_of_mandis_integrated_with_e_nam_platform": 2
+  },
+  {
+   "sl__no_": "Total",
+   "state_ut": "Total",
+   "category": "Total",
+   "number_of_mandis_integrated_with_e_nam_platform": 1389
+  }
+ ],
+ "fetched_on": "2026-12-21"
+}

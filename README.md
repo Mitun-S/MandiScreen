@@ -196,7 +196,7 @@ data.gov.in (today) --------------------------------------> /api/live, a Cloudfl
 
 - **Pipeline:** Python, pandas, NumPy, LightGBM
 - **Website:** React, TypeScript, Vite. Charts and map are hand-written SVG
-- **Hosting:** Cloudflare Pages with one function for today's prices. The site is made of saved files, so it keeps working when the government API is down
+- **Hosting:** this repository's version runs as a Render static site (saved files only, so it keeps working when the government API is down). The original team's Cloudflare Pages copy also runs two small functions, today's price and the "Was this useful?" votes; where they are missing the app hides those parts. A typed API that brings them to every host is planned in [docs/PHASE4_PLAN.md](docs/PHASE4_PLAN.md)
 - **Data format:** [docs/data-format.md](docs/data-format.md)
 
 ## Data and licences
@@ -206,6 +206,7 @@ data.gov.in (today) --------------------------------------> /api/live, a Cloudfl
 | Current prices | [Variety-wise Daily Market Prices](https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity), Ministry of Agriculture and Farmers Welfare, Government Open Data License - India |
 | Training prices, 2014 to 2024 | Shelar, Hajare and Mangarule, [Mendeley Data, doi:10.17632/ds9jmxp9zy.1](https://doi.org/10.17632/ds9jmxp9zy.1), CC BY 4.0. We kept onion in five states and cleaned it |
 | Arrivals | [Krishi Marata Vahini](https://krama.karnataka.gov.in), [Maharashtra State Agricultural Marketing Board](https://www.msamb.com), Telangana Department of Agricultural Marketing. Exact addresses in `pipeline/arrivals.py` |
+| eNAM markets | Ministry of Agriculture and Farmers Welfare on data.gov.in: e-NAM mandi names, September 2016 (resource `3b13a9de-bbcf-4408-8096-d93e8ab3e950`) and mandis per state as of 31 October 2024 (`a5803bc1-f194-48be-a916-74a0406de068`), Government Open Data License - India. Only Telangana and Andhra Pradesh markets are named; unlisted markets count as unknown (`pipeline/enam.py`) |
 | Rain, town search | [Open-Meteo](https://open-meteo.com), CC BY 4.0, with GeoNames |
 | Market names and positions | [Tamil Nadu Agricultural Marketing](https://agrimark.tn.gov.in), Wikipedia |
 | State outlines | Natural Earth, public domain |

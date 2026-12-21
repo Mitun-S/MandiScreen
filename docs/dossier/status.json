@@ -50,7 +50,7 @@
       "F3",
       "Weak generalization to unseen ring shapes (leave-one-ring-type-out)",
       "P3",
-      "PARTIAL (lead-lag measurement added; never-seen families ring5 99% and ring7 99%; ring6 36%, no longer a blind test; with copy-discount rings left out of training only 9% are found, a limit of learning from examples)"
+      "PARTIAL (a limit, not a bug: never-seen families ring5 99% and ring7 99%; ring6 36%, not blind; with copy-discount rings left out of training only 9% are found. Raising it honestly needs field-checked cases from the Phase 4 feedback loop, or a rule screen that also raises false flags; planned in docs/PHASE4_PLAN.md)"
     ],
     [
       "F4",
@@ -92,7 +92,7 @@
       "F10",
       "eNAM status never joined",
       "P2",
-      "BLOCKED (no official list: 2026-12-20 list endpoints HTTP 500 and directory PDF 404; 2026-12-21 every enam.gov.in address, even a made-up one, returns the same fallback page)"
+      "FIXED (Ministry of Agriculture eNAM lists from data.gov.in via pipeline/enam.py: 44 Telangana and 12 Andhra Pradesh markets named (Sept 2016), per-state counts as of 31 Oct 2024; 52 market rows marked, unlisted markets stay unknown, never 'not on eNAM'; enam.gov.in itself still answers every address with one fallback page)"
     ],
     [
       "F11",
@@ -146,7 +146,7 @@
       "F19",
       "Uncommitted drafts mixed with modified tracked files",
       "P4/P5",
-      "OPEN"
+      "OPEN (IDE drafts still uncommitted: backend/, Dockerfile, render.yaml, web/src drafts; audited 2026-12-21, rebuilt in Phase 4 per docs/PHASE4_PLAN.md; their sound pipeline tests moved to tests/test_layer3_properties.py)"
     ],
     [
       "F20",
@@ -224,7 +224,7 @@
       "F32",
       "No real-event backtest beyond Kurnool; no eNAM slice",
       "P2/P3",
-      "PARTIAL (export-policy periods, supply gluts/shortfalls and heavy rain flag rates; Kurnool 2021; eNAM slice BLOCKED by source)"
+      "FIXED (real-world flag rates by policy period, supply gluts/shortfalls and heavy rain; Kurnool 2021; eNAM slice on 2025-2026 prices: listed 2.6% (0-5.2%) vs other 0.5% (0-1.2%), ranges overlap, small numbers)"
     ],
     [
       "F33",
@@ -285,6 +285,30 @@
       "No deployment of this fork: mandiscreen.pages.dev is the original team's site (data of 16 Dec, old crop pages)",
       "P7",
       "OPEN (Render deploy on the owner's command)"
+    ],
+    [
+      "F43",
+      "eNAM join would have called every unlisted market 'not on eNAM' once a list was present",
+      "P2",
+      "FIXED (unlisted = unknown; tested)"
+    ],
+    [
+      "F44",
+      "Where the site has no server endpoints (a plain static host), 'Was this useful?' thanked people for votes that were never saved",
+      "P2",
+      "FIXED (vote buttons and today's-price lookup only where /api/feedback answers)"
+    ],
+    [
+      "F45",
+      "Browser tab title said onion on tomato, potato and carrot pages and ignored the language",
+      "P3",
+      "FIXED (title follows crop and language)"
+    ],
+    [
+      "F46",
+      "IDE draft backend loads v3_ensemble.pkl: a pickle (unsafe) that Phase 3 removed, so its live screen would crash; English-only, onion-only panels",
+      "P4",
+      "OPEN (rebuild on the pickle-free mandiscreen-stack/1 models, all crops, 7 languages)"
     ]
   ]
 }

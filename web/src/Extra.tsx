@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon, type IconName } from './Icon'
-import { FRESH_DAYS, kilo, verdictOf, type Market } from './data'
+import { FRESH_DAYS, hasServer, kilo, verdictOf, type Market } from './data'
 import { HELPLINE, REPORT_OFFICE, REPORT_URL } from './help'
 import { useWords, type Key } from './i18n'
 import { arrivalsKey, flagKey, rainKey, useGapText, useNames, useReasons, VERDICT } from './sentences'
@@ -48,6 +48,11 @@ function useVoice(lang: string) {
 function Feedback({ market }: { market: Market }) {
   const { t } = useWords()
   const key = `voted:${market.id}`
+  // Only where the site can store the vote: otherwise the buttons would thank people for a vote that was never saved.
+  const [server, setServer] = useState(false)
+  useEffect(() => {
+    hasServer().then(setServer)
+  }, [])
   const [sent, setSent] = useState(() => {
     try {
       return !!localStorage.getItem(key)
@@ -69,6 +74,7 @@ function Feedback({ market }: { market: Market }) {
       })
       .catch(() => setSent(false))
   }
+  if (!server) return null
   if (sent) return <p className="feedback" role="status">{t('fb.thanks')}</p>
   return (
     <div className="feedback">

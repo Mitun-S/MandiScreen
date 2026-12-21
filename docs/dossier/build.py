@@ -303,7 +303,7 @@ controls instead.
             ["Arrivals: KA, MH, TS state boards", "public board pages", f"source rows {fmt(pick(audit, 'arrivals_join.source_rows'))}"],
             ["Open-Meteo ERA5 rain and temperature", "CC BY 4.0", f"rain coverage {fmt(counts.get('onion_daily_rain_pct'))} %"],
             ["Onion export policy dates (DGFT / MoF)", "Government notifications", f"regimes {fmt(counts.get('policy_regime_rows'))}"],
-            ["eNAM integrated mandi list", "eNAM portal", f"matched {fmt(pick(audit, 'enam_join.matched_markets'))} (file present: {fmt(pick(audit, 'enam_join.file_present'))})"],
+            ["eNAM mandi lists (Ministry of Agriculture, data.gov.in)", "Government Open Data Licence", f"matched {fmt(pick(audit, 'enam_join.matched_markets'))} (file present: {fmt(pick(audit, 'enam_join.file_present'))})"],
         ], "(auto, auto, 1fr)"))
     cov = pick(audit, "crop_coverage_matrix", []) or []
     if cov:
@@ -493,9 +493,16 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
         rwrows.append([f"Policy period: {name}", f"flag rate {fmt(e.get('v'))} ({fmt(e.get('lo'))} to {fmt(e.get('hi'))}) on {e.get('blocks')} untouched blocks"])
     for name, e in (rw.get("flag_rate_in_shocks") or {}).items():
         rwrows.append([f"Shock: {name.replace('_', ' ')}", f"flag rate {fmt(e.get('v'))} ({fmt(e.get('lo'))} to {fmt(e.get('hi'))}) on {e.get('blocks')} untouched blocks"])
-    for key in ("precision_at_k", "enam_slice"):
-        if isinstance(rw.get(key), dict):
-            rwrows.append([key.replace("_", " "), f"{rw[key].get('status')}: {rw[key].get('reason')}"])
+    if isinstance(rw.get("precision_at_k"), dict):
+        rwrows.append(["precision at k", f"{rw['precision_at_k'].get('status')}: {rw['precision_at_k'].get('reason')}"])
+    es = rw.get("enam_slice") or {}
+    if es.get("all_crops"):
+        a, b = es["all_crops"]["listed_on_enam"], es["all_crops"]["not_listed"]
+        rwrows.append(["eNAM slice, TS and AP, 2025-2026 (all crops)",
+                       f"listed {fmt(a.get('v'))} ({fmt(a.get('lo'))} to {fmt(a.get('hi'))}, {a.get('markets')} markets) vs other "
+                       f"{fmt(b.get('v'))} ({fmt(b.get('lo'))} to {fmt(b.get('hi'))}, {b.get('markets')} markets). {es.get('reading', '')} {es.get('caution', '')}"])
+    elif es:
+        rwrows.append(["eNAM slice", f"{es.get('status')}: {es.get('reason')}"])
     if rw.get("holdout_real_fpr") is not None:
         rwrows.append(["All untouched real 2025-2026 blocks", f"false-alarm rate {fmt(rw.get('holdout_real_fpr'))}"])
     add(table(["Check", "Result"], rwrows, "(1fr, 1.4fr)"))

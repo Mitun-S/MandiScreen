@@ -48,8 +48,16 @@
    ```
    *(Automatically maps column aliases, normalizes `Keralam → Kerala`, drops invalid `low > high` / zero-price rows, deduplicates, and rebuilds DuckDB + Parquet + `data_audit.json`!)*
 
-### Option C — Official eNAM Directory (Optional — enables eNAM vs non-eNAM slicing)
-- Export the state-wise APMC list for `TN, KL, KA, AP, TS, MH` from [enam.gov.in](https://enam.gov.in) and save it to `data/raw/enam_mandis.csv` (`state,market`). Until then, `enam_verified` honestly stays `NULL`.
+### Option C — Official eNAM lists (enables the eNAM vs other-markets slice)
+enam.gov.in answers every address with the same fallback page (checked 20 and 21 December 2026), so the Ministry of
+Agriculture's own lists on data.gov.in are used, with your key:
+```powershell
+.\.venv\Scripts\python.exe pipeline/enam.py          # data/raw/enam_mandis.csv + enam_state_counts.csv
+.\.venv\Scripts\python.exe pipeline/db.py
+.\.venv\Scripts\python.exe pipeline/enam.py slice    # artifacts/reports/enam_slice.json
+```
+The named list (September 2016) covers Telangana (44) and Andhra Pradesh (12) only; the per-state counts are from
+31 October 2024. A listed market gets `enam_verified = true`; every other market stays `NULL` (unknown), never `false`.
 
 ---
 

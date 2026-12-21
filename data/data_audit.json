@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0",
   "as_of": "2026-12-15",
-  "generated_at": "2026-12-21T04:42:03+00:00",
+  "generated_at": "2026-12-21T06:58:23+00:00",
   "counts": {
     "onion_daily_rows": 70744,
     "onion_daily_rain_present": 69438,
@@ -10,12 +10,12 @@
     "weather_source": "open_meteo_archive_2025_2026",
     "onion_history_rows": 209077,
     "onion_history_arrivals_present": 209077,
-    "crop_daily_rows": 277584,
+    "crop_daily_rows": 377301,
     "crop_daily_by_crop": {
-      "tomato": 79919,
-      "onion": 69563,
-      "potato": 66539,
-      "carrot": 61563
+      "tomato": 118403,
+      "potato": 96100,
+      "carrot": 93235,
+      "onion": 69563
     },
     "markets_meta_rows": 1869,
     "markets_meta_by_crop": {
@@ -118,13 +118,13 @@
       "markets": 219,
       "wholesale": 0,
       "farmers": 219,
-      "judged": 188,
-      "total_rows": 34084,
+      "judged": 186,
+      "total_rows": 61419,
       "median_days": 710,
       "first_date": "2023-10-31",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "188 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "186 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "tomato",
@@ -132,13 +132,13 @@
       "markets": 103,
       "wholesale": 103,
       "farmers": 0,
-      "judged": 77,
-      "total_rows": 14598,
+      "judged": 69,
+      "total_rows": 18706,
       "median_days": 1713,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "77 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "69 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "tomato",
@@ -146,13 +146,13 @@
       "markets": 70,
       "wholesale": 70,
       "farmers": 0,
-      "judged": 45,
-      "total_rows": 9362,
+      "judged": 32,
+      "total_rows": 11102,
       "median_days": 485,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "45 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "32 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "tomato",
@@ -160,13 +160,13 @@
       "markets": 31,
       "wholesale": 26,
       "farmers": 5,
-      "judged": 16,
-      "total_rows": 3627,
+      "judged": 11,
+      "total_rows": 4490,
       "median_days": 195,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "16 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "11 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "tomato",
@@ -174,13 +174,13 @@
       "markets": 52,
       "wholesale": 32,
       "farmers": 20,
-      "judged": 31,
-      "total_rows": 6976,
+      "judged": 23,
+      "total_rows": 8142,
       "median_days": 410,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "31 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "23 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "tomato",
@@ -188,13 +188,13 @@
       "markets": 78,
       "wholesale": 78,
       "farmers": 0,
-      "judged": 54,
-      "total_rows": 11272,
+      "judged": 45,
+      "total_rows": 14544,
       "median_days": 1703,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "54 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "45 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "potato",
@@ -202,13 +202,13 @@
       "markets": 204,
       "wholesale": 0,
       "farmers": 204,
-      "judged": 169,
-      "total_rows": 30537,
+      "judged": 160,
+      "total_rows": 52767,
       "median_days": 679,
       "first_date": "2014-07-02",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "169 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "160 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "potato",
@@ -216,13 +216,13 @@
       "markets": 77,
       "wholesale": 77,
       "farmers": 0,
-      "judged": 74,
-      "total_rows": 13345,
+      "judged": 62,
+      "total_rows": 16733,
       "median_days": 2083,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "74 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "62 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "potato",
@@ -230,13 +230,13 @@
       "markets": 65,
       "wholesale": 65,
       "farmers": 0,
-      "judged": 25,
-      "total_rows": 6649,
+      "judged": 21,
+      "total_rows": 7547,
       "median_days": 97,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "25 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "21 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "potato",
@@ -245,7 +245,7 @@
       "wholesale": 7,
       "farmers": 5,
       "judged": 0,
-      "total_rows": 1401,
+      "total_rows": 1489,
       "median_days": 331,
       "first_date": "2014-01-02",
       "last_date": "2026-12-16",
@@ -258,13 +258,13 @@
       "markets": 43,
       "wholesale": 24,
       "farmers": 19,
-      "judged": 17,
-      "total_rows": 4951,
+      "judged": 15,
+      "total_rows": 5714,
       "median_days": 136,
       "first_date": "2014-01-02",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "17 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "15 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "potato",
@@ -272,13 +272,13 @@
       "markets": 68,
       "wholesale": 68,
       "farmers": 0,
-      "judged": 50,
-      "total_rows": 9656,
+      "judged": 36,
+      "total_rows": 11850,
       "median_days": 668,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "50 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "36 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "carrot",
@@ -286,13 +286,13 @@
       "markets": 192,
       "wholesale": 0,
       "farmers": 192,
-      "judged": 159,
-      "total_rows": 28580,
+      "judged": 147,
+      "total_rows": 52954,
       "median_days": 858,
       "first_date": "2024-06-23",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "159 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "147 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "carrot",
@@ -300,13 +300,13 @@
       "markets": 81,
       "wholesale": 81,
       "farmers": 0,
-      "judged": 76,
-      "total_rows": 13880,
+      "judged": 64,
+      "total_rows": 18054,
       "median_days": 2285,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "76 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "64 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "carrot",
@@ -314,13 +314,13 @@
       "markets": 53,
       "wholesale": 53,
       "farmers": 0,
-      "judged": 28,
-      "total_rows": 6511,
+      "judged": 22,
+      "total_rows": 7419,
       "median_days": 220,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "28 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "22 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "carrot",
@@ -342,13 +342,13 @@
       "markets": 41,
       "wholesale": 22,
       "farmers": 19,
-      "judged": 18,
-      "total_rows": 4783,
+      "judged": 14,
+      "total_rows": 5541,
       "median_days": 142,
       "first_date": "2014-01-02",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "18 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "14 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     },
     {
       "crop": "carrot",
@@ -356,13 +356,13 @@
       "markets": 48,
       "wholesale": 48,
       "farmers": 0,
-      "judged": 33,
-      "total_rows": 6843,
+      "judged": 30,
+      "total_rows": 8301,
       "median_days": 794,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "boards_partial",
-      "reason": "33 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
+      "reason": "30 farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
     }
   ],
   "arrivals_join": {
@@ -387,9 +387,10 @@
     "cross_check_compared": 1715
   },
   "enam_join": {
-    "file_present": 0,
-    "matched_markets": 0,
-    "total_markets": 1869
+    "file_present": 1,
+    "matched_markets": 52,
+    "total_markets": 1869,
+    "listed_in_our_states": 56
   },
   "kaggle_panels": {
     "market_panel_2023_2026_present": true,
@@ -814,10 +815,10 @@
   "sizes_kb": {
     "onion_daily_parquet": 1777.7,
     "onion_history_parquet": 3842.8,
-    "crop_daily_parquet": 759.0,
+    "crop_daily_parquet": 986.7,
     "markets_meta_parquet": 80.5,
-    "duckdb": 107788.0
+    "duckdb": 110860.0
   },
   "msp_note": "India has no statutory MSP for onion; verified DGFT/MoF export-duty/MEP/ban policy regimes stored in policy_regimes table.",
-  "enam_note": "eNAM status kept NULL/unverified until linked to an official eNAM mandi directory."
+  "enam_note": "eNAM status from the Ministry of Agriculture list on data.gov.in (pipeline/enam.py): listed markets true, all others NULL (unknown), never false."
 }

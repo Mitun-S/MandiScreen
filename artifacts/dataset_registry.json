@@ -239,15 +239,39 @@
     {
       "id": "enam_mandi_list",
       "path": "data/raw/enam_mandis.csv",
-      "licence": "eNAM portal (public list)",
-      "source": "enam.gov.in integrated mandi list",
-      "present": false,
-      "status": "BLOCKED",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in 3b13a9de-bbcf-4408-8096-d93e8ab3e950 (e-NAM mandi names, Sept 2016; Ministry of Agriculture), via pipeline/enam.py",
+      "present": true,
+      "status": "PRESENT",
       "consumers": [
-        "pipeline/db.py"
+        "pipeline/enam.py",
+        "pipeline/db.py",
+        "pipeline/train_eval.py"
       ],
       "consumers_verified": true,
-      "notes": "Official list unavailable: enam.gov.in list endpoints returned HTTP 500 and the directory PDF 404 (checked 2026-12-20); on 2026-12-21 every enam.gov.in address, including a made-up one, returned the same fallback page. Without it eNAM status stays NULL."
+      "notes": "enam.gov.in itself answers every address with one fallback page (checked 2026-12-20 and 2026-12-21), so the Ministry's lists on data.gov.in are used. Only Telangana (44) and Andhra Pradesh (12) markets are named; unlisted markets stay unknown.",
+      "bytes": 4734,
+      "sha256": "af4a3b764e512550f99e9c0e268ae5bd960190af2cba34cabfa04348c2850399",
+      "rows": 56,
+      "range": null
+    },
+    {
+      "id": "enam_state_counts",
+      "path": "data/raw/enam_state_counts.csv",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in a5803bc1-f194-48be-a916-74a0406de068 (mandis on e-NAM per state, 31-10-2024)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/enam.py",
+        "pipeline/train_eval.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 430,
+      "sha256": "86287ac6b5728858e49cd487282da928a16cfff90645a7f833a245d87ad7d781",
+      "rows": 6,
+      "range": null
     },
     {
       "id": "market_places",

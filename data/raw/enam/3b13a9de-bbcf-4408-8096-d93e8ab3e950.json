@@ -1,0 +1,1279 @@
+{
+ "title": "State wise name of mandis integrated with e-NAM as on september 2016(From:Ministry of Agriculture & Farmers Welfare)",
+ "desc": "State wise name of mandis integrated with e-NAM as on september 2016(From:Ministry of Agriculture & Farmers Welfare)",
+ "org": [
+  "Rajya Sabha"
+ ],
+ "updated_date": "2022-11-20T11:13:28Z",
+ "total": 250,
+ "field": [
+  {
+   "id": "sr__no",
+   "name": "Sr. No",
+   "type": "double"
+  },
+  {
+   "id": "state",
+   "name": "State",
+   "type": "keyword"
+  },
+  {
+   "id": "apmc",
+   "name": "APMC",
+   "type": "keyword"
+  }
+ ],
+ "records": [
+  {
+   "sr__no": 1,
+   "state": "GUJARAT (40)",
+   "apmc": "Ahmedabad"
+  },
+  {
+   "sr__no": 2,
+   "state": "GUJARAT (40)",
+   "apmc": "Bhabhar"
+  },
+  {
+   "sr__no": 3,
+   "state": "GUJARAT (40)",
+   "apmc": "Bhesan"
+  },
+  {
+   "sr__no": 4,
+   "state": "GUJARAT (40)",
+   "apmc": "Bhiloda"
+  },
+  {
+   "sr__no": 5,
+   "state": "GUJARAT (40)",
+   "apmc": "Bilimora"
+  },
+  {
+   "sr__no": 6,
+   "state": "GUJARAT (40)",
+   "apmc": "Botad"
+  },
+  {
+   "sr__no": 7,
+   "state": "GUJARAT (40)",
+   "apmc": "Dahod"
+  },
+  {
+   "sr__no": 8,
+   "state": "GUJARAT (40)",
+   "apmc": "Deesa"
+  },
+  {
+   "sr__no": 9,
+   "state": "GUJARAT (40)",
+   "apmc": "Dhanera"
+  },
+  {
+   "sr__no": 10,
+   "state": "GUJARAT (40)",
+   "apmc": "Dhoalka"
+  },
+  {
+   "sr__no": 11,
+   "state": "GUJARAT (40)",
+   "apmc": "Dhrol"
+  },
+  {
+   "sr__no": 12,
+   "state": "GUJARAT (40)",
+   "apmc": "Godhra"
+  },
+  {
+   "sr__no": 13,
+   "state": "GUJARAT (40)",
+   "apmc": "Halvad"
+  },
+  {
+   "sr__no": 14,
+   "state": "GUJARAT (40)",
+   "apmc": "Himmatnagar"
+  },
+  {
+   "sr__no": 15,
+   "state": "GUJARAT (40)",
+   "apmc": "Jam Jodhpur"
+  },
+  {
+   "sr__no": 16,
+   "state": "GUJARAT (40)",
+   "apmc": "Jamkhambhaliya"
+  },
+  {
+   "sr__no": 17,
+   "state": "GUJARAT (40)",
+   "apmc": "Jamnagar"
+  },
+  {
+   "sr__no": 18,
+   "state": "GUJARAT (40)",
+   "apmc": "Jasdan"
+  },
+  {
+   "sr__no": 19,
+   "state": "GUJARAT (40)",
+   "apmc": "Jhalod"
+  },
+  {
+   "sr__no": 20,
+   "state": "GUJARAT (40)",
+   "apmc": "Junagadh"
+  },
+  {
+   "sr__no": 21,
+   "state": "GUJARAT (40)",
+   "apmc": "Kodinar"
+  },
+  {
+   "sr__no": 22,
+   "state": "GUJARAT (40)",
+   "apmc": "Mahuva"
+  },
+  {
+   "sr__no": 23,
+   "state": "GUJARAT (40)",
+   "apmc": "Nizar"
+  },
+  {
+   "sr__no": 24,
+   "state": "GUJARAT (40)",
+   "apmc": "Patan"
+  },
+  {
+   "sr__no": 25,
+   "state": "GUJARAT (40)",
+   "apmc": "Pavi-Jetpur"
+  },
+  {
+   "sr__no": 26,
+   "state": "GUJARAT (40)",
+   "apmc": "Petalad"
+  },
+  {
+   "sr__no": 27,
+   "state": "GUJARAT (40)",
+   "apmc": "Porbandar"
+  },
+  {
+   "sr__no": 28,
+   "state": "GUJARAT (40)",
+   "apmc": "Rajkot"
+  },
+  {
+   "sr__no": 29,
+   "state": "GUJARAT (40)",
+   "apmc": "Savarkundla"
+  },
+  {
+   "sr__no": 30,
+   "state": "GUJARAT (40)",
+   "apmc": "Savli"
+  },
+  {
+   "sr__no": 31,
+   "state": "GUJARAT (40)",
+   "apmc": "Snanad"
+  },
+  {
+   "sr__no": 32,
+   "state": "GUJARAT (40)",
+   "apmc": "Talod"
+  },
+  {
+   "sr__no": 33,
+   "state": "GUJARAT (40)",
+   "apmc": "Thara"
+  },
+  {
+   "sr__no": 34,
+   "state": "GUJARAT (40)",
+   "apmc": "Tharad"
+  },
+  {
+   "sr__no": 35,
+   "state": "GUJARAT (40)",
+   "apmc": "Vadodara"
+  },
+  {
+   "sr__no": 36,
+   "state": "GUJARAT (40)",
+   "apmc": "Valsad"
+  },
+  {
+   "sr__no": 37,
+   "state": "GUJARAT (40)",
+   "apmc": "Vijapur"
+  },
+  {
+   "sr__no": 38,
+   "state": "GUJARAT (40)",
+   "apmc": "Visavadar"
+  },
+  {
+   "sr__no": 39,
+   "state": "GUJARAT (40)",
+   "apmc": "Visnagar"
+  },
+  {
+   "sr__no": 40,
+   "state": "GUJARAT (40)",
+   "apmc": "Wadhvan"
+  },
+  {
+   "sr__no": 41,
+   "state": "HARYANA (37)",
+   "apmc": "Adampur"
+  },
+  {
+   "sr__no": 42,
+   "state": "HARYANA (37)",
+   "apmc": "Ambala"
+  },
+  {
+   "sr__no": 43,
+   "state": "HARYANA (37)",
+   "apmc": "Asandh"
+  },
+  {
+   "sr__no": 44,
+   "state": "HARYANA (37)",
+   "apmc": "Ch. Dadri"
+  },
+  {
+   "sr__no": 45,
+   "state": "HARYANA (37)",
+   "apmc": "Dabwali"
+  },
+  {
+   "sr__no": 46,
+   "state": "HARYANA (37)",
+   "apmc": "Ellanabad"
+  },
+  {
+   "sr__no": 47,
+   "state": "HARYANA (37)",
+   "apmc": "Ganaur"
+  },
+  {
+   "sr__no": 48,
+   "state": "HARYANA (37)",
+   "apmc": "Gharaunda"
+  },
+  {
+   "sr__no": 49,
+   "state": "HARYANA (37)",
+   "apmc": "Gohana"
+  },
+  {
+   "sr__no": 50,
+   "state": "HARYANA (37)",
+   "apmc": "Hansi"
+  },
+  {
+   "sr__no": 51,
+   "state": "HARYANA (37)",
+   "apmc": "Indri"
+  },
+  {
+   "sr__no": 52,
+   "state": "HARYANA (37)",
+   "apmc": "Ismailabad"
+  },
+  {
+   "sr__no": 53,
+   "state": "HARYANA (37)",
+   "apmc": "Jind"
+  },
+  {
+   "sr__no": 54,
+   "state": "HARYANA (37)",
+   "apmc": "Julana"
+  },
+  {
+   "sr__no": 55,
+   "state": "HARYANA (37)",
+   "apmc": "Kaithal"
+  },
+  {
+   "sr__no": 56,
+   "state": "HARYANA (37)",
+   "apmc": "Kalanwali"
+  },
+  {
+   "sr__no": 57,
+   "state": "HARYANA (37)",
+   "apmc": "Karnal"
+  },
+  {
+   "sr__no": 58,
+   "state": "HARYANA (37)",
+   "apmc": "Ladwa"
+  },
+  {
+   "sr__no": 59,
+   "state": "HARYANA (37)",
+   "apmc": "Madlauda"
+  },
+  {
+   "sr__no": 60,
+   "state": "HARYANA (37)",
+   "apmc": "Mullana"
+  },
+  {
+   "sr__no": 61,
+   "state": "HARYANA (37)",
+   "apmc": "Narwana"
+  },
+  {
+   "sr__no": 62,
+   "state": "HARYANA (37)",
+   "apmc": "Nissing"
+  },
+  {
+   "sr__no": 63,
+   "state": "HARYANA (37)",
+   "apmc": "Panipat"
+  },
+  {
+   "sr__no": 64,
+   "state": "HARYANA (37)",
+   "apmc": "Pehowa"
+  },
+  {
+   "sr__no": 65,
+   "state": "HARYANA (37)",
+   "apmc": "Pundri"
+  },
+  {
+   "sr__no": 66,
+   "state": "HARYANA (37)",
+   "apmc": "Rania"
+  },
+  {
+   "sr__no": 67,
+   "state": "HARYANA (37)",
+   "apmc": "Ratia"
+  },
+  {
+   "sr__no": 68,
+   "state": "HARYANA (37)",
+   "apmc": "Rewari"
+  },
+  {
+   "sr__no": 69,
+   "state": "HARYANA (37)",
+   "apmc": "Rohtak"
+  },
+  {
+   "sr__no": 70,
+   "state": "HARYANA (37)",
+   "apmc": "Safidon"
+  },
+  {
+   "sr__no": 71,
+   "state": "HARYANA (37)",
+   "apmc": "Samalkha"
+  },
+  {
+   "sr__no": 72,
+   "state": "HARYANA (37)",
+   "apmc": "Shahbad"
+  },
+  {
+   "sr__no": 73,
+   "state": "HARYANA (37)",
+   "apmc": "Sirsa"
+  },
+  {
+   "sr__no": 74,
+   "state": "HARYANA (37)",
+   "apmc": "Sonepat"
+  },
+  {
+   "sr__no": 75,
+   "state": "HARYANA (37)",
+   "apmc": "Taraori"
+  },
+  {
+   "sr__no": 76,
+   "state": "HARYANA (37)",
+   "apmc": "Thanesar"
+  },
+  {
+   "sr__no": 77,
+   "state": "HARYANA (37)",
+   "apmc": "Tohana"
+  },
+  {
+   "sr__no": 78,
+   "state": "HIMACHAL PRADESH (7)",
+   "apmc": "Bhattakufar Dhalli"
+  },
+  {
+   "sr__no": 79,
+   "state": "HIMACHAL PRADESH (7)",
+   "apmc": "Buntar"
+  },
+  {
+   "sr__no": 80,
+   "state": "HIMACHAL PRADESH (7)",
+   "apmc": "Kangra Jassour"
+  },
+  {
+   "sr__no": 81,
+   "state": "HIMACHAL PRADESH (7)",
+   "apmc": "Shimla"
+  },
+  {
+   "sr__no": 82,
+   "state": "HIMACHAL PRADESH (7)",
+   "apmc": "Solan"
+  },
+  {
+   "sr__no": 83,
+   "state": "HIMACHAL PRADESH (7)",
+   "apmc": "Solan Parwanoo"
+  },
+  {
+   "sr__no": 84,
+   "state": "HIMACHAL PRADESH (7)",
+   "apmc": "Takoli"
+  },
+  {
+   "sr__no": 85,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Ashok Nagar"
+  },
+  {
+   "sr__no": 86,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Betul"
+  },
+  {
+   "sr__no": 87,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Chhindwara"
+  },
+  {
+   "sr__no": 88,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Damoh"
+  },
+  {
+   "sr__no": 89,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Dewas"
+  },
+  {
+   "sr__no": 90,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Indore"
+  },
+  {
+   "sr__no": 91,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Jabalpur"
+  },
+  {
+   "sr__no": 92,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Jaora"
+  },
+  {
+   "sr__no": 93,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Karond"
+  },
+  {
+   "sr__no": 94,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Mandsore"
+  },
+  {
+   "sr__no": 95,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Neemuch"
+  },
+  {
+   "sr__no": 96,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Pipariya"
+  },
+  {
+   "sr__no": 97,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Ratlam"
+  },
+  {
+   "sr__no": 98,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Rewa"
+  },
+  {
+   "sr__no": 99,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Sagar"
+  },
+  {
+   "sr__no": 100,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Satna"
+  },
+  {
+   "sr__no": 101,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Sehore"
+  },
+  {
+   "sr__no": 102,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Ujjain"
+  },
+  {
+   "sr__no": 103,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Vidisha"
+  },
+  {
+   "sr__no": 104,
+   "state": "MADHYA PRADESH (20)",
+   "apmc": "Harda"
+  },
+  {
+   "sr__no": 105,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Atru"
+  },
+  {
+   "sr__no": 106,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Baran"
+  },
+  {
+   "sr__no": 107,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Bundi"
+  },
+  {
+   "sr__no": 108,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Fatehnagar"
+  },
+  {
+   "sr__no": 109,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Gangapura"
+  },
+  {
+   "sr__no": 110,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Hindoun"
+  },
+  {
+   "sr__no": 111,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Kota"
+  },
+  {
+   "sr__no": 112,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Merta city"
+  },
+  {
+   "sr__no": 113,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Nagour"
+  },
+  {
+   "sr__no": 114,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Padampur"
+  },
+  {
+   "sr__no": 115,
+   "state": "RAJASTHAN (11)",
+   "apmc": "Ramganj"
+  },
+  {
+   "sr__no": 116,
+   "state": "TELANGANA (44)",
+   "apmc": "Achampet"
+  },
+  {
+   "sr__no": 117,
+   "state": "TELANGANA (44)",
+   "apmc": "Adilabad"
+  },
+  {
+   "sr__no": 118,
+   "state": "TELANGANA (44)",
+   "apmc": "Atmakur"
+  },
+  {
+   "sr__no": 119,
+   "state": "TELANGANA (44)",
+   "apmc": "Badepally"
+  },
+  {
+   "sr__no": 120,
+   "state": "TELANGANA (44)",
+   "apmc": "Bhainsa"
+  },
+  {
+   "sr__no": 121,
+   "state": "TELANGANA (44)",
+   "apmc": "Choppadandi"
+  },
+  {
+   "sr__no": 122,
+   "state": "TELANGANA (44)",
+   "apmc": "Devarakadra"
+  },
+  {
+   "sr__no": 123,
+   "state": "TELANGANA (44)",
+   "apmc": "Devarakonda"
+  },
+  {
+   "sr__no": 124,
+   "state": "TELANGANA (44)",
+   "apmc": "Gadwal"
+  },
+  {
+   "sr__no": 125,
+   "state": "TELANGANA (44)",
+   "apmc": "Gajwel"
+  },
+  {
+   "sr__no": 126,
+   "state": "TELANGANA (44)",
+   "apmc": "Gangadhara"
+  },
+  {
+   "sr__no": 127,
+   "state": "TELANGANA (44)",
+   "apmc": "Golapally"
+  },
+  {
+   "sr__no": 128,
+   "state": "TELANGANA (44)",
+   "apmc": "Jagtial"
+  },
+  {
+   "sr__no": 129,
+   "state": "TELANGANA (44)",
+   "apmc": "Jammikunta"
+  },
+  {
+   "sr__no": 130,
+   "state": "TELANGANA (44)",
+   "apmc": "Jangaon"
+  },
+  {
+   "sr__no": 131,
+   "state": "TELANGANA (44)",
+   "apmc": "Jogipet"
+  },
+  {
+   "sr__no": 132,
+   "state": "TELANGANA (44)",
+   "apmc": "Kalwakurthy"
+  },
+  {
+   "sr__no": 133,
+   "state": "TELANGANA (44)",
+   "apmc": "Kamareddy"
+  },
+  {
+   "sr__no": 134,
+   "state": "TELANGANA (44)",
+   "apmc": "Karimnagar"
+  },
+  {
+   "sr__no": 135,
+   "state": "TELANGANA (44)",
+   "apmc": "Kesamudram"
+  },
+  {
+   "sr__no": 136,
+   "state": "TELANGANA (44)",
+   "apmc": "Khammam"
+  },
+  {
+   "sr__no": 137,
+   "state": "TELANGANA (44)",
+   "apmc": "Mahbubnagar"
+  },
+  {
+   "sr__no": 138,
+   "state": "TELANGANA (44)",
+   "apmc": "Makthal"
+  },
+  {
+   "sr__no": 139,
+   "state": "TELANGANA (44)",
+   "apmc": "Malakpet"
+  },
+  {
+   "sr__no": 140,
+   "state": "TELANGANA (44)",
+   "apmc": "Metpally"
+  },
+  {
+   "sr__no": 141,
+   "state": "TELANGANA (44)",
+   "apmc": "Miryalaguda"
+  },
+  {
+   "sr__no": 142,
+   "state": "TELANGANA (44)",
+   "apmc": "Nagarkurnool"
+  },
+  {
+   "sr__no": 143,
+   "state": "TELANGANA (44)",
+   "apmc": "Nakrekal"
+  },
+  {
+   "sr__no": 144,
+   "state": "TELANGANA (44)",
+   "apmc": "Narayanpet"
+  },
+  {
+   "sr__no": 145,
+   "state": "TELANGANA (44)",
+   "apmc": "Narsampet"
+  },
+  {
+   "sr__no": 146,
+   "state": "TELANGANA (44)",
+   "apmc": "Nizamabad"
+  },
+  {
+   "sr__no": 147,
+   "state": "TELANGANA (44)",
+   "apmc": "Peddapalli"
+  },
+  {
+   "sr__no": 148,
+   "state": "TELANGANA (44)",
+   "apmc": "Sadasivpet"
+  },
+  {
+   "sr__no": 149,
+   "state": "TELANGANA (44)",
+   "apmc": "Shadnagar"
+  },
+  {
+   "sr__no": 150,
+   "state": "TELANGANA (44)",
+   "apmc": "Shankarpalli"
+  },
+  {
+   "sr__no": 151,
+   "state": "TELANGANA (44)",
+   "apmc": "Siddipet"
+  },
+  {
+   "sr__no": 152,
+   "state": "TELANGANA (44)",
+   "apmc": "Suryapet"
+  },
+  {
+   "sr__no": 153,
+   "state": "TELANGANA (44)",
+   "apmc": "Tanduru"
+  },
+  {
+   "sr__no": 154,
+   "state": "TELANGANA (44)",
+   "apmc": "Tirumalgiri"
+  },
+  {
+   "sr__no": 155,
+   "state": "TELANGANA (44)",
+   "apmc": "Vikarabad"
+  },
+  {
+   "sr__no": 156,
+   "state": "TELANGANA (44)",
+   "apmc": "Wanaparthy Road"
+  },
+  {
+   "sr__no": 157,
+   "state": "TELANGANA (44)",
+   "apmc": "Wanaparthy Town"
+  },
+  {
+   "sr__no": 158,
+   "state": "TELANGANA (44)",
+   "apmc": "Warangal"
+  },
+  {
+   "sr__no": 159,
+   "state": "TELANGANA (44)",
+   "apmc": "Zaheerabad"
+  },
+  {
+   "sr__no": 160,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Agra"
+  },
+  {
+   "sr__no": 161,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Akbarpur"
+  },
+  {
+   "sr__no": 162,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Aligarh"
+  },
+  {
+   "sr__no": 163,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Allahabad"
+  },
+  {
+   "sr__no": 164,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Auraiya"
+  },
+  {
+   "sr__no": 165,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Azamgarh"
+  },
+  {
+   "sr__no": 166,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Badaun"
+  },
+  {
+   "sr__no": 167,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Bahraich"
+  },
+  {
+   "sr__no": 168,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Bangarmau"
+  },
+  {
+   "sr__no": 169,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Barabanki"
+  },
+  {
+   "sr__no": 170,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Bareilly"
+  },
+  {
+   "sr__no": 171,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Basti"
+  },
+  {
+   "sr__no": 172,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Bisalpur"
+  },
+  {
+   "sr__no": 173,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Chandausi"
+  },
+  {
+   "sr__no": 174,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Chandauli"
+  },
+  {
+   "sr__no": 175,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Chaubepur"
+  },
+  {
+   "sr__no": 176,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Chibramau"
+  },
+  {
+   "sr__no": 177,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Deoria"
+  },
+  {
+   "sr__no": 178,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Etah"
+  },
+  {
+   "sr__no": 179,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Etawah"
+  },
+  {
+   "sr__no": 180,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Faizabad"
+  },
+  {
+   "sr__no": 181,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Ghaziabad"
+  },
+  {
+   "sr__no": 182,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Golagokarnath"
+  },
+  {
+   "sr__no": 183,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Gonda"
+  },
+  {
+   "sr__no": 184,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Gorakhpur"
+  },
+  {
+   "sr__no": 185,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Hapur"
+  },
+  {
+   "sr__no": 186,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Hardoi"
+  },
+  {
+   "sr__no": 187,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Hathras"
+  },
+  {
+   "sr__no": 188,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Jahangirabad"
+  },
+  {
+   "sr__no": 189,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Jais"
+  },
+  {
+   "sr__no": 190,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Jhansi"
+  },
+  {
+   "sr__no": 191,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Kaimganj"
+  },
+  {
+   "sr__no": 192,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Kannauj"
+  },
+  {
+   "sr__no": 193,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Kanpur"
+  },
+  {
+   "sr__no": 194,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Kasganj"
+  },
+  {
+   "sr__no": 195,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Khair"
+  },
+  {
+   "sr__no": 196,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Konch"
+  },
+  {
+   "sr__no": 197,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Lakhimpur"
+  },
+  {
+   "sr__no": 198,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Lalitpur"
+  },
+  {
+   "sr__no": 199,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Lucknow"
+  },
+  {
+   "sr__no": 200,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Madhoganj"
+  },
+  {
+   "sr__no": 201,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Mahmudabad"
+  },
+  {
+   "sr__no": 202,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Mahoba"
+  },
+  {
+   "sr__no": 203,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Mainpuri"
+  },
+  {
+   "sr__no": 204,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Mathura"
+  },
+  {
+   "sr__no": 205,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Meerut"
+  },
+  {
+   "sr__no": 206,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Moradabad"
+  },
+  {
+   "sr__no": 207,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Muzaffarnagar"
+  },
+  {
+   "sr__no": 208,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Bulandshahar"
+  },
+  {
+   "sr__no": 209,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Partawal"
+  },
+  {
+   "sr__no": 210,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Pilibhit"
+  },
+  {
+   "sr__no": 211,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Powayan"
+  },
+  {
+   "sr__no": 212,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Pratapgarh"
+  },
+  {
+   "sr__no": 213,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Puranpur"
+  },
+  {
+   "sr__no": 214,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Rae Bareli"
+  },
+  {
+   "sr__no": 215,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Rampur"
+  },
+  {
+   "sr__no": 216,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Rath"
+  },
+  {
+   "sr__no": 217,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Robertsganj"
+  },
+  {
+   "sr__no": 218,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Safdarganj"
+  },
+  {
+   "sr__no": 219,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Saharanpur"
+  },
+  {
+   "sr__no": 220,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Sahiyapur"
+  },
+  {
+   "sr__no": 221,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Shahjahanpur"
+  },
+  {
+   "sr__no": 222,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Sirsaganj"
+  },
+  {
+   "sr__no": 223,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Sitapur"
+  },
+  {
+   "sr__no": 224,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Sultanpur"
+  },
+  {
+   "sr__no": 225,
+   "state": "UTTAR PRASESH (66)",
+   "apmc": "Varanasi"
+  },
+  {
+   "sr__no": 226,
+   "state": "JHARKHAND (8)",
+   "apmc": "Chaibasa"
+  },
+  {
+   "sr__no": 227,
+   "state": "JHARKHAND (8)",
+   "apmc": "Daltonganj"
+  },
+  {
+   "sr__no": 228,
+   "state": "JHARKHAND (8)",
+   "apmc": "Dhanbad"
+  },
+  {
+   "sr__no": 229,
+   "state": "JHARKHAND (8)",
+   "apmc": "Gumla"
+  },
+  {
+   "sr__no": 230,
+   "state": "JHARKHAND (8)",
+   "apmc": "Jamshedpur"
+  },
+  {
+   "sr__no": 231,
+   "state": "JHARKHAND (8)",
+   "apmc": "Lohardaga"
+  },
+  {
+   "sr__no": 232,
+   "state": "JHARKHAND (8)",
+   "apmc": "Ranchi"
+  },
+  {
+   "sr__no": 233,
+   "state": "JHARKHAND (8)",
+   "apmc": "Simdega"
+  },
+  {
+   "sr__no": 234,
+   "state": "CHHATTISGARH (5)",
+   "apmc": "Bhatapara"
+  },
+  {
+   "sr__no": 235,
+   "state": "CHHATTISGARH (5)",
+   "apmc": "Kawardha"
+  },
+  {
+   "sr__no": 236,
+   "state": "CHHATTISGARH (5)",
+   "apmc": "Kurud"
+  },
+  {
+   "sr__no": 237,
+   "state": "CHHATTISGARH (5)",
+   "apmc": "Nawapara"
+  },
+  {
+   "sr__no": 238,
+   "state": "CHHATTISGARH (5)",
+   "apmc": "Rajnandgaon"
+  },
+  {
+   "sr__no": 239,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Chittoor"
+  },
+  {
+   "sr__no": 240,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Tiruchanuru"
+  },
+  {
+   "sr__no": 241,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Madanapalli"
+  },
+  {
+   "sr__no": 242,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Bangarupallem"
+  },
+  {
+   "sr__no": 243,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Gurramkonda"
+  },
+  {
+   "sr__no": 244,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Kalikiri"
+  },
+  {
+   "sr__no": 245,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Palamaner"
+  },
+  {
+   "sr__no": 246,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Pakala"
+  },
+  {
+   "sr__no": 247,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Tenali"
+  },
+  {
+   "sr__no": 248,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Pidugralla"
+  },
+  {
+   "sr__no": 249,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Vijaywada"
+  },
+  {
+   "sr__no": 250,
+   "state": "ANDHRA PRADESH (12)",
+   "apmc": "Rapur"
+  }
+ ],
+ "fetched_on": "2026-12-21"
+}

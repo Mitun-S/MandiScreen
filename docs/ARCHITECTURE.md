@@ -24,6 +24,7 @@ Short reference for anyone extending the project. Details live in the code and i
 4. `pipeline/score_markets.py` rescores the newest onion prices with the saved model (no training) and
    `pipeline/score.py` writes the onion JSON. `pipeline/publish_crops.py` does the same for tomato, potato and carrot with
    their own saved models (`pipeline/crop_publish.py`, shared with training, writes the crop JSON and price series).
+   `pipeline/enam.py` joins the Ministry's eNAM lists (data.gov.in) and measures the eNAM slice.
    `pipeline/refresh.py` runs the whole chain and the tests; `pipeline/ingest_daily.py` fetches new days, merges them into
    the crop panels and records each run.
 5. Today the web app reads those JSON files (`web/public/data/`), kept offline by its service worker. Phase 4 adds the

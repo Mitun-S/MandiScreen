@@ -120,6 +120,16 @@ export function load<T>(path: string): Promise<T> {
   return hit
 }
 
+/**
+ * Today's price and the "Was this useful?" votes need the site's small server endpoints (/api/live, /api/feedback).
+ * A copy of the site served as plain files has none, so those parts stay hidden there instead of failing quietly.
+ */
+let server: Promise<boolean> | null = null
+export const hasServer = () =>
+  (server ??= fetch('/api/feedback')
+    .then((r) => r.ok && (r.headers.get('content-type') ?? '').includes('json'))
+    .catch(() => false))
+
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
 /** Price per kilo: 2400 becomes ₹24, 2151 becomes ₹21.5. */
 export const kilo = (per100: number) => `₹${(per100 / 100).toLocaleString('en-IN', { maximumFractionDigits: 1 })}`

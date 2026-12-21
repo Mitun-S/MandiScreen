@@ -136,7 +136,8 @@ def test_enam_status_join_helper(tmp_path: Path) -> None:
     out_ok, st_ok = db._attach_enam_status(sample_meta, enam_csv)
     assert st_ok["matched_markets"] == 1
     assert bool(out_ok.loc[out_ok["id"] == "mh-lasalgaon", "enam_verified"].iloc[0]) is True
-    assert bool(out_ok.loc[out_ok["id"] == "tn-kangayam", "enam_verified"].iloc[0]) is False
+    # Not on the (partial, dated) official list -> unknown, never "not on eNAM".
+    assert out_ok.loc[out_ok["id"] == "tn-kangayam", "enam_verified"].isna().all()
 
 
 def test_kaggle_multi_crop_panels_loaded() -> None:

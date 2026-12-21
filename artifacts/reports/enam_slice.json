@@ -1,0 +1,90 @@
+{
+ "what": "share of 2025-2026 stretches flagged 'worth a closer look' (deployed limits and guards), Telangana and Andhra Pradesh",
+ "list": "data.gov.in 3b13a9de-bbcf-4408-8096-d93e8ab3e950, as of 2016-09-30",
+ "holdout_from": "2025-01-01",
+ "crops": {
+  "onion": {
+   "listed_on_enam": {
+    "markets": 1,
+    "stretches": 5,
+    "v": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "not_listed": {
+    "markets": 5,
+    "stretches": 22,
+    "v": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "tomato": {
+   "listed_on_enam": {
+    "markets": 10,
+    "stretches": 133,
+    "v": 0.0376,
+    "lo": 0.0,
+    "hi": 0.0697
+   },
+   "not_listed": {
+    "markets": 21,
+    "stretches": 227,
+    "v": 0.0044,
+    "lo": 0.0,
+    "hi": 0.0177
+   }
+  },
+  "potato": {
+   "listed_on_enam": {
+    "markets": 3,
+    "stretches": 14,
+    "v": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "not_listed": {
+    "markets": 7,
+    "stretches": 84,
+    "v": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "carrot": {
+   "listed_on_enam": {
+    "markets": 3,
+    "stretches": 39,
+    "v": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "not_listed": {
+    "markets": 6,
+    "stretches": 91,
+    "v": 0.011,
+    "lo": 0.0,
+    "hi": 0.0298
+   }
+  }
+ },
+ "all_crops": {
+  "listed_on_enam": {
+   "markets": 17,
+   "stretches": 191,
+   "v": 0.0262,
+   "lo": 0.0,
+   "hi": 0.0524
+  },
+  "not_listed": {
+   "markets": 39,
+   "stretches": 424,
+   "v": 0.0047,
+   "lo": 0.0,
+   "hi": 0.0115
+  }
+ },
+ "caution": "Small numbers: 17 listed and 39 other markets; onion has 1 listed market with 2025-2026 stretches.",
+ "reading": "The two ranges overlap: no measurable difference between listed eNAM markets and the others.",
+ "listed_markets_matched": 11
+}
