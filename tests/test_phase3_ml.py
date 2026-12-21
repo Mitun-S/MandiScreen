@@ -91,7 +91,8 @@ def test_onion_v4_evidence_sections() -> None:
     ci = rep["statistics"]["holdout_ci95"]
     for k, v in ci.items():
         assert v["lo"] - 1e-9 <= v["v"] <= v["hi"] + 1e-9, k
-    assert set(rep["unseen_pattern_suite"]) == {"ring5", "ring6"}
+    assert set(rep["unseen_pattern_suite"]) == {"ring5", "ring6", "ring7"}
+    assert rep["unseen_pattern_suite"]["ring6"]["blind_test"] is False
     assert "oof_nested_selection" in rep["cv_results"]
     assert 0.0 <= rep["real_world"]["holdout_real_fpr"] <= 1.0
     assert rep["unsupervised_clustering"]["k_sweep"][0]["k"] == 2

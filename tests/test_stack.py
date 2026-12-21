@@ -162,3 +162,14 @@ def test_cluster_sweep_shapes() -> None:
     assert out["best_k_by_silhouette"] == 2
     assert out["k_sweep"][0]["ari_vs_labels"] > 0.9
     assert 0.0 <= out["hdbscan"]["noise_fraction"] <= 1.0
+
+
+def test_lead_lag_sees_a_late_copy_but_not_a_same_day_copy() -> None:
+    import features as feat
+
+    rng = np.random.default_rng(7)
+    near = np.cumsum(rng.normal(0, 0.03, 25))
+    late = np.concatenate([np.full(3, near[0]), near[:-3]])
+    assert feat._lead_lag(late, near) > 0.5
+    assert feat._lead_lag(near + 0.01, near) <= 0.0
+    assert feat._lead_lag(np.zeros(25), near) == 0.0

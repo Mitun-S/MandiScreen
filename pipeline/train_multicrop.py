@@ -75,6 +75,21 @@ THIN_STATE_MARKETS = 5       # fewer training markets than this in a state: the 
 
 MULTICROP_SCORES_PQ = PARQUET_DIR / "multicrop_market_scores.parquet"
 CARROT_STATS_PQ = PARQUET_DIR / "carrot_state_daily_stats.parquet"
+# Fixed per-crop offsets for the planted-ring generator (train, holdout), so every crop is reproducible.
+CROP_SEED_OFFSET = {"tomato": (101, 601), "potato": (202, 702), "carrot": (303, 803)}
+# Market-level sources per crop: the Kaggle 2023-2026 panel and the government feed's full history
+# (pipeline/crops.py history). Both pass the same cleaning; days present in both are merged by median.
+PANEL_TABLES = {"tomato": ("market_panel_2023_2026", "feed_panel_tomato"),
+                "potato": ("market_panel_2023_2026", "feed_panel_potato"),
+                "carrot": ("feed_panel_carrot",)}
+# History used for training: the same 2014 start as onion. Crops fall back to 2023 when only the Kaggle panel is present.
+TRAIN_FROM = {"tomato": "2014-01-01", "potato": "2014-01-01", "carrot": "2014-01-01"}
+SOURCE = {
+    "tomato": ("market_panel_2023_2026 + feed_panel_tomato", "data.gov.in Agmarknet daily feed history merged with the Kaggle Agmarknet 2023-2026 panel"),
+    "potato": ("market_panel_2023_2026 + feed_panel_potato", "data.gov.in Agmarknet daily feed history merged with the Kaggle Agmarknet 2023-2026 panel"),
+    "carrot": ("feed_panel_carrot (data.gov.in daily feed, complete paged history)", "data.gov.in Agmarknet daily feed, full market history (pipeline/crops.py history)"),
+}
+MIN_MODEL_MARKETS = 20  # fewer wholesale markets with history than this: no model, the crop keeps rule checks only
 
 
 def _season(crop: str, month: int) -> str:
@@ -137,8 +152,13 @@ def _build_market_meta_lookup(crop: str) -> dict[str, dict[str, Any]]:
 
 
 def _load_crop_panel(con: duckdb.DuckDBPyConnection, crop: str) -> pd.DataFrame:
+    present = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
+    tables = [t for t in PANEL_TABLES[crop] if t in present]
+    if not tables:
+        return pd.DataFrame()
+    source = " UNION ALL ".join(f"SELECT id, crop, state, place, district, kind, onion_type, date, price, low, high, reports FROM {t}" for t in tables)
     df = con.execute(
-        """
+        f"""
         SELECT
             id,
             crop,
@@ -152,7 +172,7 @@ def _load_crop_panel(con: duckdb.DuckDBPyConnection, crop: str) -> pd.DataFrame:
             MIN(low) AS low,
             MAX(high) AS high,
             SUM(reports) AS reports
-        FROM market_panel_2023_2026
+        FROM ({source})
         WHERE crop = ? AND price > 0
         GROUP BY id, crop, state, place, district, kind, onion_type, CAST(date AS DATE)
         ORDER BY id, date
@@ -282,7 +302,7 @@ def _train_and_export_crop(
     state_supply_df: pd.DataFrame,
     n_trials: int = MULTICROP_OPTUNA_TRIALS,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Train deterministic v3 ensemble on 2023-2024, evaluate ONCE on locked 2025-2026, export app files."""
+    """Train deterministic v3 ensemble on history up to 2024 (from TRAIN_FROM), evaluate ONCE on locked 2025-2026, export app files."""
     t0 = time.perf_counter()
     seed_everything(SEED)
     print(f"\n=== [{crop.upper()}] Loading & building peer baselines ({len(df_raw):,} rows) ===", flush=True)
@@ -323,6 +343,8 @@ def _train_and_export_crop(
     else:
         full["arrivals"] = np.nan
 
+    full = full[full["date"] >= pd.Timestamp(TRAIN_FROM[crop])].copy()
+    train_years = f"{full['date'].min().year}-{TRAIN_END.year}"
     # Split STRICTLY by time: train ONLY on <= 2024-12-31; evaluate 2025-2026 holdout blocks
     # (which use strictly trailing earlier blocks as causal baselines, zero future leakage!).
     train_panel = full[full["date"] <= TRAIN_END].copy()
@@ -341,13 +363,13 @@ def _train_and_export_crop(
     n_tr_b = int(sum(map(len, old_blocks.values())))
     n_ho_b = int(sum(map(len, ho_blocks.values())))
     print(
-        f"[{crop}] causal train blocks (2023-24): {n_tr_b} ({len(old_blocks)} mkts) | "
+        f"[{crop}] causal train blocks ({train_years}): {n_tr_b} ({len(old_blocks)} mkts) | "
         f"locked holdout blocks (2025-26): {n_ho_b} ({len(ho_blocks)} mkts)",
         flush=True,
     )
 
-    train_df = te._build_dataset(old_blocks, SEED + (101 if crop == "tomato" else 202), include_all_strengths=False)
-    holdout_df = te._build_dataset(ho_blocks, SEED + (601 if crop == "tomato" else 702), include_all_strengths=True)
+    train_df = te._build_dataset(old_blocks, SEED + CROP_SEED_OFFSET[crop][0], include_all_strengths=False)
+    holdout_df = te._build_dataset(ho_blocks, SEED + CROP_SEED_OFFSET[crop][1], include_all_strengths=True)
 
     # Drop missingness indicators, constant features, and onion-only export-ban regime for non-onion crops.
     drop_shift_cols = {"arrivals_missing", "rain_missing"}
@@ -375,7 +397,7 @@ def _train_and_export_crop(
     e_tr = train_df["end_iso"].to_numpy()
     spread = smk.screen_spread(train_df)
     fit = stk.fit_stack(X_tr, y_tr, w_tr, g_tr, k_tr, st_tr, e_tr, best_lgb_params, feat_cols, RECENT_FROM,
-                        meta={"crop": crop, "seed": SEED, "trained_on": "2023-2024", "screens": smk.screen_reference(train_df, spread), "lgb_params": best_lgb_params})
+                        meta={"crop": crop, "seed": SEED, "trained_on": train_years, "screens": smk.screen_reference(train_df, spread), "lgb_params": best_lgb_params})
     S = fit.stack
     opt_thr = te._select_threshold_fpr_capped(y_tr, fit.oof_cal, k_tr, max_real_fpr=0.06)
     oof_bands = S.decide(fit.oof_cal, st_tr)
@@ -574,7 +596,7 @@ def _train_and_export_crop(
         {
             "case": f"Thin state coverage & unverified variety ({crop.capitalize()} AP)",
             "market_id": f"{crop}-ap",
-            "window": "2023-2026 Kaggle panel",
+            "window": f"{TRAIN_FROM[crop][:4]}-2026 market history",
             "observed": f"AP markets={int((meta_rows['state'] == 'AP').sum())}",
             "root_cause": "Fewer reporting mandis in Andhra Pradesh limit nearest-peer density; cross-state peers are used when <5 same-state markets report.",
         }
@@ -736,7 +758,7 @@ def _train_and_export_crop(
     crop_index_obj = {
         "asOf": as_of_iso,
         "crop": crop,
-        "source": "Kaggle verified Agmarknet 2023-2026 panel (adrianmcmahon/india-onion-tomato-potato-mandi-prices)",
+        "source": SOURCE[crop][1],
         "totals": {
             "rows": len(full),
             "names": len(web_markets),
@@ -761,13 +783,13 @@ def _train_and_export_crop(
         "seed": SEED,
         "prediction_sha256_prefix": pred_digest,
         "data_summary": {
-            "source": "market_panel_2023_2026 (DuckDB / Kaggle Agmarknet)",
+            "source": SOURCE[crop][0],
             "total_rows": len(full),
             "total_markets": len(web_markets),
             "judged_markets": int(sum(1 for m in web_markets if m["flag"] in ("look", "repeat", "stale", "normal"))),
             "wholesale_ai_scored": len(latest_scores),
             "farmers_boards_checked": len(board_map),
-            "train_years": "2023-2024",
+            "train_years": train_years,
             "train_blocks": n_tr_b,
             "holdout_years": "2025-2026 (locked)",
             "holdout_blocks": n_ho_b,
@@ -850,17 +872,29 @@ def main() -> None:
         tomato_sup = _load_state_supply(con, "tomato")
         potato_sup = _load_state_supply(con, "potato")
         carrot_sup = _load_state_supply(con, "carrot")
+        carrot_df = _load_crop_panel(con, "carrot")
     finally:
         con.close()
 
     tom_rep, tom_rows = _train_and_export_crop("tomato", tomato_df, base_places, tomato_sup)
     pot_rep, pot_rows = _train_and_export_crop("potato", potato_df, base_places, potato_sup)
     carrot_stats = _build_state_supply_stats(carrot_sup, "carrot")
+    car_rep: dict[str, Any] | None = None
+    car_rows: list[dict[str, Any]] = []
+    carrot_wholesale = int(carrot_df.loc[carrot_df["kind"] == "wholesale", "id"].nunique()) if not carrot_df.empty else 0
+    if carrot_wholesale >= MIN_MODEL_MARKETS:
+        car_rep, car_rows = _train_and_export_crop("carrot", carrot_df, base_places, carrot_sup)
+    else:
+        print(f"[carrot] {carrot_wholesale} wholesale markets with history (< {MIN_MODEL_MARKETS}): no model; rule checks only", flush=True)
 
-    # Enrich carrot.json honestly with verified 6-state aggregate supply panel (NO fake mandi daily rows!).
+    # Attach the 6-state aggregate supply panel to carrot.json (state level, never mixed into market series).
     carrot_path = WEB_DATA / "crops" / "carrot.json"
     carrot_json = json.loads(carrot_path.read_text(encoding="utf-8")) if carrot_path.exists() else {"markets": [], "states": [], "totals": {}}
-    carrot_json["granularity_note"] = "Individual mandi prices come from data.gov.in (short spot window). Full 2022-2026 trends & arrivals across all 6 states are verified state-level aggregates (never fabricated as individual mandis)."
+    carrot_json["granularity_note"] = (
+        "Market prices: data.gov.in daily feed, full history (pipeline/crops.py history), modelled from 2014. "
+        "State supply 2022-2026: CC BY 4.0 state-level aggregates, shown separately and never mixed into market series."
+        if car_rep else
+        "Market prices: data.gov.in short spot window only. State supply 2022-2026: CC BY 4.0 state-level aggregates, never mixed into market series.")
     carrot_json["stateSupply"] = carrot_stats
     # Ensure all 6 states are represented in stateSupply summary cleanly.
     carrot_path.write_text(json.dumps(carrot_json, separators=(",", ":")), encoding="utf-8")
@@ -868,7 +902,7 @@ def main() -> None:
     # Update web/public/data/crops/available.json for ALL crops!
     avail_path = WEB_DATA / "crops" / "available.json"
     avail_prev = json.loads(avail_path.read_text(encoding="utf-8")) if avail_path.exists() else {"crops": []}
-    carrot_entry = next((c for c in avail_prev.get("crops", []) if c["id"] == "carrot"), {"id": "carrot", "markets": len(carrot_json.get("markets", [])), "rows": int(carrot_json.get("totals", {}).get("rows", 0)), "asOf": str(carrot_json.get("asOf", "2026-12-15")), "judged": 0, "first": "2026-12-13", "check": carrot_json.get("check", {})})
+    carrot_entry = car_rep["available_meta"] if car_rep else next((c for c in avail_prev.get("crops", []) if c["id"] == "carrot"), {"id": "carrot", "markets": len(carrot_json.get("markets", [])), "rows": int(carrot_json.get("totals", {}).get("rows", 0)), "asOf": str(carrot_json.get("asOf", "2026-12-15")), "judged": 0, "first": "2026-12-13", "check": carrot_json.get("check", {})})
     carrot_entry["stateSupplyDays"] = int(carrot_stats.get("total_state_days", 0))
     carrot_entry["stateSupplyStates"] = len(carrot_stats.get("by_state", []))
     avail_out = {"crops": [tom_rep["available_meta"], pot_rep["available_meta"], carrot_entry]}
@@ -876,7 +910,7 @@ def main() -> None:
 
     # Persist multicrop scores + carrot state panel into DuckDB, and as Parquet so pipeline/db.py
     # can restore both tables whenever it rebuilds the database without retraining.
-    all_score_rows = tom_rows + pot_rows
+    all_score_rows = tom_rows + pot_rows + car_rows
     if all_score_rows:
         pd.DataFrame(all_score_rows).to_parquet(MULTICROP_SCORES_PQ, index=False)
     if not carrot_sup.empty:
@@ -904,6 +938,7 @@ def main() -> None:
         "crops": {
             "tomato": {k: v for k, v in tom_rep.items() if k != "available_meta"},
             "potato": {k: v for k, v in pot_rep.items() if k != "available_meta"},
+            **({"carrot": {k: v for k, v in car_rep.items() if k != "available_meta"}} if car_rep else {}),
             "carrot_state_aggregate": {k: v for k, v in carrot_stats.items() if k != "series"},
         },
     }
@@ -917,12 +952,12 @@ def main() -> None:
         extra = [
             "",
             "",
-            "## Multi-Crop Verified Evaluation (2023–2024 Train → Locked 2025–2026 Holdout)",
+            "## Multi-Crop Verified Evaluation (train to 2024 → locked 2025–2026 holdout; tomato and potato from 2023, carrot from 2014)",
             "",
             "| Crop | Markets (Judged) | Holdout Macro-F1 | Weighted-F1 | Critical Recall | AUPRC | MCC | ECE ↓ | Silhouette | ONNX Parity |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
         ]
-        for r in (tom_rep, pot_rep):
+        for r in (tom_rep, pot_rep, *([car_rep] if car_rep else [])):
             c = r["locked_holdout_2025_2026"]["ensemble_calibrated"]
             ds = r["data_summary"]
             extra.append(

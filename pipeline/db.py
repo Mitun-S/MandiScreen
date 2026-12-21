@@ -546,8 +546,8 @@ def build_storage() -> dict[str, Any]:
         if k_supply_pq.exists():
             con.execute(f"CREATE TABLE state_supply_daily_2022_2026 AS SELECT * FROM read_parquet('{k_supply_pq.as_posix()}')")
             con.execute("CREATE INDEX idx_k_supply_crop_state ON state_supply_daily_2022_2026(crop, state, date)")
-        # Tables written by train_multicrop.py; restored here so a data-only rebuild keeps them.
-        for table in ("multicrop_market_scores", "carrot_state_daily_stats"):
+        # Feed-history panels (ingest_kaggle_verified.py) and tables written by train_multicrop.py, restored on every rebuild.
+        for table in ("multicrop_market_scores", "carrot_state_daily_stats", "feed_panel_tomato", "feed_panel_potato", "feed_panel_carrot"):
             pq = PARQUET_DIR / f"{table}.parquet"
             if pq.exists():
                 con.execute(f"CREATE TABLE {table} AS SELECT * FROM read_parquet('{pq.as_posix()}')")

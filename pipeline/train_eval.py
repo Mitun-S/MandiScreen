@@ -395,7 +395,7 @@ def run_all(n_trials: int = DEFAULT_OPTUNA_TRIALS, use_saved_optuna: bool = Fals
     for fam in sorted(inj.UNSEEN_RINGS):
         m = (unseen_df["kind"] == fam).to_numpy()
         yy = np.r_[np.ones(m.sum()), np.zeros(neg.sum())]
-        unseen[fam] = {"n": int(m.sum()), "deployed_recall": round(float(np.mean(bu[m] == "look")), 4), "borderline_rate": round(float(np.mean(bu[m] == "borderline")), 4),
+        unseen[fam] = {"n": int(m.sum()), "blind_test": fam not in inj.DESIGN_INFORMED_RINGS, "deployed_recall": round(float(np.mean(bu[m] == "look")), 4), "borderline_rate": round(float(np.mean(bu[m] == "borderline")), 4),
                        "recall_ci": [v for v in ms.market_rate((bu[m] == "look").astype(float), unseen_df.loc[m, "id"].to_numpy()).values()][1:],
                        "auprc_vs_holdout_negatives": round(float(average_precision_score(yy, np.r_[pu[m], p_cal_h[neg]])), 4)}
     loro = {}
@@ -437,7 +437,7 @@ def run_all(n_trials: int = DEFAULT_OPTUNA_TRIALS, use_saved_optuna: bool = Fals
         "oof_real_fpr": round(float(real_oof["look"].mean()), 4), "flag_rate_by_policy_regime": by_regime,
         "flag_rate_in_shocks": {k: {"blocks": len(v), **ms.market_rate(v["look"].to_numpy(), v["id"].to_numpy())} for k, v in shocks.items() if len(v)},
         "precision_at_k": {"status": "N/A", "reason": "no reviewed field labels for live flags yet; feedback votes are collected in the app for this"},
-        "enam_slice": {"status": "BLOCKED", "reason": "official eNAM mandi list file not provided (data/raw/enam_mandis.csv)"},
+        "enam_slice": {"status": "BLOCKED", "reason": "no machine-readable official list: on 2026-12-20 enam.gov.in's APMC list calls (Ajax_ctrl/state_namedetail, Ajax_ctrl/mandi_count) returned HTTP 500 and its directory PDF (eNAM_Directory_20210720.pdf) returned 404. Put the list at data/raw/enam_mandis.csv to enable this slice"},
     }
 
     # Kurnool 2021: a market where an official spoke of collusion. Trained without any Andhra Pradesh market.
@@ -540,7 +540,7 @@ def run_all(n_trials: int = DEFAULT_OPTUNA_TRIALS, use_saved_optuna: bool = Fals
                          "msp_note": "India has no statutory MSP for onion; DGFT/MoF export-duty, MEP and ban periods are used as controls instead.",
                          "enam_note": "eNAM status stays unknown until the official eNAM mandi list is provided."},
         "label_provenance": {"synthetic_detection": "rings planted into real prices; measures detection of known shapes, not real-world cartel prevalence",
-                             "unseen_shapes": "ring5/ring6 families and leave-one-ring-type-out", "real_world": "flag rates on untouched prices and the Kurnool 2021 case"},
+                             "unseen_shapes": "ring5/ring7 blind families, ring6 (shaped the lead-lag feature, so not blind) and leave-one-ring-type-out", "real_world": "flag rates on untouched prices and the Kurnool 2021 case"},
         "optuna": {"trials": n_trials, "metric": "GroupKFold AUPRC", "best_auprc": optuna_auprc, "best_params": best_params},
         "decision_policy": {"rule": "per-state split-conformal limits on untouched 2024 blocks (OOF scores)", "alpha_look": stk.ALPHA_LOOK, "alpha_borderline": stk.ALPHA_BORDER,
                             "limits": S.limits, "v3_reference_global_threshold": v3_threshold,
@@ -637,7 +637,8 @@ def _write_markdown(r: dict[str, Any], out_path: Path) -> None:
         lines.append(f"| {name} | {v['baseline_auprc']} | {a['diff']} ({a['lo']} to {a['hi']}) | {v['mcnemar']['p_value']} |")
     lines += ["", "## Unseen ring shapes", "", "| Family | Recall at deployed limit | AUPRC |", "|---|---:|---:|"]
     for k, v in r["unseen_pattern_suite"].items():
-        lines.append(f"| {k} (never trained) | {v['deployed_recall']} | {v['auprc_vs_holdout_negatives']} |")
+        tag = "never trained, blind" if v.get("blind_test") else "never trained; informed the lead-lag feature"
+        lines.append(f"| {k} ({tag}) | {v['deployed_recall']} | {v['auprc_vs_holdout_negatives']} |")
     for k, v in r["leave_one_ring_type_out"].items():
         lines.append(f"| {k} (left out of training) | {v['deployed_recall']} | {v['auprc']} |")
     rw = r["real_world"]

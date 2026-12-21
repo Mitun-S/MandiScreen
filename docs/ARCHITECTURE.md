@@ -12,7 +12,11 @@ Short reference for anyone extending the project. Details live in the code and i
 
 ## Data flow
 
-1. Ingest (`pipeline/ingest_*.py`, `pipeline/fetch*.py`) → raw files under `data/`.
+1. Ingest (`pipeline/ingest_*.py`, `pipeline/fetch*.py`) → raw files under `data/`. `pipeline/crops.py history` downloads every
+   tomato, potato and carrot row the government feed holds for the six states (2001 onwards, page-boundary days refetched so
+   counts match the feed exactly) into git-ignored `data/bulk/<crop>/`. `pipeline/ingest_kaggle_verified.py` cleans those and the
+   Kaggle files with one shared rule set into tracked `data/parquet/feed_panel_<crop>.parquet` and `market_panel_2023_2026.parquet`.
+   `pipeline/ingest_daily.py` folds each day's new rows into the same panels.
 2. `pipeline/db.py` builds `data/mandiscreen.duckdb` and Parquet snapshots.
 3. `pipeline/train_eval.py` (onion) and `pipeline/train_multicrop.py` (tomato, potato, carrot) write models to
    `data/model/<crop>/` (LightGBM text + `stack.npz` + `stack.json` with sha256), reports to `eval_report.json`,

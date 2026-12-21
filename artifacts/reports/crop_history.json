@@ -1,0 +1,230 @@
+{
+ "carrot": {
+  "raw_rows": 516810,
+  "clean_daily_rows": 484994,
+  "size_mb": 2.12,
+  "by_state": {
+   "AP": 28,
+   "KA": 62,
+   "KL": 91,
+   "MH": 62,
+   "TN": 194,
+   "TS": 43
+  },
+  "date_min": "2001-12-19",
+  "date_max": "2026-12-19",
+  "download": {
+   "fetched": "2026-12-20",
+   "by_state": {
+    "Tamil Nadu": {
+     "reported_total": 127719,
+     "rows_saved": 127719,
+     "pages": 128,
+     "boundary_days_refetched": 131,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Keralam": {
+     "reported_total": 11222,
+     "rows_saved": 11222,
+     "pages": 12,
+     "boundary_days_refetched": 13,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Kerala": {
+     "reported_total": 190374,
+     "rows_saved": 190374,
+     "pages": 191,
+     "boundary_days_refetched": 199,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Karnataka": {
+     "reported_total": 61648,
+     "rows_saved": 61648,
+     "pages": 62,
+     "boundary_days_refetched": 69,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Telangana": {
+     "reported_total": 34446,
+     "rows_saved": 34446,
+     "pages": 35,
+     "boundary_days_refetched": 44,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Andhra Pradesh": {
+     "reported_total": 17974,
+     "rows_saved": 17974,
+     "pages": 18,
+     "boundary_days_refetched": 23,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Maharashtra": {
+     "reported_total": 73427,
+     "rows_saved": 73427,
+     "pages": 74,
+     "boundary_days_refetched": 82,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    }
+   }
+  }
+ },
+ "potato": {
+  "raw_rows": 543945,
+  "clean_daily_rows": 517222,
+  "size_mb": 2.01,
+  "by_state": {
+   "AP": 40,
+   "KA": 92,
+   "KL": 89,
+   "MH": 89,
+   "TN": 210,
+   "TS": 48
+  },
+  "date_min": "2001-01-10",
+  "date_max": "2026-12-19",
+  "download": {
+   "fetched": "2026-12-21",
+   "by_state": {
+    "Tamil Nadu": {
+     "reported_total": 124469,
+     "rows_saved": 124469,
+     "pages": 125,
+     "boundary_days_refetched": 126,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Keralam": {
+     "reported_total": 9897,
+     "rows_saved": 9897,
+     "pages": 10,
+     "boundary_days_refetched": 11,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Kerala": {
+     "reported_total": 174845,
+     "rows_saved": 174845,
+     "pages": 175,
+     "boundary_days_refetched": 182,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Karnataka": {
+     "reported_total": 77164,
+     "rows_saved": 77164,
+     "pages": 78,
+     "boundary_days_refetched": 87,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Telangana": {
+     "reported_total": 30592,
+     "rows_saved": 30592,
+     "pages": 31,
+     "boundary_days_refetched": 38,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Andhra Pradesh": {
+     "reported_total": 13328,
+     "rows_saved": 13328,
+     "pages": 14,
+     "boundary_days_refetched": 22,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Maharashtra": {
+     "reported_total": 113650,
+     "rows_saved": 113650,
+     "pages": 114,
+     "boundary_days_refetched": 121,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    }
+   }
+  }
+ },
+ "tomato": {
+  "raw_rows": 770237,
+  "clean_daily_rows": 718631,
+  "size_mb": 2.98,
+  "by_state": {
+   "AP": 61,
+   "KA": 86,
+   "KL": 112,
+   "MH": 99,
+   "TN": 224,
+   "TS": 58
+  },
+  "date_min": "2001-02-08",
+  "date_max": "2026-12-19",
+  "download": {
+   "fetched": "2026-12-21",
+   "by_state": {
+    "Tamil Nadu": {
+     "reported_total": 147350,
+     "rows_saved": 147350,
+     "pages": 148,
+     "boundary_days_refetched": 150,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Keralam": {
+     "reported_total": 11679,
+     "rows_saved": 11679,
+     "pages": 12,
+     "boundary_days_refetched": 13,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Kerala": {
+     "reported_total": 187577,
+     "rows_saved": 187577,
+     "pages": 188,
+     "boundary_days_refetched": 198,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Karnataka": {
+     "reported_total": 123248,
+     "rows_saved": 123248,
+     "pages": 124,
+     "boundary_days_refetched": 136,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Telangana": {
+     "reported_total": 55426,
+     "rows_saved": 55426,
+     "pages": 56,
+     "boundary_days_refetched": 65,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Andhra Pradesh": {
+     "reported_total": 71030,
+     "rows_saved": 71030,
+     "pages": 72,
+     "boundary_days_refetched": 81,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    },
+    "Maharashtra": {
+     "reported_total": 173927,
+     "rows_saved": 173927,
+     "pages": 174,
+     "boundary_days_refetched": 184,
+     "failed_calls": 0,
+     "status": "COMPLETE"
+    }
+   }
+  }
+ }
+}

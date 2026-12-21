@@ -44,14 +44,14 @@ It also shows what else could explain the price (rain, supply, repeated reports)
 | **Watch list for officials** | One tap on the map lists the markets to check today: boards out of date, repeated prices, quiet prices. Another tap shares the list on WhatsApp. |
 | **Works offline, installs like an app** | Rural signal drops. The last prices stay on the phone, and the site can be added to the home screen. |
 | **Prices up to 15-12-2026** | A new updater adds the newest days in about 3 minutes (`pipeline/update.py`), instead of downloading whole histories again. |
-| **Tomato, potato and carrot** | Tomato: 358 markets, Potato: 260 markets, Carrot: 217 markets, from 16,119 real price reports. Each check switches on by itself once a market has enough of its own history: the usual gap after 30 days, the price-board check after 40 reports, "Sell today or wait?" after 5 past cases. Tomato already has six weeks of history in Tamil Nadu and nine in Telangana, Andhra Pradesh and Maharashtra (Kerala and Karnataka: a few days), so 59 tomato farmers' markets are checked. The same rules, tested again on tomato: out-of-date boards moved the way nearby boards had gone 85% of the time against 62% for ordinary changes (47 cases), and after an unusually low day the price was higher 3 to 10 days later 66% of the time against 32% (151 cases). The onion AI is never reused for other crops, and the app says which checks a crop does not have yet. |
+| **Tomato, potato and carrot** | Every tomato, potato and carrot price the government feed holds for the six states, from 2001 to December 2026: 1.83 million reports (tomato 770,237, potato 543,945, carrot 516,810), downloaded page by page with each state's count checked against the feed's own total. Each crop has its own AI, trained on 2014 to 2024 and tested on 2025 and 2026: tomato judges 411 markets, potato 335, carrot 314. The onion AI is never reused for other crops. |
 | **Map for every crop** | The map has its own Onion, Tomato, Potato and Carrot switch, and lists the cheapest markets first for the new crops. |
 | **Was this useful?** | Two buttons on every market. Each answer is stored as an anonymous yes or no with the market, and nothing about the person. The "How it works" page shows the share once at least 10 people have answered. |
 | **Realistic loads** | Farmers at an Uzhavar Sandhai bring small loads, so "extra after transport" starts at 200 kg there, and 1,000 kg at wholesale markets. Both can be changed. |
 
 **Does "Sell today or wait?" mean anything?** Across all markets, after an unusually low price, the price was higher 3 to 10 days later **64%** of the time (2,717 cases). On ordinary days it is 33%. This is the past, not a forecast: stored onions lose weight, and the app says so.
 
-**Why do the new crops get fewer checks?** Each crop needs its own months of history and its own test. Tomato rots in days, so "wait" means something else there. `pipeline/crops.py` downloads the newest days (`fetch`) and builds the files (`build`); with a few more weeks of prices, the board check can be switched on for them.
+**How are the other crops kept up to date?** `pipeline/crops.py history` downloads a crop's whole history once; `pipeline/ingest_daily.py` adds each new day to the same tables. Tomato rots in days, so "wait" means something else there, and the app says which checks a crop does not have.
 
 ## Two kinds of market, two fair checks
 
@@ -77,7 +77,7 @@ Looking for a buyers' ring where nobody bids would be wrong, so we don't.
 | Judge | The ensemble for wholesale markets (trained by `train_eval.py`, applied by `score_markets.py`). The board check for farmers' markets | `stack.py` `score_markets.py` `boards.py` |
 | Explain | Plain sentences in English, Tamil, Hindi, Marathi, Telugu, Kannada and Malayalam | `web/` |
 
-The AI is a small ensemble: gradient-boosted trees (LightGBM) carry 70% of the vote, with extra-randomised trees, a logistic model and an isolation forest for the rest. It reads 34 measurements of the last 25 price reports, and each market is compared with its own past. Its answer is calibrated, and the line for "Worth a closer look" is set per state from recent untouched prices, so each state keeps about 5% of ordinary stretches over the line. Stretches just under it are shown as borderline rather than called normal.
+The AI is a small ensemble: gradient-boosted trees (LightGBM) carry 70% of the vote, with extra-randomised trees, a logistic model and an isolation forest for the rest. It reads 36 measurements of the last 25 price reports, including whether its moves trail its neighbours' moves by a few reports,, and each market is compared with its own past. Its answer is calibrated, and the line for "Worth a closer look" is set per state from recent untouched prices, so each state keeps about 5% of ordinary stretches over the line. Stretches just under it are shown as borderline rather than called normal.
 
 ## Does it work?
 
@@ -89,7 +89,7 @@ The AI learned from **2014 to 2024** prices (6,457 stretches of 25 reports, 134 
 |---|---|---|---|---|
 | Old method: only how much a price swings | 6% | 20% | 2% | 2% |
 | Our first version: three fixed rules | 86% | 48% | 13% | 9% |
-| **MandiScreen AI** | **96%** (94–98) | **82%** (76–87) | **6%** (4–7) | **9%** (6–12) |
+| **MandiScreen AI** | **98%** (96–99) | **82%** (77–86) | **5%** (4–7) | **6%** (4–8) |
 
 Harmless changes are old prices sent again, a sudden drop, and a rain shock. The rings cut price movement by 70% and shift the price by 5%.
 
@@ -99,13 +99,23 @@ Harmless changes are old prices sent again, a sudden drop, and a rain shock. The
 
 | State | Stretches tested | Rings found | Flags that were rings | Macro-F1 |
 |---|---|---|---|---|
-| Andhra Pradesh | 1,197 | 64% | 92% | 0.80 |
-| Karnataka | 6,057 | 64% | 90% | 0.80 |
-| Kerala | 25,731 | 66% | 90% | 0.81 |
-| Maharashtra | 21,978 | 64% | 95% | 0.81 |
-| Telangana | 3,150 | 63% | 95% | 0.81 |
+| Andhra Pradesh | 1,197 | 65% | 92% | 0.81 |
+| Karnataka | 6,057 | 70% | 91% | 0.83 |
+| Kerala | 25,731 | 68% | 91% | 0.82 |
+| Maharashtra | 21,978 | 70% | 95% | 0.84 |
+| Telangana | 3,150 | 68% | 95% | 0.83 |
 
 Tamil Nadu is not in this table. All its onion markets in the feed are farmers' markets, so they get the board check.
+
+**The other crops, each with its own AI** (trained on 2014 to 2024, tested on 2025 and 2026 prices it had never seen):
+
+| Crop | Markets judged | Stretches tested | Rings found | Flags that were rings | Macro-F1 | Real prices flagged |
+|---|---|---|---|---|---|---|
+| Tomato | 411 | 2,894 | 86% | 97% | 0.88 | 7% |
+| Carrot | 314 | 2,126 | 82% | 97% | 0.86 | 5% |
+| Potato | 335 | 2,031 | 59% | 98% | 0.72 | 3% |
+
+Potato is the weakest: cold-stored potato prices move slowly anyway, so a quiet ring looks much like an ordinary month. Where a state has too few wholesale markets to set its own limit (Tamil Nadu for all three, Andhra Pradesh for potato and carrot), the AI says "not sure" instead of guessing.
 
 **The board check:** a board is out of date when its price stood still for 4 reports or more while nearby boards moved 8% or more and left it behind. In 316 past cases, its next change went the way the others had gone **80%** of the time. For ordinary changes it is 59%.
 
@@ -113,14 +123,13 @@ Tamil Nadu is not in this table. All its onion markets in the feed are farmers' 
 
 **We planted these rings ourselves. This shows what MandiScreen can notice. It does not show that any real market is cheating.**
 
-**A real-world test.** On 11 August 2021 the secretary of Kurnool's market yard told [Deccan Chronicle](https://www.deccanchronicle.com/nation/in-other-news/100821/onion-traders-make-farmers-cry-in-kurnool.html) that traders usually collude to keep onion prices low. We retrained the AI without any Andhra Pradesh market and asked it about Kurnool. It did **not** flag Kurnool then: the stretch covering that date scored 82 of 100 on the quiet meter, quieter than most but short of the 95 needed for a flag (calibrated chance 0.33). Each market is compared with its own past, so a long-standing habit leaves little mark. That is why a flag means "ask first", and no flag does not mean "all clear". Computed in `pipeline/train_eval.py` (`real_world.kurnool_2021` in the evaluation report).
+**A real-world test.** On 11 August 2021 the secretary of Kurnool's market yard told [Deccan Chronicle](https://www.deccanchronicle.com/nation/in-other-news/100821/onion-traders-make-farmers-cry-in-kurnool.html) that traders usually collude to keep onion prices low. We retrained the AI without any Andhra Pradesh market and asked it about Kurnool. It did **not** flag Kurnool then: the stretch covering that date scored 79 of 100 on the quiet meter, quieter than most but short of the 95 needed for a flag (calibrated chance 0.27). Each market is compared with its own past, so a long-standing habit leaves little mark. That is why a flag means "ask first", and no flag does not mean "all clear". Computed in `pipeline/train_eval.py` (`real_world.kurnool_2021` in the evaluation report).
 
 ## What it can't do
 
 - **Prove anything.** A flag means "ask first".
-- **Catch every kind of ring.** When one kind is left out of training, the AI still finds 88% of rings that hold a price, 79% of price ceilings and 72% of those that follow the market slowly, but only 24% of rings that copy the market. Of two ring shapes it never saw, it finds 98% of a rotating leader but only 11% of a market that copies its neighbours a few days late.
-- **Catch weak rings well.** When a ring cuts price movement by only half, the AI finds 67% of those that copy the market and 54% of those that hold a price.
-- **Stay quiet in very heavy rain.** After more than 150 mm of rain in two weeks, 19% of ordinary stretches are flagged, against 4% normally (only 26 such stretches).
+- **Catch every kind of ring.** When one kind is left out of training, the AI still finds 85% of rings that hold a price, 80% of price ceilings and 65% of those that follow the market slowly, but only 9% of rings that copy the market and pay less. Of two ring shapes it never saw and that shaped none of its design, it finds 99% of a rotating leader and 99% of a price that moves only in fixed steps. A third shape, copying the neighbours a few days late, is found 36% of the time; it is not a blind test any more, because its miss led us to add the lead-lag measurement.
+- **Catch weak rings well.** When a ring cuts price movement by only half, the AI finds 72% of those that copy the market and 54% of those that hold a price.
 - **See a ring that covers a whole region or never stops.** There is nothing normal to compare it with.
 - **Judge every market.** 120 of 422 price series are too short or too patchy, and the app says so.
 - **Know the supply everywhere.** We found no open daily arrivals for Tamil Nadu, Kerala or Andhra Pradesh.
@@ -159,7 +168,8 @@ pip install -r requirements.txt
 
 python pipeline/refresh.py               # tidy prices, rebuild the database, score markets, write the app data, run tests
 python pipeline/train_eval.py            # retrain and evaluate the onion ensemble, about 8 minutes
-python pipeline/train_multicrop.py       # retrain tomato and potato, and the carrot state panel
+python pipeline/crops.py history         # optional: download the full tomato, potato and carrot history (about 3 hours)
+python pipeline/train_multicrop.py       # retrain the tomato, potato and carrot models
 
 cd web
 npm install

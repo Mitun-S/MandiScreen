@@ -1,5 +1,5 @@
 {
-  "git_sha": "307cfc6ba2b829e5764b2a696a7dff235b6ed0bd",
+  "git_sha": "94558984aba8f0090dc62832531cf948e91c50be",
   "seed": 42,
   "python": "3.14.6",
   "libraries": {
@@ -28,15 +28,15 @@
     "state_outlines": "93bc49cd816db8219e265ca94c167fcf13b6a0e990751241b0ae00be0fdf8d0c"
   },
   "models": {
-    "onion/lgb.txt": "e50427def6ef1f4709d7de2dc0ee6ff12335e35a327aa7663c7533098a0477b8",
-    "onion/stack.npz": "93a4b0a726b770cd78ac5a72564cb081625371ac1e5bd76717c3e1c8c5dea157",
-    "onion/stack.json": "48e976914512d6d0f9fd5f9d7ffce6f52720fb44dc283fc077e5cdaeac91c34c"
+    "onion/lgb.txt": "1a092704caa9b03b668fc36e878f76d095fe476158cf6708c617fc4be06e86b3",
+    "onion/stack.npz": "1e7d1c784566c2ed0e0f5c922356a485fb5574a6a956bd51948b3078ff1f3fca",
+    "onion/stack.json": "2db9f1cc63f5937b0d5fc5f0fce9ff073949896dcd245729770edd8547bf5d67"
   },
-  "prediction_sha256_prefix": "2265edfc2e4e0b26",
+  "prediction_sha256_prefix": "a27c7201f54b13ec",
   "headline": {
-    "macro_f1": 0.8272,
-    "critical_recall": 0.7858,
-    "auprc": 0.9739,
-    "ece": 0.02477
+    "macro_f1": 0.854,
+    "critical_recall": 0.82,
+    "auprc": 0.9769,
+    "ece": 0.02177
   }
 }

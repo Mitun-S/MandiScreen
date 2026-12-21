@@ -155,7 +155,20 @@ def ring6_lagged_share(b: dict[str, Any], k: float, drop: float, start: int = 0,
     return snap(np.where(np.arange(len(new)) >= start, new, b["lp"]), b["step"])
 
 
-UNSEEN_RINGS = {"ring5": ring5_rotating_leader, "ring6": ring6_lagged_share}
+def ring7_step_ladder(b: dict[str, Any], k: float, drop: float, start: int = 0) -> np.ndarray:
+    """Unseen family (defined 2026-12-20, before any model saw it): the price tracks the peers' discounted level
+    only in coarse steps, so it sits still until the peers have moved a whole step and then jumps."""
+    gap = b["lp"] - b["near"]
+    target = b["near"] + gap.mean() - drop
+    step = 0.03 + 0.07 * k
+    new = np.round(target / step) * step
+    return snap(np.where(np.arange(len(new)) >= start, new, b["lp"]), b["step"])
+
+
+UNSEEN_RINGS = {"ring5": ring5_rotating_leader, "ring6": ring6_lagged_share, "ring7": ring7_step_ladder}
+# ring6's miss (11% recall in the first v4 run) led to the lead-lag measurement, so ring6 is no longer a blind test.
+# ring5 and ring7 shaped no feature or setting.
+DESIGN_INFORMED_RINGS = ("ring6",)
 
 
 def unseen_suite(blocks_by_id: dict[str, list[dict[str, Any]]], k: float = 0.70, drop: float = DROP_DEFAULT) -> pd.DataFrame:

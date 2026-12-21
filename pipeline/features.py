@@ -44,6 +44,7 @@ RAW_FEATURES: tuple[str, ...] = (
     "late_level_shift",
     "calm_peers",
     "range_to_modal",
+    "lead_lag",
 )
 
 # Strictly causal model input columns (delta vs trailing past + persistent cross-market screens + controls).
@@ -64,6 +65,7 @@ FEATURE_NAMES: tuple[str, ...] = (
     "d_tail_ratio",
     "d_late_var_shift",
     "d_late_level_shift",
+    "d_lead_lag",
     "d_level",
     "abs_d_level",
     # Direct cross-market & distribution-shape signals (NO self-normalization erasure!)
@@ -75,6 +77,7 @@ FEATURE_NAMES: tuple[str, ...] = (
     "raw_kurtosis",
     "raw_repeats",
     "raw_lag1_autocorr",
+    "raw_lead_lag",
     "raw_range_to_modal",
     "ks_vs_past",
     # Persistent / chronic suppression screen (Kurnool-style long-running discounts)
@@ -102,7 +105,7 @@ FEATURE_GROUPS: dict[str, list[str]] = {
         "raw_skew", "raw_kurtosis", "d_repeats", "d_levels_ratio",
         "d_run_ratio", "raw_repeats", "ks_vs_past",
     ],
-    "comovement": ["d_follow", "d_lag1_autocorr", "raw_lag1_autocorr"],
+    "comovement": ["d_follow", "d_lag1_autocorr", "raw_lag1_autocorr", "d_lead_lag", "raw_lead_lag"],
     "persistent_level": [
         "d_level", "abs_d_level", "d_late_level_shift",
         "persistent_gap_mean", "persistent_below_share", "raw_gap_level",
@@ -138,6 +141,24 @@ def _lag1_corr(arr: np.ndarray) -> float:
     if sa < EPS or sb < EPS:
         return 1.0 if float(np.mean(np.abs(np.diff(arr)))) < EPS else 0.0
     return _safe(float(np.corrcoef(a, b)[0, 1]), 0.0)
+
+
+def _lead_lag(lp: np.ndarray, near: np.ndarray, max_lag: int = 4) -> float:
+    """How much better the market's moves match its neighbours' EARLIER moves than their same-report moves.
+
+    Near 0 for a market that moves with (or independently of) its peers; positive when it copies them a few
+    reports late, a classic follow-the-leader collusion signature. Uses only prices inside the window.
+    """
+    a, b = np.diff(lp), np.diff(near)
+    if len(a) < max_lag + 6:
+        return 0.0
+
+    def corr(x: np.ndarray, y: np.ndarray) -> float:
+        sx, sy = float(np.std(x)), float(np.std(y))
+        return 0.0 if sx < EPS or sy < EPS else _safe(float(np.corrcoef(x, y)[0, 1]), 0.0)
+
+    lagged = max(corr(a[k:], b[:-k]) for k in range(1, max_lag + 1))
+    return float(np.clip(lagged - corr(a, b), -2.0, 2.0))
 
 
 def measure_window(
@@ -207,6 +228,7 @@ def measure_window(
         "late_level_shift": _safe(float(np.clip(np.mean(gap[half:]) - np.mean(gap[:half]), -2.0, 2.0))),
         "calm_peers": _safe(math.log(near_sd + 1e-3)),
         "range_to_modal": _safe(float(np.clip(range_to_modal, 0.0, 3.0))),
+        "lead_lag": _safe(_lead_lag(lp, near)),
     }
     return out
 
@@ -279,6 +301,7 @@ def build_feature_vector(
         "d_tail_ratio": _safe(raw["tail_ratio"] - med["tail_ratio"]),
         "d_late_var_shift": _safe(raw["late_var_shift"] - med["late_var_shift"]),
         "d_late_level_shift": _safe(raw["late_level_shift"] - med["late_level_shift"]),
+        "d_lead_lag": _safe(raw["lead_lag"] - med["lead_lag"]),
         "d_level": d_level,
         "abs_d_level": abs(d_level),
         "raw_var_ratio_peers": raw["var_ratio_peers"],
@@ -289,6 +312,7 @@ def build_feature_vector(
         "raw_kurtosis": raw["kurtosis"],
         "raw_repeats": raw["repeats"],
         "raw_lag1_autocorr": raw["lag1_autocorr"],
+        "raw_lead_lag": raw["lead_lag"],
         "raw_range_to_modal": raw["range_to_modal"],
         "ks_vs_past": _safe(ks_stat),
         "persistent_gap_mean": persistent_gap_mean,

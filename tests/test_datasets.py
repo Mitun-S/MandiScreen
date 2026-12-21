@@ -69,3 +69,40 @@ def test_circuit_breaker(stats: dict[str, int], open_: bool) -> None:
 @pytest.mark.parametrize(("ratio", "label"), [(2.0, "small"), (1.2, "big"), (1.5, "")])
 def test_variety_bands(ratio: float, label: str) -> None:
     assert clean.small_or_big(ratio) == label
+
+
+def test_recent_feed_days_merge_into_panel_idempotently(tmp_path, monkeypatch) -> None:
+    import json
+
+    import ingest_kaggle_verified as panels
+
+    row = {"Arrival_Date": "02/11/2025", "Commodity": "Carrot", "District": "Ernakulam", "Grade": "FAQ", "Market": "Angamaly",
+           "Max_Price": 4200, "Min_Price": 3800, "Modal_Price": 4000, "State": "Keralam", "Variety": "Other"}
+    src = tmp_path / "carrot.jsonl"
+    src.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    monkeypatch.setattr(panels, "PARQUET_DIR", tmp_path)
+    base = panels.feed_rows_to_daily(src, "carrot")
+    assert len(base) == 1 and base["state"].iloc[0] == "KL"
+    base.iloc[:0].to_parquet(tmp_path / "feed_panel_carrot.parquet", index=False)
+    first = panels.merge_recent_days("carrot", src)
+    again = panels.merge_recent_days("carrot", src)
+    assert first["added"] == 1 and again["added"] == 0
+
+
+def test_crop_history_downloads_are_complete_and_cleaned():
+    """Every state spelling of every backfilled crop matched the feed's own total, and the panel spans 2014-2026."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root / "artifacts" / "reports" / "crop_history.json").read_text(encoding="utf-8"))
+    assert set(report) == {"tomato", "potato", "carrot"}
+    for crop, rec in report.items():
+        states = rec["download"]["by_state"]
+        assert {"Tamil Nadu", "Kerala", "Karnataka", "Andhra Pradesh", "Telangana", "Maharashtra"} <= set(states), crop
+        for name, s in states.items():
+            assert s["status"] == "COMPLETE" and s["rows_saved"] == s["reported_total"] and s["failed_calls"] == 0, (crop, name)
+        assert sum(s["rows_saved"] for s in states.values()) == rec["raw_rows"]
+        assert 0 < rec["clean_daily_rows"] <= rec["raw_rows"]
+        assert rec["date_min"] < "2014-01-01" and rec["date_max"] >= "2026-01-01"
+        assert set(rec["by_state"]) == {"AP", "KA", "KL", "MH", "TN", "TS"}
+        assert (root / "data" / "parquet" / f"feed_panel_{crop}.parquet").exists()

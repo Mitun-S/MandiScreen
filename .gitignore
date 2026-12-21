@@ -19,6 +19,8 @@ data/bulk/kaggle_raw/
 data/bulk/*/*.csv
 data/bulk/*/*.jsonl
 data/bulk/*/*.zip
+# download counts; their tracked copy is artifacts/reports/crop_history.json
+data/bulk/*/*_fetch.json
 .hypothesis/
 .pytest_cache/
 .ruff_cache/

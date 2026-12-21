@@ -50,13 +50,13 @@
       "F3",
       "Weak generalization to unseen ring shapes (leave-one-ring-type-out)",
       "P3",
-      "PARTIAL (measured; ring6 lag-copy and ring1 remain weak)"
+      "PARTIAL (lead-lag measurement added; never-seen families ring5 99% and ring7 99%; ring6 36%, no longer a blind test; with copy-discount rings left out of training only 9% are found, a limit of learning from examples)"
     ],
     [
       "F4",
       "Threshold drift: real-market false-positive rate rises from OOF to holdout",
       "P3",
-      "FIXED (per-state conformal limits; holdout real FPR 10.7% -> 9.1%)"
+      "FIXED (per-state conformal limits; holdout real FPR 10.7% -> 5.6%)"
     ],
     [
       "F5",
@@ -80,7 +80,7 @@
       "F8",
       "Potato weak; carrot only state aggregate",
       "P3",
-      "PARTIAL (diagnosed by state/season; thin-state abstention; potato still weak)"
+      "FIXED (cold-storage season control, per-state analysis, thin-state abstention, full 2001-2026 history; carrot now a market-level model, Macro-F1 0.86). Potato remains the weakest crop: Macro-F1 0.68 -> 0.72, rings found 54% -> 59%"
     ],
     [
       "F9",
@@ -92,7 +92,7 @@
       "F10",
       "eNAM status never joined",
       "P2",
-      "BLOCKED (owner file)"
+      "BLOCKED (no official list: 2026-12-20 list endpoints HTTP 500 and directory PDF 404; 2026-12-21 every enam.gov.in address, even a made-up one, returns the same fallback page)"
     ],
     [
       "F11",
@@ -140,7 +140,7 @@
       "F18",
       "CI covers 7 files; no type check, secret scan, API fuzz or E2E",
       "P7",
-      "OPEN"
+      "PARTIAL (CI runs the whole pytest suite and lints all Python; type check, secret scan, API fuzz and E2E come in P7)"
     ],
     [
       "F19",
@@ -224,7 +224,7 @@
       "F32",
       "No real-event backtest beyond Kurnool; no eNAM slice",
       "P2/P3",
-      "PARTIAL (policy-period and shock flag rates; eNAM BLOCKED)"
+      "PARTIAL (export-policy periods, supply gluts/shortfalls and heavy rain flag rates; Kurnool 2021; eNAM slice BLOCKED by source)"
     ],
     [
       "F33",
@@ -237,6 +237,24 @@
       "Installer not built",
       "P7",
       "OPEN"
+    ],
+    [
+      "F35",
+      "Tomato, potato and carrot pages refresh only when their models are retrained (daily rows reach the panels, not the pages)",
+      "P6",
+      "OPEN"
+    ],
+    [
+      "F36",
+      "Carrot had no market-level history (217 markets, 3-day spot window); tomato and potato only 2023-2026",
+      "P3",
+      "FIXED (complete government-feed history for all three crops, 2001 onwards; carrot model on 2014-2024)"
+    ],
+    [
+      "F37",
+      "GitHub language bar shows the project as mostly HTML (scraped source pages)",
+      "P3",
+      "FIXED (data marked linguist-vendored)"
     ]
   ]
 }

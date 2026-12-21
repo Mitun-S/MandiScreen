@@ -6,6 +6,9 @@ Reads locally extracted Kaggle files from gitignored `data/bulk/kaggle_raw/`:
   2. `manishchopraa/indian-agriculture-dataset-2022-2026` (CC BY 4.0, state-level daily arrivals+prices):
      -> `data/parquet/state_supply_daily_2022_2026.parquet` (Onion, Tomato, Potato, Carrot across ALL 6 states!)
 
+  3. Complete government-feed history for tomato, potato and carrot (`crops.py history`, git-ignored `data/bulk/<crop>/`):
+     -> `data/parquet/feed_panel_<crop>.parquet`, with download counts in `artifacts/reports/crop_history.json`.
+
 Zero fabrication: strictly distinguishes market-level prices from state-level aggregate arrivals/prices.
 Cleans invalid prices, normalizes Keralam -> Kerala, maps canonical market slugs via `pipeline/names.py`.
 """
@@ -31,27 +34,13 @@ KAGGLE_RAW = DATA_DIR / "bulk" / "kaggle_raw"
 TARGET_STATES = ("Tamil Nadu", "Kerala", "Keralam", "Karnataka", "Andhra Pradesh", "Telangana", "Maharashtra")
 
 
-def ingest_market_panel() -> dict[str, Any]:
-    src = KAGGLE_RAW / "adrianmcmahon__india-onion-tomato-potato-mandi-prices" / "mandi_prices_2023_2026.parquet"
-    out = PARQUET_DIR / "market_panel_2023_2026.parquet"
-    if not src.exists():
-        return {"skipped": True, "reason": f"Missing {src}"}
+def clean_market_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """Shared cleaning for market-level rows from any source.
 
-    con = duckdb.connect()
-    try:
-        df = con.execute(
-            f"""
-            SELECT arrival_date, state, district, market, lower(commodity) AS crop,
-                   variety, grade, min_price AS low, max_price AS high, modal_price AS price
-            FROM read_parquet('{src.as_posix()}')
-            WHERE state IN {TARGET_STATES}
-              AND lower(commodity) IN ('onion', 'tomato', 'potato')
-            """
-        ).df()
-    finally:
-        con.close()
-
-    raw_rows = len(df)
+    Input columns: arrival_date, state, district, market, crop, variety, grade, low, high, price.
+    Output: one row per (market id, day) with the median price, in the market_panel schema.
+    """
+    df = df.copy()
     df["state_code"] = df["state"].map(name_mod.STATES)
     df = df[df["state_code"].notna()].copy()
     df["date"] = pd.to_datetime(df["arrival_date"], errors="coerce")
@@ -100,6 +89,92 @@ def ingest_market_panel() -> dict[str, Any]:
         daily["crop"] + "-" + daily["place"],
     )
     daily = daily[["id", "crop", "state", "place", "district", "kind", "onion_type", "date", "price", "low", "high", "reports"]]
+    return daily[["id", "crop", "state", "place", "district", "kind", "onion_type", "date", "price", "low", "high", "reports"]]
+
+
+def ingest_feed_history(crop: str) -> dict[str, Any]:
+    """Market-level history backfilled from the government feed (`crops.py fetch --out data/bulk/<crop>`).
+
+    Same cleaning as the Kaggle panel. The download's per-state counts (`<crop>_fetch.json`) and the cleaned
+    totals are copied into the tracked `artifacts/reports/crop_history.json`, so completeness can be checked from git.
+    """
+    src = DATA_DIR / "bulk" / crop / f"{crop}.jsonl"
+    out = PARQUET_DIR / f"feed_panel_{crop}.parquet"
+    if not src.exists():
+        return {"skipped": True, "reason": f"Missing {src.relative_to(ROOT).as_posix()}"}
+    raw_rows = sum(1 for _ in open(src, encoding="utf-8"))
+    daily = feed_rows_to_daily(src, crop)
+    daily.to_parquet(out, index=False, compression="zstd")
+    summary = {
+        "raw_rows": raw_rows, "clean_daily_rows": len(daily),
+        "size_mb": round(out.stat().st_size / 1e6, 2),
+        "by_state": {k: int(v) for k, v in daily.groupby("state")["id"].nunique().items()},
+        "date_min": str(daily["date"].min().date()) if len(daily) else None,
+        "date_max": str(daily["date"].max().date()) if len(daily) else None,
+    }
+    fetch_log = src.with_name(f"{crop}_fetch.json")
+    record = {**summary, "download": json.loads(fetch_log.read_text(encoding="utf-8")) if fetch_log.exists() else None}
+    report_path = ROOT / "artifacts" / "reports" / "crop_history.json"
+    report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+    report[crop] = record
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(dict(sorted(report.items())), indent=1), encoding="utf-8", newline="\n")
+    return summary
+
+
+def feed_rows_to_daily(src: Path, crop: str) -> pd.DataFrame:
+    """Read raw government-feed rows (JSON lines) and clean them into the market_panel schema."""
+    raw = pd.read_json(src, lines=True, dtype=False).drop_duplicates()
+    if raw.empty:
+        return pd.DataFrame()
+    df = pd.DataFrame({
+        "arrival_date": pd.to_datetime(raw["Arrival_Date"], format="%d/%m/%Y", errors="coerce"),
+        "state": raw["State"].replace({"Keralam": "Kerala"}),
+        "district": raw["District"], "market": raw["Market"], "crop": raw["Commodity"].str.lower(),
+        "variety": raw["Variety"], "grade": raw["Grade"],
+        "low": raw["Min_Price"], "high": raw["Max_Price"], "price": raw["Modal_Price"],
+    })
+    return clean_market_rows(df[df["crop"] == crop])
+
+
+def merge_recent_days(crop: str, src: Path | None = None) -> dict[str, Any]:
+    """Fold the newest feed days (data/crops/<crop>.jsonl from `crops.py fetch`) into feed_panel_<crop>.parquet.
+
+    Idempotent: a market-day already in the panel is replaced by the newer download.
+    """
+    src = src or (DATA_DIR / "crops" / f"{crop}.jsonl")
+    out = PARQUET_DIR / f"feed_panel_{crop}.parquet"
+    if not src.exists() or not out.exists():
+        return {"skipped": True}
+    new = feed_rows_to_daily(src, crop)
+    old = pd.read_parquet(out)
+    merged = pd.concat([old, new], ignore_index=True).drop_duplicates(["id", "date"], keep="last").sort_values(["id", "date"], ignore_index=True)
+    merged.to_parquet(out, index=False, compression="zstd")
+    return {"rows_before": len(old), "rows_after": len(merged), "added": len(merged) - len(old), "date_max": str(merged["date"].max().date())}
+
+
+def ingest_market_panel() -> dict[str, Any]:
+    src = KAGGLE_RAW / "adrianmcmahon__india-onion-tomato-potato-mandi-prices" / "mandi_prices_2023_2026.parquet"
+    out = PARQUET_DIR / "market_panel_2023_2026.parquet"
+    if not src.exists():
+        return {"skipped": True, "reason": f"Missing {src}"}
+
+    con = duckdb.connect()
+    try:
+        df = con.execute(
+            f"""
+            SELECT arrival_date, state, district, market, lower(commodity) AS crop,
+                   variety, grade, min_price AS low, max_price AS high, modal_price AS price
+            FROM read_parquet('{src.as_posix()}')
+            WHERE state IN {TARGET_STATES}
+              AND lower(commodity) IN ('onion', 'tomato', 'potato')
+            """
+        ).df()
+    finally:
+        con.close()
+
+    raw_rows = len(df)
+    daily = clean_market_rows(df)
     daily.to_parquet(out, index=False, compression="zstd")
 
     summary = {
@@ -170,6 +245,7 @@ def main() -> None:
     res = {
         "market_panel_2023_2026": ingest_market_panel(),
         "state_supply_daily_2022_2026": ingest_state_supply(),
+        **{f"feed_panel_{c}": ingest_feed_history(c) for c in ("tomato", "potato", "carrot")},
     }
     (DATA_DIR / "kaggle_ingest_summary.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))

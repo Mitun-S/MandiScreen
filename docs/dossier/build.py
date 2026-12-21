@@ -450,7 +450,10 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     unseen = pick(ev, "unseen_pattern_suite", {}) or {}
     if unseen:
         add("== Unseen-pattern suite (families never used in training)\n")
-        add(table(["Family", "Recall at deployed limit", "Borderline", "AUPRC vs real negatives", "n"], [[k, fmt(v.get("deployed_recall")), fmt(v.get("borderline_rate")), fmt(v.get("auprc_vs_holdout_negatives")), v.get("n")] for k, v in unseen.items() if isinstance(v, dict)]))
+        add(table(["Family", "Blind test", "Recall at deployed limit", "Borderline", "AUPRC vs real negatives", "n"],
+                  [[k, fmt(v.get("blind_test", True)), fmt(v.get("deployed_recall")), fmt(v.get("borderline_rate")), fmt(v.get("auprc_vs_holdout_negatives")), v.get("n")]
+                   for k, v in unseen.items() if isinstance(v, dict)]))
+        add("A family is not a blind test once its result shaped a feature: ring6's miss in the first v4 run led to the lead-lag measurement.\n")
     loso = pick(ev, "leave_one_state_out", []) or []
     if loso:
         p = chart_bars("loso", [r["state"] for r in loso], [r.get("auprc") for r in loso], "Leave-one-state-out AUPRC", "AUPRC", (0.5, 1.0))
@@ -498,13 +501,33 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     add(table(["Check", "Result"], rwrows, "(1fr, 1.4fr)"))
     add("== Multi-crop (locked 2025-2026 holdout)\n")
     mrows = []
-    for crop in ("tomato", "potato"):
+    for crop in ("tomato", "potato", "carrot"):
         c = pick(crops_mc, crop, {}) or {}
         h = pick(c, "locked_holdout_2025_2026.ensemble_calibrated", {}) or {}
         mrows.append([crop, pick(c, "data_summary.total_rows"), pick(c, "data_summary.judged_markets"), fmt(h.get("macro_f1")), fmt(h.get("weighted_f1")), fmt(h.get("critical_recall")), fmt(h.get("auprc")), fmt(h.get("mcc")), fmt(h.get("ece")), fmt(pick(c, "unsupervised_clustering.silhouette_score_kmeans"))])
     add(table(["Crop", "Rows", "Judged", "Macro-F1", "W-F1", "Crit. recall", "AUPRC", "MCC", "ECE", "Silhouette"], mrows))
-    car = pick(crops_mc, "carrot_state_aggregate", {}) or {}
-    add(f"Carrot is a state-level daily aggregate ({fmt(car.get('total_state_days'))} state-days, {esc(car.get('first_date'))} to {esc(car.get('last_date'))}); it is screened for anomaly days only and never presented as mandi-level verdicts.\n")
+    srows = []
+    for crop in ("tomato", "potato", "carrot"):
+        ea = pick(crops_mc, f"{crop}.error_analysis", {}) or {}
+        for st, v in sorted((ea.get("by_state") or {}).items()):
+            srows.append([crop, st, v.get("train_markets"), fmt(v.get("critical_recall"))])
+        for st in ea.get("thin_states_abstained") or []:
+            srows.append([crop, st, "too few", "abstains"])
+    if srows:
+        add("Rings found by state on the locked holdout; a state with too few wholesale markets for its own limit abstains.\n")
+        add(table(["Crop", "State", "Training markets", "Crit. recall"], srows, "(auto, auto, auto, auto)", "7pt"))
+    hist = load("artifacts/reports/crop_history.json")
+    if hist:
+        add("== Market-level history from the government feed\n")
+        hrows = []
+        for crop, rec in sorted(hist.items()):
+            dl = (rec.get("download") or {}).get("by_state") or {}
+            ok = sum(1 for s in dl.values() if s.get("status") == "COMPLETE" and s.get("rows_saved") == s.get("reported_total"))
+            hrows.append([crop, fmt(rec.get("raw_rows")), fmt(rec.get("clean_daily_rows")), f"{rec.get('date_min')} to {rec.get('date_max')}",
+                          f"{ok} of {len(dl)} complete", ", ".join(f"{k} {v}" for k, v in sorted((rec.get("by_state") or {}).items()))])
+        add(table(["Crop", "Feed rows", "Clean market-days", "Span", "State downloads", "Markets by state"], hrows,
+                  "(auto, auto, auto, auto, auto, 1fr)", "7pt"))
+        add("Each state was paged by date; the first and last day of every page were dropped and fetched again on their own, so row counts equal the feed's own total. Models train on 2014-2024 and are tested on locked 2025-2026 blocks.\n")
     add("== Non-ML checks\n")
     b = pick(ev, "non_ml_verified_checks.boards", {}) or {}
     nx = pick(ev, "non_ml_verified_checks.next_sell_or_wait.low", {}) or {}
@@ -573,7 +596,7 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     add(table(["Phase", "Scope", "Status"], [[k, v["name"], v["status"]] for k, v in status.get("phases", {}).items()], "(auto, 1fr, auto)"))
     add("""== Blocked on the owner
 - A personal data.gov.in API key (`DATA_GOV_KEY`) for the daily live refresh; without it the app serves the last snapshot and says so.
-- The official eNAM mandi list file for the eNAM versus non-eNAM comparison.
+- The official eNAM mandi list for the eNAM versus non-eNAM comparison. On 2026-12-20 the eNAM site's own list endpoints returned HTTP 500 and its directory PDF 404, so it cannot be downloaded automatically.
 - Azure or AWS accounts only if a real cloud mirror is wanted; adapters are tested with mocks.
 - The command to deploy to Render.
 

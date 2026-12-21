@@ -74,8 +74,12 @@ def main(argv: list[str] | None = None) -> int:
         record("data.gov.in", stats.get("rows", 0), "FAILED", {"stats": stats, "errors": fetch.errors, "action": "kept last snapshot"})
         print(f"FAILED: too many API errors {stats}; last snapshot kept", flush=True)
         return 1
+    import ingest_kaggle_verified as panels
+
+    merged = {c: panels.merge_recent_days(c) for c in ("tomato", "potato", "carrot")}
+    print("crop panels:", merged, flush=True)
     refresh.main(["--no-tests"])
-    record("data.gov.in", stats.get("rows", 0), "OK", {"stats": stats})
+    record("data.gov.in", stats.get("rows", 0), "OK", {"stats": stats, "crop_panels": merged})
     print("ingest ok", stats, flush=True)
     return 0
 

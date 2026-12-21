@@ -36,6 +36,63 @@
       "range": null
     },
     {
+      "id": "agmarknet_tomato_history",
+      "path": "data/bulk/tomato/tomato.jsonl",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in resource 35985678, every tomato row for the six states (pipeline/crops.py history)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/crops.py",
+        "pipeline/ingest_kaggle_verified.py",
+        "pipeline/train_multicrop.py"
+      ],
+      "consumers_verified": true,
+      "notes": "Bulk download kept out of git; its cleaned panel data/parquet/feed_panel_<crop>.parquet is tracked.",
+      "bytes": 195472518,
+      "sha256": "29b961fc7ddbceafe98790f62f997cb079bd421576405a090b96af34aff58b77",
+      "rows": 770237,
+      "range": "2001-02-08 to 2026-12-19"
+    },
+    {
+      "id": "agmarknet_potato_history",
+      "path": "data/bulk/potato/potato.jsonl",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in resource 35985678, every potato row for the six states (pipeline/crops.py history)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/crops.py",
+        "pipeline/ingest_kaggle_verified.py",
+        "pipeline/train_multicrop.py"
+      ],
+      "consumers_verified": true,
+      "notes": "Bulk download kept out of git; its cleaned panel data/parquet/feed_panel_<crop>.parquet is tracked.",
+      "bytes": 138982799,
+      "sha256": "a955a60914f12399f657bb475148c625cdd668e30c1902c699ade0bc772a8400",
+      "rows": 543945,
+      "range": "2001-01-10 to 2026-12-19"
+    },
+    {
+      "id": "agmarknet_carrot_history",
+      "path": "data/bulk/carrot/carrot.jsonl",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in resource 35985678, every carrot row for the six states (pipeline/crops.py history)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/crops.py",
+        "pipeline/ingest_kaggle_verified.py",
+        "pipeline/train_multicrop.py"
+      ],
+      "consumers_verified": true,
+      "notes": "Bulk download kept out of git; its cleaned panel data/parquet/feed_panel_<crop>.parquet is tracked.",
+      "bytes": 132878535,
+      "sha256": "f191df22170025accd7c2ac6473e9790ce9efded3590d71077adc42dc68b0d86",
+      "rows": 516810,
+      "range": "2001-12-19 to 2026-12-19"
+    },
+    {
       "id": "mendeley_onion_history_2014_2024",
       "path": "data/history/onion_2014_2024.csv.gz",
       "licence": "CC BY 4.0",
@@ -189,7 +246,7 @@
         "pipeline/db.py"
       ],
       "consumers_verified": true,
-      "notes": "Owner must download; without it eNAM status stays NULL."
+      "notes": "Official list unavailable: enam.gov.in list endpoints returned HTTP 500 and the directory PDF 404 (checked 2026-12-20); on 2026-12-21 every enam.gov.in address, including a made-up one, returned the same fallback page. Without it eNAM status stays NULL."
     },
     {
       "id": "market_places",

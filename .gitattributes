@@ -9,3 +9,8 @@ data/model/quiet.txt -text
 data/model/*/lgb.txt -text
 data/model/*/stack.json -text
 data/model/lightgbm_*.txt -text
+# Language statistics: downloaded source pages and generated data are evidence, not project code.
+data/** linguist-vendored
+artifacts/** linguist-generated
+web/public/data/** linguist-generated
+docs/*.pdf linguist-generated
