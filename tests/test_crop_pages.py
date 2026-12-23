@@ -34,15 +34,13 @@ def test_every_crop_market_follows_the_onion_rules(crop: str) -> None:
     page = crop_page(crop)
     markets = page["markets"]
     assert page["crop"] == crop and page["totals"]["firstDate"] <= "2014-01-31"
-    assert {s["id"] for s in page["states"] if s["markets"]} == {"AP", "KA", "KL", "MH", "TN", "TS"}
-    newest: dict[str, dt.date] = {}
-    for m in markets:
-        newest[m["state"]] = max(newest.get(m["state"], dt.date.min), day(m["date"]))
+    # Every state is listed, also one where nobody reports the crop now (carrot in Andhra Pradesh): the app then shows the nearest markets.
+    assert {s["id"] for s in page["states"]} == {"AP", "KA", "KL", "MH", "TN", "TS"} and sum(s["markets"] > 0 for s in page["states"]) >= 5
+    newest = max(day(m["date"]) for m in markets)
     for m in markets:
         assert m["id"].startswith(f"{crop}-") and m["onion"] == crop
         assert "crop" not in m["why"], "no crop is told the ring check is for onions only"
-        if (newest[m["state"]] - day(m["date"])).days > STOPPED_DAYS:
-            assert m["flag"] == "weak" and m["why"] == ["stopped"], m["id"]
+        assert (newest - day(m["date"])).days <= STOPPED_DAYS, f"{m['id']} stopped reporting and belongs in data/stopped"
         if m["flag"] == "weak":
             assert "block" not in m and "past" not in m, m["id"]
         if m["kind"] == "wholesale" and m["flag"] in ("look", "repeat", "normal"):

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { newest, published } from '../web/scripts/today.ts'
+import { newest, published, unlisted } from '../web/scripts/today.ts'
 
 const row = (price, day, market = 'Kadur', commodity = 'Tomato', variety = 'Local') => ({ market, commodity, variety, arrival_date: day, modal_price: String(price) })
 const tomatoes = published().find((p) => p.crop === 'tomato')
@@ -13,7 +13,7 @@ test('every published crop and state is asked for, with the feed names', () => {
   const crops = published()
   assert.deepEqual(crops.map((c) => c.crop), ['onion', 'tomato', 'potato', 'carrot'])
   for (const c of crops) assert.equal(c.states.get('KA'), 'Karnataka')
-  const jobs = crops.reduce((n, c) => n + new Set(c.markets.map((m) => m.state)).size, 0)
+  const jobs = crops.reduce((n, c) => n + c.states.size, 0)
   assert.equal(jobs, 24, '6 states x 4 crops')
 })
 
@@ -33,6 +33,12 @@ test('Kerala onion: small onion rows only for small-onion markets', () => {
   const name = small.name
   assert.equal(newest([row(small.price, '21/12/2026', name, 'Onion', 'Big')], small, 'Onion'), null)
   assert.deepEqual(newest([row(small.price, '21/12/2026', name, 'Onion', 'Small')], small, 'Onion'), { price: Math.round(small.price), date: '2026-12-21' })
+})
+
+test('a market the feed names and we do not list is reported, under its current name', () => {
+  const places = new Set(tomatoes.markets.map((m) => m.place))
+  assert.deepEqual(unlisted([row(1, '20/12/2026'), row(1, '20/12/2026', 'Kadur APMC'), row(1, '20/12/2026', 'Newtown APMC '), row(1, '20/12/2026', 'Newtown APMC')], 'KA', places), ['Newtown APMC'])
+  assert.deepEqual(unlisted([row(1, '20/12/2026', 'Mulabagilu')], 'KA', places), [], 'Mulabagilu is Mulbagal')
 })
 
 test('the key is read from the build environment only, never written into the site', () => {

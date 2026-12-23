@@ -1,5 +1,5 @@
 import { useWords, type Key } from './i18n'
-import type { Flag, Market, Verdict } from './data'
+import type { Flag, Market, Stopped, Verdict } from './data'
 
 export const VERDICT: Record<Verdict, Key> = { low: 'verdict.low', fair: 'verdict.fair', high: 'verdict.high', unknown: 'verdict.unknown' }
 const FLAG: Record<Flag, Key> = { look: 'quiet.look', repeat: 'quiet.repeat', stale: 'board.old', normal: 'quiet.normal', weak: 'quiet.weak' }
@@ -24,17 +24,17 @@ const readsLocal = (lang: string, state: string) => STATE_LANG[state] === lang |
 /** A market's name in the reader's script when we have it, with the other name beside it. */
 export function useNames() {
   const { lang } = useWords()
-  return (m: Market) => (m.local && readsLocal(lang, m.state) ? { main: m.local, other: m.name } : { main: m.name, other: m.local })
+  return (m: Market | Stopped) => (m.local && readsLocal(lang, m.state) ? { main: m.local, other: m.name } : { main: m.name, other: m.local })
 }
 
 /** What kind of market, its district and its state, in the reader's words. */
 export function useWhere() {
   const { t, lang } = useWords()
-  const district = (m: Market) => (m.districtLocal && readsLocal(lang, m.state) ? m.districtLocal : m.district)
+  const district = (m: Market | Stopped) => (m.districtLocal && readsLocal(lang, m.state) ? m.districtLocal : m.district)
   return {
     district,
-    kind: (m: Market) => (lang === 'en' && m.label) || t(`kind.${m.kind}`),
-    full: (m: Market) => `${district(m)}, ${t(`state.${m.state}` as Key)}`,
+    kind: (m: Market | Stopped) => (lang === 'en' && m.label) || t(`kind.${m.kind}`),
+    full: (m: Market | Stopped) => `${district(m)}, ${t(`state.${m.state}` as Key)}`,
   }
 }
 
@@ -58,14 +58,13 @@ export function usePatternText() {
 
 /** Plain sentences for why a market was or was not flagged, strongest first. */
 export function useReasons() {
-  const { t, day } = useWords()
+  const { t } = useWords()
   return (m: Market) =>
     m.why.map((w) => {
       if (w === 'repeat') return t('why.repeat', { n: m.repeats ?? 0 })
       if (w === 'same') return t('why.same', { n: m.sameFor ?? 0 })
       if (w === 'up' || w === 'down') return t(`why.${w}`, { n: Math.round(Math.abs(m.drift ?? 0)) })
       if (w === 'days') return t('why.days', { n: m.days, need: m.need ?? 0 })
-      if (w === 'stopped') return t('why.stopped', { date: day(m.date) })
       return t(`why.${w}`)
     })
 }

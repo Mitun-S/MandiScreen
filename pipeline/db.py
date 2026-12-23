@@ -36,6 +36,7 @@ if str(ROOT / "pipeline") not in sys.path:
 
 import arrivals as arr_mod
 import clean as clean_mod
+import coverage
 import names as name_mod
 import screen as legacy_s
 from config import (
@@ -277,63 +278,17 @@ def _attach_enam_status(meta_df: pd.DataFrame, enam_path: Path | None = None) ->
 
 
 def _build_crop_coverage_table(meta_df: pd.DataFrame, crop_daily_df: pd.DataFrame) -> pd.DataFrame:
-    """Explicit 6-state x 4-crop transparency matrix explaining every single coverage gap."""
-    states = ("TN", "KL", "KA", "AP", "TS", "MH")
-    daily_counts = crop_daily_df.groupby(["crop", "id"], as_index=False).size().rename(columns={"size": "n_days"})
-    merged = meta_df.merge(daily_counts, on=["crop", "id"], how="left")
-    merged["n_days"] = merged["n_days"].fillna(0).astype(int)
-
+    """The same 4 crops x 6 states as web/public/data/coverage.json (pipeline/coverage.py), with row counts beside them."""
+    joined = meta_df[["crop", "id", "state", "days", "first_date"]].merge(crop_daily_df.groupby(["crop", "id"], as_index=False).size(), on=["crop", "id"], how="left")
+    words = {"days": "too few days of their own prices", "alone": "too few nearby markets on the same days", "rare": "reports too rarely", "middle": "sends the middle of a wide range"}
     rows: list[dict[str, Any]] = []
-    for crop in CROPS:
-        for st in states:
-            sub = merged[(merged["crop"] == crop) & (merged["state"] == st)]
-            if sub.empty:
-                rows.append(
-                    {
-                        "crop": crop,
-                        "state": st,
-                        "markets": 0,
-                        "wholesale": 0,
-                        "farmers": 0,
-                        "judged": 0,
-                        "total_rows": 0,
-                        "median_days": 0,
-                        "first_date": "",
-                        "last_date": "",
-                        "status": "missing_feed",
-                        "reason": f"No {crop} rows in downloaded data.gov.in sample for {st}; add DATA_GOV_KEY or bulk CSV to data/bulk/{crop}/.",
-                    }
-                )
-                continue
-            ws = int((sub["kind"] == "wholesale").sum())
-            fm = int((sub["kind"] == "farmers").sum())
-            jd = int((sub["legacy_flag"] != "weak").sum())
-            med_d = int(sub["days"].median())
-            if crop == "onion":
-                status = "full_ai_and_boards" if (ws > 0 and jd > 0) else ("boards_only" if fm > 0 else "limited")
-                reason = "Full onion checks active." if status == "full_ai_and_boards" else "Farmers' market board check active (no auction bidding)."
-            elif jd > 0:
-                status = "boards_partial"
-                reason = f"{jd} farmers' markets have >=40 days for board check; wholesale collusion AI requires >=125 days per crop."
-            else:
-                status = "short_history"
-                reason = f"Median {med_d} days available (need >=30 for usual-gap, >=40 for board check, >=125 for collusion AI)."
-            rows.append(
-                {
-                    "crop": crop,
-                    "state": st,
-                    "markets": len(sub),
-                    "wholesale": ws,
-                    "farmers": fm,
-                    "judged": jd,
-                    "total_rows": int(sub["n_days"].sum()),
-                    "median_days": med_d,
-                    "first_date": str(sub["first_date"].min()),
-                    "last_date": str(sub["latest_date"].max()),
-                    "status": status,
-                    "reason": reason,
-                }
-            )
+    for c in coverage.cells():
+        sub = joined[(joined["crop"] == c["crop"]) & (joined["state"] == c["state"])]
+        status = "no_live_market" if not c["live"] else "thin" if c["live"] < 5 else "judged" if c["judged"] else "not_judged"
+        why = "; ".join(f"{n} not judged: {words[k]}" for k, n in c["notYet"].items())
+        rows.append({"crop": c["crop"], "state": c["state"], "markets": c["live"], "wholesale": c["wholesale"], "farmers": c["farmers"], "judged": c["judged"], "stopped": c["stopped"],
+                     "total_rows": int(sub["size"].sum()), "median_days": int(sub["days"].median()) if len(sub) else 0, "first_date": str(sub["first_date"].min()) if len(sub) else "",
+                     "last_date": c["newest"] or "", "status": status, "reason": why or ("every live market is judged" if c["live"] else "no market here reported in the last 30 days")})
     return pd.DataFrame(rows)
 
 

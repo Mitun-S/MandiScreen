@@ -149,6 +149,11 @@ main > * { min-width: 0; }
 /* Crops */
 .crops { grid-column: 1 / -1; justify-self: start; flex-wrap: wrap; }
 .title .crops { order: -1; flex-basis: 100%; justify-self: start; width: max-content; max-width: 100%; }
+.state-note { grid-column: 1 / -1; display: grid; gap: 0.6rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: #fff4d6; color: #6b4a00; }
+.finder .state-note p, .finder .state-note span { color: inherit; }
+.gone { display: grid; gap: 0.8rem; }
+.gone .stale { display: flex; align-items: center; gap: 0.5rem; }
+.nearest { max-width: 34rem; }
 .crop-note { padding: 0.7rem 0.9rem; border-radius: 12px; background: #fff4d6; color: #6b4a00; font-weight: 560; }
 
 /* Sell today or wait? */

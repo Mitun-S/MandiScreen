@@ -15,6 +15,14 @@
   ],
   "source": "state register"
  },
+ "tn-ambasamudram": {
+  "local": "அம்பாசமுத்திரம்",
+  "at": [
+   8.7039,
+   77.4475
+  ],
+  "source": "OpenStreetMap"
+ },
  "tn-ambattur": {
   "local": "அம்பத்தூர்",
   "at": [
@@ -118,6 +126,14 @@
    77.8417
   ],
   "source": "Wikipedia"
+ },
+ "tn-batlagundu": {
+  "local": "வத்தலக்குண்டு",
+  "at": [
+   10.1636,
+   77.7591
+  ],
+  "source": "OpenStreetMap"
  },
  "tn-bodinayakanur": {
   "local": "போடிநாயக்கனூர்",
@@ -391,6 +407,14 @@
   ],
   "source": "state register"
  },
+ "tn-kamuthi": {
+  "local": "கமுதி",
+  "at": [
+   9.4086,
+   78.3684
+  ],
+  "source": "OpenStreetMap"
+ },
  "tn-kancheepuram": {
   "local": "காஞ்சிபுரம்",
   "at": [
@@ -398,6 +422,13 @@
    79.7146
   ],
   "source": "state register"
+ },
+ "tn-kandiyaperi": {
+  "at": [
+   8.7274,
+   77.6838
+  ],
+  "source": "district town"
  },
  "tn-kangayam": {
   "local": "காங்கேயம்",
@@ -486,6 +517,13 @@
    77.4998
   ],
   "source": "state register"
+ },
+ "tn-kothagiri": {
+  "at": [
+   11.423,
+   76.8658
+  ],
+  "source": "OpenStreetMap"
  },
  "tn-kovilpatti": {
   "local": "கோவில்பட்டி",
@@ -775,6 +813,21 @@
   ],
   "source": "state register"
  },
+ "tn-palladam": {
+  "local": "பல்லடம்",
+  "at": [
+   10.9962,
+   77.2836
+  ],
+  "source": "OpenStreetMap"
+ },
+ "tn-pallapatti": {
+  "at": [
+   10.723,
+   77.8917
+  ],
+  "source": "OpenStreetMap"
+ },
  "tn-pallavaram": {
   "local": "பல்லாவரம்",
   "at": [
@@ -886,6 +939,13 @@
    77.5421
   ],
   "source": "state register"
+ },
+ "tn-periyar-nagar": {
+  "at": [
+   11.3343,
+   77.7252
+  ],
+  "source": "OpenStreetMap"
  },
  "tn-perundurai": {
   "local": "பெருந்துறை",
@@ -1138,10 +1198,10 @@
  "tn-thathakapatti": {
   "local": "தாதகாப்பட்டி",
   "at": [
-   11.6538,
-   78.1554
+   11.6336,
+   78.152
   ],
-  "source": "district town"
+  "source": "OpenStreetMap"
  },
  "tn-theni": {
   "local": "தேனி",
@@ -1247,6 +1307,13 @@
   ],
   "source": "state register"
  },
+ "tn-tiruthuraipoondi": {
+  "at": [
+   10.5317,
+   79.6401
+  ],
+  "source": "OpenStreetMap"
+ },
  "tn-tiruvallur": {
   "local": "திருவள்ளூர்",
   "at": [
@@ -1335,6 +1402,14 @@
   ],
   "source": "state register"
  },
+ "tn-valangaiman": {
+  "local": "வலங்கைமான்",
+  "at": [
+   10.8898,
+   79.3935
+  ],
+  "source": "OpenStreetMap"
+ },
  "tn-vandavasi": {
   "local": "வந்தவாசி",
   "at": [
@@ -1390,6 +1465,13 @@
    79.1315
   ],
   "source": "state register"
+ },
+ "tn-vengamedu": {
+  "at": [
+   11.024,
+   77.7907
+  ],
+  "source": "OpenStreetMap"
  },
  "tn-villupuram": {
   "local": "விழுப்புரம்",

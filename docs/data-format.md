@@ -7,7 +7,7 @@ The pipeline writes these files to `web/public/data`. The website only reads the
 ```jsonc
 {
   "asOf": "2026-12-12",
-  "totals": { "rows": 79311, "names": 718, "markets": 386, "firstDate": "2008-05-14", "lastDate": "2026-12-12", "rejected": 67 },
+  "totals": { "rows": 79311, "names": 718, "markets": 386, "stopped": 9, "firstDate": "2008-05-14", "lastDate": "2026-12-12", "rejected": 67 },
   "states": [ { "id": "TN", "name": "Tamil Nadu", "lang": "ta", "markets": 178, "judged": 172, "thin": false } ],
   "quietLimit": 95,      // wholesale: the meter's limit, out of 100
   "boardLimit": 8,       // farmers' markets: percent nearby boards must have moved
@@ -37,7 +37,7 @@ One entry per market and onion type. A market that sells both big and small onio
 | `flag` | Wholesale: `look`, `repeat` (price not being updated), `normal`, `weak`. Farmers' markets: `stale`, `normal`, `weak` |
 | `quiet` | Wholesale only. 0-100: quieter than this many out of 100 normal periods |
 | `sameFor`, `drift` | Farmers' markets only. Reports in a row with the same price, and how far nearby prices have moved since, in percent. No `drift` when the board changed within its last 3 reports |
-| `why` | Reason keys, strongest first. `steady` `still` `low` `high` `normal` `repeat` for wholesale, `same` `up` `down` `updated` for boards, `days` `middle` `stopped` when weak |
+| `why` | Reason keys, strongest first. `steady` `still` `low` `high` `normal` `repeat` for wholesale, `same` `up` `down` `updated` for boards, when weak: `days` (not enough of its own prices yet), `alone` (too few nearby markets on the same days), `rare` (reports too rarely), `middle` (sends the middle of a wide range) |
 | `repeats` | How many of the last 25 prices equal the one before |
 | `rain14` | Rain in mm over the 14 days up to the latest price (may be missing) |
 | `arrivals` | `{t, date, usual}`: official arrivals that day in tonnes, and the usual for this month in 2014-2024. Only where a state publishes them |
@@ -45,6 +45,16 @@ One entry per market and onion type. A market that sells both big and small onio
 | `days`, `first` | Days of prices we hold, and the first day |
 | `block` | `{from, to}` of the 25 prices that were judged (missing when weak) |
 | `past` | Earlier quiet periods: `[{from, to}]` |
+
+Only markets with a price in the last 30 days are here. The rest are in `stopped/<crop>.json`.
+
+## stopped/&lt;crop&gt;.json
+
+`{ "asOf", "crop", "markets": [...] }`: markets with no price for over 30 days, with their last `price` and `date`, position and names, and no verdict. The app loads this file only when someone searches for such a market or opens an old link, says when it stopped, and shows the nearest markets that still report. They have no `series` file. A market that reports again returns to the main list at the next refresh (`pipeline/archive.py`).
+
+## coverage.json
+
+4 crops x 6 states, counted from the published pages by `pipeline/coverage.py`: `{ crop, state, live, fresh, judged, notYet: {reason: n}, stopped, newest }`.
 
 ## series/&lt;id&gt;.json
 
@@ -106,7 +116,7 @@ same shape as index.json, plus `"crop"`, `"source"` and `"needDays"`. Market ids
   and `guards` when a "look" was turned into "normal" (`above_peers`, or `thin_state`: the state has too few wholesale
   markets for its own limit, so the screen abstains there).
 - Farmers' markets: the price-board check (`sameFor`, `drift`), or `why: ["days"]` with `need` until 40 reports.
-- A market whose newest price is more than 30 days older than its state's newest is `flag: "weak"`, `why: ["stopped"]`.
+- A market with no price for more than 30 days before the crop's newest price is not here but in `stopped/<crop>.json`.
 - `next` ("Sell today or wait?") after 5 past cases; `rank` and `usualGapPct` after 30 earlier days.
 
 Their price series are `series/<crop>-<place>.json`: the last year, or the last 180 reports when a market reports rarely.

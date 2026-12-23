@@ -74,11 +74,14 @@
   "Tumakuru": "ತುಮಕೂರು",
   "Udupi": "ಉಡುಪಿ",
   "Vijayanagara": "ವಿಜಯನಗರ",
-  "Vijayapura": "ವಿಜಯಪುರ"
+  "Vijayapura": "ವಿಜಯಪುರ",
+  "Chamarajanagar": "ಚಾಮರಾಜನಗರ"
  },
  "AP": {
   "Kurnool": "కర్నూలు",
-  "YSR Kadapa": "వైఎస్సార్ కడప"
+  "YSR Kadapa": "వైఎస్సార్ కడప",
+  "Annamayya": "అన్నమయ్య",
+  "Chittoor": "చిత్తూరు"
  },
  "TS": {
   "Hanumakonda": "హనుమకొండ",
@@ -89,7 +92,11 @@
   "Nalgonda": "నల్గొండ",
   "Ranga Reddy": "రంగారెడ్డి",
   "Sangareddy": "సంగారెడ్డి",
-  "Siddipet": "సిద్దిపేట"
+  "Siddipet": "సిద్దిపేట",
+  "Adilabad": "ఆదిలాబాద్",
+  "Khammam": "ఖమ్మం",
+  "Nagarkurnool": "నాగర్‌కర్నూల్",
+  "Warangal": "వరంగల్"
  },
  "MH": {
   "Ahilyanagar": "अहिल्यानगर",
@@ -109,6 +116,10 @@
   "Sangli": "सांगली",
   "Satara": "सातारा",
   "Solapur": "सोलापूर",
-  "Thane": "ठाणे"
+  "Thane": "ठाणे",
+  "Beed": "बीड",
+  "Nandurbar": "नंदुरबार",
+  "Raigad": "रायगड",
+  "Ratnagiri": "रत्नागिरी"
  }
 }

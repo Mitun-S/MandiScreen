@@ -39,7 +39,9 @@ def feed_row(price: float, day: str, market: str = "Kadur", commodity: str = "To
 
 
 def test_every_published_market_is_known_with_its_feed_state() -> None:
-    assert len(site.MARKETS) > 1500
+    data = ROOT / "web" / "public" / "data"
+    pages = [json.loads(p.read_text(encoding="utf-8")) for p in (data / "index.json", *(data / "crops" / f"{c}.json" for c in ("tomato", "potato", "carrot")))]
+    assert len(site.MARKETS) == sum(len(p["markets"]) for p in pages) > 1000
     assert {m["crop"] for m in site.MARKETS.values()} == {"onion", "tomato", "potato", "carrot"}
     assert all(m["feed_state"] for m in site.MARKETS.values())
     assert site.MARKETS[KADUR]["feed_state"] == "Karnataka"
@@ -122,7 +124,7 @@ def test_the_app_is_served_with_its_headers(dist: Path) -> None:
     assert call(app, "GET", "/data/states.json").headers["cache-control"] == "public, max-age=300"
     assert call(app, "GET", "/sw.js").headers["cache-control"] == "no-cache"
     health = call(app, "GET", "/healthz").json()
-    assert health["ok"] and health["app"] and health["markets"] > 1500
+    assert health["ok"] and health["app"] and health["markets"] == len(site.MARKETS)
     assert json.loads(call(app, "GET", "/healthz").text)["markets"] == len(site.MARKETS)
 
 

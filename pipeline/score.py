@@ -6,6 +6,7 @@ price boards are judged here by the board rule. Run score_markets.py first when 
 import json
 from pathlib import Path
 
+import archive
 import boards
 import names as N
 import next as ahead
@@ -67,11 +68,16 @@ def base(ident, m, g, newest, places, rain, local):
     return out
 
 
-def judge_wholesale(item, m, sc):
+def unjudged(days, need, near_share):
+    """Why a market with a fresh price gets no verdict: too new, nobody near it to compare with, or it reports too rarely."""
+    return "days" if days < need else "alone" if near_share <= 0.5 else "rare"
+
+
+def judge_wholesale(item, m, sc, near_share):
     """Copy the ensemble's verdict for this market's newest block of 25 reports."""
-    weak = list(m["weak"])
-    if sc is None and "stopped" not in weak:
-        weak.append("days")
+    weak = [w for w in m["weak"] if w != "stopped"]
+    if sc is None and not weak:
+        weak.append(unjudged(item["days"], NEED_QUIET, near_share))
     if weak:
         item.update(flag="weak", why=weak, need=NEED_QUIET)
         return
@@ -84,8 +90,8 @@ def judge_wholesale(item, m, sc):
 
 
 def judge_board(item, m, g):
-    if "stopped" in m["weak"] or len(g) < boards.MIN_REPORTS or g.near.notna().mean() <= 0.5:
-        item.update(flag="weak", why=["stopped"] if "stopped" in m["weak"] else ["days"], need=boards.MIN_REPORTS)
+    if len(g) < boards.MIN_REPORTS or g.near.notna().mean() <= 0.5:
+        item.update(flag="weak", why=[unjudged(len(g), boards.MIN_REPORTS, g.near.notna().mean())], need=boards.MIN_REPORTS)
         return
     last = boards.runs(g).iloc[-1]
     drift = 0.0 if pd.isna(last.drift) else round(float(last.drift), 1)
@@ -111,12 +117,15 @@ def main():
     for old in series.glob("*.json"):
         if not old.name.startswith(crop_prefixes):  # other crops' series belong to train_multicrop.py
             old.unlink()
-    items = []
+    items, stopped = [], []
     for ident, g in full.groupby("id"):
         g, m = g.sort_values("date"), markets[ident]
         item = base(ident, m, g, newest, places, rain, local)
+        if archive.is_stopped(item["daysOld"]):
+            stopped.append(item)
+            continue
         if m["kind"] == "wholesale":
-            judge_wholesale(item, m, scores.get(ident))
+            judge_wholesale(item, m, scores.get(ident), g.near.notna().mean())
         else:
             judge_board(item, m, g)
         # Unusually low or high today (the app's own rule): what happened the last times it was like this.
@@ -135,7 +144,9 @@ def main():
     for st in ORDER:
         x = t[t.state == st]
         states.append({"id": st, "name": N.STATE_NAMES[st], "lang": LANGUAGE[st], "markets": int(x.place.nunique()), "judged": int(x[x.flag != "weak"].place.nunique()), "thin": bool(x.place.nunique() < THIN)})
-    index = {"asOf": str(newest.date()), "totals": {"rows": total["rawRows"], "names": total["rawNames"], "markets": total["markets"], "firstDate": total["firstDate"], "lastDate": total["lastDate"], "rejected": total["rejectedRows"]},
+    live = int(t.place.nunique())
+    archive.write(OUT, "onion", str(newest.date()), stopped)
+    index = {"asOf": str(newest.date()), "totals": {"rows": total["rawRows"], "names": total["rawNames"], "markets": live, "stopped": len({i["place"] for i in stopped} - set(t.place)), "firstDate": total["firstDate"], "lastDate": total["lastDate"], "rejected": total["rejectedRows"]},
              "states": states, "quietLimit": 95, "boardLimit": boards.LIMIT, "needDays": NEED_QUIET, "markets": items}
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "example.json").write_text((ROOT / "data/model/example.json").read_text(encoding="utf-8"), encoding="utf-8")
@@ -151,7 +162,7 @@ def main():
         check["crossCheck"] = supply["crossCheck"]
     (OUT / "validation.json").write_text(json.dumps(check, separators=(",", ":")), encoding="utf-8")
 
-    print("as of", newest.date(), "|", total["markets"], "markets,", len(items), "price series, index", round((OUT / "index.json").stat().st_size / 1e3), "KB")
+    print("as of", newest.date(), "|", live, "markets,", len(items), "price series,", len(stopped), "stopped, index", round((OUT / "index.json").stat().st_size / 1e3), "KB")
     print(pd.crosstab([t.state], t.flag).to_string())
     for i in items:
         if i["flag"] in ("look", "stale", "repeat"):

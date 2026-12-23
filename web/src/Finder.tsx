@@ -1,6 +1,7 @@
-import { useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { NearestList } from './Gone'
 import { Icon } from './Icon'
-import { kmBetween, spotOf, storyMarket, type Index, type Market, type Role } from './data'
+import { kmBetween, loadStopped, nearestLive, spotOf, storyMarket, type Crop, type Index, type Market, type Role, type Stopped } from './data'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
@@ -14,7 +15,7 @@ type Recognition = {
 const speech = window as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }
 const Recognizer = speech.SpeechRecognition ?? speech.webkitSpeechRecognition
 
-const open = (m: Market) => {
+const open = (m: Market | Stopped) => {
   location.hash = `#/market/${m.id}`
 }
 
@@ -29,8 +30,8 @@ export function RoleSwitch({ role, setRole }: { role: Role; setRole: (r: Role) =
   )
 }
 
-export function Finder({ index, current }: { index: Index; current: Market }) {
-  const { t, lang } = useWords()
+export function Finder({ index, crop, current }: { index: Index; crop: Crop; current: Market | Stopped }) {
+  const { t, lang, day } = useWords()
   const namesOf = useNames()
   const where = useWhere()
   const id = useId()
@@ -41,6 +42,14 @@ export function Finder({ index, current }: { index: Index; current: Market }) {
   const [active, setActive] = useState(0)
   const [note, setNote] = useState<'find.listening' | 'find.denied' | null>(null)
 
+  // Markets that stopped reporting: fetched once someone searches or picks a state with none left, offered below the live ones.
+  const [gone, setGone] = useState<Stopped[]>([])
+  const picked = index.states.find((s) => s.id === state)
+  const wantGone = !!text.trim() || picked?.markets === 0
+  useEffect(() => {
+    if (wantGone) loadStopped(crop).then(setGone, () => {})
+  }, [wantGone, crop])
+
   // One row per place, even when it sells both big and small onions.
   const places = useMemo(() => {
     const first = new Map<string, Market>()
@@ -48,16 +57,24 @@ export function Finder({ index, current }: { index: Index; current: Market }) {
     return [...first.values()].sort((a, b) => a.name.localeCompare(b.name))
   }, [index])
 
-  const found = useMemo(() => {
+  const found = useMemo<(Market | Stopped)[]>(() => {
     const want = text.trim().toLowerCase()
-    const starts = (m: Market) => (m.name.toLowerCase().startsWith(want) || m.local?.startsWith(want) ? 0 : 1)
-    return places
-      .filter((m) => (!state || m.state === state) && (!want || [m.name, m.local, m.district, m.districtLocal].some((x) => x?.toLowerCase().includes(want))))
-      .sort((a, b) => (want ? starts(a) - starts(b) : 0))
-      .slice(0, 60)
-  }, [places, state, text])
+    const starts = (m: Market | Stopped) => (m.name.toLowerCase().startsWith(want) || m.local?.startsWith(want) ? 0 : 1)
+    const match = (m: Market | Stopped) => (!state || m.state === state) && (!want || [m.name, m.local, m.district, m.districtLocal].some((x) => x?.toLowerCase().includes(want)))
+    const order = (a: Market | Stopped, b: Market | Stopped) => (want ? starts(a) - starts(b) : 0)
+    return [...places.filter(match).sort(order), ...(want ? gone.filter(match).sort(order) : [])].slice(0, 60)
+  }, [places, gone, state, text])
 
-  const choose = (m: Market) => {
+  // A state where nobody reports this crop any more: its nearest markets across the border.
+  const across = useMemo(() => {
+    const spots = picked?.markets === 0 ? gone.filter((m) => m.state === state).flatMap((m) => spotOf(m) ?? []) : []
+    if (!spots.length) return []
+    const mean = (k: 'lat' | 'lon') => spots.reduce((sum, s) => sum + s[k], 0) / spots.length
+    return nearestLive({ lat: mean('lat'), lon: mean('lon') }, index.markets, crop === 'onion' ? 'big' : crop, 3)
+  }, [picked, gone, state, index, crop])
+  const word = lang === 'en' ? t(`crop.${crop}` as Key).toLowerCase() : t(`crop.${crop}` as Key)
+
+  const choose = (m: Market | Stopped) => {
     open(m)
     setText('')
     setShown(false)
@@ -114,7 +131,7 @@ export function Finder({ index, current }: { index: Index; current: Market }) {
       <div className="field state">
         <select aria-label={t('find.state')} value={state} onChange={(e) => pickState(e.target.value)}>
           <option value="">{t('find.all')}</option>
-          {index.states.filter((s) => s.markets > 0).map((s) => <option key={s.id} value={s.id}>{t(`state.${s.id}` as Key)}</option>)}
+          {index.states.map((s) => <option key={s.id} value={s.id}>{t(`state.${s.id}` as Key)}</option>)}
         </select>
       </div>
       <div className="field market">
@@ -146,7 +163,7 @@ export function Finder({ index, current }: { index: Index; current: Market }) {
               return (
                 <li key={m.id} id={`${id}-${m.id}`} role="option" aria-selected={i === active} onClick={() => choose(m)}>
                   <b>{names.main}</b> {names.other}
-                  <small>{where.full(m)}</small>
+                  <small>{where.full(m)}{!('daysOld' in m) && ` · ${t('find.gone', { date: day(m.date) })}`}</small>
                 </li>
               )
             })}
@@ -155,6 +172,12 @@ export function Finder({ index, current }: { index: Index; current: Market }) {
         )}
         {note && <p className="note" role="status">{t(note)}</p>}
       </div>
+      {picked && (picked.markets === 0 || picked.thin) && (
+        <div className="state-note" role="status">
+          <p>{picked.markets === 0 ? t('state.none.crop', { state: t(`state.${picked.id}` as Key), crop: word }) : crop === 'onion' ? t('state.thin', { n: picked.markets }) : t('state.thin.crop', { n: picked.markets, crop: word })}</p>
+          {across.length > 0 && <NearestList found={across} />}
+        </div>
+      )}
     </div>
   )
 }

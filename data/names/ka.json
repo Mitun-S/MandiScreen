@@ -15,6 +15,29 @@
   ],
   "source": "Wikipedia"
  },
+ "ka-bagalkot": {
+  "local": "ಬಾಗಲಕೋಟೆ",
+  "at": [
+   16.1853,
+   75.6968
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-bagalkot-bilagi": {
+  "at": [
+   16.3464,
+   75.6191
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-bagepalli": {
+  "local": "ಬಾಗೇಪಲ್ಲಿ",
+  "at": [
+   13.7837,
+   77.7972
+  ],
+  "source": "OpenStreetMap"
+ },
  "ka-bangarpet": {
   "local": "ಬಂಗಾರಪೇಟೆ",
   "at": [
@@ -26,8 +49,42 @@
  "ka-belagavi": {
   "local": "ಬೆಳಗಾವಿ"
  },
+ "ka-bellary": {
+  "at": [
+   15.143,
+   76.9173
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-belur": {
+  "local": "ಬೇಲೂರು",
+  "at": [
+   13.1646,
+   75.8635
+  ],
+  "source": "OpenStreetMap"
+ },
  "ka-bengaluru": {
   "local": "ಬೆಂಗಳೂರು"
+ },
+ "ka-bilagi": {
+  "local": "ಬೀಳಗಿ",
+  "at": [
+   16.3464,
+   75.6191
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-chamarajanagar": {
+  "local": "ಚಾಮರಾಜನಗರ"
+ },
+ "ka-channapatna": {
+  "local": "ಚನ್ನಪಟ್ಟಣ",
+  "at": [
+   12.6545,
+   77.2043
+  ],
+  "source": "OpenStreetMap"
  },
  "ka-channarayapatna": {
   "local": "ಚನ್ನರಾಯಪಟ್ಟಣ"
@@ -58,8 +115,46 @@
  "ka-gauribidanur": {
   "local": "ಗೌರಿಬಿದನೂರು"
  },
+ "ka-gonikappal": {
+  "at": [
+   12.1854,
+   75.9362
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-gubbi": {
+  "at": [
+   13.3096,
+   76.9401
+  ],
+  "source": "OpenStreetMap",
+  "local": "ಗುಬ್ಬಿ"
+ },
+ "ka-gundlupet": {
+  "local": "ಗುಂಡ್ಲುಪೇಟೆ",
+  "at": [
+   11.8085,
+   76.6916
+  ],
+  "source": "OpenStreetMap"
+ },
  "ka-hassan": {
   "local": "ಹಾಸನ"
+ },
+ "ka-holenarsipura": {
+  "at": [
+   12.7852,
+   76.2431
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-honnali": {
+  "local": "ಹೊನ್ನಾಳಿ",
+  "at": [
+   14.239,
+   75.6457
+  ],
+  "source": "OpenStreetMap"
  },
  "ka-hosapete": {
   "local": "ಹೊಸಪೇಟೆ",
@@ -68,6 +163,14 @@
    76.3909
   ],
   "source": "Wikipedia"
+ },
+ "ka-hoskote": {
+  "local": "ಹೊಸಕೋಟೆ",
+  "at": [
+   13.073,
+   77.7921
+  ],
+  "source": "OpenStreetMap"
  },
  "ka-hubballi": {
   "local": "ಹುಬ್ಬಳ್ಳಿ"
@@ -79,6 +182,13 @@
    75.2914
   ],
   "source": "Wikipedia"
+ },
+ "ka-k-r-nagar": {
+  "at": [
+   12.4386,
+   76.3837
+  ],
+  "source": "OpenStreetMap"
  },
  "ka-k-r-pet": {
   "local": "ಕೆ.ಆರ್. ಪೇಟೆ",
@@ -94,11 +204,56 @@
  "ka-kalaburagi": {
   "local": "ಕಲಬುರಗಿ"
  },
+ "ka-kanakapura": {
+  "local": "ಕನಕಪುರ",
+  "at": [
+   12.545,
+   77.4199
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-kolar": {
+  "local": "ಕೋಲಾರ"
+ },
  "ka-malur": {
   "local": "ಮಾಲೂರು"
  },
+ "ka-mangaluru": {
+  "local": "ಮಂಗಳೂರು",
+  "at": [
+   12.8698,
+   74.843
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-moodigere": {
+  "at": [
+   13.1333,
+   75.6419
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-mulbagal": {
+  "local": "ಮುಳಬಾಗಿಲು",
+  "at": [
+   13.166,
+   78.3927
+  ],
+  "source": "OpenStreetMap"
+ },
  "ka-mysuru": {
   "local": "ಮೈಸೂರು"
+ },
+ "ka-nagamangala": {
+  "local": "ನಾಗಮಂಗಲ",
+  "at": [
+   12.8196,
+   76.7542
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-nanjangud": {
+  "local": "ನಂಜನಗೂಡು"
  },
  "ka-raichur": {
   "local": "ರಾಯಚೂರು"
@@ -114,8 +269,37 @@
  "ka-ranebennur": {
   "local": "ರಾಣೇಬೆನ್ನೂರು"
  },
+ "ka-sakaleshpura": {
+  "at": [
+   12.9434,
+   75.7862
+  ],
+  "source": "OpenStreetMap"
+ },
  "ka-shivamogga": {
   "local": "ಶಿವಮೊಗ್ಗ"
+ },
+ "ka-sindhanur": {
+  "at": [
+   15.7686,
+   76.755
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-srinivasapur": {
+  "local": "ಶ್ರೀನಿವಾಸಪುರ",
+  "at": [
+   13.3401,
+   78.2117
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ka-srirangapattana": {
+  "at": [
+   12.4226,
+   76.6849
+  ],
+  "source": "OpenStreetMap"
  },
  "ka-t-narasipura": {
   "local": "ಟಿ. ನರಸೀಪುರ",

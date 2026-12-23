@@ -1,4 +1,4 @@
-"""Find every market on the map, so prices can be compared with the markets that are really nearby.
+"""Find every market of every crop on the map, so prices can be compared with the markets that are really nearby.
 
 First choice: the positions in data/names/*.json, which were checked by hand against two or three sources (Tamil Nadu's
 official register of farmers' markets, Wikipedia, GeoNames). Villages share names, so a map search alone is not enough: it had
@@ -15,7 +15,9 @@ from functools import lru_cache
 from pathlib import Path
 
 import names as N
+import pandas as pd
 import requests
+from config import PARQUET_DIR
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "clean" / "places.json"
@@ -25,14 +27,18 @@ FAR_KM = 90
 MAIN_TOWN = {
     "Nilgiris": "Udhagamandalam", "Kanniyakumari": "Nagercoil", "Viluppuram": "Villupuram", "Tirupathur": "Tirupathur", "Thoothukudi": "Tuticorin",
     "Idukki": "Thodupuzha", "Kasaragod": "Kasaragod", "Bengaluru Rural": "Doddaballapura", "Bengaluru South": "Ramanagara", "Vijayanagara": "Hospet",
+    "Krishna": "Machilipatnam", "NTR": "Vijayawada", "Chittoor": "Chittoor", "Annamayya": "Rayachoti",
     "Medchal Malkajgiri": "Medchal", "Ranga Reddy": "Shamshabad", "Hanumakonda": "Warangal", "YSR Kadapa": "Kadapa", "Mahbubnagar": "Mahabubnagar",
     "Chhatrapati Sambhajinagar": "Aurangabad", "Dharashiv": "Osmanabad", "Ahilyanagar": "Ahmednagar", "Raigad": "Alibag", "Mumbai": "Navi Mumbai",
     "Belagavi": "Belgaum", "Shivamogga": "Shimoga", "Kalaburagi": "Gulbarga", "Mysuru": "Mysore", "Tumakuru": "Tumkur", "Vijayapura": "Bijapur", "Ballari": "Bellary",
 }
 # Yards known by a name that is not a town. The right-hand side is the town or suburb they stand in.
 YARDS = {
-    "mh-mumbai-onion-potato-market": "Vashi", "mh-vashi-new-mumbai": "Vashi", "ts-mahboob-manison": "Malakpet", "ts-hyderabad-f-v": "Batasingaram",
+    "mh-mumbai-onion-potato-market": "Vashi", "mh-mumbai": "Vashi", "ts-mahboob-manison": "Malakpet", "ts-hyderabad-f-v": "Batasingaram",
     "kl-broadway": "Ernakulam", "kl-chala": "Thiruvananthapuram", "kl-palayam": "Kozhikode",
+    "kl-vengeri-kozhikode": "Kozhikode", "mh-ratnagiri-nachane": "Ratnagiri", "ts-pavilion-ground-khammam": "Khammam", "ts-sattupalli-ramalayam": "Sathupalli",
+    "ka-binny-mill-ff-v-bengaluru": "Bengaluru", "tn-periyar-nagar": "Erode", "tn-vengamedu": "Karur",
+    "ap-b-kothakota-h-q-angallu": "Angallu", "ap-guramkonda-sub-yard-of-amc-valmikipuram": "Gurramkonda", "ap-v-kota-sub-yard-of-amc-palamaneru": "Venkatagirikota",
 }
 lock = threading.Lock()
 
@@ -74,8 +80,24 @@ def locate(place, name, district, state):
     return {"lat": round(middle[0], 4), "lon": round(middle[1], 4), "exact": False} if middle else None
 
 
+def crop_markets():
+    """Tomato, potato and carrot markets that reported since 2014, from the price panels. Their name comes from the key."""
+    out = {}
+    for table in ("feed_panel_onion", "feed_panel_tomato", "feed_panel_potato", "feed_panel_carrot", "market_panel_2023_2026"):
+        path = PARQUET_DIR / f"{table}.parquet"
+        if not path.exists():
+            continue
+        df = pd.read_parquet(path, columns=["state", "place", "district", "date"])
+        last = df[df.date >= "2014-01-01"].sort_values("date").groupby("place").last()
+        for place, r in last.iterrows():
+            name = re.sub(r"\b(vfpck|market)\b", " ", place.split("-", 1)[1].replace("-", " ")).strip().title()
+            out[place] = {"place": place, "name": name, "district": r.district, "state": r.state}
+    return out
+
+
 def main():
-    markets = json.loads((ROOT / "data/clean/markets.json").read_text(encoding="utf-8"))["markets"]
+    onion = json.loads((ROOT / "data/clean/markets.json").read_text(encoding="utf-8"))["markets"]
+    markets = {**crop_markets(), **{m["place"]: m for m in onion.values()}}
     places = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() and "--fresh" not in sys.argv else {}
     places = {p: v for p, v in places.items() if p in {m["place"] for m in markets.values()}}
     for path in (ROOT / "data/names").glob("*.json"):

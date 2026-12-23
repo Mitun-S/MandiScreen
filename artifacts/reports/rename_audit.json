@@ -1,0 +1,156 @@
+{
+ "joined": {
+  "MH": {
+   "ahmednagar": "ahilyanagar",
+   "chandvad": "chandwad",
+   "janata-agri-market-dls-agro-infrastructure-pvt-lt": "janata-agri-market-dls-agro-infrastructure-pvt-ltd-dist-dhule",
+   "laxmi-sopan-agriculture-produce-marketing-co-ltd": "laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur",
+   "malharshree-farmers-producer-co-ltd": "malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik",
+   "mumbai-onion-potato": "mumbai-onion-potato-market",
+   "om-chaitanya-multistate-agro-purpose-coop-society": "omchatinya-multi-state-agro-purpose-co-op-society-dist-ahilyanagar",
+   "pimpalgaon": "pimpalgaon-baswant",
+   "premium-krushi-utpanna-bazar": "premium-krushi-utpanna-bazar-nashik",
+   "sangli-phale-bhajipura-market": "sangli-phale-bhajipala-market",
+   "shivsiddha-govind-producer-company-limited-sanchal": "shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krushi-utpann-bajar-samati-abhona-kalwan",
+   "shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krush-utpann-bajar-samati-nashik": "shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krushi-utpann-bajar-samati-abhona-kalwan",
+   "shree-rameshwar-krushi": "shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik",
+   "shree-rameshwar-krushi-market": "shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik",
+   "shree-sairaj-krushi": "shree-sairaj-krushi-market-dist-ahilyanagar",
+   "vashi-new-mumbai": "mumbai-onion-potato-market"
+  },
+  "KA": {
+   "bagalakot": "bagalkot",
+   "bagalkot-bigali": "bagalkot-bilagi",
+   "bangalore": "bengaluru",
+   "belgaum": "belagavi",
+   "bhagepalli": "bagepalli",
+   "bijapur": "vijayapura",
+   "binny-mill-f-v-bangalore": "binny-mill-ff-v-bengaluru",
+   "binny-mill-f-v-bengaluru": "binny-mill-ff-v-bengaluru",
+   "chamaraj-nagar": "chamarajanagar",
+   "channapatana": "channapatna",
+   "chikkamagalore": "chikkamagaluru",
+   "doddaballa-pur": "doddaballapur",
+   "gowribidanoor": "gauribidanur",
+   "hospet": "hosapete",
+   "hubli-amaragol": "hubballi",
+   "kalburgi": "kalaburagi",
+   "mangalore": "mangaluru",
+   "mulabagilu": "mulbagal",
+   "mysore": "mysuru",
+   "mysore-bandipalya": "mysuru",
+   "shimoga": "shivamogga",
+   "tumkur": "tumakuru"
+  },
+  "TN": {
+   "ajattihalli": "a-jattihalli",
+   "ariyalur-market": "ariyalur",
+   "arur": "harur",
+   "attur": "athur",
+   "bodinayakkanur": "bodinayakanur",
+   "chengalpattu": "chengalpet",
+   "cumbum": "kambam",
+   "dharampuri": "dharmapuri",
+   "edappadi": "edapadi",
+   "jayamkondam": "jeyankondam",
+   "kanchipuram": "kancheepuram",
+   "kangeyam": "kangayam",
+   "katpadi-uzhavar-santhai": "katpadi",
+   "mailaduthurai": "mayiladuthurai",
+   "mannargudi": "mannargudi-i",
+   "mannarkudi": "mannargudi-ii",
+   "palakode": "palacode",
+   "polur-thiruvannamalai": "polur",
+   "ramanathapuram-phase-3": "ramanathapuram",
+   "sangarapuram": "sankarapuram",
+   "sankarankovil": "sankarankoil",
+   "sathyamangalam": "sathiyamagalam",
+   "singampuneri": "singampunari",
+   "thammampati": "thammampatti",
+   "thenkasi": "tenkasi",
+   "thiruchengodu": "tiruchengode",
+   "thiruvannamalai": "tiruvannamalai",
+   "thiruvarur": "tiruvarur",
+   "thoothukudi": "tuticorin",
+   "udumalpet": "udumalpettai",
+   "ulundurpettai": "ulundurpet",
+   "usilampatty": "usilampatti",
+   "vaniyambadi": "vaniyampadi",
+   "vedasanthur": "vedasandur"
+  },
+  "KL": {
+   "kodumgalloor": "kodungalloor",
+   "manathavady": "mananthavady"
+  },
+  "TS": {
+   "excise-colony-under-warangal": "excise-colony",
+   "falaknama": "falaknuma",
+   "ibrahimputnam": "ibrahimpatnam",
+   "mahbubnagar": "mahabubnagar",
+   "mehndipatnam": "mehdipatnam",
+   "miryalaguda": "miryalguda"
+  },
+  "AP": {
+   "chittoor": "chittor",
+   "vayalapadu": "valmikipuram"
+  }
+ },
+ "refused": [
+  {
+   "old": "ap-bapulapadu",
+   "new": "ap-jaggayyapeta",
+   "why": "two towns of Krishna district; in 2003-04 its Rythu Bazars posted one common price"
+  },
+  {
+   "old": "ap-lawyer-pet-sai-tmpl",
+   "new": "ap-kothapatnam-b-stand",
+   "why": "two Rythu Bazars of Ongole that posted one common price in 2003-04"
+  },
+  {
+   "old": "tn-mannargudi-i",
+   "new": "tn-mannargudi-ii",
+   "why": "two yards of one town; the feed lists both every day, at the same official price"
+  },
+  {
+   "old": "ap-eluru",
+   "new": "ap-eluru-ii",
+   "why": "only 79% of shared prices agree: two yards"
+  },
+  {
+   "old": "ka-koppa",
+   "new": "ka-koppal",
+   "why": "towns 250 km apart, in different districts"
+  },
+  {
+   "old": "kl-kunnamangalam-vfpck",
+   "new": "kl-kannamangalam-vfpck",
+   "why": "two villages"
+  },
+  {
+   "old": "mh-nandurbar",
+   "new": "mh-nandura",
+   "why": "different districts; no shared price agrees"
+  },
+  {
+   "old": "mh-shirur",
+   "new": "mh-shirpur",
+   "why": "Pune and Dhule districts; no shared price agrees"
+  },
+  {
+   "old": "tn-sathur",
+   "new": "tn-athur",
+   "why": "Sattur is in Virudhunagar, Attur in Salem"
+  },
+  {
+   "old": "ts-sardarnagar",
+   "new": "ts-saroornagar",
+   "why": "Sardarnagar is a wholesale yard, Saroornagar a Rythu Bazar"
+  },
+  {
+   "old": "ts-sardarnagar",
+   "new": "ts-shadnagar",
+   "why": "two yards of Ranga Reddy district that reported in the same years"
+  }
+ ],
+ "undecided": []
+}

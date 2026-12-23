@@ -1,0 +1,3101 @@
+{
+"ap-adoni": {
+"name": "Adoni",
+"seen": "2010-01-05"
+},
+"ap-akkaiahpalem-visakhapatnam": {
+"name": "Akkaiahpalem ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-allagadda": {
+"name": "Allagadda",
+"seen": "2009-09-12"
+},
+"ap-alur": {
+"name": "Alur",
+"seen": "2013-06-26"
+},
+"ap-amadalavalasa": {
+"name": "Amadalavalasa",
+"seen": "2008-04-19"
+},
+"ap-amalapuram-mpl-gate": {
+"name": "Amalapuram (Mpl. Gate)",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-anantapur": {
+"name": "Anantapur",
+"seen": "2025-11-06"
+},
+"ap-b-kothakota-h-q-angallu": {
+"name": "B.Kothakota H/Q Angallu",
+"seen": "2026-12-19"
+},
+"ap-bangarupalem": {
+"name": "Bangarupalem",
+"seen": "2008-05-28"
+},
+"ap-bapulapadu": {
+"name": "Bapulapadu",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-bhimavaram": {
+"name": "Bhimavaram",
+"seen": "2004-03-01"
+},
+"ap-bhimunipatnam": {
+"name": "Bhimunipatnam",
+"seen": "2009-07-31"
+},
+"ap-bobbili": {
+"name": "Bobbili",
+"seen": "2016-12-20"
+},
+"ap-c-camp": {
+"name": "C.Camp",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-chilakaluripet": {
+"name": "Chilakaluripet",
+"seen": "2004-03-01"
+},
+"ap-chirala": {
+"name": "Chirala",
+"seen": "2003-06-25"
+},
+"ap-chittor": {
+"name": "Chittoor",
+"label": "Rythu Bazar",
+"seen": "2016-10-04"
+},
+"ap-csmls-point-guntur": {
+"name": "CSMLS Point, ,Guntur",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-cuddapah": {
+"name": "Cuddapah",
+"seen": "2011-06-30"
+},
+"ap-dhone": {
+"name": "Dhone",
+"seen": "2014-02-15"
+},
+"ap-dibbala-bazar": {
+"name": "Dibbala Bazar",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-eluru": {
+"name": "Eluru",
+"seen": "2016-07-14"
+},
+"ap-eluru-ii": {
+"name": "Eluru-II",
+"label": "Rythu Bazar",
+"seen": "2017-08-02"
+},
+"ap-eluru-p-sri-mkt": {
+"name": "Eluru (P.Sri.Mkt)",
+"label": "Rythu Bazar",
+"seen": "2016-12-09"
+},
+"ap-fatehkhanpet": {
+"name": "Fatehkhanpet",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-gajapathinagaram": {
+"name": "Gajapathinagaram",
+"seen": "2011-07-26"
+},
+"ap-gajuwaka-visakhapatnam": {
+"name": "Gajuwaka ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-gandhi-irvin-park-tenali": {
+"name": "Gandhi Irvin Park (Tenali)",
+"label": "Rythu Bazar",
+"seen": "2004-02-03"
+},
+"ap-ganesh-chouk-rajahmundry": {
+"name": "Ganesh Chouk,Rajahmundry",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-gopala-patnam-cent-visakhapatnam": {
+"name": "Gopala Patnam Cent. ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-gudiwada": {
+"name": "Gudiwada",
+"seen": "2010-03-30"
+},
+"ap-gudur": {
+"name": "Gudur",
+"seen": "2004-03-01"
+},
+"ap-guntakal": {
+"name": "Guntakal",
+"seen": "2010-12-23"
+},
+"ap-guntur": {
+"name": "Guntur",
+"seen": "2007-11-06"
+},
+"ap-guramkonda-sub-yard-of-amc-valmikipuram": {
+"name": "Guramkonda Sub-yard of AMC Valmikipuram",
+"seen": "2026-12-19"
+},
+"ap-hindupur": {
+"name": "Hindupur",
+"seen": "2004-03-01"
+},
+"ap-ichapuram": {
+"name": "Ichapuram",
+"seen": "2018-03-15"
+},
+"ap-jaggayyapeta": {
+"name": "Jaggayyapeta",
+"seen": "2012-08-22"
+},
+"ap-kakinada": {
+"name": "Kakinada",
+"seen": "2008-11-28"
+},
+"ap-kalikiri": {
+"name": "Kalikiri",
+"seen": "2026-12-18"
+},
+"ap-kamalapuram": {
+"name": "Kamalapuram",
+"seen": "2012-01-28"
+},
+"ap-kanchekacherla": {
+"name": "Kanchekacherla",
+"seen": "2004-03-01"
+},
+"ap-kandukur": {
+"name": "Kandukur",
+"seen": "2004-02-03"
+},
+"ap-kavali": {
+"name": "Kavali",
+"seen": "2004-03-01"
+},
+"ap-kedareshwari-peta-vijayawada": {
+"name": "Kedareshwari peta, Vijayawada",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-kothapatnam-b-stand": {
+"name": "Kothapatnam B.Stand",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-kothapeta": {
+"name": "Kothapeta",
+"seen": "2008-02-02"
+},
+"ap-kothpet": {
+"name": "Kothpet",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-kovvur": {
+"name": "Kovvur",
+"seen": "2016-11-29"
+},
+"ap-kuppam": {
+"name": "Kuppam",
+"seen": "2026-12-19"
+},
+"ap-kurnool": {
+"name": "Kurnool",
+"label": "Rythu Bazar",
+"seen": "2015-11-11"
+},
+"ap-kurupam": {
+"name": "Kurupam",
+"seen": "2005-12-07"
+},
+"ap-lawyer-pet-sai-tmpl": {
+"name": "Lawyer pet (Sai tmpl)",
+"label": "Rythu Bazar",
+"seen": "2004-01-31"
+},
+"ap-m-v-p-colony-visakhapatnam": {
+"name": "M.V.P.Colony ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-machilipatnam": {
+"name": "Machilipatnam",
+"seen": "2009-02-25"
+},
+"ap-madanapalli": {
+"name": "Madanapalli",
+"seen": "2026-12-19"
+},
+"ap-mangalagiri": {
+"name": "Mangalagiri",
+"seen": "2009-11-11"
+},
+"ap-mangalagiri-slns-temple": {
+"name": "Mangalagiri (SLNS Temple)",
+"label": "Rythu Bazar",
+"seen": "2004-02-03"
+},
+"ap-marripalem-visakhapatnam": {
+"name": "Marripalem ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-mulagada-visakhapatnam": {
+"name": "Mulagada,Visakhapatnam",
+"seen": "2003-04-09"
+},
+"ap-mulakalacheruvu": {
+"name": "Mulakalacheruvu",
+"seen": "2026-12-19"
+},
+"ap-mydukur": {
+"name": "Mydukur",
+"seen": "2014-01-10"
+},
+"ap-mylavaram": {
+"name": "Mylavaram",
+"seen": "2008-09-05"
+},
+"ap-nandigama": {
+"name": "Nandigama",
+"seen": "2005-04-11"
+},
+"ap-nandyal": {
+"name": "Nandyal",
+"seen": "2009-02-25"
+},
+"ap-narasaraopet": {
+"name": "Narasaraopet",
+"seen": "2004-03-01"
+},
+"ap-narsapuram": {
+"name": "Narsapuram",
+"seen": "2003-08-18"
+},
+"ap-narsipatnam": {
+"name": "Narsipatnam",
+"seen": "2006-06-03"
+},
+"ap-nellore": {
+"name": "Nellore",
+"seen": "2009-08-07"
+},
+"ap-nellore-play-ground": {
+"name": "Nellore (Play Ground)",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-nidadavolu": {
+"name": "Nidadavolu",
+"seen": "2002-09-17"
+},
+"ap-nr-co-op-central-bank-ten": {
+"name": "Nr. Co-op Central Bank (Ten)",
+"label": "Rythu Bazar",
+"seen": "2004-02-03"
+},
+"ap-nuzvid": {
+"name": "Nuzvid",
+"seen": "2011-04-15"
+},
+"ap-old-maharaj-hospital-vizianagaram": {
+"name": "Old Maharaj Hospital ,Vizianagaram",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-ongole": {
+"name": "Ongole",
+"label": "Rythu Bazar",
+"seen": "2017-05-13"
+},
+"ap-opp-swami-theatre-guntur": {
+"name": "Opp:Swami Theatre, ,Guntur",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-p-ramacharyulu-park": {
+"name": "P. Ramacharyulu Park",
+"label": "Rythu Bazar",
+"seen": "2008-01-01"
+},
+"ap-pakala": {
+"name": "Pakala",
+"seen": "2009-02-27"
+},
+"ap-palakole": {
+"name": "Palakole",
+"seen": "2004-03-01"
+},
+"ap-palamaner": {
+"name": "Palamaner",
+"seen": "2026-12-19"
+},
+"ap-pamarru": {
+"name": "Pamarru",
+"seen": "2015-11-21"
+},
+"ap-parvathipuram": {
+"name": "Parvathipuram",
+"seen": "2017-03-30"
+},
+"ap-patamata": {
+"name": "Patamata",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-pattikonda": {
+"name": "Pattikonda",
+"seen": "2026-12-19"
+},
+"ap-pedagantiyada-visakhapatnam": {
+"name": "Pedagantiyada ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-peddapuram": {
+"name": "Peddapuram",
+"seen": "2004-01-31"
+},
+"ap-peddavaltair-visakhapatnam": {
+"name": "Peddavaltair ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-piler": {
+"name": "Piler",
+"seen": "2020-10-27"
+},
+"ap-ponnur": {
+"name": "Ponnur",
+"seen": "2003-09-29"
+},
+"ap-proddatur": {
+"name": "Proddatur",
+"label": "Rythu Bazar",
+"seen": "2005-03-11"
+},
+"ap-punganur": {
+"name": "Punganur",
+"seen": "2026-12-19"
+},
+"ap-r-and-b-guest-house-vizianagaram": {
+"name": "R and B Guest House ,Vizianagaram",
+"label": "Rythu Bazar",
+"seen": "2011-08-13"
+},
+"ap-rajahmundry": {
+"name": "Rajahmundry",
+"seen": "2009-03-30"
+},
+"ap-rajahmundry-nataraj": {
+"name": "Rajahmundry (Nataraj)",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-ramachandrapuram": {
+"name": "Ramachandrapuram",
+"seen": "2008-06-12"
+},
+"ap-ravulapalem-my": {
+"name": "Ravulapalem (MY)",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-ravulapelem": {
+"name": "Ravulapelem",
+"seen": "2008-10-31"
+},
+"ap-rayachoti": {
+"name": "Rayachoti",
+"seen": "2012-03-31"
+},
+"ap-ring-road-jn-vizianagaram": {
+"name": "Ring Road Jn. , Vizianagaram",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-rompicherla": {
+"name": "Rompicherla",
+"seen": "2013-06-19"
+},
+"ap-saluru": {
+"name": "Saluru",
+"seen": "2005-08-25"
+},
+"ap-seethammadhara-visakhapatnam": {
+"name": "Seethammadhara ,Visakhapatnam",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-somala": {
+"name": "Somala",
+"seen": "2026-10-21"
+},
+"ap-srikakulam": {
+"name": "Srikakulam",
+"seen": "2007-10-26"
+},
+"ap-srikalahasti": {
+"name": "Srikalahasti",
+"seen": "2008-02-07"
+},
+"ap-tirupati": {
+"name": "Tirupati",
+"seen": "2016-02-16"
+},
+"ap-ungatur": {
+"name": "Ungatur",
+"seen": "2006-02-10"
+},
+"ap-v-kota-mkt-yard": {
+"name": "V.Kota Mkt.Yard",
+"seen": "2007-07-16"
+},
+"ap-v-kota-sub-yard-of-amc-palamaneru": {
+"name": "V. Kota Sub-yard of AMC Palamaneru",
+"seen": "2026-12-19"
+},
+"ap-valmikipuram": {
+"name": "Valmikipuram",
+"seen": "2026-12-19"
+},
+"ap-vijayawada": {
+"name": "Vijayawada",
+"seen": "2017-11-03"
+},
+"ap-vijayawada-s-maidan": {
+"name": "Vijayawada (S.Maidan)",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ap-visakhapatnam": {
+"name": "Visakhapatnam",
+"seen": "2017-02-11"
+},
+"ap-vuyyur": {
+"name": "Vuyyur",
+"seen": "2010-03-10"
+},
+"ka-arakalgud": {
+"name": "Arakalgud",
+"seen": "2026-12-18"
+},
+"ka-arasikere": {
+"name": "Arasikere",
+"seen": "2026-12-15"
+},
+"ka-bagepalli": {
+"name": "Bagepalli",
+"seen": "2026-12-18"
+},
+"ka-bangarpet": {
+"name": "Bangarpet",
+"seen": "2026-12-19"
+},
+"ka-belagavi": {
+"name": "Belagavi",
+"seen": "2026-12-19"
+},
+"ka-bellary": {
+"name": "Bellary",
+"seen": "2022-03-31"
+},
+"ka-belur": {
+"name": "Belur",
+"seen": "2026-12-18"
+},
+"ka-bengaluru": {
+"name": "Bengaluru",
+"seen": "2026-12-19"
+},
+"ka-bhadravathi": {
+"name": "Bhadravathi",
+"seen": "2013-05-14"
+},
+"ka-bhalki": {
+"name": "Bhalki",
+"seen": "2009-02-11"
+},
+"ka-binny-mill-ff-v-bengaluru": {
+"name": "Binny Mill (FF&V) Bengaluru",
+"seen": "2026-12-19"
+},
+"ka-chamarajanagar": {
+"name": "Chamarajanagar",
+"seen": "2026-12-19"
+},
+"ka-channapatna": {
+"name": "Channapatna",
+"seen": "2026-12-11"
+},
+"ka-channarayapatna": {
+"name": "Channarayapatna",
+"seen": "2026-12-14"
+},
+"ka-chickkaballapura": {
+"name": "Chickkaballapura",
+"seen": "2026-12-16"
+},
+"ka-chikkamagaluru": {
+"name": "Chikkamagaluru",
+"seen": "2026-12-18"
+},
+"ka-chintamani": {
+"name": "Chintamani",
+"seen": "2026-12-19"
+},
+"ka-davangere": {
+"name": "Davangere",
+"seen": "2026-12-19"
+},
+"ka-dharwar": {
+"name": "Dharwar",
+"seen": "2023-08-18"
+},
+"ka-doddaballapur": {
+"name": "Doddaballapur",
+"seen": "2026-12-18"
+},
+"ka-gadag": {
+"name": "Gadag",
+"seen": "2023-08-12"
+},
+"ka-gauribidanur": {
+"name": "Gauribidanur",
+"seen": "2026-12-18"
+},
+"ka-gonikappal": {
+"name": "Gonikappal",
+"seen": "2024-11-08"
+},
+"ka-gubbi": {
+"name": "Gubbi",
+"seen": "2013-09-25"
+},
+"ka-gundlupet": {
+"name": "Gundlupet",
+"seen": "2026-12-19"
+},
+"ka-harihara": {
+"name": "Harihara",
+"seen": "2010-11-01"
+},
+"ka-hassan": {
+"name": "Hassan",
+"seen": "2026-12-18"
+},
+"ka-haveri": {
+"name": "Haveri",
+"seen": "2026-09-05"
+},
+"ka-hirekerur": {
+"name": "Hirekerur",
+"seen": "2008-04-12"
+},
+"ka-hiriyur": {
+"name": "Hiriyur",
+"seen": "2020-04-03"
+},
+"ka-holalkere": {
+"name": "Holalkere",
+"seen": "2024-09-18"
+},
+"ka-holenarsipura": {
+"name": "Holenarsipura",
+"seen": "2023-05-04"
+},
+"ka-honnali": {
+"name": "Honnali",
+"seen": "2026-12-02"
+},
+"ka-hosapete": {
+"name": "Hosapete",
+"seen": "2026-12-18"
+},
+"ka-hoskote": {
+"name": "Hoskote",
+"seen": "2026-12-17"
+},
+"ka-hubballi": {
+"name": "Hubballi",
+"seen": "2026-12-19"
+},
+"ka-humanabad": {
+"name": "Humanabad",
+"seen": "2024-02-11"
+},
+"ka-hunsur": {
+"name": "Hunsur",
+"seen": "2026-11-14"
+},
+"ka-k-r-nagar": {
+"name": "K.R.Nagar",
+"seen": "2026-09-04"
+},
+"ka-k-r-pet": {
+"name": "K.R. Pet",
+"seen": "2026-12-18"
+},
+"ka-kadur": {
+"name": "Kadur",
+"seen": "2026-12-19"
+},
+"ka-kalaburagi": {
+"name": "Kalaburagi",
+"seen": "2026-12-19"
+},
+"ka-kanakapura": {
+"name": "Kanakapura",
+"seen": "2026-12-14"
+},
+"ka-karwar": {
+"name": "Karwar",
+"seen": "2011-11-08"
+},
+"ka-kolar": {
+"name": "Kolar",
+"seen": "2026-12-18"
+},
+"ka-kollegal": {
+"name": "Kollegal",
+"seen": "2026-02-27"
+},
+"ka-koppa": {
+"name": "Koppa",
+"seen": "2018-01-02"
+},
+"ka-koppal": {
+"name": "Koppal",
+"seen": "2024-01-05"
+},
+"ka-kottur": {
+"name": "Kottur",
+"seen": "2010-09-14"
+},
+"ka-kudchi": {
+"name": "Kudchi",
+"seen": "2016-03-08"
+},
+"ka-kundapura": {
+"name": "Kundapura",
+"seen": "2015-11-16"
+},
+"ka-kunigal": {
+"name": "Kunigal",
+"seen": "2013-09-26"
+},
+"ka-laxmeshwar": {
+"name": "Laxmeshwar",
+"seen": "2010-07-07"
+},
+"ka-maddur": {
+"name": "Maddur",
+"seen": "2022-03-31"
+},
+"ka-madhugiri": {
+"name": "Madhugiri",
+"seen": "2012-08-13"
+},
+"ka-madikeri": {
+"name": "Madikeri",
+"seen": "2013-05-16"
+},
+"ka-malur": {
+"name": "Malur",
+"seen": "2026-12-15"
+},
+"ka-mandya": {
+"name": "Mandya",
+"seen": "2023-12-19"
+},
+"ka-mangaluru": {
+"name": "Mangaluru",
+"seen": "2026-10-17"
+},
+"ka-moodigere": {
+"name": "Moodigere",
+"seen": "2014-02-11"
+},
+"ka-mulbagal": {
+"name": "Mulbagal",
+"seen": "2026-12-18"
+},
+"ka-mysuru": {
+"name": "Mysuru",
+"seen": "2026-12-17"
+},
+"ka-nagamangala": {
+"name": "Nagamangala",
+"seen": "2026-12-16"
+},
+"ka-nanjangud": {
+"name": "Nanjangud",
+"seen": "2026-12-16"
+},
+"ka-nippani": {
+"name": "Nippani",
+"seen": "2012-10-22"
+},
+"ka-pandavapura": {
+"name": "Pandavapura",
+"seen": "2013-12-13"
+},
+"ka-piriya-pattana": {
+"name": "Piriya Pattana",
+"seen": "2013-04-19"
+},
+"ka-puttur": {
+"name": "Puttur",
+"seen": "2024-03-21"
+},
+"ka-raichur": {
+"name": "Raichur",
+"seen": "2009-02-17"
+},
+"ka-ramanagara": {
+"name": "Ramanagara",
+"seen": "2026-12-19"
+},
+"ka-ranebennur": {
+"name": "Ranebennur",
+"seen": "2026-12-19"
+},
+"ka-sagar": {
+"name": "Sagar",
+"seen": "2013-07-01"
+},
+"ka-sakaleshpura": {
+"name": "Sakaleshpura",
+"seen": "2019-08-16"
+},
+"ka-sankeshwar": {
+"name": "Sankeshwar",
+"seen": "2008-06-06"
+},
+"ka-santhesargur": {
+"name": "Santhesargur",
+"seen": "2026-09-25"
+},
+"ka-shahapur": {
+"name": "Shahapur",
+"seen": "2009-04-09"
+},
+"ka-shikaripura": {
+"name": "Shikaripura",
+"seen": "2010-01-30"
+},
+"ka-shimogga-theertahalli": {
+"name": "Shimogga (Theertahalli)",
+"seen": "2018-12-03"
+},
+"ka-shivamogga": {
+"name": "Shivamogga",
+"seen": "2026-12-18"
+},
+"ka-siddapur": {
+"name": "Siddapur",
+"seen": "2013-08-19"
+},
+"ka-sindhanur": {
+"name": "Sindhanur",
+"seen": "2015-04-07"
+},
+"ka-sira": {
+"name": "Sira",
+"seen": "2006-08-08"
+},
+"ka-sirsi": {
+"name": "Sirsi",
+"seen": "2016-12-31"
+},
+"ka-somvarpet": {
+"name": "Somvarpet",
+"seen": "2019-03-13"
+},
+"ka-sringeri": {
+"name": "Sringeri",
+"seen": "2009-05-30"
+},
+"ka-srinivasapur": {
+"name": "Srinivasapur",
+"seen": "2026-12-16"
+},
+"ka-srirangapattana": {
+"name": "Srirangapattana",
+"seen": "2015-09-12"
+},
+"ka-sulya": {
+"name": "Sulya",
+"seen": "2012-11-26"
+},
+"ka-t-narasipura": {
+"name": "T. Narasipura",
+"seen": "2026-11-26"
+},
+"ka-tarikere": {
+"name": "Tarikere",
+"seen": "2024-06-24"
+},
+"ka-tiptur": {
+"name": "Tiptur",
+"seen": "2020-06-06"
+},
+"ka-tumakuru": {
+"name": "Tumakuru",
+"seen": "2026-12-03"
+},
+"ka-udupi": {
+"name": "Udupi",
+"seen": "2026-12-19"
+},
+"ka-vijayapura": {
+"name": "Bijapur",
+"seen": "2011-01-15"
+},
+"kl-adimali": {
+"name": "Adimali",
+"seen": "2026-12-18"
+},
+"kl-alappuzha": {
+"name": "Alappuzha",
+"seen": "2026-12-18"
+},
+"kl-alathur": {
+"name": "Alathur",
+"seen": "2009-02-12"
+},
+"kl-aluva": {
+"name": "Aluva",
+"seen": "2026-12-19"
+},
+"kl-anchal": {
+"name": "Anchal",
+"seen": "2026-12-18"
+},
+"kl-anchal-vfpck": {
+"name": "Anchal VFPCK",
+"seen": "2025-04-11"
+},
+"kl-angamaly": {
+"name": "Angamaly",
+"seen": "2026-12-19"
+},
+"kl-annamanada-vfpck": {
+"name": "Annamanada VFPCK",
+"seen": "2025-05-31"
+},
+"kl-anyara-eec": {
+"name": "Anyara (EEC)",
+"seen": "2024-02-02"
+},
+"kl-aralamoodu": {
+"name": "Aralamoodu",
+"seen": "2026-12-19"
+},
+"kl-aroor": {
+"name": "Aroor",
+"seen": "2026-12-18"
+},
+"kl-athirampuzha": {
+"name": "Athirampuzha",
+"seen": "2026-12-19"
+},
+"kl-attingal": {
+"name": "Attingal",
+"seen": "2026-12-18"
+},
+"kl-balarampuram": {
+"name": "Balarampuram",
+"seen": "2026-12-17"
+},
+"kl-broadway": {
+"name": "Broadway",
+"seen": "2026-12-18"
+},
+"kl-chala": {
+"name": "Chala",
+"seen": "2026-12-19"
+},
+"kl-chalakudy": {
+"name": "Chalakudy",
+"seen": "2026-12-18"
+},
+"kl-chanthroor": {
+"name": "Chanthroor",
+"seen": "2013-10-29"
+},
+"kl-chathanoor": {
+"name": "Chathanoor",
+"seen": "2026-12-18"
+},
+"kl-chavakkad": {
+"name": "Chavakkad",
+"seen": "2026-12-19"
+},
+"kl-chelakkara": {
+"name": "Chelakkara",
+"seen": "2026-12-19"
+},
+"kl-chengannur": {
+"name": "Chengannur",
+"seen": "2026-12-19"
+},
+"kl-cherthala": {
+"name": "Cherthala",
+"seen": "2026-12-18"
+},
+"kl-dhara": {
+"name": "Dhara",
+"seen": "2009-06-16"
+},
+"kl-ernakulam": {
+"name": "Ernakulam",
+"seen": "2026-12-19"
+},
+"kl-errattayar-vfpck": {
+"name": "Errattayar VFPCK",
+"seen": "2026-11-12"
+},
+"kl-ettumanoor": {
+"name": "Ettumanoor",
+"seen": "2026-12-19"
+},
+"kl-ettumanoor-vfpck": {
+"name": "Ettumanoor Vfpck",
+"seen": "2025-10-06"
+},
+"kl-harippad": {
+"name": "Harippad",
+"seen": "2026-12-15"
+},
+"kl-irinjalakkuda": {
+"name": "Irinjalakkuda",
+"seen": "2026-12-17"
+},
+"kl-kaliyanchanda": {
+"name": "Kaliyanchanda",
+"seen": "2019-08-01"
+},
+"kl-kallachi": {
+"name": "Kallachi",
+"seen": "2026-12-18"
+},
+"kl-kalpetta": {
+"name": "Kalpetta",
+"seen": "2016-10-27"
+},
+"kl-kanjangadu": {
+"name": "Kanjangadu",
+"seen": "2026-12-17"
+},
+"kl-kanjirappally": {
+"name": "Kanjirappally",
+"seen": "2026-12-18"
+},
+"kl-kannamangalam-vfpck": {
+"name": "Kannamangalam VFPCK",
+"seen": "2025-08-22"
+},
+"kl-kannur": {
+"name": "Kannur",
+"seen": "2013-04-30"
+},
+"kl-kanthaloor-vfpck": {
+"name": "Kanthaloor VFPCK",
+"seen": "2025-11-06"
+},
+"kl-kasargod": {
+"name": "Kasargod",
+"seen": "2010-03-26"
+},
+"kl-kattakada": {
+"name": "Kattakada",
+"seen": "2014-10-23"
+},
+"kl-kattappana": {
+"name": "Kattappana",
+"seen": "2026-12-17"
+},
+"kl-kayamkulam": {
+"name": "Kayamkulam",
+"seen": "2026-12-19"
+},
+"kl-kayamkulam-alleppey": {
+"name": "Kayamkulam (Alleppey)",
+"seen": "2012-10-10"
+},
+"kl-kodungalloor": {
+"name": "Kodungalloor",
+"seen": "2026-12-18"
+},
+"kl-koduvayoor": {
+"name": "Koduvayoor",
+"seen": "2026-12-19"
+},
+"kl-kollam": {
+"name": "Kollam",
+"seen": "2026-12-18"
+},
+"kl-kollengode": {
+"name": "Kollengode",
+"seen": "2026-12-18"
+},
+"kl-kondotty": {
+"name": "Kondotty",
+"seen": "2026-12-18"
+},
+"kl-kothamangalam": {
+"name": "Kothamangalam",
+"seen": "2026-12-18"
+},
+"kl-kottakkal": {
+"name": "Kottakkal",
+"seen": "2026-12-16"
+},
+"kl-kottarakkara": {
+"name": "Kottarakkara",
+"seen": "2026-10-07"
+},
+"kl-kottayam": {
+"name": "Kottayam",
+"seen": "2026-12-19"
+},
+"kl-kunnamangalam-vfpck": {
+"name": "Kunnamangalam VFPCK",
+"seen": "2025-02-20"
+},
+"kl-kuruppanthura": {
+"name": "Kuruppanthura",
+"seen": "2026-12-17"
+},
+"kl-kuthuparambu": {
+"name": "Kuthuparambu",
+"seen": "2026-12-19"
+},
+"kl-madhavapuram": {
+"name": "Madhavapuram",
+"seen": "2026-12-18"
+},
+"kl-madikai-vfpck": {
+"name": "Madikai VFPCK",
+"seen": "2025-11-04"
+},
+"kl-malampuzha-vfpck": {
+"name": "Malampuzha VFPCK",
+"seen": "2024-12-06"
+},
+"kl-mananthavady": {
+"name": "Mananthavady",
+"seen": "2026-06-29"
+},
+"kl-manjeri": {
+"name": "Manjeri",
+"seen": "2026-12-19"
+},
+"kl-manjeswaram": {
+"name": "Manjeswaram",
+"seen": "2026-12-19"
+},
+"kl-mannar": {
+"name": "Mannar",
+"seen": "2026-12-18"
+},
+"kl-moochamkundu-vfpck": {
+"name": "Moochamkundu VFPCK",
+"seen": "2026-12-18"
+},
+"kl-moovattupuzha": {
+"name": "Moovattupuzha",
+"seen": "2024-02-19"
+},
+"kl-mukkom": {
+"name": "Mukkom",
+"seen": "2026-12-18"
+},
+"kl-munnar": {
+"name": "Munnar",
+"seen": "2026-12-17"
+},
+"kl-nedumangadu": {
+"name": "Nedumangadu",
+"seen": "2024-08-23"
+},
+"kl-nedumkandam": {
+"name": "Nedumkandam",
+"seen": "2026-12-19"
+},
+"kl-nedumpaikulam-vfpck": {
+"name": "Nedumpaikulam VFPCK",
+"seen": "2025-02-24"
+},
+"kl-neduvathoor-vfpck": {
+"name": "Neduvathoor VFPCK",
+"seen": "2024-10-26"
+},
+"kl-neeleswaram": {
+"name": "Neeleswaram",
+"seen": "2026-12-18"
+},
+"kl-neyyatinkara": {
+"name": "Neyyatinkara",
+"seen": "2026-12-19"
+},
+"kl-neyyattinkara-vfpck": {
+"name": "Neyyattinkara VFPCK",
+"seen": "2024-06-07"
+},
+"kl-north-paravur": {
+"name": "North Paravur",
+"seen": "2026-12-19"
+},
+"kl-pala": {
+"name": "Pala",
+"seen": "2026-12-17"
+},
+"kl-palakkad": {
+"name": "Palakkad",
+"seen": "2026-12-19"
+},
+"kl-palayam": {
+"name": "Palayam",
+"seen": "2026-11-04"
+},
+"kl-pampady": {
+"name": "Pampady",
+"seen": "2026-12-11"
+},
+"kl-parakkodu": {
+"name": "Parakkodu",
+"seen": "2005-10-24"
+},
+"kl-parappanangadi": {
+"name": "Parappanangadi",
+"seen": "2026-12-18"
+},
+"kl-parappanangadi-vfpck": {
+"name": "Parappanangadi VFPCK",
+"seen": "2024-11-21"
+},
+"kl-parassala": {
+"name": "Parassala",
+"seen": "2026-12-18"
+},
+"kl-pattambi": {
+"name": "Pattambi",
+"seen": "2026-12-19"
+},
+"kl-perambra": {
+"name": "Perambra",
+"seen": "2026-12-18"
+},
+"kl-perinthalmanna": {
+"name": "Perinthalmanna",
+"seen": "2026-12-19"
+},
+"kl-perumatty-vfpck": {
+"name": "Perumatty VFPCK",
+"seen": "2026-12-18"
+},
+"kl-perumbavoor": {
+"name": "Perumbavoor",
+"seen": "2026-12-19"
+},
+"kl-piravam": {
+"name": "Piravam",
+"seen": "2026-12-18"
+},
+"kl-pothencode": {
+"name": "Pothencode",
+"seen": "2026-12-18"
+},
+"kl-punalur": {
+"name": "Punalur",
+"seen": "2026-12-19"
+},
+"kl-puthupariyaram-vfpck": {
+"name": "Puthupariyaram VFPCK",
+"seen": "2024-12-08"
+},
+"kl-quilandy": {
+"name": "Quilandy",
+"seen": "2026-12-19"
+},
+"kl-rajakkad-vfpck": {
+"name": "Rajakkad VFPCK",
+"seen": "2025-03-24"
+},
+"kl-sasthamkotta": {
+"name": "Sasthamkotta",
+"seen": "2026-12-19"
+},
+"kl-sultan-bathery": {
+"name": "Sultan bathery",
+"seen": "2016-10-27"
+},
+"kl-sulthanbathery-vfpck": {
+"name": "Sulthanbathery VFPCK",
+"seen": "2024-10-25"
+},
+"kl-taliparamba": {
+"name": "Taliparamba",
+"seen": "2026-12-19"
+},
+"kl-thalasserry": {
+"name": "Thalasserry",
+"seen": "2026-12-19"
+},
+"kl-thalayolaparambu": {
+"name": "Thalayolaparambu",
+"seen": "2026-12-18"
+},
+"kl-thamarassery": {
+"name": "Thamarassery",
+"seen": "2026-12-19"
+},
+"kl-thirurrangadi": {
+"name": "Thirurrangadi",
+"seen": "2026-12-16"
+},
+"kl-thiruvananthapuram": {
+"name": "Thiruvananthapuram",
+"seen": "2012-01-24"
+},
+"kl-thodupuzha": {
+"name": "Thodupuzha",
+"seen": "2026-12-19"
+},
+"kl-thrippunithura": {
+"name": "Thrippunithura",
+"seen": "2026-12-18"
+},
+"kl-thrissur": {
+"name": "Thrissur",
+"seen": "2026-12-17"
+},
+"kl-vadakarapathy": {
+"name": "vadakarapathy",
+"seen": "2026-12-18"
+},
+"kl-vadakarapathy-vfpck": {
+"name": "Vadakarapathy VFPCK",
+"seen": "2026-12-18"
+},
+"kl-vadakkenchery": {
+"name": "Vadakkenchery",
+"seen": "2026-12-19"
+},
+"kl-vallikunnam-vfpck": {
+"name": "Vallikunnam VFPCK",
+"seen": "2025-04-05"
+},
+"kl-vamanapuram": {
+"name": "Vamanapuram",
+"seen": "2026-12-17"
+},
+"kl-vandiperiyar": {
+"name": "Vandiperiyar",
+"seen": "2026-12-18"
+},
+"kl-veloorkkara-vfpck": {
+"name": "Veloorkkara Vfpck",
+"seen": "2025-08-26"
+},
+"kl-vengeri-kozhikode": {
+"name": "Vengeri (Kozhikode)",
+"seen": "2026-12-18"
+},
+"kl-wadakkanchery": {
+"name": "Wadakkanchery",
+"seen": "2026-12-18"
+},
+"mh-aarni": {
+"name": "Aarni",
+"seen": "2009-10-15"
+},
+"mh-aatpadi": {
+"name": "Aatpadi",
+"seen": "2012-08-24"
+},
+"mh-ahilyanagar": {
+"name": "Ahilyanagar",
+"seen": "2026-12-18"
+},
+"mh-akluj": {
+"name": "Akluj",
+"seen": "2026-12-19"
+},
+"mh-akola": {
+"name": "Akola",
+"seen": "2026-12-19"
+},
+"mh-akole": {
+"name": "Akole",
+"seen": "2023-09-07"
+},
+"mh-alibagh": {
+"name": "Alibagh",
+"seen": "2009-07-30"
+},
+"mh-amarawati": {
+"name": "Amarawati",
+"seen": "2020-02-16"
+},
+"mh-amrawati-frui-veg-market": {
+"name": "Amrawati (Frui & Veg. Market)",
+"seen": "2026-12-19"
+},
+"mh-barshi": {
+"name": "Barshi",
+"seen": "2020-09-04"
+},
+"mh-barshi-vairag": {
+"name": "Barshi (Vairag)",
+"seen": "2015-10-17"
+},
+"mh-bhadrawati": {
+"name": "Bhadrawati",
+"seen": "2009-10-31"
+},
+"mh-bhivandi": {
+"name": "Bhivandi",
+"seen": "2025-06-03"
+},
+"mh-bhusaval": {
+"name": "Bhusaval",
+"seen": "2026-12-19"
+},
+"mh-chalisgaon": {
+"name": "Chalisgaon",
+"seen": "2016-08-22"
+},
+"mh-chandrapur": {
+"name": "Chandrapur",
+"seen": "2026-12-05"
+},
+"mh-chandrapur-ganjwad": {
+"name": "Chandrapur (Ganjwad)",
+"seen": "2026-12-19"
+},
+"mh-chandwad": {
+"name": "Chandwad",
+"seen": "2026-10-17"
+},
+"mh-chattrapati-sambhajinagar": {
+"name": "Chattrapati Sambhajinagar",
+"seen": "2026-12-19"
+},
+"mh-chikali": {
+"name": "Chikali",
+"seen": "2025-05-22"
+},
+"mh-chopada": {
+"name": "Chopada",
+"seen": "2011-11-02"
+},
+"mh-devala": {
+"name": "Devala",
+"seen": "2020-07-09"
+},
+"mh-dharashiv": {
+"name": "Dharashiv",
+"seen": "2026-12-19"
+},
+"mh-dhule": {
+"name": "Dhule",
+"seen": "2016-03-22"
+},
+"mh-dindori": {
+"name": "Dindori",
+"seen": "2025-11-03"
+},
+"mh-dindori-vani": {
+"name": "Dindori (Vani)",
+"seen": "2022-12-21"
+},
+"mh-ghoti": {
+"name": "Ghoti",
+"seen": "2026-11-07"
+},
+"mh-hingna": {
+"name": "Hingna",
+"seen": "2026-12-19"
+},
+"mh-islampur": {
+"name": "Islampur",
+"seen": "2026-12-18"
+},
+"mh-jalana": {
+"name": "Jalana",
+"seen": "2026-11-14"
+},
+"mh-jalgaon": {
+"name": "Jalgaon",
+"seen": "2026-12-19"
+},
+"mh-jalgaon-masawat": {
+"name": "Jalgaon (Masawat)",
+"seen": "2007-02-01"
+},
+"mh-jalna-badnapur": {
+"name": "Jalna (Badnapur)",
+"seen": "2006-01-02"
+},
+"mh-jawali": {
+"name": "Jawali",
+"seen": "2014-09-03"
+},
+"mh-jaysingpur": {
+"name": "Jaysingpur",
+"seen": "2020-03-20"
+},
+"mh-junnar": {
+"name": "Junnar",
+"seen": "2026-12-17"
+},
+"mh-junnar-alephata": {
+"name": "Junnar (Alephata)",
+"seen": "2023-03-14"
+},
+"mh-junnar-narayangaon": {
+"name": "Junnar (Narayangaon)",
+"seen": "2026-12-18"
+},
+"mh-junnar-otur": {
+"name": "Junnar (Otur)",
+"seen": "2026-12-13"
+},
+"mh-kalmeshwar": {
+"name": "Kalmeshwar",
+"seen": "2026-12-19"
+},
+"mh-kalyan": {
+"name": "Kalyan",
+"seen": "2026-12-18"
+},
+"mh-kamthi": {
+"name": "Kamthi",
+"seen": "2026-12-19"
+},
+"mh-karad": {
+"name": "Karad",
+"seen": "2026-12-19"
+},
+"mh-khed": {
+"name": "Khed",
+"seen": "2026-12-19"
+},
+"mh-khed-chakan": {
+"name": "Khed (Chakan)",
+"seen": "2026-12-19"
+},
+"mh-kinwat": {
+"name": "Kinwat",
+"seen": "2010-12-29"
+},
+"mh-kolhapur": {
+"name": "Kolhapur",
+"seen": "2026-12-19"
+},
+"mh-kolhapur-laxmipuri": {
+"name": "Kolhapur (Laxmipuri)",
+"seen": "2010-09-20"
+},
+"mh-kolhapur-malkapur": {
+"name": "Kolhapur (Malkapur)",
+"seen": "2025-01-04"
+},
+"mh-kopargaon": {
+"name": "Kopargaon",
+"seen": "2021-09-01"
+},
+"mh-koregaon": {
+"name": "Koregaon",
+"seen": "2016-04-08"
+},
+"mh-kurdwadi": {
+"name": "Kurdwadi",
+"seen": "2012-11-22"
+},
+"mh-lasalgaon": {
+"name": "Lasalgaon",
+"seen": "2025-10-23"
+},
+"mh-lasalgaon-niphad": {
+"name": "Lasalgaon (Niphad)",
+"seen": "2012-11-19"
+},
+"mh-lasur-station": {
+"name": "Lasur Station",
+"seen": "2018-07-09"
+},
+"mh-lonand": {
+"name": "Lonand",
+"seen": "2007-01-18"
+},
+"mh-mahagaon": {
+"name": "Mahagaon",
+"seen": "2004-12-17"
+},
+"mh-malkapur": {
+"name": "Malkapur",
+"seen": "2005-08-17"
+},
+"mh-manchar": {
+"name": "Manchar",
+"seen": "2026-12-18"
+},
+"mh-mangal-wedha": {
+"name": "Mangal Wedha",
+"seen": "2026-12-19"
+},
+"mh-mangrulpeer": {
+"name": "Mangrulpeer",
+"seen": "2004-09-21"
+},
+"mh-manmad": {
+"name": "Manmad",
+"seen": "2022-10-28"
+},
+"mh-morshi": {
+"name": "Morshi",
+"seen": "2022-01-07"
+},
+"mh-mumbai": {
+"name": "Mumbai",
+"seen": "2026-12-19"
+},
+"mh-mumbai-fruit-market": {
+"name": "Mumbai- Fruit Market",
+"seen": "2010-10-28"
+},
+"mh-mumbai-onion-potato-market": {
+"name": "Mumbai-Onion & Potato Market",
+"seen": "2026-12-19"
+},
+"mh-murbad": {
+"name": "Murbad",
+"seen": "2025-07-15"
+},
+"mh-nagpur": {
+"name": "Nagpur",
+"seen": "2026-12-19"
+},
+"mh-nagpur-mahatma-phule-market": {
+"name": "Nagpur (Mahatma Phule Market)",
+"seen": "2013-07-31"
+},
+"mh-nampur": {
+"name": "Nampur",
+"seen": "2020-09-13"
+},
+"mh-nasik": {
+"name": "Nasik",
+"seen": "2026-12-18"
+},
+"mh-navapur": {
+"name": "Navapur",
+"seen": "2026-12-14"
+},
+"mh-palghar": {
+"name": "Palghar",
+"seen": "2017-08-01"
+},
+"mh-palus": {
+"name": "Palus",
+"seen": "2026-12-19"
+},
+"mh-pandharpur": {
+"name": "Pandharpur",
+"seen": "2026-12-19"
+},
+"mh-panvel": {
+"name": "Panvel",
+"seen": "2026-12-19"
+},
+"mh-paranda": {
+"name": "Paranda",
+"seen": "2024-08-02"
+},
+"mh-parbhani": {
+"name": "Parbhani",
+"seen": "2013-12-16"
+},
+"mh-parshiwani": {
+"name": "Parshiwani",
+"seen": "2025-12-01"
+},
+"mh-patan": {
+"name": "Patan",
+"seen": "2026-12-19"
+},
+"mh-pen": {
+"name": "Pen",
+"seen": "2024-08-09"
+},
+"mh-phaltan": {
+"name": "Phaltan",
+"seen": "2026-12-17"
+},
+"mh-pimpalgaon-baswant": {
+"name": "Pimpalgaon Baswant",
+"seen": "2026-12-18"
+},
+"mh-premium-krushi-utpanna-bazar-nashik": {
+"name": "Premium Krushi Utpanna Bazar, Nashik",
+"seen": "2026-12-05"
+},
+"mh-pune": {
+"name": "Pune",
+"seen": "2026-12-17"
+},
+"mh-pune-khadiki": {
+"name": "Pune (Khadiki)",
+"seen": "2026-12-18"
+},
+"mh-pune-manjri": {
+"name": "Pune (Manjri)",
+"seen": "2026-12-19"
+},
+"mh-pune-moshi": {
+"name": "Pune (Moshi)",
+"seen": "2026-12-19"
+},
+"mh-pune-pimpri": {
+"name": "Pune (Pimpri)",
+"seen": "2026-12-19"
+},
+"mh-rahata": {
+"name": "Rahata",
+"seen": "2026-12-19"
+},
+"mh-rahuri": {
+"name": "Rahuri",
+"seen": "2026-12-19"
+},
+"mh-rahuri-songaon": {
+"name": "Rahuri (Songaon)",
+"seen": "2026-02-03"
+},
+"mh-ramtek": {
+"name": "Ramtek",
+"seen": "2026-12-17"
+},
+"mh-ratnagiri-nachane": {
+"name": "Ratnagiri (Nachane)",
+"seen": "2026-12-18"
+},
+"mh-sakri": {
+"name": "Sakri",
+"seen": "2010-10-18"
+},
+"mh-sangamner": {
+"name": "Sangamner",
+"seen": "2026-12-18"
+},
+"mh-sangli": {
+"name": "Sangli",
+"seen": "2008-03-25"
+},
+"mh-sangli-phale-bhajipala-market": {
+"name": "Sangli (Phale, Bhajipala Market)",
+"seen": "2026-12-18"
+},
+"mh-sangola": {
+"name": "Sangola",
+"seen": "2011-10-18"
+},
+"mh-satara": {
+"name": "Satara",
+"seen": "2026-12-17"
+},
+"mh-shahapur": {
+"name": "Shahapur",
+"seen": "2009-11-20"
+},
+"mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
+"name": "Shree Rameshwar Krushi Market",
+"seen": "2024-10-10"
+},
+"mh-shri-siddheshwar": {
+"name": "Shri.Siddheshwar",
+"seen": "2026-09-02"
+},
+"mh-shrigonda": {
+"name": "Shrigonda",
+"seen": "2016-10-19"
+},
+"mh-shrirampur": {
+"name": "Shrirampur",
+"seen": "2026-12-19"
+},
+"mh-sinner": {
+"name": "Sinner",
+"seen": "2023-01-29"
+},
+"mh-solapur": {
+"name": "Solapur",
+"seen": "2026-12-19"
+},
+"mh-tuljapur": {
+"name": "Tuljapur",
+"seen": "2015-01-09"
+},
+"mh-ulhasnagar": {
+"name": "Ulhasnagar",
+"seen": "2017-11-02"
+},
+"mh-vadgaonpeth": {
+"name": "Vadgaonpeth",
+"seen": "2026-12-19"
+},
+"mh-vaduj": {
+"name": "Vaduj",
+"seen": "2026-12-19"
+},
+"mh-vai": {
+"name": "Vai",
+"seen": "2026-12-18"
+},
+"mh-vaijpur": {
+"name": "Vaijpur",
+"seen": "2017-08-29"
+},
+"mh-vasai": {
+"name": "Vasai",
+"seen": "2016-07-06"
+},
+"mh-vita": {
+"name": "Vita",
+"seen": "2026-12-19"
+},
+"mh-washi-dharashiv": {
+"name": "Washi (Dharashiv)",
+"seen": "2020-05-08"
+},
+"tn-a-jattihalli": {
+"name": "A.Jattihalli",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-acharapakkam": {
+"name": "Acharapakkam",
+"label": "Regulated market",
+"seen": "2011-03-05"
+},
+"tn-alangudi": {
+"name": "Alangudi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-ambasamudram": {
+"name": "Ambasamudram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-17"
+},
+"tn-ambattur": {
+"name": "Ambattur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-ammapet": {
+"name": "Ammapet",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-anaiyur": {
+"name": "Anaiyur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-andipatti": {
+"name": "Andipatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-anna-nagar": {
+"name": "Anna nagar",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-arani": {
+"name": "Arani",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-aranthangi": {
+"name": "Aranthangi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-arcot": {
+"name": "Arcot",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-ariyalur": {
+"name": "Ariyalur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-aruppukottai": {
+"name": "Aruppukottai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-athur": {
+"name": "Attur (Salem)",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-attayampatti": {
+"name": "Attayampatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-avallapalli": {
+"name": "Avallapalli",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-batlagundu": {
+"name": "Batlagundu",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-bodinayakanur": {
+"name": "Bodinayakanur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-chengalpet": {
+"name": "Chengalpattu",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-chengam": {
+"name": "Chengam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-chennai": {
+"name": "Chennai",
+"label": "Regulated market",
+"seen": "2010-09-16"
+},
+"tn-cheyyar": {
+"name": "Cheyyar",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-chidambaram": {
+"name": "Chidambaram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-chinnalapatti": {
+"name": "Chinnalapatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-chinnamanur": {
+"name": "Chinnamanur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-chokkikulam": {
+"name": "Chokkikulam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-coonoor": {
+"name": "Coonoor",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-cuddalore": {
+"name": "Cuddalore",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-denkanikottai": {
+"name": "Denkanikottai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-devakottai": {
+"name": "Devakottai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-devaram": {
+"name": "Devaram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-dharapuram": {
+"name": "Dharapuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-dharmapuri": {
+"name": "Dharmapuri",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-dindigul": {
+"name": "Dindigul",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-edapadi": {
+"name": "Edappadi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-elampillai": {
+"name": "Elampillai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-gandarvakottai": {
+"name": "Gandarvakottai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-gandhigramam": {
+"name": "Gandhigramam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-gingee": {
+"name": "Gingee",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-02"
+},
+"tn-gobichettipalayam": {
+"name": "Gobichettipalayam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-gudalur": {
+"name": "Gudalur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-gudiyatham": {
+"name": "Gudiyatham",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-guduvancheri": {
+"name": "Guduvancheri",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-harur": {
+"name": "Harur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-hasthampatti": {
+"name": "Hasthampatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-hosur": {
+"name": "Hosur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-jalagandapuram": {
+"name": "Jalagandapuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-jameenrayapettai": {
+"name": "Jameenrayapettai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-jeyankondam": {
+"name": "Jeyankondam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kahithapattarai": {
+"name": "Kahithapattarai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kallakurichi": {
+"name": "Kallakurichi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kambam": {
+"name": "Kambam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kamuthi": {
+"name": "Kamuthi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kancheepuram": {
+"name": "Kancheepuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kandiyaperi": {
+"name": "Kandiyaperi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-kangayam": {
+"name": "Kangayam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-karaikudi": {
+"name": "Karaikudi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-karambakkudi": {
+"name": "Karambakkudi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-karimangalam": {
+"name": "Karimangalam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kariyapatti": {
+"name": "Kariyapatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-karumanturai": {
+"name": "Karumanturai",
+"label": "Regulated market",
+"seen": "2024-05-21"
+},
+"tn-karur": {
+"name": "Karur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-katpadi": {
+"name": "Katpadi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kaveripattinam": {
+"name": "Kaveripattinam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-keelkattalai": {
+"name": "Keelkattalai",
+"label": "Uzhavar Sandhai",
+"seen": "2025-07-24"
+},
+"tn-keelpennathur": {
+"name": "Keelpennathur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kianthukadavu": {
+"name": "Kianthukadavu",
+"label": "Regulated market",
+"seen": "2013-02-15"
+},
+"tn-kknagar": {
+"name": "KKNagar",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kodaikkanal": {
+"name": "Kodaikkanal",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kothagiri": {
+"name": "Kothagiri",
+"label": "Uzhavar Sandhai",
+"seen": "2024-12-31"
+},
+"tn-kovilpatti": {
+"name": "Kovilpatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-koyambedu": {
+"name": "Koyambedu",
+"label": "Regulated market",
+"seen": "2014-07-02"
+},
+"tn-krishnagiri": {
+"name": "Krishnagiri",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kulithalai": {
+"name": "Kulithalai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kumarapalayam": {
+"name": "Kumarapalayam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kumbakonam": {
+"name": "Kumbakonam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kundrathur": {
+"name": "Kundrathur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-kurichi": {
+"name": "Kurichi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-lalgudi": {
+"name": "Lalgudi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-madhuranthagam": {
+"name": "Madhuranthagam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-madurai": {
+"name": "Madurai",
+"label": "Regulated market",
+"seen": "2009-03-05"
+},
+"tn-manachanallur": {
+"name": "Manachanallur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-manapparai": {
+"name": "Manapparai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-mannargudi-i": {
+"name": "Mannargudi I",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-mannargudi-ii": {
+"name": "Mannargudi II",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-mayiladuthurai": {
+"name": "Mayiladuthurai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-mecheri": {
+"name": "Mecheri",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-medavakkam": {
+"name": "Medavakkam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-melapalayam": {
+"name": "Melapalayam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-melur": {
+"name": "Melur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-mettupalayam": {
+"name": "Mettupalayam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-mettur": {
+"name": "Mettur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-mohanur": {
+"name": "Mohanur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-monday-market": {
+"name": "Monday Market",
+"label": "Regulated market",
+"seen": "2008-07-22"
+},
+"tn-musiri": {
+"name": "Musiri",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-muthupettai": {
+"name": "Muthupettai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-myladi": {
+"name": "Myladi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-nagapattinam": {
+"name": "Nagapattinam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-namakkal": {
+"name": "Namakkal",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-nanganallur": {
+"name": "Nanganallur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-naravarikuppam": {
+"name": "Naravarikuppam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-natrampalli": {
+"name": "Natrampalli",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-needamangalam": {
+"name": "Needamangalam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-ngo-colony": {
+"name": "NGO Colony",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-oddunchairum": {
+"name": "Oddunchairum",
+"label": "Regulated market",
+"seen": "2012-07-30"
+},
+"tn-padappai": {
+"name": "Padappai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-palacode": {
+"name": "Palacode",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-palanganatham": {
+"name": "Palanganatham",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-palani": {
+"name": "Palani",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-palayamkottai": {
+"name": "Palayamkottai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-palladam": {
+"name": "Palladam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-pallapatti": {
+"name": "Pallapatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-pallavaram": {
+"name": "Pallavaram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-pallikonda": {
+"name": "Pallikonda",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-panruti": {
+"name": "Panruti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-papanasam": {
+"name": "Papanasam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-paramakudi": {
+"name": "Paramakudi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-paramathivelur": {
+"name": "Paramathivelur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-paruthipattu": {
+"name": "Paruthipattu",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-pattukottai": {
+"name": "Pattukottai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-pennagaram": {
+"name": "Pennagaram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-perambakkam": {
+"name": "Perambakkam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-perambalur": {
+"name": "Perambalur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-perampet": {
+"name": "Perampet",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-peravurani": {
+"name": "Peravurani",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-periyakulam": {
+"name": "Periyakulam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-periyar-nagar": {
+"name": "Periyar Nagar",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-perundurai": {
+"name": "Perundurai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-pollachi": {
+"name": "Pollachi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-polur": {
+"name": "Polur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-ponnamaravathi": {
+"name": "Ponnamaravathi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-pudukottai": {
+"name": "Pudukottai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-rajapalayam": {
+"name": "Rajapalayam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-ramanathapuram": {
+"name": "Ramanathapuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-ranipettai": {
+"name": "Ranipettai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-rasipuram": {
+"name": "Rasipuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-rspuram": {
+"name": "RSPuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sampath-nagar": {
+"name": "Sampath Nagar",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sankarankoil": {
+"name": "Sankarankoil",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sankarapuram": {
+"name": "Sankarapuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sathiyamagalam": {
+"name": "Sathyamangalam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sathur": {
+"name": "Sathur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-singampunari": {
+"name": "Singampunari",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-singanallur": {
+"name": "Singanallur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sirkali": {
+"name": "Sirkali",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sivagangai": {
+"name": "Sivagangai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sivakasi": {
+"name": "Sivakasi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sooramangalam": {
+"name": "Sooramangalam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-srivilliputhur": {
+"name": "Srivilliputhur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sulur": {
+"name": "Sulur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sundarapuram": {
+"name": "Sundarapuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-sunguvarchatram": {
+"name": "Sunguvarchatram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tamarainagar": {
+"name": "Tamarainagar",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tenkasi": {
+"name": "Tenkasi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thalavadi": {
+"name": "Thalavadi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thalavaipuram": {
+"name": "Thalavaipuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thammampatti": {
+"name": "Thammampatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thanjavur": {
+"name": "Thanjavur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thathakapatti": {
+"name": "Thathakapatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-theni": {
+"name": "Theni",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thirukalukundram": {
+"name": "Thirukalukundram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-thirumangalam": {
+"name": "Thirumangalam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thirupathur": {
+"name": "Thirupathur",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-thiruverumbur": {
+"name": "Thiruverumbur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-thuraiyur": {
+"name": "Thuraiyur",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-tindivanam": {
+"name": "Tindivanam",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-tiruchengode": {
+"name": "Tiruchengode",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-tirukattupalli": {
+"name": "Tirukattupalli",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tirupatthur": {
+"name": "Tirupatthur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tiruppur-north": {
+"name": "Tiruppur (North)",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tiruppur-south": {
+"name": "Tiruppur (South)",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tiruthani": {
+"name": "Tiruthani",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tiruthuraipoondi": {
+"name": "Tiruthuraipoondi",
+"label": "Uzhavar Sandhai",
+"seen": "2024-11-15"
+},
+"tn-tiruvallur": {
+"name": "Tiruvallur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tiruvannamalai": {
+"name": "Tiruvannamalai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tiruvarur": {
+"name": "Tiruvarur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-tuticorin": {
+"name": "Thoothukudi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-udhagamandalam": {
+"name": "Udhagamandalam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-udumalpettai": {
+"name": "Udumalpettai",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-ulundurpet": {
+"name": "Ulundurpet",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-usilampatti": {
+"name": "Usilampatti",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-vadalur": {
+"name": "Vadalur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-vadaseri": {
+"name": "Vadaseri",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-vadavalli": {
+"name": "Vadavalli",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-valangaiman": {
+"name": "Valangaiman",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-vandavasi": {
+"name": "Vandavasi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-vaniyampadi": {
+"name": "Vaniyampadi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-18"
+},
+"tn-vazhapadi": {
+"name": "Vazhapadi",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-vedaranyam": {
+"name": "Vedaranyam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-vedasandur": {
+"name": "Vedasandur",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-velayuthampalayam": {
+"name": "Velayuthampalayam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-vellore": {
+"name": "Vellore",
+"label": "Regulated market",
+"seen": "2026-12-19"
+},
+"tn-vengamedu": {
+"name": "Vengamedu",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-villupuram": {
+"name": "Villupuram",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-viralimalai": {
+"name": "Viralimalai",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-virudhunagar": {
+"name": "Virudhunagar",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"tn-viruthachalam": {
+"name": "Viruthachalam",
+"label": "Uzhavar Sandhai",
+"seen": "2026-12-19"
+},
+"ts-adilabad": {
+"name": "Adilabad",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-alwal": {
+"name": "Alwal",
+"label": "Rythu Bazar",
+"seen": "2026-12-18"
+},
+"ts-amangal": {
+"name": "Amangal",
+"seen": "2016-08-13"
+},
+"ts-armoor": {
+"name": "Armoor",
+"seen": "2014-11-19"
+},
+"ts-asifabad": {
+"name": "Asifabad",
+"seen": "2019-08-14"
+},
+"ts-bowenpally": {
+"name": "Bowenpally",
+"seen": "2026-12-19"
+},
+"ts-chevella": {
+"name": "Chevella",
+"seen": "2026-12-19"
+},
+"ts-chinnoar": {
+"name": "Chinnoar",
+"seen": "2025-08-29"
+},
+"ts-erragadda": {
+"name": "Erragadda",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-excise-colony": {
+"name": "Excise Colony",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-falaknama": {
+"name": "Falaknama",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ts-falaknuma": {
+"name": "Falaknuma",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-gaddiannaram": {
+"name": "Gaddiannaram",
+"seen": "2026-05-18"
+},
+"ts-gajwel": {
+"name": "Gajwel",
+"seen": "2024-03-22"
+},
+"ts-gudimalkapur": {
+"name": "Gudimalkapur",
+"seen": "2026-12-19"
+},
+"ts-hanmarkonda": {
+"name": "Hanmarkonda",
+"label": "Rythu Bazar",
+"seen": "2024-11-23"
+},
+"ts-hyderabad-f-v": {
+"name": "Hyderabad (F&V)",
+"seen": "2026-05-05"
+},
+"ts-ibrahimpatnam": {
+"name": "Ibrahimpatnam",
+"seen": "2026-12-18"
+},
+"ts-ichoda": {
+"name": "Ichoda",
+"seen": "2015-07-04"
+},
+"ts-jainath": {
+"name": "Jainath",
+"seen": "2025-10-16"
+},
+"ts-kalwakurthy": {
+"name": "Kalwakurthy",
+"seen": "2026-12-19"
+},
+"ts-karimnagar": {
+"name": "Karimnagar",
+"seen": "2026-10-24"
+},
+"ts-kashmir-gadda-area": {
+"name": "Kashmir Gadda Area",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ts-khammam": {
+"name": "Khammam",
+"seen": "2025-11-05"
+},
+"ts-kodad": {
+"name": "Kodad",
+"seen": "2003-12-06"
+},
+"ts-kothagudem": {
+"name": "Kothagudem",
+"seen": "2008-05-20"
+},
+"ts-kukatpally": {
+"name": "Kukatpally",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-l-b-nagar": {
+"name": "L B Nagar",
+"seen": "2026-12-17"
+},
+"ts-laxettipet": {
+"name": "Laxettipet",
+"seen": "2023-10-16"
+},
+"ts-madnoor": {
+"name": "Madnoor",
+"seen": "2022-08-26"
+},
+"ts-mahabubabad": {
+"name": "Mahabubabad",
+"seen": "2011-05-29"
+},
+"ts-mahabubnagar": {
+"name": "Mahabubnagar",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-mahboob-manison": {
+"name": "Mahboob Mansion (Malakpet)",
+"seen": "2026-12-19"
+},
+"ts-mancharial": {
+"name": "Mancharial",
+"seen": "2026-04-26"
+},
+"ts-marapally": {
+"name": "Marapally",
+"seen": "2016-05-05"
+},
+"ts-medak": {
+"name": "Medak",
+"seen": "2004-03-01"
+},
+"ts-mehdipatnam": {
+"name": "Mehdipatnam",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-miryalaguda": {
+"name": "Miryalaguda",
+"seen": "2004-03-01"
+},
+"ts-miryalguda": {
+"name": "Miryalguda",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-nagur": {
+"name": "Nagur",
+"seen": "2013-05-27"
+},
+"ts-nalgonda": {
+"name": "Nalgonda",
+"seen": "2004-03-01"
+},
+"ts-ngos-colony": {
+"name": "NGOs Colony",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ts-nirmal": {
+"name": "Nirmal",
+"seen": "2004-02-03"
+},
+"ts-nizamabad": {
+"name": "Nizamabad",
+"seen": "2010-04-13"
+},
+"ts-patancheru": {
+"name": "Patancheru",
+"seen": "2026-11-26"
+},
+"ts-pavilion-ground-khammam": {
+"name": "Pavilion Ground,Khammam",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-pochamma-maidan": {
+"name": "Pochamma Maidan",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ts-pullanga-x-road": {
+"name": "Pullanga X Road",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ts-qutubullahpur": {
+"name": "Qutubullahpur",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ts-railway-over-bridge-fatima": {
+"name": "Railway Over Bridge./Fatima",
+"label": "Rythu Bazar",
+"seen": "2004-03-01"
+},
+"ts-ramakrisnapuram": {
+"name": "Ramakrisnapuram",
+"label": "Rythu Bazar",
+"seen": "2024-07-05"
+},
+"ts-ramchandrapuram": {
+"name": "Ramchandrapuram",
+"label": "Rythu Bazar",
+"seen": "2003-04-19"
+},
+"ts-sadasivpet": {
+"name": "Sadasivpet",
+"seen": "2016-02-05"
+},
+"ts-sadasivpet-sangareddy": {
+"name": "Sadasivpet (Sangareddy)",
+"seen": "2018-10-26"
+},
+"ts-sangareddy": {
+"name": "Sangareddy",
+"seen": "2026-12-19"
+},
+"ts-sardarnagar": {
+"name": "Sardarnagar",
+"seen": "2007-12-26"
+},
+"ts-saroornagar": {
+"name": "Saroornagar",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-sathupalli": {
+"name": "Sathupalli",
+"label": "Rythu Bazar",
+"seen": "2022-01-05"
+},
+"ts-sattupalli": {
+"name": "Sattupalli",
+"seen": "2015-04-15"
+},
+"ts-sattupalli-ramalayam": {
+"name": "Sattupalli (Ramalayam)",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-secunderabad": {
+"name": "Secunderabad",
+"seen": "2003-12-06"
+},
+"ts-shadnagar": {
+"name": "Shadnagar",
+"seen": "2026-12-18"
+},
+"ts-shankarapally": {
+"name": "Shankarapally",
+"seen": "2026-12-19"
+},
+"ts-siddipet": {
+"name": "Siddipet",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-siddipet-town": {
+"name": "Siddipet Town",
+"label": "Rythu Bazar",
+"seen": "2020-07-28"
+},
+"ts-suryapeta": {
+"name": "Suryapeta",
+"seen": "2003-12-03"
+},
+"ts-vanasthalipuram": {
+"name": "Vanasthalipuram",
+"label": "Rythu Bazar",
+"seen": "2026-12-19"
+},
+"ts-vantamamidi": {
+"name": "Vantamamidi",
+"seen": "2026-12-19"
+},
+"ts-venkateswarnagar": {
+"name": "Venkateswarnagar",
+"seen": "2026-12-19"
+},
+"ts-vikarabad": {
+"name": "Vikarabad",
+"seen": "2023-08-25"
+},
+"ts-wanaparthy-road": {
+"name": "Wanaparthy Road",
+"seen": "2005-12-29"
+},
+"ts-warangal": {
+"name": "Warangal",
+"seen": "2026-12-19"
+},
+"ts-weekly-market-area": {
+"name": "Weekly Market Area",
+"label": "Rythu Bazar",
+"seen": "2026-12-12"
+}
+}

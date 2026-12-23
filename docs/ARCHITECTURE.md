@@ -16,7 +16,9 @@ Short reference for anyone extending the project. Details live in the code and i
    tomato, potato and carrot row the government feed holds for the six states (2001 onwards, page-boundary days refetched so
    counts match the feed exactly) into git-ignored `data/bulk/<crop>/`. `pipeline/ingest_kaggle_verified.py` cleans those and the
    Kaggle files with one shared rule set into tracked `data/parquet/feed_panel_<crop>.parquet` and `market_panel_2023_2026.parquet`.
-   `pipeline/ingest_daily.py` folds each day's new rows into the same panels.
+   `pipeline/ingest_daily.py` folds each day's new rows into the same panels. `pipeline/onion_history.py` brings in the whole
+   onion history after checking it. `pipeline/rename_audit.py` finds markets the feed renamed; accepted pairs live in
+   `pipeline/names.py` (`SAME_PLACE`) and `pipeline/rejoin.py` applies them to every table.
 2. `pipeline/db.py` builds `data/mandiscreen.duckdb` and Parquet snapshots.
 3. `pipeline/train_eval.py` (onion) and `pipeline/train_multicrop.py` (tomato, potato, carrot) write models to
    `data/model/<crop>/` (LightGBM text + `stack.npz` + `stack.json` with sha256), reports to `eval_report.json`,
@@ -24,6 +26,8 @@ Short reference for anyone extending the project. Details live in the code and i
 4. `pipeline/score_markets.py` rescores the newest onion prices with the saved model (no training) and
    `pipeline/score.py` writes the onion JSON. `pipeline/publish_crops.py` does the same for tomato, potato and carrot with
    their own saved models (`pipeline/crop_publish.py`, shared with training, writes the crop JSON and price series).
+   Markets silent for over 30 days go to `web/public/data/stopped/` (`pipeline/archive.py`), and `pipeline/coverage.py` counts
+   every crop and state from the published pages.
    `pipeline/enam.py` joins the Ministry's eNAM lists (data.gov.in) and measures the eNAM slice.
    `pipeline/refresh.py` runs the whole chain and the tests; `pipeline/ingest_daily.py` fetches new days, merges them into
    the crop panels and records each run.

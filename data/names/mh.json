@@ -2,11 +2,24 @@
  "mh-ahilyanagar": {
   "local": "अहिल्यानगर"
  },
+ "mh-akluj": {
+  "local": "अकलूज",
+  "at": [
+   17.893,
+   75.0204
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-akola": {
   "local": "अकोला"
  },
  "mh-akole": {
-  "local": "अकोले"
+  "local": "अकोले",
+  "at": [
+   19.5419,
+   74.0093
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-amrawati-frui-veg-market": {
   "local": "अमरावती (फळे भाजीपाला)",
@@ -19,8 +32,23 @@
  "mh-barshi": {
   "local": "बार्शी"
  },
+ "mh-bhivandi": {
+  "at": [
+   19.3026,
+   73.0588
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-bhusaval": {
   "local": "भुसावळ"
+ },
+ "mh-chandrapur": {
+  "local": "चंद्रपूर",
+  "at": [
+   19.9508,
+   79.2987
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-chandrapur-ganjwad": {
   "local": "चंद्रपूर (गंजवड)"
@@ -40,6 +68,13 @@
    75.32
   ],
   "source": "Wikipedia"
+ },
+ "mh-chikali": {
+  "at": [
+   20.3439,
+   76.3229
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-devala": {
   "local": "देवळा",
@@ -61,11 +96,34 @@
  "mh-dindori-vani": {
   "local": "दिंडोरी (वणी)"
  },
+ "mh-fulmbri": {
+  "at": [
+   20.0901,
+   75.4203
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-gangapur": {
   "local": "गंगापूर"
  },
  "mh-hingna": {
   "local": "हिंगणा"
+ },
+ "mh-indapur": {
+  "local": "इंदापूर",
+  "at": [
+   18.1171,
+   75.0263
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-islampur": {
+  "local": "इस्लामपूर",
+  "at": [
+   17.0502,
+   74.2662
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-jalgaon": {
   "local": "जळगाव"
@@ -90,6 +148,22 @@
  "mh-junnar-otur": {
   "local": "जुन्नर (ओतूर)"
  },
+ "mh-kada": {
+  "local": "कडा",
+  "at": [
+   18.8963,
+   75.0786
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-kalmeshwar": {
+  "local": "कळमेश्वर",
+  "at": [
+   21.2374,
+   78.9082
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-kalvan": {
   "local": "कळवण"
  },
@@ -104,6 +178,13 @@
  },
  "mh-karjat": {
   "local": "कर्जत"
+ },
+ "mh-karjat-raigad": {
+  "at": [
+   18.9128,
+   73.3228
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-khed": {
   "local": "खेड",
@@ -128,7 +209,12 @@
   "source": "Wikipedia"
  },
  "mh-kurdwadi-modnimb": {
-  "local": "कुर्डुवाडी (मोडनिंब)"
+  "local": "कुर्डुवाडी (मोडनिंब)",
+  "at": [
+   17.9125,
+   75.4004
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-lasalgaon": {
   "local": "लासलगाव"
@@ -140,10 +226,29 @@
   "local": "लासलगाव (विंचूर)"
  },
  "mh-lasur-station": {
-  "local": "लासूर स्टेशन"
+  "local": "लासूर स्टेशन",
+  "at": [
+   19.9263,
+   75.0119
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
+  "at": [
+   18.2342,
+   75.695
+  ],
+  "source": "Wikipedia"
  },
  "mh-lonand": {
   "local": "लोणंद"
+ },
+ "mh-malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik": {
+  "at": [
+   20.55,
+   74.55
+  ],
+  "source": "Wikipedia (Malegaon)"
  },
  "mh-malkapur": {
   "local": "मलकापूर"
@@ -162,6 +267,21 @@
  "mh-manmad": {
   "local": "मनमाड"
  },
+ "mh-morshi": {
+  "at": [
+   21.2799,
+   77.9448
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-mumbai": {
+  "local": "मुंबई (वाशी)",
+  "at": [
+   19.0758,
+   72.9952
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-mumbai-onion-potato-market": {
   "local": "मुंबई (कांदा बटाटा मार्केट)"
  },
@@ -177,7 +297,12 @@
   "source": "Wikipedia"
  },
  "mh-nandgaon": {
-  "local": "नांदगाव"
+  "local": "नांदगाव",
+  "at": [
+   20.3079,
+   74.6572
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-nasik": {
   "local": "नाशिक",
@@ -186,6 +311,14 @@
    73.7898
   ],
   "source": "Wikipedia"
+ },
+ "mh-navapur": {
+  "local": "नवापूर",
+  "at": [
+   21.1599,
+   73.7941
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-newasa": {
   "local": "नेवासा",
@@ -201,20 +334,44 @@
  "mh-paithan": {
   "local": "पैठण"
  },
+ "mh-palus": {
+  "local": "पलूस",
+  "at": [
+   17.0955,
+   74.4516
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-pandharpur": {
+  "local": "पंढरपूर",
+  "at": [
+   17.6769,
+   75.3327
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-panvel": {
+  "local": "पनवेल"
+ },
  "mh-paranda": {
   "local": "परांडा"
  },
  "mh-parner": {
   "local": "पारनेर"
  },
+ "mh-patan": {
+  "local": "पाटण",
+  "at": [
+   17.3764,
+   73.9003
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-pathardi": {
   "local": "पाथर्डी"
  },
  "mh-phaltan": {
   "local": "फलटण"
- },
- "mh-pimpalgaon": {
-  "local": "पिंपळगाव"
  },
  "mh-pimpalgaon-baswant": {
   "local": "पिंपळगाव बसवंत"
@@ -259,6 +416,14 @@
  "mh-ramtek": {
   "local": "रामटेक"
  },
+ "mh-ratnagiri-nachane": {
+  "local": "रत्नागिरी",
+  "at": [
+   16.9934,
+   73.2954
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-sakri": {
   "local": "साक्री"
  },
@@ -280,6 +445,27 @@
  "mh-shirpur": {
   "local": "शिरपूर"
  },
+ "mh-shirur": {
+  "at": [
+   18.7611,
+   74.2095
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krushi-utpann-bajar-samati-abhona-kalwan": {
+  "at": [
+   20.4791,
+   73.9251
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
+  "at": [
+   20.4919,
+   74.2311
+  ],
+  "source": "Wikipedia"
+ },
  "mh-shri-siddheshwar": {
   "local": "श्री सिद्धेश्वर"
  },
@@ -297,8 +483,20 @@
  "mh-solapur": {
   "local": "सोलापूर"
  },
+ "mh-suragana": {
+  "at": [
+   20.5592,
+   73.6376
+  ],
+  "source": "OpenStreetMap"
+ },
  "mh-umrane": {
-  "local": "उमराणे"
+  "local": "उमराणे",
+  "at": [
+   20.4241,
+   74.3469
+  ],
+  "source": "OpenStreetMap"
  },
  "mh-vadgaonpeth": {
   "local": "वडगाव पेठ",
@@ -327,31 +525,37 @@
   ],
   "source": "Wikipedia"
  },
- "mh-vashi-new-mumbai": {
-  "local": "वाशी, नवी मुंबई"
+ "mh-varora": {
+  "at": [
+   20.2343,
+   79.0028
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-vita": {
+  "local": "विटा",
+  "at": [
+   17.272,
+   74.5373
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-washi-dharashiv": {
+  "at": [
+   18.535,
+   75.803
+  ],
+  "source": "OpenStreetMap"
+ },
+ "mh-yawal": {
+  "at": [
+   21.1691,
+   75.6994
+  ],
+  "source": "OpenStreetMap",
+  "local": "यावल"
  },
  "mh-yeola": {
   "local": "येवला"
- },
- "mh-laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
-  "at": [
-   18.2342,
-   75.695
-  ],
-  "source": "Wikipedia"
- },
- "mh-malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik": {
-  "at": [
-   20.55,
-   74.55
-  ],
-  "source": "Wikipedia (Malegaon)"
- },
- "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
-  "at": [
-   20.4919,
-   74.2311
-  ],
-  "source": "Wikipedia"
  }
 }

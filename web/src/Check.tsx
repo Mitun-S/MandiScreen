@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { BetterCard, PatternCard, PriceCard } from './Cards'
 import { Actions, OtherReasons } from './Extra'
 import { CropSwitch } from './Crops'
 import { Finder, RoleSwitch } from './Finder'
+import { Gone } from './Gone'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
-import { livePrice, load, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { livePrice, load, loadStopped, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
@@ -38,11 +39,14 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
   const [start] = useState(() => storyMarket(index))
   const word = (c: Crop) => (lang === 'en' ? t(`crop.${c}` as Key).toLowerCase() : t(`crop.${c}` as Key))
   const [chosen, setTrip] = useState<Trip | null>(null)
-  const m = index.markets.find((x) => x.id === id) ?? start
+  const live = index.markets.find((x) => x.id === id)
+  // Not in the live list: it may have stopped reporting. Anything else opens the usual first market.
+  const lost = useFor(id && !live ? id : '', useCallback((x: string) => (x ? loadStopped(crop).then((all) => all.find((s) => s.id === x) ?? null) : Promise.resolve(null)), [crop]))
+  const m = live ?? start
   // A farmer at an Uzhavar Sandhai brings a small load; wholesale loads are bigger. Either can be changed.
   const trip = chosen ?? { bags: m.kind === 'farmers' ? 2 : 10, perKm: 25 }
   const series = useFor(m.id, getSeries)
-  const live = useFor(m.id, getLive).value
+  const newer = useFor(m.id, getLive).value
   const names = useNames()(m)
   const where = useWhere()
   const types = index.markets.filter((x) => x.place === m.place)
@@ -56,8 +60,9 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
         </div>
         <RoleSwitch role={role} setRole={setRole} />
         <CropSwitch crop={crop} crops={crops} setCrop={setCrop} />
-        <Finder index={index} current={m} />
+        <Finder index={index} crop={crop} current={lost.value ?? m} />
       </section>
+      {id && !live && !lost.done ? <p className="wait" role="status" /> : lost.value ? <Gone market={lost.value} all={index.markets} /> : <>
 
       <section className="market">
         <div>
@@ -73,7 +78,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
 
       {crop !== 'onion' && m.days < 30 && <p className="crop-note">{t('crop.note', { crop: word(crop), n: m.days })}</p>}
       <div className="cards">
-        <PriceCard market={m} role={role} live={live?.price && live.date && live.date > m.date ? { price: live.price, date: live.date } : null} />
+        <PriceCard market={m} role={role} live={newer?.price && newer.date && newer.date > m.date ? { price: newer.price, date: newer.date } : null} />
         <PatternCard market={m} index={index} recent={series.value && recentOf(m, series.value)} />
         <BetterCard market={m} index={index} role={role} trip={trip} setTrip={setTrip} />
       </div>
@@ -89,6 +94,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
         <Actions key={m.id} market={m} />
       </div>
       <Slip market={m} asOf={index.asOf} role={role} series={series.value} />
+      </>}
     </main>
   )
 }

@@ -1,4 +1,24 @@
 {
+ "mh-omchatinya-multi-state-agro-purpose-co-op-society-dist-ahilyanagar": {
+  "lat": 19.0946,
+  "lon": 74.7384,
+  "exact": false
+ },
+ "mh-pimpalgaon-baswant": {
+  "lat": 20.1704,
+  "lon": 73.9924,
+  "exact": true
+ },
+ "mh-shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krushi-utpann-bajar-samati-abhona-kalwan": {
+  "lat": 20.4791,
+  "lon": 73.9251,
+  "exact": true
+ },
+ "mh-mumbai-onion-potato-market": {
+  "lat": 19.0667,
+  "lon": 72.9833,
+  "exact": true
+ },
  "ap-kurnool": {
   "lat": 15.8289,
   "lon": 78.036,
@@ -195,9 +215,9 @@
   "exact": true
  },
  "kl-aralamoodu": {
-  "lat": 8.4855,
-  "lon": 76.9492,
-  "exact": false
+  "lat": 8.418,
+  "lon": 77.0586,
+  "exact": true
  },
  "kl-chathanoor": {
   "lat": 8.8567,
@@ -310,9 +330,9 @@
   "exact": true
  },
  "kl-kuruppanthura": {
-  "lat": 9.5869,
-  "lon": 76.5213,
-  "exact": false
+  "lat": 9.7412,
+  "lon": 76.5172,
+  "exact": true
  },
  "kl-manjeri": {
   "lat": 11.1202,
@@ -445,9 +465,9 @@
   "exact": true
  },
  "kl-vadakarapathy": {
-  "lat": 10.7732,
-  "lon": 76.6537,
-  "exact": false
+  "lat": 10.7775,
+  "lon": 76.8506,
+  "exact": true
  },
  "kl-vadakkenchery": {
   "lat": 10.5905,
@@ -485,9 +505,9 @@
   "exact": true
  },
  "mh-akole": {
-  "lat": 19.0946,
-  "lon": 74.7384,
-  "exact": false
+  "lat": 19.5419,
+  "lon": 74.0093,
+  "exact": true
  },
  "mh-barshi": {
   "lat": 18.2345,
@@ -655,9 +675,9 @@
   "exact": true
  },
  "mh-lasur-station": {
-  "lat": 19.8776,
-  "lon": 75.3423,
-  "exact": false
+  "lat": 19.9263,
+  "lon": 75.0119,
+  "exact": true
  },
  "mh-laxmi-sopan-agriculture-produce-marketing-co-ltd-barshi-dist-solapur": {
   "lat": 18.2342,
@@ -670,9 +690,9 @@
   "exact": true
  },
  "mh-kurdwadi-modnimb": {
-  "lat": 17.6715,
-  "lon": 75.9104,
-  "exact": false
+  "lat": 17.9125,
+  "lon": 75.4004,
+  "exact": true
  },
  "mh-malharshree-khajgi-krushi-utpann-bajar-chandanpuri-tal-malegaon-nashik": {
   "lat": 20.55,
@@ -704,11 +724,6 @@
   "lon": 74.3108,
   "exact": true
  },
- "mh-mumbai-onion-potato-market": {
-  "lat": 19.0667,
-  "lon": 72.9833,
-  "exact": true
- },
  "mh-nasik": {
   "lat": 19.9975,
   "lon": 73.7898,
@@ -719,17 +734,7 @@
   "lon": 74.9278,
   "exact": true
  },
- "mh-om-chaitanya-multistate-agro-purpose-coop-society": {
-  "lat": 19.0946,
-  "lon": 74.7384,
-  "exact": false
- },
  "mh-newasa-ghodegaon": {
-  "lat": 19.0946,
-  "lon": 74.7384,
-  "exact": false
- },
- "mh-omchatinya-multi-state-agro-purpose-co-op-society-dist-ahilyanagar": {
   "lat": 19.0946,
   "lon": 74.7384,
   "exact": false
@@ -759,19 +764,9 @@
   "lon": 74.4318,
   "exact": true
  },
- "mh-pimpalgaon": {
-  "lat": 20.1452,
-  "lon": 74.2408,
-  "exact": true
- },
  "mh-pune": {
   "lat": 18.5196,
   "lon": 73.8554,
-  "exact": true
- },
- "mh-pimpalgaon-baswant": {
-  "lat": 20.1704,
-  "lon": 73.9924,
   "exact": true
  },
  "mh-pimpalgaon-baswant-saykheda": {
@@ -840,9 +835,9 @@
   "exact": true
  },
  "mh-nandgaon": {
-  "lat": 19.9973,
-  "lon": 73.791,
-  "exact": false
+  "lat": 20.3079,
+  "lon": 74.6572,
+  "exact": true
  },
  "mh-satana": {
   "lat": 20.5948,
@@ -853,11 +848,6 @@
   "lat": 19.3533,
   "lon": 75.22,
   "exact": true
- },
- "mh-shivsiddha-govind-producer-company-ltd-sanchalit-khajgi-krush-utpann-bajar-samati-nashik": {
-  "lat": 19.9973,
-  "lon": 73.791,
-  "exact": false
  },
  "mh-shrirampur": {
   "lat": 19.622,
@@ -899,11 +889,6 @@
   "lon": 74.73,
   "exact": true
  },
- "mh-vashi-new-mumbai": {
-  "lat": 19.0667,
-  "lon": 72.9833,
-  "exact": true
- },
  "mh-shri-rameshwar-krushi-market-m-nagar-tal-deola-dist-nashik": {
   "lat": 20.4919,
   "lon": 74.2311,
@@ -915,9 +900,9 @@
   "exact": true
  },
  "mh-umrane": {
-  "lat": 19.9973,
-  "lon": 73.791,
-  "exact": false
+  "lat": 20.4241,
+  "lon": 74.3469,
+  "exact": true
  },
  "mh-vadgaonpeth": {
   "lat": 16.83,
@@ -1620,9 +1605,9 @@
   "exact": true
  },
  "tn-thathakapatti": {
-  "lat": 11.6538,
-  "lon": 78.1554,
-  "exact": false
+  "lat": 11.6336,
+  "lon": 78.152,
+  "exact": true
  },
  "tn-theni": {
   "lat": 10.0202,
@@ -1925,9 +1910,9 @@
   "exact": true
  },
  "kl-parassala": {
-  "lat": 8.4855,
-  "lon": 76.9492,
-  "exact": false
+  "lat": 8.3429,
+  "lon": 77.1548,
+  "exact": true
  },
  "kl-north-paravur": {
   "lat": 10.15,
@@ -1935,18 +1920,18 @@
   "exact": true
  },
  "ka-bagalkot": {
-  "lat": 16.1867,
-  "lon": 75.6961,
+  "lat": 16.1853,
+  "lon": 75.6968,
   "exact": true
  },
  "mh-kada": {
-  "lat": 18.8962,
-  "lon": 75.0785,
+  "lat": 18.8963,
+  "lon": 75.0786,
   "exact": true
  },
  "mh-navapur": {
-  "lat": 21.1616,
-  "lon": 73.794,
+  "lat": 21.1599,
+  "lon": 73.7941,
   "exact": true
  },
  "mh-shree-sairaj-krushi-market-dist-ahilyanagar": {
@@ -1955,9 +1940,9 @@
   "exact": false
  },
  "mh-akluj": {
-  "lat": 17.6715,
-  "lon": 75.9104,
-  "exact": false
+  "lat": 17.893,
+  "lon": 75.0204,
+  "exact": true
  },
  "mh-prasanna-krushi-market-tal-parnet-dist-ahilyanagar": {
   "lat": 19.0946,
@@ -1965,8 +1950,1088 @@
   "exact": false
  },
  "mh-vita": {
-  "lat": 17.2734,
-  "lon": 74.5379,
+  "lat": 17.272,
+  "lon": 74.5373,
   "exact": true
+ },
+ "ap-anantapur": {
+  "lat": 14.6778,
+  "lon": 77.6081,
+  "exact": true
+ },
+ "ap-b-kothakota-h-q-angallu": {
+  "lat": 13.6294,
+  "lon": 78.485,
+  "exact": true
+ },
+ "ap-eluru": {
+  "lat": 16.7131,
+  "lon": 81.1044,
+  "exact": true
+ },
+ "ap-eluru-p-sri-mkt": {
+  "lat": 16.7131,
+  "lon": 81.1044,
+  "exact": false
+ },
+ "ap-guramkonda-sub-yard-of-amc-valmikipuram": {
+  "lat": 13.7803,
+  "lon": 78.5891,
+  "exact": true
+ },
+ "ap-dhone": {
+  "lat": 15.3952,
+  "lon": 77.8715,
+  "exact": true
+ },
+ "ap-kovvur": {
+  "lat": 17.0162,
+  "lon": 81.7293,
+  "exact": true
+ },
+ "ap-bobbili": {
+  "lat": 18.5737,
+  "lon": 83.3593,
+  "exact": true
+ },
+ "ap-kuppam": {
+  "lat": 12.7452,
+  "lon": 78.3443,
+  "exact": true
+ },
+ "ap-eluru-ii": {
+  "lat": 16.7131,
+  "lon": 81.1044,
+  "exact": false
+ },
+ "ap-ichapuram": {
+  "lat": 19.1127,
+  "lon": 84.6887,
+  "exact": true
+ },
+ "ap-kalikiri": {
+  "lat": 13.6483,
+  "lon": 78.8024,
+  "exact": true
+ },
+ "ap-mulakalacheruvu": {
+  "lat": 13.8146,
+  "lon": 78.268,
+  "exact": true
+ },
+ "ap-madanapalli": {
+  "lat": 13.5558,
+  "lon": 78.5015,
+  "exact": true
+ },
+ "ap-parvathipuram": {
+  "lat": 18.7832,
+  "lon": 83.4279,
+  "exact": true
+ },
+ "ap-ongole": {
+  "lat": 15.5036,
+  "lon": 80.0445,
+  "exact": true
+ },
+ "ap-mydukur": {
+  "lat": 14.7262,
+  "lon": 78.7315,
+  "exact": true
+ },
+ "ap-piler": {
+  "lat": 13.6558,
+  "lon": 78.9385,
+  "exact": true
+ },
+ "ap-pattikonda": {
+  "lat": 15.3954,
+  "lon": 77.5014,
+  "exact": true
+ },
+ "ap-pamarru": {
+  "lat": 16.3226,
+  "lon": 80.9606,
+  "exact": true
+ },
+ "ap-punganur": {
+  "lat": 13.3667,
+  "lon": 78.5719,
+  "exact": true
+ },
+ "ap-tirupati": {
+  "lat": 13.6355,
+  "lon": 79.4199,
+  "exact": true
+ },
+ "ap-somala": {
+  "lat": 13.4748,
+  "lon": 78.8101,
+  "exact": true
+ },
+ "ap-v-kota-sub-yard-of-amc-palamaneru": {
+  "lat": 13.002,
+  "lon": 78.4869,
+  "exact": true
+ },
+ "ap-visakhapatnam": {
+  "lat": 17.6801,
+  "lon": 83.2016,
+  "exact": true
+ },
+ "ap-vijayawada": {
+  "lat": 16.5192,
+  "lon": 80.6238,
+  "exact": true
+ },
+ "ka-bellary": {
+  "lat": 15.143,
+  "lon": 76.9173,
+  "exact": true
+ },
+ "ka-binny-mill-ff-v-bengaluru": {
+  "lat": 12.9719,
+  "lon": 77.5937,
+  "exact": true
+ },
+ "ka-chamarajanagar": {
+  "lat": 11.9231,
+  "lon": 76.9395,
+  "exact": true
+ },
+ "ka-belur": {
+  "lat": 13.1646,
+  "lon": 75.8635,
+  "exact": true
+ },
+ "ka-gundlupet": {
+  "lat": 11.8085,
+  "lon": 76.6916,
+  "exact": true
+ },
+ "ka-bagepalli": {
+  "lat": 13.7837,
+  "lon": 77.7972,
+  "exact": true
+ },
+ "ka-channapatna": {
+  "lat": 12.6545,
+  "lon": 77.2043,
+  "exact": true
+ },
+ "ka-haveri": {
+  "lat": 14.7935,
+  "lon": 75.4045,
+  "exact": true
+ },
+ "ka-dharwar": {
+  "lat": 15.4601,
+  "lon": 75.0078,
+  "exact": false
+ },
+ "ka-holenarsipura": {
+  "lat": 12.7852,
+  "lon": 76.2431,
+  "exact": true
+ },
+ "ka-holalkere": {
+  "lat": 14.0429,
+  "lon": 76.185,
+  "exact": true
+ },
+ "ka-hiriyur": {
+  "lat": 14.2128,
+  "lon": 76.0805,
+  "exact": true
+ },
+ "ka-hoskote": {
+  "lat": 13.073,
+  "lon": 77.7921,
+  "exact": true
+ },
+ "ka-honnali": {
+  "lat": 14.239,
+  "lon": 75.6457,
+  "exact": true
+ },
+ "ka-hunsur": {
+  "lat": 12.2259,
+  "lon": 76.8913,
+  "exact": true
+ },
+ "ka-kolar": {
+  "lat": 13.1377,
+  "lon": 78.13,
+  "exact": true
+ },
+ "ka-kanakapura": {
+  "lat": 12.545,
+  "lon": 77.4199,
+  "exact": true
+ },
+ "ka-koppal": {
+  "lat": 15.3452,
+  "lon": 76.1548,
+  "exact": true
+ },
+ "ka-k-r-nagar": {
+  "lat": 12.4386,
+  "lon": 76.3837,
+  "exact": true
+ },
+ "ka-mandya": {
+  "lat": 12.5223,
+  "lon": 76.8975,
+  "exact": true
+ },
+ "ka-maddur": {
+  "lat": 12.5828,
+  "lon": 77.0429,
+  "exact": true
+ },
+ "ka-kollegal": {
+  "lat": 12.1545,
+  "lon": 77.1105,
+  "exact": true
+ },
+ "ka-mangaluru": {
+  "lat": 12.8698,
+  "lon": 74.843,
+  "exact": true
+ },
+ "ka-mulbagal": {
+  "lat": 13.166,
+  "lon": 78.3927,
+  "exact": true
+ },
+ "ka-moodigere": {
+  "lat": 13.1333,
+  "lon": 75.6419,
+  "exact": true
+ },
+ "ka-koppa": {
+  "lat": 13.5137,
+  "lon": 75.9561,
+  "exact": true
+ },
+ "ka-nagamangala": {
+  "lat": 12.8196,
+  "lon": 76.7542,
+  "exact": true
+ },
+ "ka-nanjangud": {
+  "lat": 12.1176,
+  "lon": 76.684,
+  "exact": true
+ },
+ "ka-sakaleshpura": {
+  "lat": 12.9434,
+  "lon": 75.7862,
+  "exact": true
+ },
+ "ka-santhesargur": {
+  "lat": 12.3072,
+  "lon": 76.6497,
+  "exact": false
+ },
+ "ka-somvarpet": {
+  "lat": 12.597,
+  "lon": 75.8496,
+  "exact": true
+ },
+ "ka-tarikere": {
+  "lat": 13.7095,
+  "lon": 75.8138,
+  "exact": true
+ },
+ "ka-sindhanur": {
+  "lat": 15.7686,
+  "lon": 76.755,
+  "exact": true
+ },
+ "ka-srinivasapur": {
+  "lat": 13.3401,
+  "lon": 78.2117,
+  "exact": true
+ },
+ "ka-tiptur": {
+  "lat": 13.2563,
+  "lon": 76.4777,
+  "exact": true
+ },
+ "ka-shimogga-theertahalli": {
+  "lat": 13.9316,
+  "lon": 75.5679,
+  "exact": false
+ },
+ "kl-adimali": {
+  "lat": 10.0144,
+  "lon": 76.9555,
+  "exact": true
+ },
+ "kl-anchal-vfpck": {
+  "lat": 8.9281,
+  "lon": 76.9098,
+  "exact": true
+ },
+ "kl-ernakulam": {
+  "lat": 9.9837,
+  "lon": 76.274,
+  "exact": true
+ },
+ "kl-errattayar-vfpck": {
+  "lat": 9.8939,
+  "lon": 76.7222,
+  "exact": false
+ },
+ "kl-attingal": {
+  "lat": 8.6986,
+  "lon": 76.8134,
+  "exact": true
+ },
+ "kl-anyara-eec": {
+  "lat": 8.4855,
+  "lon": 76.9492,
+  "exact": false
+ },
+ "kl-kollam": {
+  "lat": 8.8871,
+  "lon": 76.5907,
+  "exact": true
+ },
+ "kl-kattakada": {
+  "lat": 8.5042,
+  "lon": 77.0803,
+  "exact": true
+ },
+ "kl-kaliyanchanda": {
+  "lat": 8.8811,
+  "lon": 76.5847,
+  "exact": false
+ },
+ "kl-ettumanoor-vfpck": {
+  "lat": 9.67,
+  "lon": 76.57,
+  "exact": true
+ },
+ "kl-kunnamangalam-vfpck": {
+  "lat": 11.3046,
+  "lon": 75.8777,
+  "exact": true
+ },
+ "kl-kuthuparambu": {
+  "lat": 11.8298,
+  "lon": 75.5653,
+  "exact": true
+ },
+ "kl-malampuzha-vfpck": {
+  "lat": 10.8191,
+  "lon": 76.6652,
+  "exact": true
+ },
+ "kl-mananthavady": {
+  "lat": 11.8032,
+  "lon": 76.0045,
+  "exact": true
+ },
+ "kl-manjeswaram": {
+  "lat": 12.7194,
+  "lon": 74.8861,
+  "exact": true
+ },
+ "kl-moochamkundu-vfpck": {
+  "lat": 10.5717,
+  "lon": 76.8128,
+  "exact": true
+ },
+ "kl-nedumangadu": {
+  "lat": 8.6052,
+  "lon": 77.003,
+  "exact": true
+ },
+ "kl-nedumkandam": {
+  "lat": 9.8404,
+  "lon": 77.1543,
+  "exact": true
+ },
+ "kl-moovattupuzha": {
+  "lat": 9.9831,
+  "lon": 76.5782,
+  "exact": true
+ },
+ "kl-nedumpaikulam-vfpck": {
+  "lat": 8.8811,
+  "lon": 76.5847,
+  "exact": false
+ },
+ "kl-neduvathoor-vfpck": {
+  "lat": 8.8811,
+  "lon": 76.5847,
+  "exact": false
+ },
+ "kl-neyyatinkara": {
+  "lat": 8.3985,
+  "lon": 77.0859,
+  "exact": true
+ },
+ "kl-neyyattinkara-vfpck": {
+  "lat": 8.3985,
+  "lon": 77.0859,
+  "exact": true
+ },
+ "kl-perumatty-vfpck": {
+  "lat": 10.6626,
+  "lon": 76.8026,
+  "exact": true
+ },
+ "kl-rajakkad-vfpck": {
+  "lat": 9.9619,
+  "lon": 77.0903,
+  "exact": true
+ },
+ "kl-parappanangadi-vfpck": {
+  "lat": 11.0464,
+  "lon": 75.8636,
+  "exact": true
+ },
+ "kl-annamanada-vfpck": {
+  "lat": 10.24,
+  "lon": 76.3211,
+  "exact": true
+ },
+ "kl-sasthamkotta": {
+  "lat": 9.044,
+  "lon": 76.6258,
+  "exact": true
+ },
+ "kl-vadakarapathy-vfpck": {
+  "lat": 10.7775,
+  "lon": 76.8506,
+  "exact": true
+ },
+ "kl-vengeri-kozhikode": {
+  "lat": 11.248,
+  "lon": 75.7804,
+  "exact": true
+ },
+ "kl-veloorkkara-vfpck": {
+  "lat": 10.5167,
+  "lon": 76.2167,
+  "exact": false
+ },
+ "kl-kannamangalam-vfpck": {
+  "lat": 11.0754,
+  "lon": 75.9852,
+  "exact": true
+ },
+ "mh-chandrapur": {
+  "lat": 19.9508,
+  "lon": 79.2987,
+  "exact": true
+ },
+ "kl-vallikunnam-vfpck": {
+  "lat": 9.1395,
+  "lon": 76.5828,
+  "exact": true
+ },
+ "mh-amarawati": {
+  "lat": 20.9333,
+  "lon": 77.75,
+  "exact": false
+ },
+ "kl-madikai-vfpck": {
+  "lat": 12.4984,
+  "lon": 74.9896,
+  "exact": false
+ },
+ "mh-chalisgaon": {
+  "lat": 20.4578,
+  "lon": 75.016,
+  "exact": true
+ },
+ "mh-ghoti": {
+  "lat": 19.7164,
+  "lon": 73.6282,
+  "exact": true
+ },
+ "mh-kalmeshwar": {
+  "lat": 21.2374,
+  "lon": 78.9082,
+  "exact": true
+ },
+ "mh-jaysingpur": {
+  "lat": 16.7764,
+  "lon": 74.5536,
+  "exact": true
+ },
+ "mh-islampur": {
+  "lat": 17.0502,
+  "lon": 74.2662,
+  "exact": true
+ },
+ "mh-kolhapur-malkapur": {
+  "lat": 16.6956,
+  "lon": 74.2317,
+  "exact": false
+ },
+ "mh-palus": {
+  "lat": 17.0955,
+  "lon": 74.4516,
+  "exact": true
+ },
+ "mh-parshiwani": {
+  "lat": 21.1463,
+  "lon": 79.0849,
+  "exact": false
+ },
+ "mh-mumbai": {
+  "lat": 19.0758,
+  "lon": 72.9952,
+  "exact": true
+ },
+ "mh-murbad": {
+  "lat": 19.2539,
+  "lon": 73.3899,
+  "exact": true
+ },
+ "mh-pandharpur": {
+  "lat": 17.6769,
+  "lon": 75.3327,
+  "exact": true
+ },
+ "mh-panvel": {
+  "lat": 18.9888,
+  "lon": 73.1101,
+  "exact": true
+ },
+ "mh-pen": {
+  "lat": 18.7373,
+  "lon": 73.096,
+  "exact": true
+ },
+ "mh-premium-krushi-utpanna-bazar-nashik": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "mh-ratnagiri-nachane": {
+  "lat": 16.9934,
+  "lon": 73.2954,
+  "exact": true
+ },
+ "mh-patan": {
+  "lat": 17.3764,
+  "lon": 73.9003,
+  "exact": true
+ },
+ "mh-vasai": {
+  "lat": 19.3607,
+  "lon": 72.7956,
+  "exact": true
+ },
+ "tn-ambasamudram": {
+  "lat": 8.7039,
+  "lon": 77.4475,
+  "exact": true
+ },
+ "mh-rahuri-songaon": {
+  "lat": 19.0946,
+  "lon": 74.7384,
+  "exact": false
+ },
+ "tn-batlagundu": {
+  "lat": 10.1636,
+  "lon": 77.7591,
+  "exact": true
+ },
+ "mh-shrigonda": {
+  "lat": 18.6153,
+  "lon": 74.6989,
+  "exact": true
+ },
+ "tn-kamuthi": {
+  "lat": 9.4086,
+  "lon": 78.3684,
+  "exact": true
+ },
+ "tn-kandiyaperi": {
+  "lat": 8.7274,
+  "lon": 77.6838,
+  "exact": false
+ },
+ "tn-periyar-nagar": {
+  "lat": 11.3343,
+  "lon": 77.7252,
+  "exact": true
+ },
+ "tn-kothagiri": {
+  "lat": 11.423,
+  "lon": 76.8658,
+  "exact": true
+ },
+ "tn-vengamedu": {
+  "lat": 11.024,
+  "lon": 77.7907,
+  "exact": true
+ },
+ "tn-karumanturai": {
+  "lat": 11.6538,
+  "lon": 78.1554,
+  "exact": false
+ },
+ "tn-pallapatti": {
+  "lat": 10.723,
+  "lon": 77.8917,
+  "exact": true
+ },
+ "ts-adilabad": {
+  "lat": 19.6759,
+  "lon": 78.534,
+  "exact": true
+ },
+ "tn-palladam": {
+  "lat": 10.9962,
+  "lon": 77.2836,
+  "exact": true
+ },
+ "tn-tiruthuraipoondi": {
+  "lat": 10.5317,
+  "lon": 79.6401,
+  "exact": true
+ },
+ "tn-valangaiman": {
+  "lat": 10.8898,
+  "lon": 79.3935,
+  "exact": true
+ },
+ "ts-chinnoar": {
+  "lat": 19.672,
+  "lon": 78.5359,
+  "exact": false
+ },
+ "ts-asifabad": {
+  "lat": 19.3585,
+  "lon": 79.2841,
+  "exact": true
+ },
+ "ts-armoor": {
+  "lat": 18.7808,
+  "lon": 78.3112,
+  "exact": true
+ },
+ "ts-chevella": {
+  "lat": 17.3068,
+  "lon": 78.1372,
+  "exact": true
+ },
+ "ts-ibrahimpatnam": {
+  "lat": 17.1953,
+  "lon": 78.6509,
+  "exact": true
+ },
+ "ts-gaddiannaram": {
+  "lat": 17.3637,
+  "lon": 78.524,
+  "exact": true
+ },
+ "ts-gajwel": {
+  "lat": 17.8482,
+  "lon": 78.6829,
+  "exact": true
+ },
+ "ts-hanmarkonda": {
+  "lat": 18.0069,
+  "lon": 79.5579,
+  "exact": true
+ },
+ "ts-jainath": {
+  "lat": 19.7357,
+  "lon": 78.6426,
+  "exact": true
+ },
+ "ts-amangal": {
+  "lat": 16.8499,
+  "lon": 78.5327,
+  "exact": true
+ },
+ "ts-mahabubnagar": {
+  "lat": 16.7435,
+  "lon": 77.9923,
+  "exact": true
+ },
+ "ts-khammam": {
+  "lat": 17.2477,
+  "lon": 80.1437,
+  "exact": true
+ },
+ "ts-laxettipet": {
+  "lat": 19.672,
+  "lon": 78.5359,
+  "exact": false
+ },
+ "ts-pavilion-ground-khammam": {
+  "lat": 17.2465,
+  "lon": 80.15,
+  "exact": true
+ },
+ "ts-madnoor": {
+  "lat": 18.6715,
+  "lon": 78.0988,
+  "exact": false
+ },
+ "ts-karimnagar": {
+  "lat": 18.4392,
+  "lon": 79.1286,
+  "exact": true
+ },
+ "ts-mancharial": {
+  "lat": 18.8762,
+  "lon": 79.445,
+  "exact": true
+ },
+ "ts-ramakrisnapuram": {
+  "lat": 17.2519,
+  "lon": 78.4184,
+  "exact": false
+ },
+ "ts-marapally": {
+  "lat": 17.2519,
+  "lon": 78.4184,
+  "exact": false
+ },
+ "ts-sadasivpet-sangareddy": {
+  "lat": 17.6212,
+  "lon": 77.9503,
+  "exact": true
+ },
+ "ts-sathupalli": {
+  "lat": 17.2497,
+  "lon": 80.869,
+  "exact": true
+ },
+ "ts-shadnagar": {
+  "lat": 17.0672,
+  "lon": 78.2046,
+  "exact": true
+ },
+ "ts-warangal": {
+  "lat": 17.9821,
+  "lon": 79.5971,
+  "exact": true
+ },
+ "ts-sattupalli-ramalayam": {
+  "lat": 17.2497,
+  "lon": 80.869,
+  "exact": true
+ },
+ "ts-shankarapally": {
+  "lat": 17.4532,
+  "lon": 78.1321,
+  "exact": true
+ },
+ "ts-vikarabad": {
+  "lat": 17.3381,
+  "lon": 77.9044,
+  "exact": true
+ },
+ "ts-vantamamidi": {
+  "lat": 17.7053,
+  "lon": 78.6105,
+  "exact": true
+ },
+ "ts-venkateswarnagar": {
+  "lat": 17.0544,
+  "lon": 79.2671,
+  "exact": false
+ },
+ "ka-kundapura": {
+  "lat": 13.6131,
+  "lon": 74.7307,
+  "exact": true
+ },
+ "ka-humanabad": {
+  "lat": 17.908,
+  "lon": 77.5152,
+  "exact": false
+ },
+ "ka-puttur": {
+  "lat": 12.7598,
+  "lon": 75.2017,
+  "exact": true
+ },
+ "ka-srirangapattana": {
+  "lat": 12.4226,
+  "lon": 76.6849,
+  "exact": true
+ },
+ "kl-puthupariyaram-vfpck": {
+  "lat": 10.7732,
+  "lon": 76.6537,
+  "exact": false
+ },
+ "mh-bhivandi": {
+  "lat": 19.3026,
+  "lon": 73.0588,
+  "exact": true
+ },
+ "mh-koregaon": {
+  "lat": 17.6991,
+  "lon": 74.1625,
+  "exact": true
+ },
+ "mh-morshi": {
+  "lat": 21.2799,
+  "lon": 77.9448,
+  "exact": true
+ },
+ "ka-sirsi": {
+  "lat": 14.6207,
+  "lon": 74.8355,
+  "exact": true
+ },
+ "mh-palghar": {
+  "lat": 19.6969,
+  "lon": 72.7654,
+  "exact": true
+ },
+ "mh-jalana": {
+  "lat": 19.841,
+  "lon": 75.8864,
+  "exact": false
+ },
+ "tn-koyambedu": {
+  "lat": 13.0722,
+  "lon": 80.2014,
+  "exact": true
+ },
+ "mh-tuljapur": {
+  "lat": 18.008,
+  "lon": 76.0701,
+  "exact": true
+ },
+ "ts-siddipet-town": {
+  "lat": 18.1018,
+  "lon": 78.852,
+  "exact": true
+ },
+ "ts-ichoda": {
+  "lat": 19.4297,
+  "lon": 78.4528,
+  "exact": true
+ },
+ "mh-ulhasnagar": {
+  "lat": 19.2167,
+  "lon": 73.15,
+  "exact": true
+ },
+ "kl-kanthaloor-vfpck": {
+  "lat": 10.2165,
+  "lon": 77.1955,
+  "exact": true
+ },
+ "ka-bagalkot-bilagi": {
+  "lat": 16.3464,
+  "lon": 75.6191,
+  "exact": true
+ },
+ "ka-gubbi": {
+  "lat": 13.3096,
+  "lon": 76.9401,
+  "exact": true
+ },
+ "ka-madhugiri": {
+  "lat": 13.6603,
+  "lon": 77.2124,
+  "exact": true
+ },
+ "ka-gokak": {
+  "lat": 16.1879,
+  "lon": 74.7776,
+  "exact": true
+ },
+ "ka-bilagi": {
+  "lat": 16.3464,
+  "lon": 75.6191,
+  "exact": true
+ },
+ "mh-amalner": {
+  "lat": 21.0398,
+  "lon": 75.0589,
+  "exact": true
+ },
+ "mh-baramati": {
+  "lat": 18.1517,
+  "lon": 74.5777,
+  "exact": true
+ },
+ "mh-ausa": {
+  "lat": 18.2473,
+  "lon": 76.4993,
+  "exact": true
+ },
+ "mh-fulmbri": {
+  "lat": 20.0901,
+  "lon": 75.4203,
+  "exact": true
+ },
+ "mh-bhagyoday-cotton-and-agri": {
+  "lat": 19.8776,
+  "lon": 75.3423,
+  "exact": false
+ },
+ "mh-indapur": {
+  "lat": 18.1171,
+  "lon": 75.0263,
+  "exact": true
+ },
+ "mh-gevrai": {
+  "lat": 19.2637,
+  "lon": 75.7501,
+  "exact": true
+ },
+ "mh-kada-ashti": {
+  "lat": 18.9892,
+  "lon": 75.7563,
+  "exact": false
+ },
+ "mh-karjat-raigad": {
+  "lat": 18.9128,
+  "lon": 73.3228,
+  "exact": true
+ },
+ "mh-karjat-rashin": {
+  "lat": 19.0946,
+  "lon": 74.7384,
+  "exact": false
+ },
+ "mh-mankamneshwar-farmar-producer-coltd-sanchalit-mank": {
+  "lat": 19.9973,
+  "lon": 73.791,
+  "exact": false
+ },
+ "mh-nandura": {
+  "lat": 20.8342,
+  "lon": 76.4592,
+  "exact": true
+ },
+ "mh-janata-agri-market-dls-agro-infrastructure-pvt-ltd-dist-dhule": {
+  "lat": 20.9013,
+  "lon": 74.7774,
+  "exact": false
+ },
+ "mh-nandurbar": {
+  "lat": 21.3667,
+  "lon": 74.2405,
+  "exact": true
+ },
+ "mh-nira": {
+  "lat": 18.5196,
+  "lon": 73.8554,
+  "exact": false
+ },
+ "mh-pratap-nana-mahale-khajgi-bajar-samiti": {
+  "lat": 20.9013,
+  "lon": 74.7774,
+  "exact": false
+ },
+ "mh-shirur": {
+  "lat": 18.7611,
+  "lon": 74.2095,
+  "exact": true
+ },
+ "mh-pratap-nana-mahale-khajgi-krushi-uttpana-bazar-samati-dhule": {
+  "lat": 20.9013,
+  "lon": 74.7774,
+  "exact": false
+ },
+ "mh-varora": {
+  "lat": 20.2343,
+  "lon": 79.0028,
+  "exact": true
+ },
+ "ts-nizamabad": {
+  "lat": 18.6715,
+  "lon": 78.0988,
+  "exact": true
+ },
+ "mh-suragana": {
+  "lat": 20.5592,
+  "lon": 73.6376,
+  "exact": true
+ },
+ "mh-wardha": {
+  "lat": 20.7393,
+  "lon": 78.5978,
+  "exact": true
+ },
+ "mh-yawal": {
+  "lat": 21.1691,
+  "lon": 75.6994,
+  "exact": true
+ },
+ "ts-nawabpet": {
+  "lat": 16.8971,
+  "lon": 78.0309,
+  "exact": true
+ },
+ "tn-namagiripettai": {
+  "lat": 11.4551,
+  "lon": 78.2682,
+  "exact": true
+ },
+ "ap-chittor": {
+  "lat": 13.2161,
+  "lon": 79.0973,
+  "exact": true
+ },
+ "ap-palamaner": {
+  "lat": 13.2004,
+  "lon": 78.7477,
+  "exact": true
+ },
+ "ap-valmikipuram": {
+  "lat": 13.6343,
+  "lon": 78.6233,
+  "exact": true
+ },
+ "ka-gonikappal": {
+  "lat": 12.1854,
+  "lon": 75.9362,
+  "exact": true
+ },
+ "kl-kalpetta": {
+  "lat": 11.6103,
+  "lon": 76.0828,
+  "exact": true
+ },
+ "kl-sultan-bathery": {
+  "lat": 11.6632,
+  "lon": 76.2596,
+  "exact": true
+ },
+ "kl-sulthanbathery-vfpck": {
+  "lat": 11.6632,
+  "lon": 76.2596,
+  "exact": true
+ },
+ "mh-chikali": {
+  "lat": 20.3439,
+  "lon": 76.3229,
+  "exact": true
+ },
+ "mh-washi-dharashiv": {
+  "lat": 18.535,
+  "lon": 75.803,
+  "exact": true
+ },
+ "ts-kalwakurthy": {
+  "lat": 16.6721,
+  "lon": 78.4881,
+  "exact": true
+ },
+ "mh-shree-sairaj-krushi-market": {
+  "lat": 19.0946,
+  "lon": 74.7384,
+  "exact": false
  }
 }

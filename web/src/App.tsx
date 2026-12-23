@@ -3,6 +3,7 @@ import { Check } from './Check'
 import { How } from './How'
 import { MapPage } from './MapPage'
 import { cropOf, load, type Crop, type Index, type Role } from './data'
+import { currentId } from './names'
 import { LANGUAGES, useWords, type Key, type Lang } from './i18n'
 
 type Page = 'check' | 'map' | 'how'
@@ -18,7 +19,7 @@ function readRoute(): { page: Page; id?: string } {
   }
   if (page === 'map' || page === 'all') return { page: 'map' }
   if (page === 'how' || page === 'test') return { page: 'how' }
-  return { page: 'check', id: page === 'mandi' ? `mh-${id}` : id }
+  return { page: 'check', id: currentId(page === 'mandi' ? `mh-${id}` : id) }
 }
 
 export default function App() {

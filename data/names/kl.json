@@ -1,4 +1,12 @@
 {
+ "kl-adimali": {
+  "local": "അടിമാലി",
+  "at": [
+   10.0144,
+   76.9555
+  ],
+  "source": "OpenStreetMap"
+ },
  "kl-alappuzha": {
   "local": "ആലപ്പുഴ"
  },
@@ -17,13 +25,26 @@
   "source": "Wikipedia"
  },
  "kl-aralamoodu": {
-  "local": "ആറാലുംമൂട്"
+  "local": "ആറാലുംമൂട്",
+  "at": [
+   8.418,
+   77.0586
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-aroor": {
   "local": "അരൂർ"
  },
  "kl-athirampuzha": {
   "local": "അതിരമ്പുഴ"
+ },
+ "kl-attingal": {
+  "local": "ആറ്റിങ്ങൽ",
+  "at": [
+   8.6986,
+   76.8134
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-balarampuram": {
   "local": "ബാലരാമപുരം"
@@ -67,6 +88,14 @@
  "kl-cherthala": {
   "local": "ചേർത്തല"
  },
+ "kl-ernakulam": {
+  "local": "എറണാകുളം",
+  "at": [
+   9.9837,
+   76.274
+  ],
+  "source": "OpenStreetMap"
+ },
  "kl-ettumanoor": {
   "local": "ഏറ്റുമാനൂർ"
  },
@@ -89,6 +118,13 @@
   ],
   "source": "Wikipedia"
  },
+ "kl-kalpetta": {
+  "at": [
+   11.6103,
+   76.0828
+  ],
+  "source": "OpenStreetMap"
+ },
  "kl-kanjangadu": {
   "local": "കാഞ്ഞങ്ങാട്",
   "at": [
@@ -107,6 +143,13 @@
  },
  "kl-kannur": {
   "local": "കണ്ണൂർ"
+ },
+ "kl-kanthaloor-vfpck": {
+  "at": [
+   10.2165,
+   77.1955
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-kattappana": {
   "local": "കട്ടപ്പന",
@@ -134,6 +177,14 @@
    76.647
   ],
   "source": "Wikipedia"
+ },
+ "kl-kollam": {
+  "local": "കൊല്ലം",
+  "at": [
+   8.8871,
+   76.5907
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-kollengode": {
   "local": "കൊല്ലങ്കോട്"
@@ -164,16 +215,58 @@
   "local": "കോട്ടയം"
  },
  "kl-kuruppanthura": {
-  "local": "കുറുപ്പന്തറ"
+  "local": "കുറുപ്പന്തറ",
+  "at": [
+   9.7412,
+   76.5172
+  ],
+  "source": "OpenStreetMap"
+ },
+ "kl-kuthuparambu": {
+  "local": "കൂത്തുപറമ്പ്",
+  "at": [
+   11.8298,
+   75.5653
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-madhavapuram": {
   "local": "മാധവപുരം"
  },
+ "kl-malampuzha-vfpck": {
+  "at": [
+   10.8191,
+   76.6652
+  ],
+  "source": "OpenStreetMap"
+ },
  "kl-manjeri": {
   "local": "മഞ്ചേരി"
  },
+ "kl-manjeswaram": {
+  "local": "മഞ്ചേശ്വരം",
+  "at": [
+   12.7194,
+   74.8861
+  ],
+  "source": "OpenStreetMap"
+ },
  "kl-mannar": {
   "local": "മാന്നാർ"
+ },
+ "kl-moochamkundu-vfpck": {
+  "at": [
+   10.5717,
+   76.8128
+  ],
+  "source": "OpenStreetMap"
+ },
+ "kl-moovattupuzha": {
+  "at": [
+   9.9831,
+   76.5782
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-mukkom": {
   "local": "മുക്കം",
@@ -186,6 +279,21 @@
  "kl-munnar": {
   "local": "മൂന്നാർ"
  },
+ "kl-nedumangadu": {
+  "at": [
+   8.6052,
+   77.003
+  ],
+  "source": "OpenStreetMap"
+ },
+ "kl-nedumkandam": {
+  "local": "നെടുങ്കണ്ടം",
+  "at": [
+   9.8404,
+   77.1543
+  ],
+  "source": "OpenStreetMap"
+ },
  "kl-neeleswaram": {
   "local": "നീലേശ്വരം",
   "at": [
@@ -193,6 +301,14 @@
    75.13
   ],
   "source": "Wikipedia"
+ },
+ "kl-neyyatinkara": {
+  "local": "നെയ്യാറ്റിൻകര",
+  "at": [
+   8.3985,
+   77.0859
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-north-paravur": {
   "local": "വടക്കൻ പറവൂർ",
@@ -222,6 +338,14 @@
  "kl-parappanangadi": {
   "local": "പരപ്പനങ്ങാടി"
  },
+ "kl-parassala": {
+  "local": "പാറശ്ശാല",
+  "at": [
+   8.3429,
+   77.1548
+  ],
+  "source": "OpenStreetMap"
+ },
  "kl-pattambi": {
   "local": "പട്ടാമ്പി"
  },
@@ -240,6 +364,14 @@
    76.2269
   ],
   "source": "Wikipedia"
+ },
+ "kl-perumatty-vfpck": {
+  "local": "പെരുമാട്ടി",
+  "at": [
+   10.6626,
+   76.8026
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-perumbavoor": {
   "local": "പെരുമ്പാവൂർ"
@@ -260,6 +392,36 @@
    75.695
   ],
   "source": "Wikipedia"
+ },
+ "kl-rajakkad-vfpck": {
+  "at": [
+   9.9619,
+   77.0903
+  ],
+  "source": "OpenStreetMap"
+ },
+ "kl-sasthamkotta": {
+  "local": "ശാസ്താംകോട്ട",
+  "at": [
+   9.044,
+   76.6258
+  ],
+  "source": "OpenStreetMap"
+ },
+ "kl-sultan-bathery": {
+  "local": "സുൽത്താൻ ബത്തേരി",
+  "at": [
+   11.6632,
+   76.2596
+  ],
+  "source": "OpenStreetMap"
+ },
+ "kl-sulthanbathery-vfpck": {
+  "at": [
+   11.6632,
+   76.2596
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-taliparamba": {
   "local": "തളിപ്പറമ്പ്"
@@ -306,7 +468,20 @@
   "local": "തൃശ്ശൂർ"
  },
  "kl-vadakarapathy": {
-  "local": "വടകരപ്പതി"
+  "local": "വടകരപ്പതി",
+  "at": [
+   10.7775,
+   76.8506
+  ],
+  "source": "OpenStreetMap"
+ },
+ "kl-vadakarapathy-vfpck": {
+  "local": "വടകരപ്പതി",
+  "at": [
+   10.7775,
+   76.8506
+  ],
+  "source": "OpenStreetMap"
  },
  "kl-vadakkenchery": {
   "local": "വടക്കഞ്ചേരി",

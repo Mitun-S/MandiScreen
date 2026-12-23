@@ -61,6 +61,12 @@ export function newest(rows: Row[], m: Market, commodity: string): Price | null 
   return { price: Math.round(prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2), date: day }
 }
 
+/** Markets the feed names that our pages do not list, so a new market is noticed instead of dropped in silence. */
+export function unlisted(rows: Row[], state: string, places: Set<string>): string[] {
+  const names = rows.filter((r) => r.market && !places.has(`${state.toLowerCase()}-${marketKey(r.market, state)}`)).map((r) => r.market!.trim())
+  return [...new Set(names)].sort()
+}
+
 async function rowsFor(key: string, state: string, commodity: string): Promise<Row[]> {
   const rows: Row[] = []
   for (let offset = 0; ; offset += PAGE) {
@@ -85,13 +91,14 @@ async function rowsFor(key: string, state: string, commodity: string): Promise<R
 
 async function main() {
   const key = (process.env.DATA_GOV_KEY ?? '').trim()
-  const result = { fetchedAt: new Date().toISOString(), source: FEED, note: '', asked: 0, failed: [] as string[], rows: 0, markets: {} as Record<string, Price> }
+  const result = { fetchedAt: new Date().toISOString(), source: FEED, note: '', asked: 0, failed: [] as string[], rows: 0, unlisted: {} as Record<string, string[]>, markets: {} as Record<string, Price> }
   if (!key) {
     result.note = 'DATA_GOV_KEY is not set for this build, so there are no prices from today; the pages use the saved prices.'
   } else {
     const jobs: { crop: string; state: string; feedState: string; markets: Market[] }[] = []
     for (const { crop, markets, states } of published())
-      for (const state of new Set(markets.map((m) => m.state))) {
+      // Every state, also one with no live market now: that is how a market that reports again is noticed.
+      for (const state of states.keys()) {
         const feedState = FEED_STATE[state] ?? states.get(state)
         if (feedState) jobs.push({ crop, state, feedState, markets: markets.filter((x) => x.state === state) })
       }
@@ -109,6 +116,8 @@ async function main() {
           continue
         }
         result.rows += rows.length
+        const extra = unlisted(rows, state, new Set(markets.map((m) => m.place)))
+        if (extra.length) result.unlisted[`${state} ${crop}`] = extra
         for (const m of markets) {
           const p = newest(rows, m, commodity)
           if (p) result.markets[m.id] = p
@@ -120,6 +129,7 @@ async function main() {
     result.note = `${n} markets have a price in the feed now (${result.rows} rows, ${result.asked} state-crop requests, ${result.failed.length} failed). The app shows one only when it is newer than the saved price.`
   }
   writeFileSync(OUT, JSON.stringify(result))
+  for (const [where, names] of Object.entries(result.unlisted)) console.log(`not listed yet, ${where}: ${names.join('; ')}`)
   console.log(`today.json: ${result.note}${result.failed.length ? ` Failed: ${result.failed.join('; ')}` : ''}`)
 }
 

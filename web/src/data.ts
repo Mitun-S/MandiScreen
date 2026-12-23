@@ -6,7 +6,7 @@ export type Crop = (typeof CROPS)[number]
 export const cropOf = (id?: string): Crop => CROPS.find((c) => c !== 'onion' && id?.startsWith(`${c}-`)) ?? 'onion'
 /** look and repeat: wholesale markets. stale: a farmers' market whose price board has not moved. */
 export type Flag = 'look' | 'repeat' | 'stale' | 'normal' | 'weak'
-export type Why = 'steady' | 'still' | 'low' | 'high' | 'normal' | 'repeat' | 'same' | 'up' | 'down' | 'updated' | 'days' | 'middle' | 'stopped'
+export type Why = 'steady' | 'still' | 'low' | 'high' | 'normal' | 'repeat' | 'same' | 'up' | 'down' | 'updated' | 'days' | 'middle' | 'alone' | 'rare'
 export type Verdict = 'low' | 'fair' | 'high' | 'unknown'
 export type Span = { from: string; to: string }
 
@@ -64,13 +64,15 @@ export type Index = {
   asOf: string
   /** Missing for onion. */
   crop?: Crop
-  totals: { rows: number; names: number; markets: number; firstDate: string; lastDate: string; rejected: number }
+  totals: { rows: number; names: number; markets: number; firstDate: string; lastDate: string; rejected: number; stopped: number }
   states: StateInfo[]
   quietLimit: number
   /** Percent of movement nearby after which an unchanged price board counts as out of date. */
   boardLimit: number
   markets: Market[]
 }
+/** A market with no price for over 30 days (pipeline/archive.py): the last thing it reported, and where it is. */
+export type Stopped = Pick<Market, 'id' | 'place' | 'name' | 'local' | 'state' | 'district' | 'districtLocal' | 'kind' | 'label' | 'onion' | 'lat' | 'lon' | 'price' | 'date' | 'days' | 'first'>
 export type Series = { d: string[]; p: number[]; n: (number | null)[] }
 export type Outline = { id: string; name: string; rings: [number, number][][] }
 
@@ -184,12 +186,26 @@ export const FRESH_DAYS = 7
 export const REACH_KM = { farmers: 60, wholesale: 200 }
 
 type Spot = { lat: number; lon: number }
-export const spotOf = (m: Market): Spot | null => (m.lat != null && m.lon != null ? { lat: m.lat, lon: m.lon } : null)
+export const spotOf = (m: Pick<Market, 'lat' | 'lon'>): Spot | null => (m.lat != null && m.lon != null ? { lat: m.lat, lon: m.lon } : null)
 
 export function kmBetween(a: Spot, b: Spot) {
   const rad = Math.PI / 180
   const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2
   return 12742 * Math.asin(Math.sqrt(h))
+}
+
+/** Markets that stopped reporting live in a file of their own, loaded only when one is looked for. */
+export const loadStopped = (crop: Crop) => load<{ markets: Stopped[] }>(`/data/stopped/${crop}.json`).then((x) => x.markets)
+
+/** The nearest markets with a price from the last week, any kind, for a market or state that has none. */
+export function nearestLive(from: Spot, all: Market[], onion: Market['onion'], n = 5) {
+  return all
+    .flatMap((m) => {
+      const there = spotOf(m)
+      return there && m.onion === onion && m.daysOld <= FRESH_DAYS ? [{ market: m, km: Math.round(kmBetween(from, there)) }] : []
+    })
+    .sort((a, b) => a.km - b.km)
+    .slice(0, n)
 }
 
 export type Trip = { bags: number; perKm: number }

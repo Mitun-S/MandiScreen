@@ -69,16 +69,6 @@
   "lat": 13.0302,
   "lon": 76.1745
  },
- "ka-bagalakot": {
-  "place": "ka-bagalakot",
-  "name": "Bagalakot",
-  "state": "KA",
-  "district": "Bagalkot",
-  "kind": "wholesale",
-  "onion": "big",
-  "lat": 16.1793,
-  "lon": 75.6999
- },
  "ka-bagepalli": {
   "place": "ka-bagepalli",
   "name": "Bagepalli",
@@ -198,16 +188,6 @@
   "onion": "big",
   "lat": 13.318,
   "lon": 75.7739
- },
- "ka-mysore-bandipalya": {
-  "place": "ka-mysore-bandipalya",
-  "name": "Mysore (Bandipalya)",
-  "state": "KA",
-  "district": "Mysuru",
-  "kind": "wholesale",
-  "onion": "big",
-  "lat": 12.3052,
-  "lon": 76.6554
  },
  "ka-ramanagara": {
   "place": "ka-ramanagara",
@@ -1339,16 +1319,6 @@
   "lat": 19.8762,
   "lon": 75.3433
  },
- "mh-vashi-new-mumbai": {
-  "place": "mh-vashi-new-mumbai",
-  "name": "Vashi New Mumbai",
-  "state": "MH",
-  "district": "Mumbai",
-  "kind": "wholesale",
-  "onion": "big",
-  "lat": 19.055,
-  "lon": 72.8692
- },
  "mh-vita": {
   "place": "mh-vita",
   "name": "Vita",
@@ -1449,16 +1419,6 @@
   "lat": 17.3606,
   "lon": 78.4741
  },
- "ts-mehndipatnam": {
-  "place": "ts-mehndipatnam",
-  "name": "Mehndipatnam",
-  "state": "TS",
-  "district": "Ranga Reddy",
-  "kind": "farmers",
-  "onion": "big",
-  "lat": 17.1334,
-  "lon": 78.3971
- },
  "ts-miryalguda": {
   "place": "ts-miryalguda",
   "name": "Miryalguda",
@@ -1498,5 +1458,45 @@
   "onion": "big",
   "lat": 17.9375,
   "lon": 78.2117
+ },
+ "ka-bagalkot": {
+  "place": "ka-bagalkot",
+  "name": "Bagalkot",
+  "state": "KA",
+  "district": "Bagalkot",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 16.1793,
+  "lon": 75.6999
+ },
+ "ka-mysuru": {
+  "place": "ka-mysuru",
+  "name": "Mysuru",
+  "state": "KA",
+  "district": "Mysuru",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 12.3052,
+  "lon": 76.6554
+ },
+ "mh-mumbai-onion-potato-market": {
+  "place": "mh-mumbai-onion-potato-market",
+  "name": "Mumbai Onion Potato Market",
+  "state": "MH",
+  "district": "Mumbai",
+  "kind": "wholesale",
+  "onion": "big",
+  "lat": 19.055,
+  "lon": 72.8692
+ },
+ "ts-mehdipatnam": {
+  "place": "ts-mehdipatnam",
+  "name": "Mehdipatnam",
+  "state": "TS",
+  "district": "Ranga Reddy",
+  "kind": "farmers",
+  "onion": "big",
+  "lat": 17.1334,
+  "lon": 78.3971
  }
 }

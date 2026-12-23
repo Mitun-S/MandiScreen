@@ -13,16 +13,19 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
+import archive
 import boards
 import duckdb
 import features as feat
+import names as N
 import next as next_check
 import numpy as np
 import pandas as pd
 import score_markets as smk
 import screen as legacy_s
-from clean import STOPPED_DAYS
-from config import DUCKDB_PATH, PARQUET_DIR, REPEAT_RULE_THRESHOLD, SEED, WEB_DIR
+from config import DATA_DIR, DUCKDB_PATH, PARQUET_DIR, REPEAT_RULE_THRESHOLD, SEED, WEB_DIR
+from score import NEED_QUIET as NEED_DAYS
+from score import unjudged
 
 STATE_INFO = {
     "TN": ("Tamil Nadu", "ta"),
@@ -55,7 +58,7 @@ SOURCE = {
 
 
 def _title_from_slug(slug: str) -> str:
-    """Turn 'ka-binny-mill-ff-v-bengaluru' or 'ap-kurnool' into clean readable title."""
+    """Last resort for a market the feed's own spelling is not stored for: 'ap-kurnool' becomes 'Kurnool'."""
     parts = slug.split("-", 1)
     body = parts[1] if len(parts) == 2 else slug
     return " ".join(w.upper() if len(w) <= 2 and w in {"i", "ii", "ap", "ts"} else w.capitalize() for w in body.split("-"))
@@ -93,17 +96,21 @@ def _build_places_with_district_fallback(
     return places, exact_map
 
 
-def _build_market_meta_lookup(crop: str) -> dict[str, dict[str, Any]]:
-    """Carry over verified names/local scripts from existing data/clean/crops or markets.json."""
-    lookup: dict[str, dict[str, Any]] = {}
-    crop_json = WEB_DATA / "crops" / f"{crop}.json"
-    if crop_json.exists():
-        raw = json.loads(crop_json.read_text(encoding="utf-8"))
-        for m in raw.get("markets", []):
-            lookup[str(m["id"])] = m
-            # Also index by place so renamed variants can reuse local script + districtLocal.
-            lookup.setdefault(f"place:{m['place']}", m)
-    return lookup
+def _read(name: str) -> Any:
+    path = DATA_DIR / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def market_names() -> dict[str, dict[str, Any]]:
+    """{place: {name, label, local}} from the files every crop shares: the feed's own spelling (feed_names.py), onion's cleaned
+    market list, and the hand-checked names in the state's language (data/names)."""
+    out: dict[str, dict[str, Any]] = {p: {"name": v["name"], "label": v.get("label")} for p, v in _read("clean/feed_names.json").items()}
+    for m in _read("clean/markets.json").get("markets", {}).values():
+        out[m["place"]] = {"name": m["name"], "label": m.get("label")}
+    for path in sorted((DATA_DIR / "names").glob("*.json")):
+        for place, v in json.loads(path.read_text(encoding="utf-8")).items():
+            out.setdefault(place, {})["local"] = v.get("local") or None
+    return out
 
 
 def load_crop_panel(con: duckdb.DuckDBPyConnection, crop: str) -> pd.DataFrame:
@@ -266,23 +273,24 @@ def prepare(crop: str, df_raw: pd.DataFrame, base_places: dict[str, dict[str, An
     # Deduplicate market metadata & assign real coordinates (district fallback marked exact=False).
     meta_rows = df_raw.sort_values("date").groupby("id", as_index=False).last()
     places, exact_map = _build_places_with_district_fallback(meta_rows, base_places)
-    prev_lookup = _build_market_meta_lookup(crop)
+    known, districts = market_names(), _read("districts.json")
 
     markets: dict[str, dict[str, Any]] = {}
     for _, r in meta_rows.iterrows():
         ident = str(r["id"])
         st = str(r["state"])
         pl = str(r["place"])
-        prev = prev_lookup.get(ident) or prev_lookup.get(f"place:{pl}") or {}
-        name = prev.get("name") or _title_from_slug(ident.removeprefix(f"{crop}-"))
+        named = known.get(pl, {})
+        district = N.district_name(r["district"])
         markets[ident] = {
             "id": ident,
             "place": pl,
-            "name": name,
-            "local": prev.get("local"),
+            "name": named.get("name") or _title_from_slug(pl),
+            "label": named.get("label"),
+            "local": named.get("local"),
             "state": st,
-            "district": str(r["district"]) or prev.get("district", ""),
-            "districtLocal": prev.get("districtLocal"),
+            "district": district,
+            "districtLocal": districts.get(st, {}).get(district),
             "kind": str(r["kind"]),
             "onion": crop,
         }
@@ -385,13 +393,13 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
     as_of_iso = str(as_of.date())
     first_iso = str(full["date"].min().date())
     web_markets: list[dict[str, Any]] = []
+    stopped: list[dict[str, Any]] = []
     state_stats_web: list[dict[str, Any]] = []
     series_dir = WEB_DATA / "series"
     series_dir.mkdir(parents=True, exist_ok=True)
 
-    # A market whose last price is more than STOPPED_DAYS older than its state's newest price has stopped reporting:
-    # it is listed, but not judged (the same rule as onion in pipeline/clean.py).
-    state_newest = full.groupby("state")["date"].max().to_dict()
+    for old in series_dir.glob(f"{crop}-*.json"):
+        old.unlink()
     for ident, g in full.groupby("id", sort=True):
         g = g.sort_values("date").reset_index(drop=True)
         m = markets[ident]
@@ -416,10 +424,8 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
         drift_val: float | None = None
         need: int | None = None
 
-        if (state_newest[m["state"]] - last["date"]).days > STOPPED_DAYS:
-            flag = "weak"
-            why = ["stopped"]
-        elif m["kind"] == "farmers":
+        near_share = float(g["near"].notna().mean())
+        if m["kind"] == "farmers":
             if ident in board_map:
                 bg = board_map[ident]
                 bl = bg.iloc[-1]
@@ -433,8 +439,8 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
                     why = ["updated"]
             else:
                 flag = "weak"
-                need = max(1, boards.MIN_REPORTS - days_cnt)
-                why = ["days"]
+                need = boards.MIN_REPORTS
+                why = [unjudged(days_cnt, need, near_share)]
         elif ident in latest_scores:
             sc = latest_scores[ident]
             flag = str(sc["flag"])
@@ -443,14 +449,8 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
             why = ["repeat"] if flag == "repeat" else list(sc["why"])
         else:
             flag = "weak"
-            need = max(1, 125 - days_cnt)
-            why = ["days"] if days_old <= 14 else ["stopped"]
-
-        # Overnight spike guard (>=25% 1-day jump).
-        if len(g) >= 2 and g["price"].iloc[-2] > 0:
-            pct_1d = abs(float(last["price"] / g["price"].iloc[-2] - 1.0) * 100.0)
-            if pct_1d >= 25.0 and "spike" not in why:
-                pass  # Frontend & API read quality guards directly from DuckDB metadata.
+            need = NEED_DAYS
+            why = [unjudged(days_cnt, need, near_share)]
 
         # Pick sell-or-wait next lookup matching current verdict.
         nxt_obj = None
@@ -479,6 +479,8 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
             "flag": flag,
             "why": why,
         }
+        if m.get("label"):
+            m_obj["label"] = m["label"]
         if m.get("local"):
             m_obj["local"] = m["local"]
         if m.get("districtLocal"):
@@ -487,6 +489,9 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
             m_obj["lat"] = float(spot["lat"])
             m_obj["lon"] = float(spot["lon"])
             m_obj["exact"] = bool(exact_map.get(pl, False))
+        if archive.is_stopped(days_old):
+            stopped.append(m_obj)
+            continue
         if pd.notna(last["near"]):
             m_obj["near"] = round(float(np.exp(last["near"])), 0)
             m_obj["nearCount"] = int(last["near_count"]) if pd.notna(last["near_count"]) else 0
@@ -547,6 +552,7 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
             "rows": len(full),
             "names": len(web_markets),
             "markets": len(web_markets),
+            "stopped": len(stopped),
             "firstDate": first_iso,
             "lastDate": as_of_iso,
             "rejected": 0,
@@ -554,10 +560,11 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
         "states": state_stats_web,
         "quietLimit": 95,
         "boardLimit": boards.LIMIT,
-        "needDays": 125,
+        "needDays": NEED_DAYS,
         "check": {"boards": board_check, "next": next_summary},
         "markets": web_markets,
     }
+    archive.write(WEB_DATA, crop, as_of_iso, stopped)
     (WEB_DATA / "crops").mkdir(parents=True, exist_ok=True)
     (WEB_DATA / "crops" / f"{crop}.json").write_text(json.dumps(crop_index_obj, separators=(",", ":")), encoding="utf-8")
     return web_markets, as_of_iso, first_iso

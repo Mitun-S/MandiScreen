@@ -1,6 +1,6 @@
 # MandiScreen
 
-**Is today's price fair?** Pick any of 393 onion, 553 tomato, 469 potato or 425 carrot markets in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
+**Is today's price fair?** Pick any of 376 onion, 378 tomato, 309 potato or 291 carrot markets that sent a price in the last 30 days, in six Indian states. MandiScreen tells you if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.
 
 **Live (this repository):** https://mitunsivakumar-mandiscreen.static.hf.space, a free Hugging Face static Space with onion, tomato, potato and carrot, each with its full price history and its own AI, plus today's price from data.gov.in where a market has reported one. GitHub Actions rebuilds it at 12:00 and 17:00 India time ([docs/DEPLOY_FREE.md](docs/DEPLOY_FREE.md)).
 
@@ -42,16 +42,16 @@ It also shows what else could explain the price (rain, supply, repeated reports)
 
 | Feature | Why it matters |
 |---|---|
-| **Sell today or wait?** | At Kangayam today the price is 27% below nearby markets. The last 23 times it was this low, the price was higher 3 to 10 days later 17 times. Each market shows its own past, judged only with what was known on each day. |
+| **Sell today or wait?** | At Kangayam on 22 December 2026 the price was 26% below nearby markets. The last 62 times it was this low, the price was higher 3 to 10 days later 39 times. Each market shows its own past, judged only with what was known on each day. |
 | **Watch list for officials** | One tap on the map lists the markets to check today: boards out of date, repeated prices, quiet prices. Another tap shares the list on WhatsApp. |
 | **Works offline, installs like an app** | Rural signal drops. The last prices stay on the phone, and the site can be added to the home screen. |
-| **Prices up to 15-12-2026** | A new updater adds the newest days in about 3 minutes (`pipeline/update.py`), instead of downloading whole histories again. |
-| **Tomato, potato and carrot** | Every tomato, potato and carrot price the government feed holds for the six states, from 2001 to December 2026: 1.83 million reports (tomato 770,237, potato 543,945, carrot 516,810), downloaded page by page with each state's count checked against the feed's own total. Each crop has its own AI, trained on 2014 to 2024 and tested on 2025 and 2026: tomato judges 366 markets, potato 294, carrot 277 (a market that stopped reporting is listed but not judged, as for onion). The pages are rescored with the saved models on every refresh, without retraining. The onion AI is never reused for other crops. |
+| **Prices up to 22-12-2026** | A new updater adds the newest days in about 3 minutes (`pipeline/update.py`), instead of downloading whole histories again. |
+| **Tomato, potato and carrot** | Every tomato, potato and carrot price the government feed holds for the six states, from 2001 to December 2026: 1.83 million reports (tomato 770,237, potato 543,945, carrot 516,810), downloaded page by page with each state's count checked against the feed's own total. Each crop has its own AI, trained on 2014 to 2024 and tested on 2025 and 2026: tomato judges 365 markets, potato 293, carrot 276. Markets that stopped reporting (132, 126 and 103) are kept out of the lists and the map; searching for one shows when it stopped and the nearest markets that still report. The pages are rescored with the saved models on every refresh, without retraining. The onion AI is never reused for other crops. |
 | **Map for every crop** | The map has its own Onion, Tomato, Potato and Carrot switch, and lists the cheapest markets first for the new crops. |
 | **Was this useful?** | Two buttons on every market. Each answer is stored as an anonymous yes or no with the market, and nothing about the person. The "How it works" page shows the share once at least 10 people have answered. |
 | **Realistic loads** | Farmers at an Uzhavar Sandhai bring small loads, so "extra after transport" starts at 200 kg there, and 1,000 kg at wholesale markets. Both can be changed. |
 
-**Does "Sell today or wait?" mean anything?** Across all markets, after an unusually low price, the price was higher 3 to 10 days later **64%** of the time (2,717 cases). On ordinary days it is 33%. This is the past, not a forecast: stored onions lose weight, and the app says so.
+**Does "Sell today or wait?" mean anything?** Across all markets, after an unusually low price, the price was higher 3 to 10 days later **57%** of the time (7,964 cases). On ordinary days it is 26%. This is the past, not a forecast: stored onions lose weight, and the app says so.
 
 **How are the other crops kept up to date?** `pipeline/crops.py history` downloads a crop's whole history once; `pipeline/ingest_daily.py` adds each new day to the same tables. Tomato rots in days, so "wait" means something else there, and the app says which checks a crop does not have.
 
@@ -59,7 +59,7 @@ It also shows what else could explain the price (rain, supply, repeated reports)
 
 | | Wholesale market | Farmers' market (Uzhavar Sandhai, Rythu Bazar) |
 |---|---|---|
-| In MandiScreen | 204 | 189 |
+| In MandiScreen (onion) | 191 | 185 |
 | How the price is made | Buyers bid | Officials and farmers [post a price each morning](https://agritech.tnau.ac.in/agricultural_marketing/agrimark_Farmers%20market.html), worked out from the wholesale rate |
 | What can go wrong | A few buyers secretly agree | The board is not changed |
 | What we check | Has the price gone **quiet**? (AI) | Is the board **up to date**? |
@@ -72,8 +72,8 @@ Looking for a buyers' ring where nobody bids would be wrong, so we don't.
 
 | Step | What happens | File |
 |---|---|---|
-| Collect | 80,228 price reports from data.gov.in. Arrivals from three state market boards. Rain from Open-Meteo | `fetch.py` `arrivals.py` `rain.py` |
-| Clean | 727 spellings joined into 393 markets. Big and small onions kept apart. 67 impossible rows removed | `clean.py` `names.py` `places.py` |
+| Collect | 224,427 onion price reports since 2025 from data.gov.in. Arrivals from three state market boards. Rain from Open-Meteo | `fetch.py` `arrivals.py` `rain.py` |
+| Clean | 1000 spellings joined into 435 onion markets. Big and small onions kept apart. 315 impossible rows removed | `clean.py` `names.py` `places.py` |
 | Compare | Each price against the 15 nearest markets of the same kind, inside the same state when it has enough of them | `screen.py` |
 | Rule out | Rain, unusual supply, and the same price sent again | `screen.py` `score.py` |
 | Judge | The ensemble for wholesale markets (trained by `train_eval.py`, applied by `score_markets.py`). The board check for farmers' markets | `stack.py` `score_markets.py` `boards.py` |
@@ -119,9 +119,9 @@ Tamil Nadu is not in this table. All its onion markets in the feed are farmers' 
 
 Potato is the weakest: cold-stored potato prices move slowly anyway, so a quiet ring looks much like an ordinary month. Where a state has too few wholesale markets to set its own limit (Tamil Nadu for all three, Andhra Pradesh for potato and carrot), the AI says "not sure" instead of guessing.
 
-**The board check:** a board is out of date when its price stood still for 4 reports or more while nearby boards moved 8% or more and left it behind. In 316 past cases, its next change went the way the others had gone **80%** of the time. For ordinary changes it is 59%.
+**The board check:** a board is out of date when its price stood still for 4 reports or more while nearby boards moved 8% or more and left it behind. In 1,091 past cases, its next change went the way the others had gone **77%** of the time. For ordinary changes it is 57%.
 
-**Are the prices right?** We compared 1,714 of them with a second official source, the state market boards of Karnataka, Maharashtra and Telangana. **98.6%** were the same.
+**Are the prices right?** We compared 1,816 of them with a second official source, the state market boards of Karnataka, Maharashtra and Telangana. **98.7%** were the same.
 
 **We planted these rings ourselves. This shows what MandiScreen can notice. It does not show that any real market is cheating.**
 
@@ -133,21 +133,24 @@ Potato is the weakest: cold-stored potato prices move slowly anyway, so a quiet 
 - **Catch every kind of ring.** When one kind is left out of training, the AI still finds 85% of rings that hold a price, 80% of price ceilings and 65% of those that follow the market slowly, but only 9% of rings that copy the market and pay less. Of two ring shapes it never saw and that shaped none of its design, it finds 99% of a rotating leader and 99% of a price that moves only in fixed steps. A third shape, copying the neighbours a few days late, is found 36% of the time; it is not a blind test any more, because its miss led us to add the lead-lag measurement.
 - **Catch weak rings well.** When a ring cuts price movement by only half, the AI finds 72% of those that copy the market and 54% of those that hold a price.
 - **See a ring that covers a whole region or never stops.** There is nothing normal to compare it with.
-- **Judge every market.** 120 of 422 price series are too short or too patchy, and the app says so.
+- **Judge every market.** 56 of 395 onion price series are too short, too patchy or carry a calculated price, and the app says so.
 - **Know the supply everywhere.** We found no open daily arrivals for Tamil Nadu, Kerala or Andhra Pradesh.
 
 ## Where it works
 
-| State | Markets | With enough data to judge |
-|---|---|---|
-| Tamil Nadu | 178 | 172 |
-| Kerala | 67 | 37 |
-| Karnataka | 31 | 15 |
-| Andhra Pradesh | 2 | 2 |
-| Telangana | 20 | 13 |
-| Maharashtra | 95 | 51 |
+Markets that sent a price in the last 30 days / markets with a verdict. The app says why for each market without one.
 
-The government feed has onion prices from only two markets in Andhra Pradesh. Most of our Tamil Nadu and Kerala history starts between April and June 2026, because the shared key gives only 10 rows a call.
+| State | Onion | Tomato | Potato | Carrot |
+|---|---|---|---|---|
+| Tamil Nadu | 175 / 174 | 187 / 186 | 162 / 160 | 147 / 147 |
+| Kerala | 79 / 71 | 73 / 69 | 62 / 62 | 64 / 64 |
+| Karnataka | 30 / 16 | 33 / 32 | 26 / 21 | 27 / 22 |
+| Andhra Pradesh | 2 / 2 | 11 / 11 | 1 / 1 | 0 / 0 |
+| Telangana | 18 / 12 | 28 / 22 | 22 / 14 | 20 / 13 |
+| Maharashtra | 91 / 64 | 46 / 45 | 36 / 35 | 33 / 30 |
+| **All** | **395 / 339** | **378 / 365** | **309 / 293** | **291 / 276** |
+
+A market that sells big and small onion counts once for each. Andhra Pradesh is nearly empty in the government feed itself; there the app shows the nearest markets across the border. Other official sources were tried and could not be used ([why](docs/DATA_DOWNLOAD_GUIDE.md)). The onion history is complete: 830,549 reports since 2001, equal to the feed's own total in every state (`artifacts/reports/onion_history.json`).
 
 ## What we learned about the data
 

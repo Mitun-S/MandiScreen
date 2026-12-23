@@ -13,9 +13,27 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 421244,
-      "sha256": "6b8380df7fb56f06c7af9542ae0b6da6699742d46962591c0ac06835af5d909b",
-      "rows": 80228,
+      "bytes": 1037475,
+      "sha256": "df54be821ec638e8e1be88ee5df366916c1043193894276f5153d20242bc52ea",
+      "rows": 224427,
+      "range": null
+    },
+    {
+      "id": "agmarknet_onion_history",
+      "path": "data/raw/onion_feed_history.parquet",
+      "licence": "Government Open Data Licence - India",
+      "source": "data.gov.in resource 35985678, whole onion history since 2001, checked against the feed's own totals (artifacts/reports/onion_history.json)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/rename_audit.py",
+        "pipeline/onion_history.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 3583943,
+      "sha256": "e85eb8d6320c5b15d916b9978dff8fe09a29948b46de25d68a7c6516742c33b5",
+      "rows": 830549,
       "range": null
     },
     {
@@ -106,8 +124,8 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 1039320,
-      "sha256": "a36fb4917b0b96bb5d1399f6ff084d7bf305fb8ad8c6c27f50f9bd776f43ba86",
+      "bytes": 1038272,
+      "sha256": "6de3704084d794e53ce9f2b886e0255f95819e56cd1049fdbd3a4eb5be83c5f4",
       "rows": 209077,
       "range": "2014-01-01 to 2024-12-31"
     },
@@ -177,8 +195,8 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 121790,
-      "sha256": "224fb63005d3859b458a039a981c956a0df4580a6aca10f5b8060668482eb2b2",
+      "bytes": 123700,
+      "sha256": "31fa37beabdfa81ad01bb8df912662b09fab54b55b5ea1c6dc164db842d84b6b",
       "rows": 1909,
       "range": null
     },
@@ -213,8 +231,8 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 217031,
-      "sha256": "9266411afc231666e07df319353e4f12959812040af1072669870f88a213f766",
+      "bytes": 324611,
+      "sha256": "c8ad9a745fd8da9bc7f959335b7255810e98f0655f8061cbb96cd7013709669d",
       "rows": null,
       "range": null
     },
@@ -286,25 +304,44 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 30097,
-      "sha256": "6aebe5154283b22a4e218e7dd1acb92adcb605f8d2cbbabfd2430f19c6002160",
+      "bytes": 49556,
+      "sha256": "7632b5e4c0f2d68c38bf4bf95a9eed3c1deebf9b4a2e2b530e7bed6d80eb6fe9",
       "rows": null,
       "range": null
     },
     {
       "id": "local_names",
       "path": "data/names/tn.json",
-      "licence": "Team-made (state marketing board spellings)",
-      "source": "data/names/*.json for 6 states",
+      "licence": "Team-made (state marketing board spellings) + OpenStreetMap (ODbL)",
+      "source": "data/names/*.json for 6 states: checked positions and names in the state's language",
       "present": true,
       "status": "PRESENT",
       "consumers": [
-        "pipeline/score.py"
+        "pipeline/score.py",
+        "pipeline/crop_publish.py",
+        "pipeline/places.py"
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 24349,
-      "sha256": "152532e3b475d5483c1168732f49fc7462797062f689408043d1130db4fb89ad",
+      "bytes": 25563,
+      "sha256": "67524ffeb24b657eaecd12d9b39a401015d4b8413d68b88e1407da40f93ccf7e",
+      "rows": null,
+      "range": null
+    },
+    {
+      "id": "feed_names",
+      "path": "data/clean/feed_names.json",
+      "licence": "Government Open Data Licence - India",
+      "source": "the feed's newest spelling of each market, via pipeline/feed_names.py",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/crop_publish.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 54378,
+      "sha256": "add0b6efdf264e31b9801595144ab6dc54ee7490c855dda011af20ba742e7371",
       "rows": null,
       "range": null
     },
@@ -320,8 +357,8 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 4543,
-      "sha256": "5bea5f022ac1f1bc8babd0aff6c45871de168762b1eea836d8dc336385daf1fd",
+      "bytes": 4997,
+      "sha256": "5e6140d4de9045519b18154ae9fab5536f9653dbf5821ee330b4ad88ef8519df",
       "rows": null,
       "range": null
     },
@@ -356,13 +393,13 @@
         "valid_date": 28464,
         "market_days_after_dedup": 27088
       },
-      "matched_market_days": 20948,
-      "agree_within_2pct": 0.6507,
-      "agree_within_10pct": 0.7193,
+      "matched_market_days": 20975,
+      "agree_within_2pct": 0.6506,
+      "agree_within_10pct": 0.7194,
       "by_crop": {
         "onion": {
-          "n": 11642,
-          "agree_within_2pct": 0.573
+          "n": 11669,
+          "agree_within_2pct": 0.5731
         },
         "potato": {
           "n": 8191,

@@ -58,7 +58,6 @@
   "why.board": "The price board stayed the same {n} times out of 25, while nearby markets changed.",
   "why.days": "Only {n} days of prices so far. We need {need}.",
   "why.middle": "This market sends a calculated price, not the most common one.",
-  "why.stopped": "No price since {date}.",
   "why.notproof": "A reason to ask questions, not proof.",
   "better.sell": "Nearby markets paying more",
   "better.buy": "Nearby markets charging less",
@@ -100,7 +99,7 @@
   "map.open": "See this market",
   "list.count": "{n} markets",
   "list.filter.all": "All",
-  "state.thin": "The government feed has onion prices from only {n} markets here.",
+  "state.thin": "Few markets here send onion prices to the government feed: {n} in the last 30 days.",
   "idea.title": "When buyers secretly agree, a price goes quiet",
   "idea.1": "In an open market, prices move every day.",
   "idea.2": "When a few buyers fix the price, it stops moving freely.",
@@ -184,5 +183,12 @@
   "fb.no": "No",
   "fb.thanks": "Thank you. Your answer helps us improve MandiScreen.",
   "next.note.crop": "This is what happened before, not a promise. Fresh produce loses quality while it waits.",
-  "state.thin.crop": "The government feed has {crop} prices from only {n} markets here."
+  "state.thin.crop": "Few markets here send {crop} prices to the government feed: {n} in the last 30 days.",
+  "gone.title": "This market has stopped reporting",
+  "gone.last": "Its last price was {price}, on {date}. That is not today's price.",
+  "gone.near": "Nearest markets with a recent price",
+  "find.gone": "no price since {date}",
+  "state.none.crop": "No market in {state} has sent a {crop} price to the government feed in the last 30 days. The nearest ones that do:",
+  "why.alone": "Too few nearby markets report on the same days to compare with.",
+  "why.rare": "This market reports too rarely to judge its pattern."
 }

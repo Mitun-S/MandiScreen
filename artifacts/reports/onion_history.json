@@ -1,0 +1,77 @@
+{
+ "since": "2025-01-01",
+ "states": {
+  "AP": {
+   "feedTotal": 30473,
+   "rows": 30473,
+   "failedCalls": 0,
+   "complete": true,
+   "sharedDays": 344,
+   "agree": 1.0,
+   "heldDays": 344,
+   "first": "2001-03-07",
+   "last": "2026-12-22",
+   "markets": 112
+  },
+  "KA": {
+   "feedTotal": 104142,
+   "rows": 104142,
+   "failedCalls": 0,
+   "complete": true,
+   "sharedDays": 5450,
+   "agree": 1.0,
+   "heldDays": 5450,
+   "first": "2001-01-10",
+   "last": "2026-12-22",
+   "markets": 164
+  },
+  "KL": {
+   "feedTotal": 257025,
+   "rows": 257025,
+   "failedCalls": 0,
+   "complete": true,
+   "sharedDays": 11153,
+   "agree": 1.0,
+   "heldDays": 11153,
+   "first": "2002-03-15",
+   "last": "2026-12-22",
+   "markets": 227
+  },
+  "MH": {
+   "feedTotal": 249811,
+   "rows": 249811,
+   "failedCalls": 0,
+   "complete": true,
+   "sharedDays": 19915,
+   "agree": 0.9999,
+   "heldDays": 19915,
+   "first": "2001-02-08",
+   "last": "2026-12-22",
+   "markets": 382
+  },
+  "TN": {
+   "feedTotal": 156176,
+   "rows": 156176,
+   "failedCalls": 0,
+   "complete": true,
+   "sharedDays": 34415,
+   "agree": 1.0,
+   "heldDays": 34415,
+   "first": "2004-05-12",
+   "last": "2026-12-22",
+   "markets": 459
+  },
+  "TS": {
+   "feedTotal": 32922,
+   "rows": 32922,
+   "failedCalls": 0,
+   "complete": true,
+   "sharedDays": 2964,
+   "agree": 1.0,
+   "heldDays": 2964,
+   "first": "2002-06-13",
+   "last": "2026-12-22",
+   "markets": 111
+  }
+ }
+}

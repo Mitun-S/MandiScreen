@@ -4,5 +4,123 @@
  },
  "ap-yerraguntla": {
   "local": "యర్రగుంట్ల"
+ },
+ "ap-b-kothakota-h-q-angallu": {
+  "local": "అంగళ్లు",
+  "at": [
+   13.6294,
+   78.485
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-chittor": {
+  "at": [
+   13.2161,
+   79.0973
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-guramkonda-sub-yard-of-amc-valmikipuram": {
+  "local": "గుర్రంకొండ",
+  "at": [
+   13.7803,
+   78.5891
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-ichapuram": {
+  "at": [
+   19.1127,
+   84.6887
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-kalikiri": {
+  "local": "కలికిరి",
+  "at": [
+   13.6483,
+   78.8024
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-kuppam": {
+  "local": "కుప్పం",
+  "at": [
+   12.7452,
+   78.3443
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-madanapalli": {
+  "local": "మదనపల్లె",
+  "at": [
+   13.5558,
+   78.5015
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-mulakalacheruvu": {
+  "local": "ములకలచెరువు",
+  "at": [
+   13.8146,
+   78.268
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-palamaner": {
+  "local": "పలమనేరు",
+  "at": [
+   13.2004,
+   78.7477
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-pamarru": {
+  "at": [
+   16.3226,
+   80.9606
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-parvathipuram": {
+  "at": [
+   18.7832,
+   83.4279
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-pattikonda": {
+  "local": "పత్తికొండ",
+  "at": [
+   15.3954,
+   77.5014
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-punganur": {
+  "local": "పుంగనూరు"
+ },
+ "ap-v-kota-sub-yard-of-amc-palamaneru": {
+  "local": "వెంకటగిరి కోట",
+  "at": [
+   13.002,
+   78.4869
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-valmikipuram": {
+  "local": "వాల్మీకిపురం",
+  "at": [
+   13.6343,
+   78.6233
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ap-vijayawada": {
+  "at": [
+   16.5192,
+   80.6238
+  ],
+  "source": "OpenStreetMap"
  }
 }

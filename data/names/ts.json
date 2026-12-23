@@ -107,5 +107,129 @@
    79.1288
   ],
   "source": "Wikipedia"
+ },
+ "ts-adilabad": {
+  "local": "ఆదిలాబాద్",
+  "at": [
+   19.6759,
+   78.534
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-armoor": {
+  "at": [
+   18.7808,
+   78.3112
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-chevella": {
+  "local": "చేవెల్ల"
+ },
+ "ts-gaddiannaram": {
+  "local": "గడ్డిఅన్నారం",
+  "at": [
+   17.3637,
+   78.524
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-hanmarkonda": {
+  "at": [
+   18.0069,
+   79.5579
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-ibrahimpatnam": {
+  "local": "ఇబ్రహీంపట్నం",
+  "at": [
+   17.1953,
+   78.6509
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-kalwakurthy": {
+  "local": "కల్వకుర్తి",
+  "at": [
+   16.6721,
+   78.4881
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-mahabubnagar": {
+  "local": "మహబూబ్‌నగర్",
+  "at": [
+   16.7435,
+   77.9923
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-mancharial": {
+  "at": [
+   18.8762,
+   79.445
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-nawabpet": {
+  "at": [
+   16.8971,
+   78.0309
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-pavilion-ground-khammam": {
+  "local": "ఖమ్మం",
+  "at": [
+   17.2465,
+   80.15
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-sadasivpet-sangareddy": {
+  "at": [
+   17.6212,
+   77.9503
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-shadnagar": {
+  "local": "షాద్ నగర్",
+  "at": [
+   17.0672,
+   78.2046
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-shankarapally": {
+  "local": "శంకర్‌పల్లి",
+  "at": [
+   17.4532,
+   78.1321
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-siddipet-town": {
+  "at": [
+   18.1018,
+   78.852
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-vantamamidi": {
+  "at": [
+   17.7053,
+   78.6105
+  ],
+  "source": "OpenStreetMap"
+ },
+ "ts-warangal": {
+  "local": "వరంగల్",
+  "at": [
+   17.9821,
+   79.5971
+  ],
+  "source": "OpenStreetMap"
  }
 }
