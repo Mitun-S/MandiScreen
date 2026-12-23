@@ -1,0 +1,53 @@
+# Download a crop's whole price history from data.gov.in on GitHub's machines. Started by hand; changes nothing in the repository.
+# One job per state, two at a time to stay polite to the feed. Each job leaves <crop>.jsonl.gz and the row counts to check it by.
+name: Download price history
+
+on:
+  workflow_dispatch:
+    inputs:
+      crop:
+        description: onion, tomato, potato or carrot
+        required: true
+        default: onion
+        type: choice
+        options: [onion, tomato, potato, carrot]
+
+permissions:
+  contents: read
+
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { id: AP, name: Andhra Pradesh }
+          - { id: KA, name: Karnataka }
+          - { id: KL, name: Kerala }
+          - { id: MH, name: Maharashtra }
+          - { id: TN, name: Tamil Nadu }
+          - { id: TS, name: Telangana }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download
+        env:
+          DATA_GOV_KEY: ${{ secrets.DATA_GOV_KEY }}
+          CROP: ${{ inputs.crop }}
+          STATE: ${{ matrix.name }}
+        run: |
+          pip install --quiet requests
+          python pipeline/crops.py history --crops "$CROP" --states "$STATE" --per-second 1.5
+          gzip -9 "data/bulk/$CROP/$CROP.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-${{ inputs.crop }}-${{ matrix.id }}
+          path: |
+            data/bulk/${{ inputs.crop }}/*.jsonl.gz
+            data/bulk/${{ inputs.crop }}/*_fetch.json
+          retention-days: 14

@@ -4,6 +4,7 @@ Downloads only. Each crop has its own model (pipeline/train_multicrop.py), train
 model is never reused. The pages are written by pipeline/publish_crops.py.
 
     python pipeline/crops.py history          # every row the feed holds for the six states (2001 onwards), into data/bulk/<crop>/
+    python pipeline/crops.py history --crops onion    # the same for onion (.github/workflows/history.yml runs it on GitHub)
     python pipeline/crops.py fetch --days 5   # the newest days, one state and one day at a time, into data/crops/
     python pipeline/crops.py build            # same as python pipeline/publish_crops.py (needs pipeline/db.py first)
 """
@@ -19,6 +20,8 @@ import fetch
 
 ROOT = Path(__file__).resolve().parent.parent
 CROPS = {"tomato": "Tomato", "potato": "Potato", "carrot": "Carrot"}
+# Onion has its own daily updater (update.py), but its whole history is downloaded the same way as the others.
+HISTORY = {"onion": "Onion", **CROPS}
 RAW = ROOT / "data" / "crops"
 OUT = ROOT / "web" / "public" / "data"
 lock = threading.Lock()
@@ -68,7 +71,7 @@ def fetch_history(crops=("carrot",), states=tuple(fetch.STATES), out=None, per_s
     report = {}
     with ThreadPoolExecutor(threads) as pool:
         for crop in crops:
-            commodity = CROPS[crop]
+            commodity = HISTORY[crop]
             folder = out / crop
             folder.mkdir(parents=True, exist_ok=True)
             tmp = folder / f"{crop}.jsonl.part"
