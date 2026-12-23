@@ -10,6 +10,8 @@ __pycache__/
 .venv/
 .dev.vars
 data/pages/
+artifacts/last_ingest.json
+kept/
 data/*.sqlite-wal
 data/*.sqlite-shm
 data/*.sqlite

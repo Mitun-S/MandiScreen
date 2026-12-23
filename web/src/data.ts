@@ -1,3 +1,5 @@
+import { agedToday } from './age'
+
 export type Role = 'sell' | 'buy'
 /** Every crop has the same checks; each crop's model is trained on its own 2014-2024 prices (pipeline/train_multicrop.py). */
 export const CROPS = ['onion', 'tomato', 'potato', 'carrot'] as const
@@ -31,6 +33,7 @@ export type Market = {
   low: number
   high: number
   date: string
+  /** Days from the price's date to today (web/src/age.ts). */
   daysOld: number
   near?: number
   nearCount?: number
@@ -193,6 +196,9 @@ export function kmBetween(a: Spot, b: Spot) {
   const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2
   return 12742 * Math.asin(Math.sqrt(h))
 }
+
+/** A crop's page, with every price's age counted from today. */
+export const loadIndex = (crop: Crop) => load<Index>(crop === 'onion' ? '/data/index.json' : `/data/crops/${crop}.json`).then((page) => agedToday(page))
 
 /** Markets that stopped reporting live in a file of their own, loaded only when one is looked for. */
 export const loadStopped = (crop: Crop) => load<{ markets: Stopped[] }>(`/data/stopped/${crop}.json`).then((x) => x.markets)

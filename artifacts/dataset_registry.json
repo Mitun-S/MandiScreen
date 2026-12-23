@@ -9,7 +9,7 @@
       "status": "PRESENT",
       "consumers": [
         "pipeline/clean.py",
-        "pipeline/update.py"
+        "pipeline/newest.py"
       ],
       "consumers_verified": true,
       "notes": "",

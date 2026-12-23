@@ -30,7 +30,7 @@ One entry per market and onion type. A market that sells both big and small onio
 | `label` | What the market is called: `Uzhavar Sandhai`, `Rythu Bazar`, `Regulated market`, or missing |
 | `onion` | `big` or `small` |
 | `lat`, `lon`, `exact` | `exact: false` means the district town was used |
-| `price`, `low`, `high`, `date`, `daysOld` | Latest price, rupees per 100 kg |
+| `price`, `low`, `high`, `date`, `daysOld` | Latest price, rupees per 100 kg. `daysOld` counts from `asOf`; the app counts it again from today |
 | `near`, `nearCount`, `nearKm` | Middle price of the nearest markets of the same kind that day, how many, and how far the farthest is |
 | `gapPct`, `usualGapPct` | Today's gap to `near`, and this market's usual gap, in percent |
 | `rank` | Share of earlier days when this market's gap was HIGHER than today. 0.95 = low for this market, 0.05 = high |

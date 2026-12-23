@@ -2,7 +2,7 @@
 
 Static Spaces are free on every Hugging Face account (no card, no PRO). There is no server there, so today's price
 comes from the build: run web/scripts/today.ts with DATA_GOV_KEY before `npm run build` (the GitHub Action
-.github/workflows/deploy-free.yml does all of it twice a day). Votes stay hidden: they need a server with storage.
+.github/workflows/deploy-free.yml does all of it every day). Votes stay hidden: they need a server with storage.
 
 What goes up: the built folder (web/dist: the app, its data for all four crops, today.json) and a Space README.
 Nothing else: no source code, pipeline, models, raw data or .env. The token is read from HF_TOKEN or

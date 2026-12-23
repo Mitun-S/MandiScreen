@@ -11,7 +11,7 @@ COLUMNS = ["Arrival_Date", "State", "District", "Market", "Variety", "Grade", "M
 
 def main():
     frames = [pd.read_csv(PACKED, dtype=str, keep_default_na=False)] if PACKED.exists() else []
-    for path in [*sorted((ROOT / "data" / "pages").glob("*/rows.jsonl")), ROOT / "data" / "raw" / "onion.jsonl"]:
+    for path in [*sorted((ROOT / "data" / "pages").glob("*/rows.jsonl")), ROOT / "data" / "pages" / "onion.jsonl", ROOT / "data" / "raw" / "onion.jsonl"]:
         if path.exists():
             with open(path, encoding="utf-8") as f:
                 rows = [json.loads(line) for line in f if line.endswith("}\n")]

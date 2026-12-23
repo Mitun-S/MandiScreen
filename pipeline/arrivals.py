@@ -8,7 +8,12 @@ Two uses: a big or small supply is an innocent reason for a low or high price, a
 source to check our prices against. We found no open daily arrivals for Tamil Nadu, Kerala or Andhra Pradesh.
 
     python pipeline/arrivals.py           # download what is missing, then build data/arrivals/arrivals.csv
+    python pipeline/arrivals.py --fresh   # ask again for the last two months and Maharashtra's week (the daily refresh)
+
+arrivals.csv keeps every day it ever held, because Maharashtra shows only the last week. A site that does not answer leaves
+its old page in place: arrivals only explain a price, so their absence never stops a refresh.
 """
+import datetime as dt
 import html
 import re
 import sys
@@ -25,7 +30,7 @@ AGENT = {"User-Agent": "price-data-fetch/1.0"}
 KA_URL = "https://krama.karnataka.gov.in/Reports/DateWiseReport"
 TS_URL = "http://183.82.5.184/tgmarketing/DailyArrivalsnPricesBetweenDates.aspx"
 MH_URL = "https://www.msamb.com/ApmcDetail/DataGridBind?commodityCode=08035&apmcCode=null"
-MONTHS = [(2026, 10), (2026, 11), (2026, 12)]
+KEEP_MONTHS = 3
 
 
 def hidden(page):
@@ -44,30 +49,55 @@ def table_rows(page):
         yield [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S | re.I)]
 
 
-def download():
+def last_months(now, count=KEEP_MONTHS):
+    return [((now.year * 12 + now.month - 1 - i) // 12, (now.year * 12 + now.month - 1 - i) % 12 + 1) for i in reversed(range(count))]
+
+
+def save(path, get, looks_right):
+    """Replace the saved page only with a real answer."""
+    try:
+        text = get()
+    except requests.RequestException as problem:
+        print(f"  {path.name}: no answer ({type(problem).__name__}), the saved page stays", flush=True)
+        return
+    if looks_right(text):
+        path.write_text(text, encoding="utf-8")
+    else:
+        print(f"  {path.name}: the answer has no price table, the saved page stays", flush=True)
+    time.sleep(3)
+
+
+def download(fresh=False, now=None):
+    now = now or dt.date.today()
     RAW.mkdir(parents=True, exist_ok=True)
     web = requests.Session()
     web.headers.update(AGENT)
-    for year, month in MONTHS:
-        path = RAW / f"ka-{year}-{month:02}.html"
-        if not path.exists():
+    has_days = lambda text: bool(re.search(r"\d{2}[/-]\d{2}[/-]\d{4}\s*<", text)) and len(text) > 5000  # noqa: E731
+    months = last_months(now)
+    for year, month in months:
+        again = fresh and (year, month) in months[-2:]
+
+        def karnataka(year=year, month=month):
             form = hidden(web.get(KA_URL, timeout=60).text)
             form.update({"_ctl0:MainContent:ddlmonth": str(month), "_ctl0:MainContent:ddlyear": str(year), "_ctl0:MainContent:ddlcommodity": "23",
                          "_ctl0:MainContent:ddlmarket": "AllMarkets", "_ctl0:MainContent:viewreport": "View Report"})
-            path.write_text(web.post(KA_URL, data=form, timeout=90).text, encoding="utf-8")
-            time.sleep(3)
-        path = RAW / f"ts-{year}-{month:02}.html"
-        if not path.exists():
-            last = pd.Period(f"{year}-{month:02}").days_in_month
+            return web.post(KA_URL, data=form, timeout=90).text
+
+        def telangana(year=year, month=month):
+            last = min(pd.Period(f"{year}-{month:02}").end_time.date(), now)
             form = hidden(web.get(TS_URL, timeout=60).text)
             box = "ctl00$ContentPlaceHolder1$"
-            form.update({"__EVENTTARGET": "", "__EVENTARGUMENT": "", box + "txtDate1": f"01-{month:02}-{year}", box + "txtDate2": f"{min(last, 12) if (year, month) == (2026, 12) else last:02}-{month:02}-{year}",
+            form.update({"__EVENTTARGET": "", "__EVENTARGUMENT": "", box + "txtDate1": f"01-{month:02}-{year}", box + "txtDate2": last.strftime("%d-%m-%Y"),
                          box + "ddlCommodity": "55", box + "btnShow": "Show"})
-            path.write_text(web.post(TS_URL, data=form, timeout=90).text, encoding="utf-8")
-            time.sleep(3)
+            return web.post(TS_URL, data=form, timeout=90).text
+
+        for state, get in (("ka", karnataka), ("ts", telangana)):
+            path = RAW / f"{state}-{year}-{month:02}.html"
+            if again or not path.exists():
+                save(path, get, has_days)
     path = RAW / "mh-latest.html"
-    if not path.exists() or "--fresh" in sys.argv:
-        path.write_text(web.get(MH_URL, timeout=60, headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.msamb.com/ApmcDetail/APMCPriceInformation"}).text, encoding="utf-8")
+    if fresh or not path.exists():
+        save(path, lambda: web.get(MH_URL, timeout=60, headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.msamb.com/ApmcDetail/APMCPriceInformation"}).text, has_days)
 
 
 def number(text):
@@ -111,6 +141,13 @@ def parse():
     t = pd.DataFrame(rows, columns=["state", "market", "date", "variety", "tonnes", "low", "high", "modal"])
     t["date"] = pd.to_datetime(t.date, format="%d/%m/%Y")
     return t
+
+
+def keep_old_days(held, new):
+    """Add the market-days the sites no longer show. A market-day in both comes from the new page, whole."""
+    seen = set(zip(new.state, new.market, new.date))
+    gone = [key not in seen for key in zip(held.state, held.market, held.date)]
+    return pd.concat([held[gone], new], ignore_index=True)
 
 
 def match(t, ours):
@@ -161,8 +198,10 @@ def summarise(t):
 
 
 def main():
-    download()
+    download(fresh="--fresh" in sys.argv)
     t = parse()
+    if OUT.exists():
+        t = keep_old_days(pd.read_csv(OUT, parse_dates=["date"]), t)
     t.to_csv(OUT, index=False)
     print(t.groupby("state").agg(rows=("date", "size"), markets=("market", "nunique"), first=("date", "min"), last=("date", "max")).to_string())
     result, pairs = summarise(t)

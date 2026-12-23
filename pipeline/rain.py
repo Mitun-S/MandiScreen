@@ -26,9 +26,13 @@ def main():
             except (requests.RequestException, ValueError, AssertionError):
                 continue
         else:
-            raise SystemExit("the rain service did not answer")
+            print(f"no answer for {len(part)} places; their earlier rain stays", flush=True)  # rain only explains a price
+            continue
         for (a, b), r in zip(part, body):
             rain[f"{a},{b}"] = {d: round(mm or 0, 1) for d, mm in zip(r["daily"]["time"], r["daily"]["precipitation_sum"])}
+    # Days older than the service's window are kept from earlier runs, so a price from two months ago still has its rain.
+    held = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    rain = {spot: dict(sorted({**held.get(spot, {}), **rain.get(spot, {})}.items())) for spot in (f"{a},{b}" for a, b in spots) if spot in held or spot in rain}
     OUT.write_text(json.dumps(rain), encoding="utf-8")
     total = {k: sum(list(v.values())[-15:]) for k, v in rain.items()}
     print(len(spots), "places; wettest over 15 days:", sorted(total.items(), key=lambda kv: -kv[1])[:4])

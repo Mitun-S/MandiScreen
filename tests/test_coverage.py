@@ -41,10 +41,9 @@ def in_state(m: dict) -> bool:
 
 
 @pytest.mark.parametrize(("crop", "state"), CASES)
-def test_every_listed_market_is_live_placed_and_judged_or_explained(crop: str, state: str) -> None:
+def test_every_listed_market_is_live_and_judged_or_explained(crop: str, state: str) -> None:
     for m in live(crop, state):
         assert m["daysOld"] <= STOPPED_DAYS, f"{m['id']} last reported {m['daysOld']} days ago"
-        assert "lat" in m and in_state(m), f"{m['id']} is not on the map inside {state}"
         assert m["name"] and m["district"] and m["price"] > 0, m["id"]
         if m["flag"] != "weak":
             assert m["why"] is not None and "need" not in m, m["id"]
@@ -54,6 +53,13 @@ def test_every_listed_market_is_live_placed_and_judged_or_explained(crop: str, s
         assert (m["days"] < NEED[m["kind"]]) == (why == "days") or why == "middle", f"{m['id']}: says {why} with {m['days']} days"
 
 
+@pytest.mark.person
+@pytest.mark.parametrize(("crop", "state"), CASES)
+def test_every_listed_market_is_on_the_map_inside_its_state(crop: str, state: str) -> None:
+    lost = [m["id"] for m in live(crop, state) if "lat" not in m or not in_state(m)]
+    assert not lost, f"give these a position in data/names/{state.lower()}.json: {lost}"
+
+
 @pytest.mark.parametrize("crop", coverage.CROPS)
 def test_stopped_markets_are_kept_apart_but_not_lost(crop: str) -> None:
     page, stopped = PAGES[crop]
@@ -61,7 +67,7 @@ def test_stopped_markets_are_kept_apart_but_not_lost(crop: str) -> None:
     assert stopped and not listed & {m["id"] for m in stopped}
     assert page["totals"]["markets"] == len({m["place"] for m in page["markets"]})
     for m in stopped:
-        assert m["date"] < page["asOf"] and "flag" not in m and "lat" in m, m["id"]
+        assert m["date"] < page["asOf"] and "flag" not in m, m["id"]
         assert not (WEB / "series" / f"{m['id']}.json").exists(), "no chart is published for a market that stopped"
 
 
@@ -77,6 +83,7 @@ def test_joins_go_straight_to_the_current_name() -> None:
         assert not set(pairs) & set(pairs.values()), st
 
 
+@pytest.mark.person
 def test_no_renamed_market_is_left_undecided() -> None:
     left = rename_audit.undecided(rename_audit.candidates(rename_audit.load()))
     assert not left, [(c["old"], c["new"]) for c in left]

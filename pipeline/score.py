@@ -20,7 +20,7 @@ LANGUAGE = {"TN": "ta", "KL": "ml", "KA": "kn", "AP": "te", "TS": "te", "MH": "m
 ORDER = ["TN", "KL", "KA", "AP", "TS", "MH"]
 NEED_QUIET = s.BLOCK * s.MIN_BLOCKS
 THIN = 5              # a state with fewer markets than this gets a note
-SHOW_FROM = "2025-12-01"
+SHOW_DAYS = 365          # a market's chart shows the last year, as for the other crops
 
 
 def pct(log_gap):
@@ -135,7 +135,7 @@ def main():
         if m["place"] in supply["markets"] and m["onion"] == "big":
             item["arrivals"] = supply["markets"][m["place"]]
         items.append({k: v for k, v in item.items() if v is not None})
-        show = g[g.date >= SHOW_FROM]
+        show = g[g.date > newest - pd.Timedelta(days=SHOW_DAYS)]
         (series / f"{ident}.json").write_text(json.dumps({"d": [str(d.date()) for d in show.date], "p": [round(float(x)) for x in show.price],
                                                           "n": [None if pd.isna(x) else round(float(np.exp(x))) for x in show.near]}, separators=(",", ":")), encoding="utf-8")
     t = pd.DataFrame([{"state": i["state"], "place": i["place"], "flag": i["flag"]} for i in items])

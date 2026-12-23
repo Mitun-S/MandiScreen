@@ -49,7 +49,7 @@ class Dataset:
 DATASETS: tuple[Dataset, ...] = (
     Dataset("agmarknet_onion_daily", "data/raw/onion.csv.gz", "Government Open Data Licence - India",
             "data.gov.in resource 35985678 (Variety-wise Daily Market Prices)",
-            (("pipeline/clean.py", "onion.csv.gz"), ("pipeline/update.py", "onion.csv.gz"))),
+            (("pipeline/clean.py", "onion.csv.gz"), ("pipeline/newest.py", "onion.csv.gz"))),
     Dataset("agmarknet_onion_history", "data/raw/onion_feed_history.parquet", "Government Open Data Licence - India",
             "data.gov.in resource 35985678, whole onion history since 2001, checked against the feed's own totals (artifacts/reports/onion_history.json)",
             (("pipeline/rename_audit.py", "onion_feed_history.parquet"), ("pipeline/onion_history.py", "onion_feed_history.parquet"))),

@@ -61,9 +61,10 @@ def test_blocked_run_is_recorded(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
         assert conn.execute("SELECT status FROM ingestion_runs").fetchall() == [("BLOCKED",)]
 
 
-@pytest.mark.parametrize(("stats", "open_"), [({"ok": 10, "failed": 0}, False), ({"ok": 4, "failed": 6}, True), ({}, False)])
-def test_circuit_breaker(stats: dict[str, int], open_: bool) -> None:
-    assert ingest_daily.breaker_open(stats) is open_
+@pytest.mark.parametrize(("failed", "open_"), [([], False), (["Kerala"], False), (["Kerala", "Keralam", "Karnataka"], True)])
+def test_circuit_breaker(failed: list[str], open_: bool) -> None:
+    assert ingest_daily.breaker_open({"onion": {"asked": 7, "failed": failed}}) is open_
+    assert ingest_daily.breaker_open({}), "nothing asked is not a good run"
 
 
 @pytest.mark.parametrize(("ratio", "label"), [(2.0, "small"), (1.2, "big"), (1.5, "")])

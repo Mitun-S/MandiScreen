@@ -8,17 +8,25 @@ data.gov.in where a market has reported one.
 
 | Step | Where | What |
 |---|---|---|
+| New prices, verdicts and charts | GitHub Actions, every evening | `pipeline/ingest_daily.py` fetches the newest days of all four crops, scores them with the saved models and rebuilds every page. `pipeline/keep.py` and the data tests check the result. |
+| Memory | Private GitHub Release `data-latest` | The grown price data and the last good pages, carried from run to run, so git does not grow every day. The copies in git are the fallback. |
 | Today's prices | GitHub Actions (or your computer) | `web/scripts/today.ts` asks data.gov.in once per state and crop (6 x 4) with your `DATA_GOV_KEY`, keeps only the markets the site publishes (the same rules as `server/site.py /api/live`) and writes `data/today.json`. The key stays on the build machine. |
 | Build | same | `npm run build` (the app with its saved data for every crop and state). |
 | Host 1 | Hugging Face static Space | `deploy/hf_static.py` uploads only the built site. Free on every account. |
 | Host 2 (optional) | Cloudflare Pages | The same build plus `web/functions`: today's price is also asked for live, and votes can be kept in Cloudflare KV. Free plan, no card. |
-| Refresh | GitHub Actions, 12:00 and 17:00 India time | `.github/workflows/deploy-free.yml` repeats all of the above. A host whose secrets are missing is skipped. |
+| Refresh | GitHub Actions, set for 12:00, 17:00 (light) and 21:00 (full) India time; GitHub often starts up to an hour or more late | `.github/workflows/deploy-free.yml`. A host whose secrets are missing is skipped. |
+
+**When something fails.** If data.gov.in leaves more than a quarter of the questions unanswered, if a crop's newest day would
+go back, if a crop would lose more than 15% of its markets, or if a data test fails, the evening run stops before
+publishing. The last good site stays up, GitHub emails you, and the next run tries the whole refresh again. A smaller gap
+(say, one state) is published as it is and caught up the next day. A new market without a position, or a new spelling that
+may be an old market, is reported as a warning in the run and does not hold the site back.
 
 The page says **New today: ₹…/kg** only for a price from today; a price from an earlier build says
 **New price on <date>**. The "Was this useful?" buttons appear only where votes can be kept (Cloudflare with KV, or the
 server version), never on the Hugging Face static site.
 
-## 1. Turn on the twice-daily refresh (once)
+## 1. Turn on the refresh (once)
 
 The workflow needs two repository secrets. Add them on GitHub: **Mitun-S/MandiScreen → Settings → Secrets and
 variables → Actions → New repository secret**, or from this folder with the GitHub CLI (each command asks you to paste
@@ -42,8 +50,9 @@ Then run it once: **Actions → Deploy free website → Run workflow**, or:
 gh workflow run deploy-free.yml --repo Mitun-S/MandiScreen
 ```
 
-Each run takes about 3 minutes of GitHub's free Actions time (about 3 hours a month at two runs a day, well inside
-the free allowance for private repositories).
+`auto` (the default) does the full refresh only when it is needed; choose `-f mode=full` to force one.
+
+A light run takes about 4 minutes of GitHub's free Actions time. The full run is longer, as it rebuilds every page.
 
 ## 2. Deploy by hand from your computer (any time)
 

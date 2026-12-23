@@ -146,8 +146,10 @@ def merge_recent_days(crop: str, src: Path | None = None) -> dict[str, Any]:
     out = PARQUET_DIR / f"feed_panel_{crop}.parquet"
     if not src.exists() or not out.exists():
         return {"skipped": True}
-    new = feed_rows_to_daily(src, crop)
     old = pd.read_parquet(out)
+    if not src.stat().st_size:
+        return {"rows_before": len(old), "rows_after": len(old), "added": 0, "date_max": str(old["date"].max().date())}
+    new = feed_rows_to_daily(src, crop)
     merged = pd.concat([old, new], ignore_index=True).drop_duplicates(["id", "date"], keep="last").sort_values(["id", "date"], ignore_index=True)
     merged.to_parquet(out, index=False, compression="zstd")
     return {"rows_before": len(old), "rows_after": len(merged), "added": len(merged) - len(old), "date_max": str(merged["date"].max().date())}

@@ -35,7 +35,7 @@ function recentOf(m: Market, s: Series) {
 }
 
 export function Check({ index, id, role, setRole, crop, crops, setCrop }: { index: Index; id?: string; role: Role; setRole: (r: Role) => void; crop: Crop; crops: Crop[]; setCrop: (c: Crop) => void }) {
-  const { t, lang } = useWords()
+  const { t, lang, day } = useWords()
   const [start] = useState(() => storyMarket(index))
   const word = (c: Crop) => (lang === 'en' ? t(`crop.${c}` as Key).toLowerCase() : t(`crop.${c}` as Key))
   const [chosen, setTrip] = useState<Trip | null>(null)
@@ -56,7 +56,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
       <section className="hero">
         <div>
           <h1>{crop === 'onion' ? t('hero.title') : t('hero.crop', { crop: word(crop) })}</h1>
-          <p>{crop === 'onion' ? t('hero.sub', { n: index.totals.markets }) : t('hero.sub.crop', { n: index.totals.markets, s: index.states.filter((x) => x.markets > 0).length })}</p>
+          <p>{crop === 'onion' ? t('hero.sub', { n: index.totals.markets }) : t('hero.sub.crop', { n: index.totals.markets, s: index.states.filter((x) => x.markets > 0).length })} · {t('foot.saved', { date: day(index.asOf) })}</p>
         </div>
         <RoleSwitch role={role} setRole={setRole} />
         <CropSwitch crop={crop} crops={crops} setCrop={setCrop} />

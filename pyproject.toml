@@ -33,4 +33,5 @@ explicit_package_bases = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-p no:cacheprovider"
+markers = ["person: a new market or name needs a person's decision; the daily refresh reports these and still publishes"]
 filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

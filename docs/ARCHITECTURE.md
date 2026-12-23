@@ -29,8 +29,13 @@ Short reference for anyone extending the project. Details live in the code and i
    Markets silent for over 30 days go to `web/public/data/stopped/` (`pipeline/archive.py`), and `pipeline/coverage.py` counts
    every crop and state from the published pages.
    `pipeline/enam.py` joins the Ministry's eNAM lists (data.gov.in) and measures the eNAM slice.
-   `pipeline/refresh.py` runs the whole chain and the tests; `pipeline/ingest_daily.py` fetches new days, merges them into
-   the crop panels and records each run.
+   `pipeline/refresh.py` runs the whole chain and the tests; `pipeline/ingest_daily.py` fetches the newest days of
+   all four crops (`pipeline/newest.py`: from 10 days ago, or from the last day held when a state was missed), merges them,
+   rebuilds the pages with the saved models and records each run.
+   On GitHub this happens every evening (`.github/workflows/deploy-free.yml`). `pipeline/keep.py` carries the grown data and
+   the last good pages from run to run in the private release `data-latest`, on top of the copies in git, and refuses to
+   publish pages that go back in time or lose more than 15% of a crop's markets. Pages made by other code or data than the
+   current commit are rebuilt by themselves. The app counts a price's age from today (`web/src/age.ts`).
 5. Today the web app reads those JSON files (`web/public/data/`), kept offline by its service worker. Online it is a free Hugging Face static Space: today's prices are fetched at
    build time by `web/scripts/today.ts` (`docs/DEPLOY_FREE.md`). Where a server can run, `server/site.py`
    serves the app plus `/api/live` (today's price) and `/api/feedback` (votes, only with lasting storage). Phase 4 adds the

@@ -36,11 +36,12 @@ def run(cmd: list[str]) -> None:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--retrain", action="store_true")
+    ap.add_argument("--fresh", action="store_true", help="ask the state market boards for their newest arrivals too (the daily job)")
     ap.add_argument("--no-tests", action="store_true")
     args = ap.parse_args(argv)
     steps = DATA_STEPS + (TRAIN_STEPS if args.retrain else []) + PUBLISH_STEPS
     for step in steps:
-        run([sys.executable, str(Path("pipeline") / step)])
+        run([sys.executable, str(Path("pipeline") / step), *(["--fresh"] if args.fresh and step == "arrivals.py" else [])])
     if not args.no_tests:
         run([sys.executable, "-m", "pytest", "-q", "tests"])
         run(["node", "--test", "tests/names.test.mjs"])

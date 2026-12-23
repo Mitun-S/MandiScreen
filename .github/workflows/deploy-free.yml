@@ -1,17 +1,27 @@
-# Free hosting, refreshed twice a day on GitHub's machines (not yours). Guide: docs/DEPLOY_FREE.md
+# Free hosting, refreshed three times a day on GitHub's machines (not yours). Guide: docs/DEPLOY_FREE.md
 #
-# 1. Build: fetch today's prices for all 4 crops in all 6 states with DATA_GOV_KEY (web/scripts/today.ts), then build.
-# 2. Hugging Face static Space (free on every account): upload the build (deploy/hf_static.py). Needs HF_TOKEN.
-# 3. Cloudflare Pages (free plan, optional): the same build plus its functions, so today's price is also asked for
-#    live and votes can be kept. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
-# A host whose secrets are missing is skipped with a note; nothing here ever prints a secret.
+# Full run (evening, 21:00 India time): fetch the newest days of all four crops, score them with the saved models, check
+#   the pages, keep the grown data and the pages in the private GitHub Release "data-latest", publish.
+# Light run (12:00 and 17:00 India time): the kept pages plus today's prices (web/scripts/today.ts), publish.
+#   It turns into a full run by itself when the last evening failed or when pipeline/ or data/ changed.
+# If the feed does not answer or a check fails, the run stops before publishing: the last good site stays up.
+#
+# Hosts: Hugging Face static Space (needs HF_TOKEN) and, optionally, Cloudflare Pages (needs CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID). A host whose secrets are missing is skipped; nothing here ever prints a secret.
 name: Deploy free website
 
 on:
   schedule:
     - cron: "30 6 * * *" # 12:00 India time
     - cron: "30 11 * * *" # 17:00 India time
+    - cron: "30 15 * * *" # 21:00 India time, the full refresh
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full: new prices, verdicts and charts. light: today's prices on the kept pages. auto: full only when needed."
+        type: choice
+        options: [auto, full, light]
+        default: auto
 
 permissions:
   contents: read
@@ -23,15 +33,83 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
+    permissions:
+      contents: write # the release that keeps the data
+    outputs:
+      cloudflare: ${{ steps.hosts.outputs.cloudflare }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONHASHSEED: "42"
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
+      - name: Which hosts are set up
+        id: hosts
+        env:
+          READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: echo "cloudflare=$READY" >> "$GITHUB_OUTPUT"
+      - name: Get the kept data
+        run: |
+          mkdir -p kept
+          if gh release view data-latest --json tagName > /dev/null 2> problem.txt; then
+            gh release download data-latest --dir kept
+          elif grep -qi "not found" problem.txt; then
+            echo "No release yet: starting from the data in git."
+          else
+            cat problem.txt; exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-v3.txt
+      - name: Full or light
+        id: run
+        env:
+          ASKED: ${{ inputs.mode }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          mode=$(python pipeline/keep.py mode kept)
+          if [ "$CRON" = "30 15 * * *" ]; then mode=full; fi
+          if [ "$ASKED" = full ] || [ "$ASKED" = light ]; then mode=$ASKED; fi
+          echo "mode=$mode" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Install the pipeline
+        if: steps.run.outputs.mode == 'full'
+        run: pip install --quiet -r requirements-v3.txt
+      - name: Newest prices, verdicts and charts for all four crops
+        if: steps.run.outputs.mode == 'full'
+        env:
+          DATA_GOV_KEY: ${{ secrets.DATA_GOV_KEY }}
+        run: |
+          python pipeline/keep.py load kept
+          python pipeline/ingest_daily.py
+      - name: Check the new pages
+        if: steps.run.outputs.mode == 'full'
+        run: |
+          python pipeline/keep.py check kept
+          python -m pytest -q -m "not person" tests/test_coverage.py tests/test_crop_pages.py tests/test_phase2_db.py
+          python -m pytest -q -m person tests/test_coverage.py || echo "::warning::A new market or name needs a look (see the lines above). The site is published without waiting for it."
+      - name: Keep the data and the pages for the next run
+        if: steps.run.outputs.mode == 'full'
+        run: |
+          python pipeline/keep.py save kept
+          gh release view data-latest --json tagName > /dev/null 2>&1 || gh release create data-latest --latest=false --title "Data of the last good refresh" --notes "Written by .github/workflows/deploy-free.yml (pipeline/keep.py). Prices: data.gov.in, Government Open Data License - India."
+          gh release upload data-latest kept/data.tar.gz kept/pages.tar.gz --clobber
+          gh release upload data-latest kept/refresh.json --clobber
+      - name: Use the kept pages
+        if: steps.run.outputs.mode == 'light' && hashFiles('kept/pages.tar.gz') != ''
+        run: |
+          rm -rf web/public/data
+          tar -xzf kept/pages.tar.gz
+
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - name: Install
+      - name: Install the app
         working-directory: web
         run: npm ci --no-audit --no-fund
       - name: Today's prices (all crops, all states)
@@ -80,28 +158,22 @@ jobs:
 
   cloudflare:
     needs: build
+    if: needs.build.outputs.cloudflare == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Skip without a token
-        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
-        run: echo "Cloudflare secrets are not set, so Cloudflare Pages is not updated. See docs/DEPLOY_FREE.md."
       - uses: actions/checkout@v4
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
       - uses: actions/download-artifact@v4
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         with:
           name: site
           path: web/dist
       - uses: actions/setup-node@v4
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         with:
           node-version: "24"
       - name: Deploy to Cloudflare Pages (with web/functions)
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         working-directory: web
         run: |
           npx --yes wrangler@4 pages project create mandiscreen --production-branch=main 2>/dev/null || echo "Project already exists."

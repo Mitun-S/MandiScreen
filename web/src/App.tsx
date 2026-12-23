@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check } from './Check'
 import { How } from './How'
 import { MapPage } from './MapPage'
-import { cropOf, load, type Crop, type Index, type Role } from './data'
+import { cropOf, load, loadIndex, type Crop, type Index, type Role } from './data'
 import { currentId } from './names'
 import { LANGUAGES, useWords, type Key, type Lang } from './i18n'
 
@@ -45,7 +45,7 @@ export default function App() {
     const net = () => setOnline(navigator.onLine)
     addEventListener('online', net)
     addEventListener('offline', net)
-    load<Index>('/data/index.json').then((i) => setIndexes((x) => ({ ...x, onion: i })), () => setIndexes((x) => ({ ...x, onion: 'failed' })))
+    loadIndex('onion').then((i) => setIndexes((x) => ({ ...x, onion: i })), () => setIndexes((x) => ({ ...x, onion: 'failed' })))
     // Only crops with prices get a button.
     load<{ crops: { id: Crop }[] }>('/data/crops/available.json').then((a) => setCrops(['onion', ...a.crops.map((c) => c.id)]), () => {})
     return () => {
@@ -57,7 +57,7 @@ export default function App() {
 
   const tab = (page: Page, href: string, label: Key) => <a href={href} aria-current={route.page === page ? 'page' : undefined}>{t(label)}</a>
   useEffect(() => {
-    if (crop !== 'onion') load<Index>(`/data/crops/${crop}.json`).then((i) => setIndexes((x) => ({ ...x, [crop]: i })), () => setIndexes((x) => ({ ...x, [crop]: 'failed' })))
+    if (crop !== 'onion') loadIndex(crop).then((i) => setIndexes((x) => ({ ...x, [crop]: i })), () => setIndexes((x) => ({ ...x, [crop]: 'failed' })))
   }, [crop])
   // The browser tab and shared links name the crop being checked, in the chosen language.
   useEffect(() => {

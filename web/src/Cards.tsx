@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { indiaToday } from './age'
 import { Icon, type IconName } from './Icon'
 import { Lines } from './Lines'
 import { Meter } from './Meter'
@@ -79,7 +80,7 @@ export function PriceCard({ market: m, role, live }: { market: Market; role: Rol
       {live != null && (
         <p className="fresh">
           {/* "today" only when it is: a static site's price comes from its last build (web/scripts/today.ts) */}
-          {live.date === new Date().toLocaleDateString('en-CA')
+          {live.date === indiaToday()
             ? t('price.today', { price: t('price.kilo', { price: kilo(live.price) }) })
             : t('price.newOn', { date: day(live.date, false), price: t('price.kilo', { price: kilo(live.price) }) })}
         </p>
