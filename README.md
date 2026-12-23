@@ -220,13 +220,6 @@ data.gov.in (today) --------------------------------------> today.json at build,
 
 MandiScreen is not a government website.
 
-## Team CodersNextDoor
-
-- Mitun (team leader)
-- Arjhun V K
-- Darshan Seenivasakumar
-- Gururajan Giridharan
-
 ## AI use
 
 Built with AI-assisted development tools; data checks, model design and evaluation were reviewed by the team. The six translations were checked by translating them back; no native speaker has signed them off yet.
