@@ -59,6 +59,18 @@ def fetch_days(days, minutes, crops=tuple(CROPS), states=tuple(fetch.STATES), sk
     print("done", fetch.stats, fetch.errors, flush=True)
 
 
+def ask_again(pool, get, keys, got, rounds=3, wait=20):
+    """Repeat the calls that got no answer, a few times with a pause: the feed often refuses for some seconds."""
+    for _ in range(rounds):
+        missing = [i for i, g in enumerate(got) if g is None]
+        if not missing:
+            break
+        time.sleep(wait)
+        for i, g in zip(missing, pool.map(get, [keys[i] for i in missing])):
+            got[i] = g
+    return got
+
+
 def fetch_history(crops=("carrot",), states=tuple(fetch.STATES), out=None, per_second=2.0, threads=4):
     """A crop's whole market history, one state at a time, complete and without duplicates.
 
@@ -84,7 +96,11 @@ def fetch_history(crops=("carrot",), states=tuple(fetch.STATES), out=None, per_s
                         report[crop][spelling] = {"status": "FAILED", "reason": "first page refused"}
                         continue
                     offsets = list(range(len(first), total, api.page))
-                    pages = [first, *pool.map(lambda o: api.get(o, sort=("Arrival_Date", "asc"), State=spelling, Commodity=commodity)[1], offsets)]
+
+                    def one_page(offset):
+                        return api.get(offset, sort=("Arrival_Date", "asc"), State=spelling, Commodity=commodity)[1]
+
+                    pages = [first, *ask_again(pool, one_page, offsets, list(pool.map(one_page, offsets)))]
                     failed = sum(pg is None for pg in pages)
                     edges = {pg[i]["Arrival_Date"] for pg in pages if pg for i in (0, -1)}
                     kept = [r for pg in pages if pg for r in pg if r["Arrival_Date"] not in edges and r.get("Commodity") == commodity]
@@ -96,7 +112,8 @@ def fetch_history(crops=("carrot",), states=tuple(fetch.STATES), out=None, per_s
                         more = [api.get(o, sort=("Market", "asc"), State=spelling, Arrival_Date=day, Commodity=commodity)[1] for o in range(len(rows), n, api.page)]
                         return None if any(m is None for m in more) else rows + [x for m in more for x in m]
 
-                    redone = list(pool.map(one_day, sorted(edges)))
+                    days = sorted(edges)
+                    redone = ask_again(pool, one_day, days, list(pool.map(one_day, days)))
                     failed += sum(r is None for r in redone)
                     rows = kept + [r for day in redone if day for r in day if r.get("Commodity") == commodity]
                     with open(tmp, "a", encoding="utf-8") as f:

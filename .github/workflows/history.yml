@@ -11,6 +11,12 @@ on:
         default: onion
         type: choice
         options: [onion, tomato, potato, carrot]
+      state:
+        description: one state (AP, KA, KL, MH, TN, TS), or all
+        required: true
+        default: all
+        type: choice
+        options: [all, AP, KA, KL, MH, TN, TS]
 
 permissions:
   contents: read
@@ -31,11 +37,19 @@ jobs:
           - { id: TN, name: Tamil Nadu }
           - { id: TS, name: Telangana }
     steps:
+      - name: Is this state wanted?
+        id: want
+        env:
+          ASKED: ${{ inputs.state }}
+        run: if [ "$ASKED" = all ] || [ "$ASKED" = "${{ matrix.id }}" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.want.outputs.go == 'yes'
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+        if: steps.want.outputs.go == 'yes'
       - name: Download
+        if: steps.want.outputs.go == 'yes'
         env:
           DATA_GOV_KEY: ${{ secrets.DATA_GOV_KEY }}
           CROP: ${{ inputs.crop }}
@@ -45,6 +59,7 @@ jobs:
           python pipeline/crops.py history --crops "$CROP" --states "$STATE" --per-second 1.5
           gzip -9 "data/bulk/$CROP/$CROP.jsonl"
       - uses: actions/upload-artifact@v4
+        if: steps.want.outputs.go == 'yes'
         with:
           name: history-${{ inputs.crop }}-${{ matrix.id }}
           path: |
