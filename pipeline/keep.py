@@ -60,6 +60,7 @@ def load(kept: Path, root: Path = ROOT) -> dict[str, Any]:
         return {"kept": "nothing yet, using the data in git"}
     import arrivals
     import pandas as pd
+    from ingest_kaggle_verified import replace_days
 
     did: dict[str, Any] = {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -75,7 +76,7 @@ def load(kept: Path, root: Path = ROOT) -> dict[str, Any]:
         for panel in PANELS:
             base, more = pd.read_parquet(root / panel), pd.read_parquet(old / panel)
             more = newer_rows(base, more, base["date"], more["date"])
-            both = pd.concat([base, more], ignore_index=True).drop_duplicates(["id", "date"], keep="last").sort_values(["id", "date"], ignore_index=True)
+            both = replace_days(base, more)
             both.to_parquet(root / panel, index=False, compression="zstd")
             did[Path(panel).stem.removeprefix("feed_panel_")] = len(both) - len(base)
         rain, seen = (json.loads((p / RAIN).read_text(encoding="utf-8")) for p in (root, old))

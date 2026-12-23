@@ -78,18 +78,18 @@ def download(fresh=False, now=None):
         again = fresh and (year, month) in months[-2:]
 
         def karnataka(year=year, month=month):
-            form = hidden(web.get(KA_URL, timeout=60).text)
+            form = hidden(web.get(KA_URL, timeout=(15, 60)).text)
             form.update({"_ctl0:MainContent:ddlmonth": str(month), "_ctl0:MainContent:ddlyear": str(year), "_ctl0:MainContent:ddlcommodity": "23",
                          "_ctl0:MainContent:ddlmarket": "AllMarkets", "_ctl0:MainContent:viewreport": "View Report"})
-            return web.post(KA_URL, data=form, timeout=90).text
+            return web.post(KA_URL, data=form, timeout=(15, 90)).text
 
         def telangana(year=year, month=month):
             last = min(pd.Period(f"{year}-{month:02}").end_time.date(), now)
-            form = hidden(web.get(TS_URL, timeout=60).text)
+            form = hidden(web.get(TS_URL, timeout=(15, 60)).text)
             box = "ctl00$ContentPlaceHolder1$"
             form.update({"__EVENTTARGET": "", "__EVENTARGUMENT": "", box + "txtDate1": f"01-{month:02}-{year}", box + "txtDate2": last.strftime("%d-%m-%Y"),
                          box + "ddlCommodity": "55", box + "btnShow": "Show"})
-            return web.post(TS_URL, data=form, timeout=90).text
+            return web.post(TS_URL, data=form, timeout=(15, 90)).text
 
         for state, get in (("ka", karnataka), ("ts", telangana)):
             path = RAW / f"{state}-{year}-{month:02}.html"
@@ -97,7 +97,7 @@ def download(fresh=False, now=None):
                 save(path, get, has_days)
     path = RAW / "mh-latest.html"
     if fresh or not path.exists():
-        save(path, lambda: web.get(MH_URL, timeout=60, headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.msamb.com/ApmcDetail/APMCPriceInformation"}).text, has_days)
+        save(path, lambda: web.get(MH_URL, timeout=(15, 60), headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.msamb.com/ApmcDetail/APMCPriceInformation"}).text, has_days)
 
 
 def number(text):

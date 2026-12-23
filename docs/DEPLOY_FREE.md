@@ -52,7 +52,13 @@ gh workflow run deploy-free.yml --repo Mitun-S/MandiScreen
 
 `auto` (the default) does the full refresh only when it is needed; choose `-f mode=full` to force one.
 
-A light run takes about 4 minutes of GitHub's free Actions time. The full run is longer, as it rebuilds every page.
+Measured on 23 December 2026: the full run took 10 minutes and a light run 2. GitHub rounds each job up to a whole minute,
+so a day costs about 17 minutes and a month about 510 of the 2,000 free minutes of a private repository. A failed evening
+adds up to two more full runs the next day.
+
+Karnataka's market board does not answer GitHub's machines, so its arrival tonnages stop at 12 December and
+drop off the pages when they are more than a week old. Prices do not depend on it. `python pipeline/arrivals.py --fresh` may
+work from a computer in India.
 
 ## 2. Deploy by hand from your computer (any time)
 

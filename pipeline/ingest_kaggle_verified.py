@@ -137,6 +137,16 @@ def feed_rows_to_daily(src: Path, crop: str) -> pd.DataFrame:
     return clean_market_rows(df[df["crop"] == crop])
 
 
+def replace_days(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    """Market-days in `new` replace those in `old`; every other row stays as it is.
+
+    Some old market-days have two rows (one report filed under two districts); readers take their middle price, so no row is dropped here.
+    """
+    days = pd.MultiIndex.from_frame(new[["id", "date"]])
+    keep = ~pd.MultiIndex.from_frame(old[["id", "date"]]).isin(days)
+    return pd.concat([old[keep], new], ignore_index=True).sort_values(["id", "date"], ignore_index=True, kind="stable")
+
+
 def merge_recent_days(crop: str, src: Path | None = None) -> dict[str, Any]:
     """Fold the newest feed days (data/crops/<crop>.jsonl from `crops.py fetch`) into feed_panel_<crop>.parquet.
 
@@ -150,7 +160,7 @@ def merge_recent_days(crop: str, src: Path | None = None) -> dict[str, Any]:
     if not src.stat().st_size:
         return {"rows_before": len(old), "rows_after": len(old), "added": 0, "date_max": str(old["date"].max().date())}
     new = feed_rows_to_daily(src, crop)
-    merged = pd.concat([old, new], ignore_index=True).drop_duplicates(["id", "date"], keep="last").sort_values(["id", "date"], ignore_index=True)
+    merged = replace_days(old, new)
     merged.to_parquet(out, index=False, compression="zstd")
     return {"rows_before": len(old), "rows_after": len(merged), "added": len(merged) - len(old), "date_max": str(merged["date"].max().date())}
 

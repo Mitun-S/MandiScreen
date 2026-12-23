@@ -112,6 +112,16 @@ def test_kept_days_go_on_top_and_corrections_in_git_stay(tmp_path: Path) -> None
     assert json.loads((git / keep.PLACES).read_text(encoding="utf-8")) == {"a": 1, "b": 3}
 
 
+def test_new_days_replace_only_themselves() -> None:
+    from ingest_kaggle_verified import replace_days
+
+    def table(*rows: tuple[str, str, float]) -> pd.DataFrame:
+        return pd.DataFrame([{"id": "x", "date": pd.Timestamp(d), "district": w, "price": p} for d, w, p in rows])
+    old = table(("2024-05-01", "Kolar", 10), ("2024-05-01", "Chikkaballapur", 20), ("2026-12-19", "Kolar", 30))  # one old day filed under two districts
+    both = replace_days(old, table(("2026-12-19", "Kolar", 31), ("2026-12-20", "Kolar", 32)))
+    assert both.price.tolist() == [10, 20, 31, 32]
+
+
 def test_the_whole_refresh_runs_again_when_the_kept_pages_are_old_or_from_other_code(tmp_path: Path) -> None:
     now = dt.datetime(2026, 12, 24, 6, 30, tzinfo=dt.UTC)
 
