@@ -1,15 +1,25 @@
 // Works without a connection: every page and price file is fetched fresh when possible, and the last copy is kept for offline use.
 // Network first, so nobody ever sees old prices while online. Today's live price (/api/) and the video are never stored.
-const CACHE = 'mandiscreen-v1'
-const FIRST = ['/', '/data/index.json', '/data/validation.json', '/data/example.json', '/data/states.json']
+const CACHE = 'mandiscreen-v2'
+const FIRST = ['/', '/data/index.json', '/data/crops/available.json', '/data/coverage.json', '/data/validation.json', '/data/example.json', '/data/states.json']
+
+const mine = (url) => url.origin === location.origin && !url.pathname.startsWith('/api/') && !url.pathname.endsWith('.mp4')
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FIRST)).then(() => self.skipWaiting()))
 })
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
+self.addEventListener('activate', (event) => {
+  const old = caches.keys().then((names) => Promise.all(names.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+  event.waitUntil(old.then(() => self.clients.claim()))
+})
+// On the first visit the page loads its code, fonts and prices before this file is in charge. The page sends their
+// addresses (src/main.tsx), so the app opens offline after one visit, not two.
+self.addEventListener('message', (event) => {
+  const wanted = (Array.isArray(event.data) ? event.data : []).filter((u) => mine(new URL(u, location.origin)))
+  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(wanted.map(async (u) => (await cache.match(u)) || cache.add(u).catch(() => {})))))
+})
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url)
-  if (event.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.endsWith('.mp4')) return
+  if (event.request.method !== 'GET' || !mine(new URL(event.request.url))) return
   event.respondWith(
     fetch(event.request)
       .then((reply) => {

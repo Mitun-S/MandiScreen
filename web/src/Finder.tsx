@@ -36,7 +36,7 @@ export function Finder({ index, crop, current }: { index: Index; crop: Crop; cur
   const where = useWhere()
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
-  const [state, setState] = useState('')
+  const [chosen, setState] = useState('')
   const [text, setText] = useState('')
   const [shown, setShown] = useState(false)
   const [active, setActive] = useState(0)
@@ -44,7 +44,9 @@ export function Finder({ index, crop, current }: { index: Index; crop: Crop; cur
 
   // Markets that stopped reporting: fetched once someone searches or picks a state with none left, offered below the live ones.
   const [gone, setGone] = useState<Stopped[]>([])
-  const picked = index.states.find((s) => s.id === state)
+  // Opening a market of another state (a link, a search, "nearest to me") lets go of the chosen state.
+  const picked = index.states.find((s) => s.id === chosen && (s.markets === 0 || s.id === current.state))
+  const state = picked?.id ?? ''
   const wantGone = !!text.trim() || picked?.markets === 0
   useEffect(() => {
     if (wantGone) loadStopped(crop).then(setGone, () => {})

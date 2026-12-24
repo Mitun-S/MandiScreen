@@ -20,4 +20,16 @@ createRoot(document.getElementById('root')!).render(
 )
 
 // Keep the last prices on the phone, so the app opens without a connection.
-if ('serviceWorker' in navigator && import.meta.env.PROD) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))
+if ('serviceWorker' in navigator && import.meta.env.PROD)
+  addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register('/sw.js')
+      const ready = await navigator.serviceWorker.ready
+      // Whatever loaded before the offline script was in charge: hand it over now, and again once the page has settled.
+      const hand = () => ready.active?.postMessage(performance.getEntriesByType('resource').map((r) => r.name))
+      hand()
+      setTimeout(hand, 3000)
+    } catch {
+      // No offline copy, but the app works.
+    }
+  })

@@ -96,6 +96,27 @@ def reasons(contrib: np.ndarray, feat_cols: list[str], gap: float) -> list[str]:
     return words
 
 
+def clues(vec: dict[str, float]) -> dict[str, list[float]]:
+    """The numbers behind a verdict, each as [last 25 prices, this market's usual], for the app's "Why this answer".
+
+    gap    how much the gap to nearby prices moved around, in percent
+    moves  how much this price moved for every 100 that nearby prices moved
+    same   prices equal to the report before, out of 24
+    level  distance from nearby prices, in percent (minus: below)
+    They are model inputs turned back into plain units; "usual" is the median of the market's earlier blocks.
+    """
+    def pair(raw: str, change: str, plain: Any) -> list[float]:
+        now = float(vec[raw])
+        return [round(float(plain(v)), 1) for v in (now, now - float(vec[change]))]
+
+    return {
+        "gap": pair("raw_steady", "d_steady", lambda v: max(0.0, np.exp(v) - 1e-3) * 100),
+        "moves": pair("raw_still", "d_still", lambda v: np.exp(v) * 100),
+        "same": pair("raw_repeats", "d_repeats", lambda v: v * (BLOCK_REPORTS - 1)),
+        "level": pair("raw_gap_level", "d_level", lambda v: np.expm1(v) * 100),
+    }
+
+
 def score_blocks(stack: Stack, blocks: dict[str, list[dict[str, Any]]], meta: pd.DataFrame) -> dict[str, dict[str, Any]]:
     mismatch = set(meta.loc[meta["variety_mismatch"].fillna(False).astype(bool), "id"]) if "variety_mismatch" in meta else set()
     cols = stack.feat_cols
@@ -128,6 +149,7 @@ def score_blocks(stack: Stack, blocks: dict[str, list[dict[str, Any]]], meta: pd
             "repeated": bool(repeated[-1]), "repeats_count": int(round(float(vec["raw_repeats"]) * (BLOCK_REPORTS - 1))),
             "persistent_gap_mean": round(float(vec["persistent_gap_mean"]), 4), "persistent_below_share": round(float(vec["persistent_below_share"]), 4),
             "gap_level": round(gap, 4), "why": reasons(contrib, cols, gap) if flag == "look" else (["repeat"] if flag == "repeat" else ["normal"]),
+            "clues": clues(vec),
             "components": {k: round(float(parts[k][-1]), 4) for k in ("lgb", "et", "lr", "iso")},
             "top_shap": top, "features": {c: round(float(vec[c]), 5) for c in cols},
             "past": [{"from": b["start_iso"], "to": b["end_iso"], "prob": round(float(p), 4)} for b, p, bd, r in zip(bs[:-1], parts["cal"][:-1], bands[:-1], repeated[:-1]) if bd == "look" and not r],

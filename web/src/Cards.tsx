@@ -3,7 +3,7 @@ import { indiaToday } from './age'
 import { Icon, type IconName } from './Icon'
 import { Lines } from './Lines'
 import { Meter } from './Meter'
-import { betterNearby, isFlagged, kilo, rupees, toneOf, verdictOf, type Flag, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { cropOf, betterNearby, isFlagged, kilo, rupees, toneOf, verdictOf, type Flag, type Index, type Market, type Role, type Series, type Trip } from './data'
 import { useWords, type Key } from './i18n'
 import { flagKey, questionKey, useGapText, useNames, usePatternText, useReasons, VERDICT } from './sentences'
 
@@ -33,15 +33,29 @@ function Card({ n, question, hint, children }: { n: number; question: string; hi
   )
 }
 
+/** A buyer can do what a seller cannot: buy more today and keep it, if the crop keeps. */
+function Advice({ market: m }: { market: Market }) {
+  const { t } = useWords()
+  const v = verdictOf(m)
+  const clear = !!m.next && m.next.better / m.next.n > 0.5
+  return (
+    <>
+      <b>{t('next.title.buy')}</b>
+      <p><strong>{t(v === 'fair' ? 'buy.fair' : clear && m.next ? `buy.${m.next.kind}` : 'buy.unsure')}</strong> {t(`buy.keep.${cropOf(m.id)}`)}</p>
+    </>
+  )
+}
+const StockUp = ({ market }: { market: Market }) => <div className="next"><Advice market={market} /></div>
+
 /** What happened the last times this market's price was this unusual. The past, not a forecast. */
 function NextTime({ market: m, role }: { market: Market; role: Role }) {
   const { t } = useWords()
   const x = m.next
-  if (!x) return null
+  if (!x) return role === 'buy' ? <StockUp market={m} /> : null
   const change = `${x.median > 0 ? '+' : ''}${Math.round(x.median)}`
   return (
     <div className="next">
-      <b>{t(role === 'sell' ? 'next.title.sell' : 'next.title.buy')}</b>
+      {role === 'sell' ? <b>{t('next.title.sell')}</b> : <Advice market={m} />}
       <p>{t(`next.${x.kind}${x.from === 'state' ? '.state' : ''}`, { n: x.n, k: x.better })}</p>
       <div className="dots" role="img" aria-label={`${x.better} / ${x.n}`}>{Array.from({ length: Math.min(x.n, 40) }, (_, i) => <i key={i} className={i < Math.round((x.better / x.n) * Math.min(x.n, 40)) ? 'on' : ''} />)}</div>
       <small>{t('next.median', { n: change })}. {t(m.onion === 'big' || m.onion === 'small' ? 'next.note' : 'next.note.crop')}</small>
@@ -128,31 +142,33 @@ export function BetterCard({ market, index, role, trip, setTrip }: { market: Mar
   const found = betterNearby(market, index.markets, role, trip)
   // A better price that transport eats up is not a better price.
   const better = found.filter((x) => x.gain > 0).slice(0, 3)
-  const number = (key: keyof Trip, label: Key, max: number) => (
+  // Sellers count bags of 100 kg, buyers count kilos.
+  const number = (key: keyof Trip, label: Key, max: number, unit = 1) => (
     <label>
       {t(label)}
-      <input type="number" inputMode="numeric" min={1} max={max} value={trip[key] || ''} onChange={(e) => setTrip({ ...trip, [key]: Math.min(max, Math.max(0, Number(e.target.value))) })} />
+      <input type="number" inputMode="numeric" min={1} max={max} value={Math.round(trip[key] * unit) || ''} onChange={(e) => setTrip({ ...trip, [key]: Math.min(max, Math.max(0, Number(e.target.value))) / unit })} />
     </label>
   )
   return (
-    <Card n={3} question={t('q3')} hint={t('q3.hint')}>
+    <Card n={3} question={t(role === 'sell' ? 'q3' : 'q3.buy')} hint={t('q3.hint')}>
       {better.length > 0 && (
         <>
           <p className="soft">{t(role === 'sell' ? 'better.sell' : 'better.buy')}</p>
           <ul className="better">
-            {better.map(({ market: m, km, gain }) => (
+            {better.map(({ market: m, km, gain, landed }) => (
               <li key={m.id}>
                 <a href={`#/market/${m.id}`}>{namesOf(m).main}</a>
                 <b>{kilo(m.price)}</b>
                 <p><span>{t('better.km', { n: km })}</span><strong>{t(role === 'sell' ? 'better.gain' : 'better.save', { price: rupees(gain) })}</strong></p>
+                {role === 'buy' && <small>{t('buy.landed', { price: kilo(landed) })}</small>}
               </li>
             ))}
           </ul>
         </>
       )}
-      {!better.length && <p>{t(found.length ? 'better.loss' : 'better.none')}</p>}
+      {!better.length && <p>{t(role === 'buy' ? 'buy.here' : found.length ? 'better.loss' : 'better.none')}</p>}
       {better.length > 0 && market.kind === 'farmers' && role === 'sell' && <p className="soft">{t('better.card')}</p>}
-      {found.length > 0 && <div className="trip"><Icon name="truck" />{number('bags', 'better.load', 500)}{number('perKm', 'better.cost', 500)}</div>}
+      {found.length > 0 && <div className="trip"><Icon name="truck" />{role === 'sell' ? number('bags', 'better.load', 500) : number('bags', 'buy.need', 50000, 100)}{number('perKm', 'better.cost', 500)}</div>}
     </Card>
   )
 }

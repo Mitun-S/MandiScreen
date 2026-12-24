@@ -3,40 +3,23 @@ import { FlagBadge } from './Cards'
 import { Lines } from './Lines'
 import { Meter } from './Meter'
 import { PlantRing } from './PlantRing'
-import { load, type Example, type Index, type Market, type Rate, type Rings, type Validation } from './data'
+import { CROPS, load, serverFeatures, type Coverage, type Crop, type CropAi, type Example, type Index, type Market, type Rate, type Rings, type Validation } from './data'
 import { LANGUAGES, useWords, type Key } from './i18n'
 
-const pc = (r: Rate) => `${Math.round(r.v * 100)}%`
+const share = (v: number) => `${Math.round(v * 100)}%`
+const pc = (r: Rate) => share(r.v)
+const n = (v: number) => v.toLocaleString('en-IN')
 
-/** One crop's model, tested on locked 2025-2026 prices (from data/model/multicrop_eval_report.json). */
-type CropAi = {
-  trained: string
-  tested: string
-  blocks: number
-  trainBlocks: number
-  markets: number
-  ringsFound: Rate
-  flagsRight: Rate
-  macroF1: Rate
-  auprc: number
-  ece: number
-  realFlagged: number
-  abstain?: number
-  byState: { state: string; markets?: number; ringsFound: number }[]
-  thin: string[]
-}
-type CropTest = { id: string; markets?: number; judged?: number; first?: string; ai?: CropAi; check?: { boards?: Validation['boards']; next?: Validation['next'] } }
-const range = (r: Rate) => `${Math.round(r.lo * 100)} to ${Math.round(r.hi * 100)}%`
-const METHOD = { old: 'Old method', rule: 'Our first rule', ai: 'MandiScreen AI' }
-const ABOUT = { old: 'Looks only at how much a price swings', rule: 'Asks three fixed questions', ai: 'Learned to tell rings from harmless changes' }
+type CropTest = { id: Crop; markets: number; judged: number; ai?: CropAi; check?: { boards?: Validation['boards']; next?: Validation['next'] } }
 
 function Bars({ name, about, rings, strong }: { name: string; about: string; rings: Rings; strong?: boolean }) {
+  const { t } = useWords()
   return (
     <div className={strong ? 'row strong' : 'row'}>
       <div><b>{name}</b><span>{about}</span></div>
       <div className="bars">
         {(['ring1', 'ring2'] as const).map((r) => (
-          <div key={r} title={`${Math.round(rings[r].lo * 100)}% to ${Math.round(rings[r].hi * 100)}%, 95 times out of 100`}>
+          <div key={r} title={t('h.to', { a: Math.round(rings[r].lo * 100), b: share(rings[r].hi) })}>
             <i className={r} style={{ width: `${rings[r].v * 80}%` }} /><span>{pc(rings[r])}</span>
           </div>
         ))}
@@ -45,25 +28,59 @@ function Bars({ name, about, rings, strong }: { name: string; about: string; rin
   )
 }
 
+/** Crop by state: how many markets sent a price in the last 30 days, and how many of them are judged. */
+function Covered({ cover }: { cover: Coverage }) {
+  const { t, day } = useWords()
+  const states = [...new Set(cover.cells.map((c) => c.state))]
+  const sum = (crop: Crop, get: (c: Coverage['cells'][number]) => number) => cover.cells.filter((c) => c.crop === crop).reduce((a, c) => a + get(c), 0)
+  const why = (['days', 'middle', 'rare', 'alone'] as const).map((k) => ({ k, n: cover.cells.reduce((a, c) => a + (c.notYet[k] ?? 0), 0) })).filter((x) => x.n > 0)
+  return (
+    <section className="panel" id="covered">
+      <h2>{t('cover.title')}</h2>
+      <p className="soft">{t('cover.intro')}</p>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>{t('find.state')}</th>{CROPS.map((c) => <th key={c} className="num">{t(`crop.${c}`)}</th>)}</tr></thead>
+          <tbody>
+            {states.map((s) => (
+              <tr key={s}>
+                <th scope="row">{t(`state.${s}` as Key)}</th>
+                {CROPS.map((c) => {
+                  const cell = cover.cells.find((x) => x.crop === c && x.state === s)
+                  return <td key={c} className="num">{cell?.live ? <>{n(cell.judged)}<small>{t('h.of', { n: n(cell.live) })}</small></> : '–'}</td>
+                })}
+              </tr>
+            ))}
+            <tr><th scope="row">{t('find.all')}</th>{CROPS.map((c) => <td key={c} className="num"><b>{n(sum(c, (x) => x.judged))}</b><small>{t('h.of', { n: n(sum(c, (x) => x.live)) })}</small></td>)}</tr>
+            <tr><th scope="row">{t('cover.date')}</th>{CROPS.map((c) => <td key={c} className="num">{day(cover.asOf[c], false)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="soft">{t('cover.why')} {why.map((x) => t(`cover.${x.k}`, { n: n(x.n) })).join(', ')}. {t('cover.stopped', { n: n(cover.cells.reduce((a, c) => a + c.stopped, 0)) })}</p>
+    </section>
+  )
+}
+
 export function How({ index }: { index: Index }) {
-  const { t, lang } = useWords()
+  const { t, rich, day } = useWords()
   const [got, setGot] = useState<{ example: Example; test: Validation } | 'failed' | null>(null)
   const [said, setSaid] = useState<{ yes: number; no: number; markets: number; since: string | null } | null>(null)
   useEffect(() => {
     Promise.all([load<Example>('/data/example.json'), load<Validation>('/data/validation.json')]).then(([example, test]) => setGot({ example, test }), () => setGot('failed'))
   }, [])
-  // Tomato, potato and carrot: the same checks and each crop's own AI, tested on prices it never saw (pipeline/publish_crops.py).
-  const [again, setAgain] = useState<CropTest[]>([])
+  const [others, setOthers] = useState<CropTest[]>([])
+  const [cover, setCover] = useState<Coverage | null>(null)
   useEffect(() => {
-    load<{ crops: typeof again }>('/data/crops/available.json').then((x) => setAgain(x.crops ?? []), () => {})
-  }, [])
-  useEffect(() => {
-    fetch('/api/feedback').then((r) => r.json()).then(setSaid, () => {})
+    load<{ crops: CropTest[] }>('/data/crops/available.json').then((x) => setOthers(x.crops), () => {})
+    load<Coverage>('/data/coverage.json').then(setCover, () => {})
+    serverFeatures().then((f) => {
+      if (f.votes) fetch('/api/feedback').then((r) => r.json()).then(setSaid, () => {})
+    })
   }, [])
   if (!got || got === 'failed') return <main><p className="wait" role="status">{got && t('error.load')}</p></main>
 
   const { example: x, test } = got
-  const n = (v: number) => v.toLocaleString('en-IN')
+  const range = (r: Rate) => t('h.to', { a: Math.round(r.lo * 100), b: share(r.hi) })
   const method = (id: 'old' | 'rule' | 'ai') => test.methods.find((m) => m.id === id)!
   // Markets, not price lists: a market that sells big and small onions has two lists.
   const count = (kind: Market['kind']) => new Set(index.markets.filter((m) => m.kind === kind).map((m) => m.place)).size
@@ -71,27 +88,30 @@ export function How({ index }: { index: Index }) {
     { name: t('kind.wholesale'), markets: count('wholesale'), how: t('kinds.bid'), check: t('kinds.ai') },
     { name: t('kind.farmers'), markets: count('farmers'), how: t('kinds.board'), check: t('kinds.check') },
   ]
-  const steps = [
-    ['Collect', `${n(index.totals.rows)} real prices`, 'from data.gov.in'],
-    ['Clean', `${n(index.totals.names)} spellings`, `joined into ${n(index.totals.markets)} markets`],
-    ['Compare', 'The nearest markets', 'of the same kind, every day'],
-    ['Rule out', 'Rain, supply, old prices', 'the harmless reasons'],
-    ['Judge', 'AI looks for rings', 'and boards that went stale'],
-    ['Explain', 'Plain words', `in ${Object.keys(LANGUAGES).length} languages, read aloud`],
+  const steps: [Key, string][] = [
+    ['step.1', t('step.1.says', { n: n(index.totals.rows) })],
+    ['step.2', t('step.2.says', { n: n(index.totals.names), m: n(index.totals.markets + index.totals.stopped) })],
+    ['step.3', t('step.3.says')],
+    ['step.4', t('step.4.says')],
+    ['step.5', t('step.5.says')],
+    ['step.6', t('step.6.says', { n: Object.keys(LANGUAGES).length })],
   ]
-  const supply = index.states.filter((s) => index.markets.some((m) => m.state === s.id && m.arrivals)).map((s) => s.name)
-  const tested = test.byState.map((s) => ({ ...s, name: index.states.find((x) => x.id === s.state)?.name ?? s.state }))
-
-  const { boards, newRing, crossCheck, labels, next } = test
-  const share = (v: number) => `${Math.round(v * 100)}%`
-  const boardsAgain = again.flatMap((c) => (c.check?.boards && c.check.boards.episodes >= 30 && c.check.boards.right ? [` Tested again on ${c.id}: ${pc(c.check.boards.right)} against ${share(c.check.boards.ordinary)} (${n(c.check.boards.episodes)} cases).`] : []))
-  const nextAgain = again.flatMap((c) => (c.check?.next?.low && c.check.next.low.n >= 100 ? [` Tested again on ${c.id}: ${share(c.check.next.low.better / c.check.next.low.n)} against ${share(c.check.next.low.ordinary)} (${n(c.check.next.low.n)} cases).`] : []))
+  const supply = index.states.filter((s) => index.markets.some((m) => m.state === s.id && m.arrivals)).map((s) => t(`state.${s.id}` as Key))
+  const { boards, newRing, crossCheck, labels, next, newState } = test
+  const crops: CropTest[] = [{ id: 'onion', markets: index.markets.length, judged: index.markets.filter((m) => m.flag !== 'weak').length, ai: test.ai, check: { boards, next } }, ...others]
+  // The same two checks looked back at for every crop: how often they were right, against ordinary days.
+  const again = (get: (c: CropTest) => { right: number; ordinary: number; cases: number } | null) =>
+    crops.flatMap((c) => {
+      const x = get(c)
+      return x && x.cases >= 30 ? [t('proof.again', { crop: t(`crop.${c.id}`), a: share(x.right), b: share(x.ordinary), n: n(x.cases) })] : []
+    })
   const proofs = [
-    crossCheck && { number: `${(crossCheck.same * 100).toFixed(1)}%`, says: 'of our prices matched a second official source', detail: `${n(crossCheck.compared)} prices compared: ${crossCheck.sources.join(', ')}` },
-    boards && { number: pc(boards.right), says: `of out-of-date price boards later moved the way nearby boards had gone. For ordinary changes it is ${Math.round(boards.ordinary * 100)}%.`, detail: `${n(boards.episodes)} cases from ${n(boards.markets)} farmers' markets.${boardsAgain.join('')}` },
-    next && { number: pc({ v: next.low.better / next.low.n, lo: 0, hi: 0 }), says: `of unusually low prices were higher 3 to 10 days later. On ordinary days it is ${Math.round(next.low.ordinary * 100)}%.`, detail: `${n(next.low.n)} cases, judged only with what was known on each day. This is what "Sell today or wait?" shows.${nextAgain.join('')}` },
-    said && said.yes + said.no >= 10 && { number: `${Math.round((100 * said.yes) / (said.yes + said.no))}%`, says: `of ${n(said.yes + said.no)} people who answered "Was this useful?" said yes.`, detail: `Anonymous answers in the app since ${said.since}, about ${n(said.markets)} markets` },
+    crossCheck && { number: `${(crossCheck.same * 100).toFixed(1)}%`, says: t('proof.source'), detail: [t('proof.source.detail', { n: n(crossCheck.compared), sources: crossCheck.sources.join(', ') })] },
+    boards && { number: pc(boards.right), says: t('proof.board', { p: share(boards.ordinary) }), detail: again((c) => (c.check?.boards ? { right: c.check.boards.right.v, ordinary: c.check.boards.ordinary, cases: c.check.boards.episodes } : null)) },
+    next && { number: share(next.low.better / next.low.n), says: t('proof.next', { p: share(next.low.ordinary) }), detail: again((c) => (c.check?.next ? { right: c.check.next.low.better / c.check.next.low.n, ordinary: c.check.next.low.ordinary, cases: c.check.next.low.n } : null)) },
+    said && said.yes + said.no >= 10 && { number: share(said.yes / (said.yes + said.no)), says: t('proof.votes', { n: n(said.yes + said.no), ask: t('fb.ask') }), detail: [] },
   ].filter((p) => !!p)
+  const story = test.case && !test.case.flagged ? test.case : null
 
   return (
     <main className="how">
@@ -117,139 +137,129 @@ export function How({ index }: { index: Index }) {
         </div>
       </section>
 
-      {lang !== 'en' && <p className="soft">{t('how.english')}</p>}
       <PlantRing example={x} limit={test.limit} />
 
       <section>
-        <h2>From price to answer</h2>
-        <ol className="flow">
-          {steps.map(([name, what, how]) => <li key={name}><b>{name}</b><span>{what}</span><small>{how}</small></li>)}
-        </ol>
+        <h2>{t('step.title')}</h2>
+        <ol className="flow">{steps.map(([name, says]) => <li key={name}><b>{t(name)}</b><span>{says}</span></li>)}</ol>
       </section>
 
       <section className="panel">
-        <h2>Does it work? We hid rings in {n(test.blocks)} stretches of real prices</h2>
-        <p className="soft">The AI first learned from {n(test.trained.blocks)} older stretches, {test.trained.from} to {test.trained.to}. These are from 2025 and 2026, and it had never seen them.</p>
-        <p className="legend"><span><i className="box ring1" />Ring 1: copies the market, pays less</span><span><i className="box ring2" />Ring 2: holds one price</span></p>
-        {(['old', 'ai'] as const).map((id) => <Bars key={id} name={METHOD[id]} about={ABOUT[id]} rings={method(id)} strong={id === 'ai'} />)}
-        <p className="fact"><b>{pc(method('ai').innocent)}</b> of harmless changes were wrongly marked "Worth a closer look".</p>
-        {labels && (
-          <p className="soft">
-            Found counts only "Worth a closer look". "Price not updated" is a separate label and is not counted: it came up on {share(labels.ring2.repeat)} of ring 2 stretches, and on {share(labels.real.repeat)} of real ones, because many markets do send the same price again.
-          </p>
-        )}
+        <h2>{t('test.title', { n: n(test.blocks) })}</h2>
+        <p className="soft">{t('test.intro', { n: n(test.trained.blocks), from: test.trained.from, to: test.trained.to })}</p>
+        <p className="legend"><span><i className="box ring1" />{t('test.ring1')}</span><span><i className="box ring2" />{t('test.ring2')}</span></p>
+        {(['old', 'ai'] as const).map((id) => <Bars key={id} name={t(`h.${id}`)} about={t(`h.${id}.about`)} rings={method(id)} strong={id === 'ai'} />)}
+        <p className="fact">{rich('test.false', { p: <b>{pc(method('ai').innocent)}</b>, look: t('quiet.look') })}</p>
+        {labels && <p className="soft">{t('test.labels', { look: t('quiet.look'), repeat: t('quiet.repeat'), a: share(labels.ring2.repeat), b: share(labels.real.repeat) })}</p>}
       </section>
 
-      <section className="panel">
-        <h2>The same test, state by state</h2>
-        <p className="soft">These are the 2025 and 2026 stretches again, split by state.{test.newState && ` We also trained the AI without a state and then asked it about that state, for ${test.newState.states} states in turn: it found ${share(test.newState.ringsFound[0])} to ${share(test.newState.ringsFound[1])} of the rings, and ${share(test.newState.flagsRight[0])} to ${share(test.newState.flagsRight[1])} of its flags were rings.`} Tamil Nadu isn't here because its markets are all farmers' markets, which get the price board check instead.</p>
-        {tested.map((s) => <Bars key={s.state} name={s.name} about={`${n(s.markets)} markets, ${n(s.blocks)} stretches`} rings={s} />)}
-        <p className="callout">We planted these rings ourselves. This shows what MandiScreen can notice, not that any real market is cheating.</p>
+      <section className="panel" id="crops">
+        <h2>{t('crops.title')}</h2>
+        <p className="soft">{t('crops.intro', { years: `${test.trained.from}–${test.trained.to}` })}</p>
+        <div className="scroll">
+          <table>
+            <thead><tr><th>{t('crop.pick')}</th><th className="num">{t('crops.judged')}</th><th className="num">{t('crops.tested')}</th><th className="num">{t('crops.found')}</th><th className="num">{t('crops.right')}</th><th className="num">{t('crops.real')}</th><th className="num">{t('crops.f1')}</th></tr></thead>
+            <tbody>
+              {crops.map(({ id, markets, judged, ai }) => ai && (
+                <tr key={id}>
+                  <th scope="row">{t(`crop.${id}`)}</th>
+                  <td className="num">{n(judged)}<small>{t('h.of', { n: n(markets) })}</small></td>
+                  <td className="num">{n(ai.blocks)}</td>
+                  <td className="num">{pc(ai.ringsFound)}<small>{range(ai.ringsFound)}</small></td>
+                  <td className="num">{pc(ai.flagsRight)}<small>{range(ai.flagsRight)}</small></td>
+                  <td className="num">{share(ai.realFlagged)}</td>
+                  <td className="num">{ai.macroF1.v.toFixed(2)}<small>{t('h.to', { a: ai.macroF1.lo.toFixed(2), b: ai.macroF1.hi.toFixed(2) })}</small></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3>{t('crops.states')}</h3>
+        <div className="scroll">
+          <table>
+            <thead><tr><th>{t('find.state')}</th>{crops.map((c) => <th key={c.id} className="num">{t(`crop.${c.id}`)}</th>)}</tr></thead>
+            <tbody>
+              {index.states.map((s) => (
+                <tr key={s.id}>
+                  <th scope="row">{t(`state.${s.id}` as Key)}</th>
+                  {crops.map(({ id, ai }) => {
+                    const state = ai?.byState.find((x) => x.state === s.id)
+                    return <td key={id} className="num">{state && !ai?.thin.includes(s.id) ? share(state.ringsFound) : <small>{t('crops.unsure')}</small>}</td>
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="soft">{t('crops.unsure.why', { unsure: t('crops.unsure') })}</p>
+        {newState && <p className="soft">{t('crops.unseen', { n: newState.states, a: share(newState.ringsFound[0]), b: share(newState.ringsFound[1]), c: share(newState.flagsRight[0]), d: share(newState.flagsRight[1]) })}</p>}
+        <p className="callout">{t('test.planted')}</p>
       </section>
 
-      {again.some((c) => c.ai) && (
-        <section className="panel">
-          <h2>Tomato, potato and carrot: each crop has its own AI</h2>
-          <p className="soft">The onion AI is never reused. Each crop's AI learned from its own prices, {again.find((c) => c.ai)?.ai?.trained}, and was then tested the same way on 2025 and 2026 prices it had never seen, with the same kinds of planted rings.</p>
-          <div className="scroll">
-            <table>
-              <thead><tr><th>Crop</th><th className="num">Markets judged</th><th className="num">Stretches tested</th><th className="num">Rings found</th><th className="num">Flags that were rings</th><th className="num">Real prices flagged</th><th className="num">Macro-F1</th></tr></thead>
-              <tbody>
-                {again.flatMap((c) => (c.ai ? [
-                  <tr key={c.id}>
-                    <td>{t(`crop.${c.id}` as Key)}</td>
-                    <td className="num">{n(c.judged ?? 0)}<small>of {n(c.markets ?? 0)}</small></td>
-                    <td className="num">{n(c.ai.blocks)}</td>
-                    <td className="num">{pc(c.ai.ringsFound)}<small>{range(c.ai.ringsFound)}</small></td>
-                    <td className="num">{pc(c.ai.flagsRight)}<small>{range(c.ai.flagsRight)}</small></td>
-                    <td className="num">{share(c.ai.realFlagged)}</td>
-                    <td className="num">{c.ai.macroF1.v.toFixed(2)}<small>{c.ai.macroF1.lo.toFixed(2)} to {c.ai.macroF1.hi.toFixed(2)}</small></td>
-                  </tr>,
-                ] : []))}
-              </tbody>
-            </table>
-          </div>
-          <details>
-            <summary>Rings found in each state</summary>
-            <div className="scroll">
-              <table>
-                <thead><tr><th>Crop</th>{index.states.map((s) => <th key={s.id} className="num">{s.name}</th>)}</tr></thead>
-                <tbody>
-                  {again.flatMap((c) => (c.ai ? [
-                    <tr key={c.id}>
-                      <td>{t(`crop.${c.id}` as Key)}</td>
-                      {index.states.map((s) => {
-                        const got = c.ai!.byState.find((x) => x.state === s.id)
-                        return <td key={s.id} className="num">{c.ai!.thin.includes(s.id) ? <small>not sure</small> : got ? share(got.ringsFound) : '-'}</td>
-                      })}
-                    </tr>,
-                  ] : []))}
-                </tbody>
-              </table>
-            </div>
-            <p className="soft">"Not sure": the state has too few wholesale markets for its own limit, so the AI abstains there instead of guessing. Farmers' markets get the price board check.</p>
-          </details>
-          <p className="callout">We planted these rings ourselves. This shows what MandiScreen can notice, not that any real market is cheating.</p>
-        </section>
-      )}
+      {cover && <Covered cover={cover} />}
 
-      {proofs.length > 0 && (
-        <section>
-          <h2>More checks</h2>
-          <div className="proofs">
-            {proofs.map((p) => (
-              <article key={p.says} className="panel">
-                <b>{p.number}</b>
-                <p>{p.says}</p>
-                <small>{p.detail}</small>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+      <section>
+        <h2>{t('proof.title')}</h2>
+        <div className="proofs">
+          {proofs.map((p) => (
+            <article key={p.says} className="panel">
+              <b>{p.number}</b>
+              <p>{p.says}</p>
+              {p.detail.map((d) => <small key={d}>{d}</small>)}
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="limits">
-        <h2>What it can't do</h2>
+        <h2>{t('limit.title')}</h2>
         <ul>
-          <li><b>Prove anything.</b> A flag means "ask first".</li>
-          {test.case && (
+          <li><b>{t('limit.prove')}</b> {t('limit.prove.says')}</li>
+          {story && (
             <li>
-              <b>Catch a long habit.</b> A real-world test: on {new Date(`${test.case.claim.date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} the secretary of {test.case.market}'s market yard told <a href={test.case.claim.url} target="_blank" rel="noreferrer">{test.case.claim.source}</a> that traders usually collude to keep onion prices low. Our AI, retrained without any market in {index.states.find((s) => s.id === test.case!.trainedWithout)?.name ?? test.case.trainedWithout}, {test.case.flagged ? 'flagged' : 'did not flag'} {test.case.market} then{test.case.block ? `: the stretch around that date was quieter than only ${Math.round(test.case.block.score)} of 100 normal periods` : ''}. Each market is compared with its own past, so a long habit leaves little mark. A flag means "ask first"; no flag does not mean "all clear".
+              <b>{t('limit.habit')}</b>{' '}
+              {rich('limit.habit.says', {
+                date: day(story.claim.date),
+                state: t(`state.${story.trainedWithout}` as Key),
+                market: story.market,
+                source: <a href={story.claim.url} target="_blank" rel="noreferrer">{story.claim.source}</a>,
+              })}
             </li>
           )}
-          <li><b>Catch weak rings well.</b> It spots {[...new Set([pc(test.strength.weak.ring1), pc(test.strength.weak.ring2)])].join(' and ')} of them.</li>
-          {newRing && <li><b>Catch every new kind of ring.</b> Without being taught, it finds {pc(newRing.ring2)} of rings that hold a price and {pc(newRing.ring1)} of rings that copy the market.</li>}
-          <li><b>See a ring that covers a whole region, or never stops.</b> There is nothing normal to compare it with.</li>
-          <li><b>Know the supply everywhere.</b> {supply.length ? `Only ${supply.join(', ')} publish daily arrivals openly.` : "The open feed doesn't say how many onions arrived."}</li>
+          <li><b>{t('limit.weak')}</b> {t('limit.weak.says', { a: pc(test.strength.weak.ring1), b: pc(test.strength.weak.ring2) })}</li>
+          {newRing && <li><b>{t('limit.new')}</b> {t('limit.new.says', { a: pc(newRing.ring2), b: pc(newRing.ring1) })}</li>}
+          <li><b>{t('limit.whole')}</b> {t('limit.whole.says')}</li>
+          {supply.length > 0 && <li><b>{t('limit.supply')}</b> {t('limit.supply.says', { states: supply.join(', ') })}</li>}
         </ul>
         <details>
-          <summary>All test results</summary>
+          <summary>{t('all.title')}</summary>
           <div className="scroll">
             <table>
-              <thead><tr><th>Method</th><th className="num">Ring 1</th><th className="num">Ring 2</th><th className="num">Harmless changes flagged</th><th className="num">Real prices flagged</th></tr></thead>
+              <thead><tr><th>{t('all.method')}</th><th className="num">{t('all.ring', { n: 1 })}</th><th className="num">{t('all.ring', { n: 2 })}</th><th className="num">{t('all.harmless')}</th><th className="num">{t('crops.real')}</th></tr></thead>
               <tbody>
-                {test.methods.map((m) => <tr key={m.id}><td>{METHOD[m.id]}</td>{[m.ring1, m.ring2, m.innocent, m.real].map((r, i) => <td key={i} className="num">{pc(r)}<small>{Math.round(r.lo * 100)} to {Math.round(r.hi * 100)}%</small></td>)}</tr>)}
-                {(['weak', 'medium', 'strong'] as const).map((s) => <tr key={s}><td>AI, {s} rings</td><td className="num">{pc(test.strength[s].ring1)}</td><td className="num">{pc(test.strength[s].ring2)}</td><td /><td /></tr>)}
+                {test.methods.map((m) => <tr key={m.id}><th scope="row">{t(`h.${m.id}`)}</th>{[m.ring1, m.ring2, m.innocent, m.real].map((r, i) => <td key={i} className="num">{pc(r)}<small>{range(r)}</small></td>)}</tr>)}
+                {(['weak', 'medium', 'strong'] as const).map((s) => <tr key={s}><th scope="row">{t(`all.${s}`)}</th><td className="num">{pc(test.strength[s].ring1)}</td><td className="num">{pc(test.strength[s].ring2)}</td><td /><td /></tr>)}
               </tbody>
             </table>
           </div>
-          <p className="soft">Weak, medium and strong rings cut price movement by 50%, 70% and 90%. Small figures show the range we would expect 95 times out of 100.</p>
+          <p className="soft">{t('all.note')}</p>
         </details>
         <details>
-          <summary>Problems we fixed in the data</summary>
+          <summary>{t('fix.title')}</summary>
           <ul>
-            <li>Markets and even a state change names. We joined {n(index.totals.names)} spellings into {n(index.totals.markets)} markets.</li>
-            <li>Big and small onions sell at very different prices, so we never mix them.</li>
-            <li>Farmers' markets post an official price above the wholesale rate, so we compare them only with each other.</li>
-            <li>{n(index.totals.rejected)} impossible prices were removed.</li>
+            <li>{t('fix.names', { n: n(index.totals.names), m: n(index.totals.markets + index.totals.stopped) })}</li>
+            <li>{t('fix.size')}</li>
+            <li>{t('fix.board')}</li>
+            <li>{t('fix.middle')}</li>
+            <li>{t('fix.wrong', { n: n(index.totals.rejected) })}</li>
           </ul>
         </details>
         <details>
-          <summary>Research behind it</summary>
+          <summary>{t('read.title')}</summary>
           <ul>
-            <li><a href="https://www.ftc.gov/reports/variance-screen-collusion">A variance screen for collusion</a>: when a ring of fish sellers broke up, prices fell 16% and began to swing far more.</li>
-            <li><a href="https://econpapers.repec.org/RePEc:eee:indorg:v:65:y:2019:i:c:p:277-301">Huber and Imhof, 2019</a>: machine learning on such screens can flag bid-rigging.</li>
-            <li><a href="https://ideas.repec.org/a/oup/ajagec/v86y2004i1p236-253.html">Banerji and Meenakshi, 2004</a>: found buyer rings in North Indian wheat mandis.</li>
+            <li><a href="https://www.ftc.gov/reports/variance-screen-collusion">A variance screen for collusion</a>: {t('read.1')}</li>
+            <li><a href="https://econpapers.repec.org/RePEc:eee:indorg:v:65:y:2019:i:c:p:277-301">Huber and Imhof, 2019</a>: {t('read.2')}</li>
+            <li><a href="https://ideas.repec.org/a/oup/ajagec/v86y2004i1p236-253.html">Banerji and Meenakshi, 2004</a>: {t('read.3')}</li>
           </ul>
         </details>
       </section>

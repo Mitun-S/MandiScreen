@@ -86,6 +86,8 @@ def judge_wholesale(item, m, sc, near_share, calculated=False):
         return
     item.update(quiet=sc["quiet"], repeats=sc["repeats_count"], block={"from": sc["block_from"], "to": sc["block_to"]},
                 past=[{"from": x["from"], "to": x["to"]} for x in sc["past"]], flag=sc["flag"], why=list(sc["why"]))
+    if sc.get("clues"):
+        item["clues"] = sc["clues"]
     if sc.get("band") == "borderline" and sc["flag"] == "normal":
         item["borderline"] = True
     if sc.get("guards"):
@@ -157,6 +159,8 @@ def main():
     unseen = read("eval_report.json")["leave_one_state_out"]  # the AI trained without a state, then asked about it
     check["newState"] = {"states": len(unseen), "ringsFound": [min(s["critical_recall"] for s in unseen), max(s["critical_recall"] for s in unseen)],
                          "flagsRight": [min(s["critical_precision"] for s in unseen), max(s["critical_precision"] for s in unseen)]}
+    from crop_publish import ai_summary  # imported here: crop_publish itself uses this file
+    check["ai"] = ai_summary(read("eval_report.json"))  # the same summary the other crops have in crops/available.json
     check["boards"] = read("data/model/boards.json")
     check["next"] = after_check
     case = ROOT / "data/model/case_kurnool.json"

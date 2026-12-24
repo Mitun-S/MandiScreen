@@ -37,6 +37,8 @@ One entry per market and onion type. A market that sells both big and small onio
 | `flag` | Wholesale: `look`, `repeat` (price not being updated), `normal`, `weak`. Farmers' markets: `stale`, `normal`, `weak` |
 | `quiet` | Wholesale only. 0-100: quieter than this many out of 100 normal periods |
 | `sameFor`, `drift` | Farmers' markets only. Reports in a row with the same price, and how far nearby prices have moved since, in percent. No `drift` when the board changed within its last 3 reports |
+| `clues` | Wholesale, when judged: the numbers behind the verdict, each `[last 25 prices, usual here]`. `gap` (how much the gap to nearby prices moved, %), `moves` (its price changes when nearby ones are 100), `same` (reports equal to the one before, of 24), `level` (distance from nearby prices, %) |
+| `borderline`, `guards` | `borderline: true`: close to the limit, no call either way. `guards`: why a quiet price was not flagged: `above_peers`, `thin_state`, `variety_mismatch` |
 | `why` | Reason keys, strongest first. `steady` `still` `low` `high` `normal` `repeat` for wholesale, `same` `up` `down` `updated` for boards, when weak: `days` (not enough of its own prices yet), `alone` (too few nearby markets on the same days), `rare` (reports too rarely), `middle` (sends the middle of a wide range) |
 | `repeats` | How many of the last 25 prices equal the one before |
 | `rain14` | Rain in mm over the 14 days up to the latest price (may be missing) |
@@ -92,6 +94,8 @@ Every rate is `{ "v": 0.93, "lo": 0.89, "hi": 0.97 }` (0-1, with the 95% range).
   // farmers' markets: when a board fell out of date, how often its next change went the way nearby boards had gone
   // ordinary = the same share for changes that followed no warning
   "boards": { "markets": 182, "reports": 35133, "episodes": 474, "right": Rate, "ordinary": 0.59 },
+  // the onion AI's results, in the same shape as `ai` in crops/available.json
+  "ai": { "blocks": 2642, "ringsFound": Rate, "flagsRight": Rate, "macroF1": Rate, "byState": [...], "thin": [] },
   // our prices against a second official source
   "crossCheck": { "compared": 1696, "same": 0.985, "markets": 99, "sources": [...] },
   // what the AI relies on, shares add to 1
@@ -134,6 +138,10 @@ The anonymous "Was this useful?" answers (`web/functions/api/feedback.ts`, Cloud
 `POST {"market": "tn-kangayam", "useful": true}` stores one vote: only the day, yes or no, and the market. A market we do not
 publish gets 404. One vote per person, market and day counts: a one-way hash of the address is kept for two days, then deleted.
 `GET` answers `{"yes": 12, "no": 3, "markets": 9, "since": "2026-12-17"}`, kept for five minutes.
+
+## Links
+
+`#/` onion, `#/tomato` a crop, `#/market/<id>` a market, `#/map`, `#/map/tomato`, `#/how`. Links from before the markets were joined still open.
 
 ## states.json
 

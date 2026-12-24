@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { FlagBadge } from './Cards'
 import { CropSwitch } from './Crops'
 import { Icon } from './Icon'
-import { FRESH_DAYS, isFlagged, kilo, load, patternOf, spotOf, type Crop, type Index, type Market, type Outline } from './data'
+import { FRESH_DAYS, GROUPS, inGroup, isFlagged, kilo, load, patternOf, spotOf, type Crop, type Group, type Index, type Market, type Outline } from './data'
 import { useWords, type Key } from './i18n'
-import { flagKey, useGapText, useNames, useWhere } from './sentences'
+import { flagKey, useGapText, useNames, useWhere, VERDICT } from './sentences'
 
 const WIDTH = 600
 const SAME = 10
@@ -59,7 +59,7 @@ export function MapPage({ index, crop, crops, setCrop }: { index: Index; crop: C
   // Every crop has its own checks now: the most unusual first.
   const [sort, setSort] = useState<{ key: SortKey; up: boolean }>({ key: 'quiet', up: false })
   const [all, setAll] = useState(false)
-  const [only, setOnly] = useState(false)
+  const [only, setOnly] = useState<Group | null>(null)
   const svg = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
@@ -67,9 +67,11 @@ export function MapPage({ index, crop, crops, setCrop }: { index: Index; crop: C
   }, [])
 
   const inState = useMemo(() => index.markets.filter((m) => !state || m.state === state), [index, state])
-  const markets = useMemo(() => inState.filter((m) => m.onion === onion && (!only || isFlagged(m))), [inState, onion, only])
-  const toCheck = inState.filter((m) => isFlagged(m) && m.daysOld <= FRESH_DAYS)
-  const listText = [`${t('map.list')} (${day(index.asOf)}):`, ...toCheck.slice(0, 20).map((m) => `• ${names(m).main}, ${where.district(m)}: ${t(flagKey(m.kind, m.flag))}`), `${location.origin}/#/map`].join('\n')
+  const ofKind = useMemo(() => inState.filter((m) => m.onion === onion), [inState, onion])
+  const markets = useMemo(() => ofKind.filter((m) => (!only || inGroup(m, only))), [ofKind, only])
+  const label = (g: Group) => t(g === 'low' || g === 'high' ? VERDICT[g] : flagKey('wholesale', g))
+  const groups = GROUPS.map((id) => ({ id, n: ofKind.filter((m) => inGroup(m, id)).length })).filter((g) => g.n > 0 || g.id === only)
+  const listText = only && [`MandiScreen: ${title}. ${label(only)} (${day(index.asOf)})`, ...markets.slice(0, 20).map((m) => `• ${names(m).main}, ${where.district(m)}: ${t('price.kilo', { price: kilo(m.price) })}${m.gapPct == null ? '' : `, ${gapText(m)}`}`), location.href].join('\n')
   const map = useMemo(() => {
     const shown = outlines.filter((o) => !state || o.id === state)
     return shown.length ? project(shown, markets) : null
@@ -131,10 +133,14 @@ export function MapPage({ index, crop, crops, setCrop }: { index: Index; crop: C
         <button aria-pressed={!state} onClick={() => choose('')}>{t('find.all')} <b>{index.markets.filter((m) => m.onion === onion).length}</b></button>
         {index.states.filter((s) => s.markets > 0).map((s) => <button key={s.id} aria-pressed={state === s.id} onClick={() => choose(s.id)}>{t(`state.${s.id}` as Key)} <b>{index.markets.filter((m) => m.state === s.id && m.onion === onion).length}</b></button>)}
       </div>
-      <div className="chips">
-        {toCheck.length > 0 && <button className="only" aria-pressed={only} onClick={() => setOnly(!only)}><Icon name="look" />{t('map.only')} <b>{toCheck.length}</b></button>}
-        {only && toCheck.length > 0 && <a className="button share-list" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(listText)}`}><Icon name="share" />{t('map.share')}</a>}
+      <div className="tiles" role="group" aria-label={t('map.groups')}>
+        {groups.map((g) => (
+          <button key={g.id} className={g.id} aria-pressed={only === g.id} onClick={() => setOnly(only === g.id ? null : g.id)}>
+            <b>{g.n}</b><span><Icon name={g.id} />{label(g.id)}</span>
+          </button>
+        ))}
       </div>
+      {listText && markets.length > 0 && <a className="button share-list" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(listText)}`}><Icon name="share" />{t('map.share')}</a>}
       {index.states.filter((s) => s.id === state && s.thin).map((s) => <p key={s.id} className="stale">{crop === 'onion' ? t('state.thin', { n: s.markets }) : t('state.thin.crop', { n: s.markets, crop: cropWord })}</p>)}
 
       <div className="map-grid">

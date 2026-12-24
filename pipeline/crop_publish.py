@@ -353,6 +353,7 @@ def score_latest(S: Any, crop: str, new_blocks_all: dict[str, list[dict[str, Any
             "repeated": bool(repeated[-1]),
             "repeats_count": int(round(float(vec["raw_repeats"]) * (smk.BLOCK_REPORTS - 1))),
             "persistent_gap_mean": round(float(vec["persistent_gap_mean"]), 4),
+            "clues": smk.clues(vec),
             "past": [{"from": b["start_iso"], "to": b["end_iso"]} for b, bd, r in zip(bs[:-1], bands[:-1], repeated[:-1]) if bd == "look" and not r],
             "top_shap": top_shap,
             "components": {"lgb": round(float(parts["lgb"][-1]), 4), "extra_trees": round(float(parts["et"][-1]), 4), "logistic": round(float(parts["lr"][-1]), 4), "isolation_forest": round(float(parts["iso"][-1]), 4)},
@@ -512,6 +513,7 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
             m_obj["repeats"] = repeats_val
         if ident in latest_scores and flag != "weak":
             sc = latest_scores[ident]
+            m_obj["clues"] = sc["clues"]
             if sc["past"]:
                 m_obj["past"] = [{"from": x["from"], "to": x["to"]} for x in sc["past"]]
             if sc["band"] == "borderline" and flag == "normal":
@@ -599,11 +601,11 @@ def ai_summary(report: dict[str, Any]) -> dict[str, Any]:
     ea = report.get("error_analysis") or {}
     return {
         "trained": ds["train_years"], "tested": "2025-2026", "blocks": ds["holdout_blocks"], "trainBlocks": ds["train_blocks"],
-        "markets": ds["wholesale_ai_scored"],
+        "markets": ds["wholesale_ai_scored"] if "wholesale_ai_scored" in ds else ds["holdout_markets"],
         "ringsFound": rate("critical_recall", e["critical_recall"]), "flagsRight": rate("critical_precision", e["critical_precision"]),
         "macroF1": rate("macro_f1", e["macro_f1"]), "auprc": e["auprc"], "ece": e["ece"], "mcc": e.get("mcc"),
         "realFlagged": h["holdout_real_fpr"], "abstain": e.get("abstain_rate"),
-        "byState": [{"state": st, "markets": v.get("train_markets"), "ringsFound": v["critical_recall"]} for st, v in sorted((ea.get("by_state") or {}).items())],
+        "byState": [{"state": st, "markets": v.get("train_markets"), "ringsFound": v["critical_recall"]} for st, v in sorted((ea.get("by_state") or report.get("by_state") or {}).items())],
         "thin": list(ea.get("thin_states_abstained") or ds.get("thin_states_abstained") or []),
     }
 

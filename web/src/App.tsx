@@ -2,14 +2,18 @@ import { useEffect, useState } from 'react'
 import { Check } from './Check'
 import { How } from './How'
 import { MapPage } from './MapPage'
-import { cropOf, load, loadIndex, type Crop, type Index, type Role } from './data'
+import { cropOf, CROPS, load, loadIndex, type Crop, type Index, type Role } from './data'
 import { currentId } from './names'
 import { LANGUAGES, useWords, type Key, type Lang } from './i18n'
 
 type Page = 'check' | 'map' | 'how'
 
-/** Reads the address. Links shared before tonight's version (#/mandi/yeola, #/all, #/test) still work. */
-function readRoute(): { page: Page; id?: string } {
+const isCrop = (x: string): x is Crop => (CROPS as readonly string[]).includes(x)
+/** #/tomato, #/map/tomato; onion needs no name. */
+const hrefOf = (page: 'check' | 'map', crop: Crop) => `#/${[page === 'map' && 'map', crop !== 'onion' && crop].filter(Boolean).join('/')}`
+
+/** Reads the address. Links shared before tonight's version (#/mandi/yeola, #/all, #/test) still work. No crop means: keep the one on screen. */
+function readRoute(): { page: Page; id?: string; crop?: Crop } {
   const [page, raw = ''] = location.hash.replace(/^#\/?/, '').split('/')
   let id = raw
   try {
@@ -17,16 +21,26 @@ function readRoute(): { page: Page; id?: string } {
   } catch {
     // A broken address like %E0 simply matches no market.
   }
-  if (page === 'map' || page === 'all') return { page: 'map' }
+  if (page === 'map' || page === 'all') return { page: 'map', crop: isCrop(id) ? id : 'onion' }
   if (page === 'how' || page === 'test') return { page: 'how' }
-  return { page: 'check', id: currentId(page === 'mandi' ? `mh-${id}` : id) }
+  if (isCrop(page)) return { page: 'check', crop: page }
+  const market = currentId(page === 'mandi' ? `mh-${id}` : id)
+  return { page: 'check', id: market, crop: cropOf(market) }
+}
+
+const savedRole = (): Role => {
+  try {
+    return localStorage.getItem('role') === 'buy' ? 'buy' : 'sell'
+  } catch {
+    return 'sell'
+  }
 }
 
 export default function App() {
   const { t, lang, setLang, day } = useWords()
   const [route, setRoute] = useState(readRoute)
-  const [role, setRole] = useState<Role>('sell')
-  const [crop, setCrop] = useState<Crop>(() => cropOf(readRoute().id))
+  const [role, setRole] = useState<Role>(savedRole)
+  const [crop, setCrop] = useState<Crop>(() => readRoute().crop ?? 'onion')
   const [indexes, setIndexes] = useState<Partial<Record<Crop, Index | 'failed'>>>({})
   const [crops, setCrops] = useState<Crop[]>(['onion'])
   const [online, setOnline] = useState(navigator.onLine)
@@ -35,7 +49,7 @@ export default function App() {
     const go = () => {
       const next = readRoute()
       // A link to a tomato market opens the tomato screens.
-      if (next.page === 'check' && next.id) setCrop(cropOf(next.id))
+      if (next.crop) setCrop(next.crop)
       setRoute((was) => {
         if (was.page !== next.page) scrollTo(0, 0)
         return next
@@ -65,9 +79,16 @@ export default function App() {
     const asked = crop === 'onion' ? t('hero.title') : t('hero.crop', { crop: lang === 'en' ? name.toLowerCase() : name })
     document.title = `MandiScreen: ${lang === 'en' ? asked.charAt(0).toLowerCase() + asked.slice(1) : asked}`
   }, [crop, lang, t])
-  const pickCrop = (c: Crop) => {
-    setCrop(c)
-    if (location.hash !== '#/') location.hash = '#/'
+  const pickCrop = (page: 'check' | 'map') => (c: Crop) => {
+    location.hash = hrefOf(page, c)
+  }
+  const pickRole = (r: Role) => {
+    setRole(r)
+    try {
+      localStorage.setItem('role', r)
+    } catch {
+      // Private browsing: the choice holds until the page is closed.
+    }
   }
   const index = indexes[crop] ?? null
   const ready = index && index !== 'failed' ? index : null
@@ -76,10 +97,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="masthead">
-        <a className="logo" href="#/"><img src="/favicon.svg" alt="" width="30" height="30" />MandiScreen</a>
+        <a className="logo" href={hrefOf('check', crop)}><img src="/favicon.svg" alt="" width="30" height="30" />MandiScreen</a>
         <nav>
-          {tab('check', '#/', 'nav.check')}
-          {tab('map', '#/map', 'nav.map')}
+          {tab('check', hrefOf('check', crop), 'nav.check')}
+          {tab('map', hrefOf('map', crop), 'nav.map')}
           {tab('how', '#/how', 'nav.how')}
         </nav>
         <select className="language" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
@@ -90,11 +111,11 @@ export default function App() {
       {!ready ? (
         <main><p className="wait" role="status">{index === 'failed' && t('error.load')}</p></main>
       ) : route.page === 'map' ? (
-        <MapPage key={crop} index={ready} crop={crop} crops={crops} setCrop={setCrop} />
+        <MapPage key={crop} index={ready} crop={crop} crops={crops} setCrop={pickCrop('map')} />
       ) : route.page === 'how' ? (
         onion ? <How index={onion} /> : <main><p className="wait" role="status" /></main>
       ) : (
-        <Check key={crop} index={ready} id={route.id} role={role} setRole={setRole} crop={crop} crops={crops} setCrop={pickCrop} />
+        <Check key={crop} index={ready} id={route.id} role={role} setRole={pickRole} crop={crop} crops={crops} setCrop={pickCrop('check')} />
       )}
       {ready && (
         <footer className="foot">

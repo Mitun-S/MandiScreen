@@ -102,3 +102,41 @@ def test_full_history_downloads_are_not_imported_twice(tmp_path: Path) -> None:
     (drop / "tomato_fetch.json").write_text("{}", encoding="utf-8")
     assert ingest_bulk_csv.is_history_download(history)
     assert not ingest_bulk_csv.is_history_download(manual)
+
+
+@pytest.mark.parametrize("page", ["index.json", "crops/tomato.json", "crops/potato.json", "crops/carrot.json"])
+def test_every_ai_verdict_shows_the_numbers_behind_it(page: str) -> None:
+    markets = json.loads((WEB / page).read_text(encoding="utf-8"))["markets"]
+    judged = [m for m in markets if m["kind"] == "wholesale" and m["flag"] != "weak"]
+    assert judged
+    for m in judged:
+        assert set(m["clues"]) == {"gap", "moves", "same", "level"}, m["id"]
+        now, usual = zip(*m["clues"].values(), strict=True)
+        assert all(v == v and abs(v) < 1e6 for v in (*now, *usual)), m["id"]
+        assert m["clues"]["gap"][0] >= 0 and m["clues"]["moves"][0] >= 0 and 0 <= m["clues"]["same"][0] <= 24, m["id"]
+        assert round(m["clues"]["same"][0]) == m["repeats"], f"{m['id']}: two numbers for the same thing"
+    # The app opens here: a wholesale market judged by the AI, not flagged, with a recent price.
+    newest = max(m["date"] for m in markets)
+    assert any(m["flag"] == "normal" and (day(newest) - day(m["date"])).days <= 3 for m in judged)
+
+
+def test_clues_turn_model_inputs_back_into_plain_numbers() -> None:
+    import math
+
+    import score_markets
+    vec = {"raw_steady": math.log(0.05 + 1e-3), "d_steady": math.log(0.05 + 1e-3) - math.log(0.10 + 1e-3), "raw_still": math.log(0.8), "d_still": math.log(0.8) - math.log(1.2),
+           "raw_repeats": 6 / 24, "d_repeats": 4 / 24, "raw_gap_level": math.log(0.9), "d_level": math.log(0.9) - math.log(1.1)}
+    assert score_markets.clues(vec) == {"gap": [5.0, 10.0], "moves": [80.0, 120.0], "same": [6.0, 2.0], "level": [-10.0, 10.0]}
+
+
+@pytest.mark.parametrize("crop", ("onion", *CROPS))
+def test_ai_summary_reads_the_real_report_of_every_crop(crop: str) -> None:
+    if crop == "onion":
+        report = json.loads((ROOT / "eval_report.json").read_text(encoding="utf-8"))
+    else:
+        report = json.loads((ROOT / "data" / "model" / "multicrop_eval_report.json").read_text(encoding="utf-8"))["crops"][crop]
+    ai = cp.ai_summary(report)
+    assert ai["markets"] > 100 and ai["blocks"] > 1000 and ai["byState"]
+    published = json.loads((WEB / "validation.json").read_text(encoding="utf-8"))["ai"] if crop == "onion" else next(
+        c["ai"] for c in json.loads((WEB / "crops" / "available.json").read_text(encoding="utf-8"))["crops"] if c["id"] == crop)
+    assert published == json.loads(json.dumps(ai))

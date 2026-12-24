@@ -6,7 +6,8 @@ import { Finder, RoleSwitch } from './Finder'
 import { Gone } from './Gone'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
-import { livePrice, load, loadStopped, storyMarket, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { Why } from './Why'
+import { livePrice, load, loadStopped, storyMarket, usualTrip, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
@@ -38,13 +39,12 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
   const { t, lang, day } = useWords()
   const [start] = useState(() => storyMarket(index))
   const word = (c: Crop) => (lang === 'en' ? t(`crop.${c}` as Key).toLowerCase() : t(`crop.${c}` as Key))
-  const [chosen, setTrip] = useState<Trip | null>(null)
+  const [chosen, setTrip] = useState<{ role: Role; trip: Trip } | null>(null)
   const live = index.markets.find((x) => x.id === id)
   // Not in the live list: it may have stopped reporting. Anything else opens the usual first market.
   const lost = useFor(id && !live ? id : '', useCallback((x: string) => (x ? loadStopped(crop).then((all) => all.find((s) => s.id === x) ?? null) : Promise.resolve(null)), [crop]))
   const m = live ?? start
-  // A farmer at an Uzhavar Sandhai brings a small load; wholesale loads are bigger. Either can be changed.
-  const trip = chosen ?? { bags: m.kind === 'farmers' ? 2 : 10, perKm: 25 }
+  const trip = chosen?.role === role ? chosen.trip : usualTrip(m.kind, role)
   const series = useFor(m.id, getSeries)
   const newer = useFor(m.id, getLive).value
   const names = useNames()(m)
@@ -80,7 +80,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
       <div className="cards">
         <PriceCard market={m} role={role} live={newer?.price && newer.date && newer.date > m.date ? { price: newer.price, date: newer.date } : null} />
         <PatternCard market={m} index={index} recent={series.value && recentOf(m, series.value)} />
-        <BetterCard market={m} index={index} role={role} trip={trip} setTrip={setTrip} />
+        <BetterCard market={m} index={index} role={role} trip={trip} setTrip={(trip) => setTrip({ role, trip })} />
       </div>
 
       <section className="panel">
@@ -88,6 +88,8 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
         <Legend market={m} />
         {series.value ? <History market={m} series={series.value} /> : <div className="history wait">{series.done && t('error.load')}</div>}
       </section>
+
+      <Why market={m} index={index} />
 
       <div className="two">
         <OtherReasons market={m} />

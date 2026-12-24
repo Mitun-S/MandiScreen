@@ -25,7 +25,7 @@ Price apps show the number. They don't say whether it is fair.
 ## Who it's for
 
 - **Onion farmers and farmer groups**, before they load the truck
-- **Small shops, kirana stores and vegetable vendors** who buy onions. One tap switches the app from selling to buying
+- **Small shops, kirana stores and vegetable vendors** who buy onions. One tap switches the app from selling to buying: is the price high, stock up or wait (tomatoes keep for days, onions for weeks), and where it is cheapest once transport is paid
 - **Market officials and reporters** deciding which market to look at first
 
 ## What it does
@@ -33,8 +33,9 @@ Price apps show the number. They don't say whether it is fair.
 1. **Is the price low?** Today's price next to the nearest markets of the same kind, and next to what is usual for this market.
 2. **Can the price be trusted?** See the next section.
 3. **Where is it better?** Nearby markets, after paying for transport.
-
 4. **Sell today or wait?** What really happened the last times this market's price was this unusual.
+
+**Why this answer** opens up every verdict: the numbers behind it, this market's usual, and why a quiet price was not flagged.
 
 It also shows what else could explain the price (rain, supply, repeated reports), prices reported today, the price history, a map, a WhatsApp message, a one-page slip to print, and the free farmer helpline.
 
@@ -44,7 +45,7 @@ It also shows what else could explain the price (rain, supply, repeated reports)
 |---|---|
 | **Sell today or wait?** | At Kangayam on 22 December 2026 the price was 26% below nearby markets. The last 68 times it was this low, the price was higher 3 to 10 days later 42 times. Each market shows its own past, judged only with what was known on each day. |
 | **Watch list for officials** | One tap on the map lists the markets to check today: boards out of date, repeated prices, quiet prices. Another tap shares the list on WhatsApp. |
-| **Works offline, installs like an app** | Rural signal drops. The last prices stay on the phone, and the site can be added to the home screen. |
+| **Works offline, installs like an app** | Rural signal drops. After one visit the app opens without a connection, with the last prices it showed, and the site can be added to the home screen. Tested in Chrome with the server switched off. |
 | **Prices up to 22-12-2026** | Prices, verdicts and charts of all four crops are renewed every evening on GitHub (`pipeline/ingest_daily.py`), and today's prices twice more a day. If the feed fails, the last good site stays. The page always says up to which day its prices go. |
 | **Tomato, potato and carrot** | Every tomato, potato and carrot price the government feed holds for the six states, from 2001 to December 2026: 1.83 million reports (tomato 770,237, potato 543,945, carrot 516,810), downloaded page by page with each state's count checked against the feed's own total. Each crop has its own AI, trained on 2014 to 2024 and tested on 2025 and 2026: tomato judges 351 markets, potato 287, carrot 270. Markets that stopped reporting (132, 126 and 103) are kept out of the lists and the map; searching for one shows when it stopped and the nearest markets that still report. The pages are rescored with the saved models on every refresh, without retraining. The onion AI is never reused for other crops. |
 | **Map for every crop** | The map has its own Onion, Tomato, Potato and Carrot switch, and lists the cheapest markets first for the new crops. |
@@ -187,7 +188,8 @@ Tests:
 
 ```bash
 python -m pytest -q tests
-node --test tests/names.test.mjs
+node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
+node --test tests/app.browser.mjs        # after "npm run build": every crop, state and language in the Chrome or Edge you have, keyboard only, and offline
 ```
 
 To run the website as it runs on Render: build the app (`cd web; npm run build`), then `granian --interface asgi --port 8000 server.site:app` and open http://localhost:8000.

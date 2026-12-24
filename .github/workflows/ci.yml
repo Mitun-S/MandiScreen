@@ -27,9 +27,11 @@ jobs:
       - name: Run Python tests
         run: python -m pytest -q tests
       - name: Run JS name tests
-        run: node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs
+        run: node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
       - name: Build React PWA
         working-directory: web
         run: npm ci && npm run build
+      - name: Open the app in a real browser (every crop, state and language, keyboard, offline)
+        run: node --test tests/app.browser.mjs
       - name: Ruff lint check
         run: ruff check pipeline server deploy tests docs

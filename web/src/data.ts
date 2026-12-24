@@ -58,6 +58,12 @@ export type Market = {
   /** Days of prices needed before we judge. Only on weak markets. */
   need?: number
   first: string
+  /** The numbers behind a wholesale verdict, each as [last 25 prices, usual here] (pipeline/score_markets.py, clues). */
+  clues?: Record<'gap' | 'moves' | 'same' | 'level', [number, number]>
+  /** Looked quiet, but there is a reason not to flag it. */
+  guards?: ('above_peers' | 'thin_state' | 'variety_mismatch')[]
+  /** Between the two limits: the AI does not call it either way. */
+  borderline?: boolean
   block?: Span
   past?: Span[]
 }
@@ -85,7 +91,26 @@ export type Example = { market: string; state: string; d: string[]; near: number
 
 export type Rate = { v: number; lo: number; hi: number }
 export type Rings = { ring1: Rate; ring2: Rate }
+/** One crop's model, tested on locked 2025-2026 prices (pipeline/crop_publish.py, ai_summary). */
+export type CropAi = {
+  trained: string
+  tested: string
+  blocks: number
+  trainBlocks: number
+  markets: number
+  ringsFound: Rate
+  flagsRight: Rate
+  macroF1: Rate
+  realFlagged: number
+  byState: { state: string; ringsFound: number }[]
+  /** States with too few markets for their own limit: the AI abstains there. */
+  thin: string[]
+}
+/** pipeline/coverage.py: what each crop has in each state. */
+export type Coverage = { asOf: Record<Crop, string>; cells: { crop: Crop; state: string; live: number; judged: number; notYet: Partial<Record<Why, number>>; stopped: number }[] }
 export type Validation = {
+  /** Onion's own summary, in the same shape as the other crops'. */
+  ai?: CropAi
   blocks: number
   markets: number
   states: number
@@ -135,7 +160,9 @@ export function load<T>(path: string): Promise<T> {
 export type ServerFeatures = { live: boolean; votes: boolean }
 let features: Promise<ServerFeatures> | null = null
 export const serverFeatures = () =>
-  (features ??= fetch('/api/health')
+  (features ??= location.hostname.endsWith('.static.hf.space') // plain files there: nothing to ask
+    ? Promise.resolve({ live: false, votes: false })
+    : fetch('/api/health')
     .then(async (r) => {
       if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return { live: false, votes: false }
       const h = (await r.json()) as { livePrices?: unknown; votes?: unknown }
@@ -215,8 +242,13 @@ export function nearestLive(from: Spot, all: Market[], onion: Market['onion'], n
     .slice(0, n)
 }
 
+/** A load in bags of 100 kg (a buyer's 25 kg is 0.25), and what a kilometre costs. */
 export type Trip = { bags: number; perKm: number }
-export type Better = { market: Market; km: number; gain: number }
+/** A seller brings bags in a hired vehicle. A household buys a few kilos at a farmers' market; a shop buys more, wholesale. */
+export const usualTrip = (kind: Market['kind'], role: Role): Trip =>
+  role === 'sell' ? { bags: kind === 'farmers' ? 2 : 10, perKm: 25 } : kind === 'farmers' ? { bags: 0.25, perKm: 5 } : { bags: 5, perKm: 25 }
+/** gain: rupees better for the whole load, after transport. landed: price per 100 kg with transport added, for a buyer. */
+export type Better = { market: Market; km: number; gain: number; landed: number }
 
 /** Nearby markets of the same kind and onion with a better price, best after paying for a return trip. */
 export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip): Better[] {
@@ -228,24 +260,33 @@ export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip
       const diff = (m.price - from.price) * (role === 'sell' ? 1 : -1)
       if (!there || diff <= 0 || m.place === from.place || m.kind !== from.kind || m.onion !== from.onion || m.daysOld > FRESH_DAYS) return []
       const km = Math.round(kmBetween(here, there))
-      return km > REACH_KM[from.kind] ? [] : [{ market: m, km, gain: diff * trip.bags - 2 * km * trip.perKm }]
+      return km > REACH_KM[from.kind] ? [] : [{ market: m, km, gain: diff * trip.bags - 2 * km * trip.perKm, landed: m.price + (2 * km * trip.perKm) / Math.max(trip.bags, 0.01) }]
     })
     .sort((a, b) => b.gain - a.gain)
 }
 
-/** The market to open first: fresh, with something to say. Tamil Nadu first, because most of our markets are there. */
+/**
+ * The market to open first, or when a state is chosen: a wholesale market the AI has judged, with a price from the last
+ * week. Tamil Nadu has farmers' markets only, so there it is one of those. A market marked "worth a closer look" gets no
+ * extra points: the first page should not single out one real market.
+ */
 export function storyMarket(index: Index, state?: string) {
-  const trip = { bags: 2, perKm: 25 }
+  const trip = { bags: 10, perKm: 25 }
   const points = (m: Market) =>
-    (m.daysOld <= 3 ? 5 : m.daysOld <= FRESH_DAYS ? 2 : 0) +
-    (m.flag === 'look' ? 4 : m.flag === 'repeat' || m.flag === 'stale' ? 3 : m.flag === 'normal' ? 1 : 0) +
-    (verdictOf(m) === 'low' ? 3 : 0) +
+    (m.daysOld <= 3 ? 12 : m.daysOld <= FRESH_DAYS ? 10 : 0) +
+    (m.kind === 'wholesale' && m.quiet != null ? 8 : 0) +
+    (m.flag === 'normal' ? 4 : 0) +
+    (verdictOf(m) === 'low' ? 2 : 0) +
     // A market whose own past says something clear about waiting makes the best first example.
-    (m.next?.kind === 'low' && m.next.from === 'market' && m.next.n >= 8 && m.next.better / m.next.n >= 0.6 && (m.gapPct ?? 0) <= -15 ? 3 : 0) +
-    (m.onion === 'big' ? 1 : 0) +
-    (!state && m.state === 'TN' ? 4 : 0)
+    (m.next?.kind === 'low' && m.next.from === 'market' && m.next.n >= 8 && m.next.better / m.next.n >= 0.6 ? 2 : 0) +
+    (m.onion !== 'small' ? 1 : 0)
   const unusual = (m: Market) => Math.abs((m.gapPct ?? 0) - (m.usualGapPct ?? 0))
   const pool = index.markets.filter((m) => !state || m.state === state)
   const top = pool.map((m) => ({ m, p: points(m) })).sort((a, b) => b.p - a.p || unusual(b.m) - unusual(a.m)).slice(0, 25)
   return (top.find((x) => x.p === top[0].p && (betterNearby(x.m, index.markets, 'sell', trip)[0]?.gain ?? 0) > 0) ?? top[0])?.m
 }
+
+/** Groups on the overview page. Today's words (low, high, a flag) only count prices from the last week. */
+export const GROUPS = ['low', 'high', 'look', 'repeat', 'stale', 'weak'] as const
+export type Group = (typeof GROUPS)[number]
+export const inGroup = (m: Market, g: Group) => (g === 'weak' ? m.flag === 'weak' : m.daysOld <= FRESH_DAYS && (g === 'low' || g === 'high' ? verdictOf(m) === g : m.flag === g))

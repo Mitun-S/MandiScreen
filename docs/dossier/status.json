@@ -22,7 +22,7 @@
     },
     "P5": {
       "name": "Dynamic frontend",
-      "status": "PLANNED"
+      "status": "PARTIAL (screens done; the switch to the typed API follows P4)"
     },
     "P6": {
       "name": "Agent, cloud adapters, alerts, federated simulation",
@@ -50,7 +50,7 @@
       "F3",
       "Weak generalization to unseen ring shapes (leave-one-ring-type-out)",
       "P3",
-      "PARTIAL (a limit, not a bug: never-seen families ring5 99% and ring7 99%; ring6 36%, not blind; with copy-discount rings left out of training only 9% are found. Raising it honestly needs field-checked cases from the Phase 4 feedback loop, or a rule screen that also raises false flags; planned in docs/PHASE4_PLAN.md)"
+      "PARTIAL (a limit, not a bug: never-seen families ring5 97% and ring7 96%; ring6 38%, not blind; with copy-discount rings left out of training only 13% are found. Raising it honestly needs field-checked cases from the Phase 4 feedback loop, or a rule screen that also raises false flags; planned in docs/PHASE4_PLAN.md)"
     ],
     [
       "F4",
@@ -128,13 +128,13 @@
       "F16",
       "Feedback page calls the retired Cloudflare endpoint",
       "P5",
-      "OPEN"
+      "FIXED (no address outside the site is called; the free static site has no server, so the buttons are hidden there)"
     ],
     [
       "F17",
       "New panels onion-only and English-only",
       "P5",
-      "OPEN"
+      "FIXED (overview, \"Why this answer\" and coverage rebuilt for four crops and seven languages)"
     ],
     [
       "F18",
@@ -200,19 +200,19 @@
       "F28",
       "Landing page opens a farmers' market where the model does not run",
       "P5",
-      "OPEN"
+      "FIXED (opens on a fresh wholesale market the AI has judged; tested for every crop)"
     ],
     [
       "F29",
       "How-it-works page falls back to English",
       "P5",
-      "OPEN"
+      "FIXED (the whole page in seven languages, with results for four crops)"
     ],
     [
       "F30",
       "Buyer mode is only a sign flip",
       "P5",
-      "OPEN"
+      "FIXED (buyers get their own answers: is it high, stock up or wait by crop, cheapest after transport)"
     ],
     [
       "F31",
