@@ -42,7 +42,7 @@ def slug(heading: str) -> str:
     return "".join(c for c in text if c in " -_" or unicodedata.category(c)[0] in "LN").replace(" ", "-")
 
 
-@pytest.mark.parametrize("page", ["README.md", "docs/VALIDATION.md", "docs/MODEL_CARD.md", "docs/ARCHITECTURE.md", "docs/DEPLOY_FREE.md"])
+@pytest.mark.parametrize("page", ["README.md", "docs/VALIDATION.md", "docs/MODEL_CARD.md", "docs/ARCHITECTURE.md", "docs/DEPLOY_FREE.md", "docs/SERVER.md"])
 def test_links_and_pictures_exist(page):
     path = ROOT / page
     text = path.read_text(encoding="utf-8")

@@ -64,7 +64,11 @@ One tap lists the markets to check today: boards that may be out of date, prices
 
 ![Watch list of tomato markets whose board may be out of date](docs/img/watch.png)
 
-### 6. Use your own language
+### 6. Follow markets
+
+Tap **Follow this market**. Next time you open MandiScreen, **Your markets** says what changed since you last looked: a new price, a new warning, or a market that stopped reporting. A market with a warning also shows what to check **before suspecting anyone**.
+
+### 7. Use your own language
 
 English, Tamil, Hindi, Marathi, Telugu, Kannada and Malayalam, on every page.
 
@@ -159,7 +163,11 @@ From the first slide deck (13 December 2026) and the [engineering dossier](docs/
 | Dossier: vector map and chart libraries | **Changed**: hand-written charts and map, so the app stays small | `web/src/` |
 | Dossier: typed API server, rate limits, one vote per person and day, Docker image under 600 MB | **Met**, but it runs on your own computer only: free hosting without a card allows no server, so the public site has none | `tests/test_api.py`, `deploy/check_image.py` |
 | Dossier: API speed under load | **Not measured yet** | [PHASE4_PLAN.md](docs/PHASE4_PLAN.md) |
-| Dossier: alerts, case agent, Azure and AWS adapters, federated simulation | **Not built yet** | [PHASE4_PLAN.md](docs/PHASE4_PLAN.md) |
+| Dossier: alerts when a market changes | **Met**: follow markets on your phone, no account needed. Notifications need the server, so the public site has none | `web/src/Follow.tsx`, `server/push.py` |
+| Dossier: a case agent that hands over to a person | **Met**: fixed steps, every number checked against the data, and a person decides. Text written by an AI is optional and off | `pipeline/agent.py` |
+| Dossier: Azure and AWS adapters | **Built, not proven**: tested against stand-ins only, never on a real cloud account | `tests/test_cloud.py` |
+| Dossier: federated training across states | **Simulated on one computer**: sharing only weights did as well as pooling all data, but neither beat each state training alone | `artifacts/fl_report.json` |
+| Dossier: a record of every training run, and backups | **Met** | `artifacts/runs.jsonl`, `server/backup.py` |
 | Dossier: API fuzzing in CI | **Met** | `tests/test_api.py` |
 | Dossier: Windows installer, Python type check and secret scan in CI | **Not built yet** | `docs/dossier/status.json` |
 | Checked against a real, proven ring | **Not shown**: no such public list exists | [VALIDATION.md](docs/VALIDATION.md) |
@@ -200,7 +208,7 @@ docker build -f deploy/site.Dockerfile -t mandiscreen .
 docker run --rm -p 10000:10000 mandiscreen      # open http://localhost:10000; the API is described at /schema/openapi.json
 ```
 
-Add `-e DATA_GOV_KEY=...` for today's price, and `-e FEEDBACK_DB=/var/data/votes.sqlite -v votes:/var/data` for votes.
+Add `-e DATA_GOV_KEY=...` for today's price, and `-e FEEDBACK_DB=/var/data/votes.sqlite -v votes:/var/data` for votes. The server fetches newer prices and verdicts by itself every hour. Notifications, backups and the cloud settings are in [docs/SERVER.md](docs/SERVER.md).
 
 **The full pipeline:**
 
@@ -258,7 +266,7 @@ A test (`tests/test_readme.py`) fails when a number here differs from these file
 
 - **Real prices only.** A gap in the government feed is shown as a gap, never filled with a guess.
 - **Planted rings stay in the tests.** They are never shown as a real market's price.
-- **No personal data.** There is no login. **Nearest to me** works out the distance on your phone. Voice search uses your browser's own speech service.
+- **No personal data.** There is no login. The markets you follow stay on your phone, unless you ask for notifications; then the server keeps that list with your browser's message address until you turn them off. **Nearest to me** works out the distance on your phone. Voice search uses your browser's own speech service.
 - **Every source is named:**
 
 | Data | Source |

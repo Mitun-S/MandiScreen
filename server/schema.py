@@ -255,6 +255,88 @@ class VoteTotals(Struct):
     since: Day | None
 
 
+# ── Alerts and cases ─────────────────────────────────────────────────────────
+class Alert(Strict):
+    """was and change (percent) come with a jump only. found: the day the refresh noticed it."""
+    market: MarketId
+    crop: Crop
+    kind: Literal["look", "cleared", "jump", "stopped"]
+    date: Day
+    price: float
+    found: Day
+    was: float | UnsetType = UNSET
+    change: float | UnsetType = UNSET
+
+
+class Alerts(Strict):
+    made: str
+    days: int
+    jump: int
+    alerts: list[Alert]
+
+
+class CaseCheck(Strict):
+    """explains: an ordinary reason that may explain the pattern. open: it does not explain it. unknown: no data here."""
+    id: Literal["old", "side", "rain", "glut", "around"]
+    found: Literal["explains", "open", "unknown"]
+    n: float | None
+
+
+Outcome = Literal["ordinary_reason", "asked_market", "reported", "data_error"]
+
+
+class Reviewed(Struct):
+    outcome: Outcome
+    at: str
+
+
+class Case(Strict):
+    market: MarketId
+    crop: Crop
+    made: Day
+    judged: Span
+    state: Literal["waiting for a person", "reviewed"]
+    checks: list[CaseCheck]
+    next: Literal["wait", "receipts", "ask", "data"]
+    text: str
+    writer: Literal["template", "claude", "none"]
+    problems: list[str]
+    log: list[str]
+    review: Reviewed | None = None
+
+
+class Cases(Struct):
+    made: str
+    cases: list[Case]
+
+
+class Review(Struct, forbid_unknown_fields=True):
+    outcome: Outcome
+    note: Annotated[str, Meta(max_length=500)] = ""
+
+
+class LogLine(Struct):
+    id: int
+    at: str
+    actor: str
+    action: str
+    market: str
+    judgedTo: Day
+    outcome: Outcome
+    note: str
+
+
+class Subscription(Struct, forbid_unknown_fields=True):
+    """endpoint: the address the browser made for this site. markets: everything it follows; an empty list stops it."""
+    endpoint: Annotated[str, Meta(min_length=10, max_length=1000)]
+    markets: Annotated[list[MarketId], Meta(max_length=50)]
+
+
+class Subscribed(Struct):
+    ok: bool
+    markets: int
+
+
 class ModelInfo(Struct):
     crop: Crop
     sha256: str
@@ -269,3 +351,4 @@ class Health(Struct):
     models: list[ModelInfo]
     livePrices: bool
     votes: bool
+    push: str | None  # the public key browsers need to subscribe; null: no notifications here

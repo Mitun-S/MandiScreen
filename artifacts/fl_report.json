@@ -1,0 +1,276 @@
+{
+ "simulation": true,
+ "note": "A simulation on one computer: real market prices split by state, with planted rings. No state took part and the site does not use this model. Plain logistic regression, so the numbers are lower than the main models'. Mean of the four crops; five states, four for carrot (Tamil Nadu has no training windows). Sharing only weights did as well as putting all data in one place. Neither beat each state training alone, so there is no reason here to train together.",
+ "trained_on": "2014-2024",
+ "tested_on": "2025-2026",
+ "rounds": 60,
+ "local_steps": 5,
+ "seed": 42,
+ "results": [
+  {
+   "setting": "Each state alone",
+   "macro_f1": 0.7575,
+   "worst_state_recall": 0.4959,
+   "real_flagged": 0.0621
+  },
+  {
+   "setting": "Federated averaging",
+   "macro_f1": 0.7421,
+   "worst_state_recall": 0.4261,
+   "real_flagged": 0.059
+  },
+  {
+   "setting": "All data in one place",
+   "macro_f1": 0.7413,
+   "worst_state_recall": 0.4091,
+   "real_flagged": 0.0584
+  }
+ ],
+ "crops": {
+  "onion": {
+   "states": {
+    "AP": {
+     "train_windows": 222,
+     "test_windows": 16
+    },
+    "KA": {
+     "train_windows": 1105,
+     "test_windows": 203
+    },
+    "KL": {
+     "train_windows": 4996,
+     "test_windows": 1214
+    },
+    "MH": {
+     "train_windows": 4003,
+     "test_windows": 1133
+    },
+    "TS": {
+     "train_windows": 408,
+     "test_windows": 76
+    }
+   },
+   "settings": {
+    "alone": {
+     "macro_f1": 0.755,
+     "recall_by_state": {
+      "AP": 0.7031,
+      "KA": 0.6373,
+      "KL": 0.6278,
+      "MH": 0.7181,
+      "TS": 0.8322
+     },
+     "worst_state_recall": 0.6278,
+     "real_flagged": 0.0696
+    },
+    "federated": {
+     "macro_f1": 0.7356,
+     "recall_by_state": {
+      "AP": 0.5859,
+      "KA": 0.5979,
+      "KL": 0.6385,
+      "MH": 0.6455,
+      "TS": 0.7582
+     },
+     "worst_state_recall": 0.5859,
+     "real_flagged": 0.0712
+    },
+    "together": {
+     "macro_f1": 0.7356,
+     "recall_by_state": {
+      "AP": 0.5938,
+      "KA": 0.5979,
+      "KL": 0.636,
+      "MH": 0.6488,
+      "TS": 0.7484
+     },
+     "worst_state_recall": 0.5938,
+     "real_flagged": 0.0704
+    }
+   },
+   "shared_per_round_bytes": 3040
+  },
+  "tomato": {
+   "states": {
+    "AP": {
+     "train_windows": 870,
+     "test_windows": 171
+    },
+    "KA": {
+     "train_windows": 2304,
+     "test_windows": 387
+    },
+    "KL": {
+     "train_windows": 4650,
+     "test_windows": 1238
+    },
+    "MH": {
+     "train_windows": 3429,
+     "test_windows": 815
+    },
+    "TS": {
+     "train_windows": 896,
+     "test_windows": 225
+    }
+   },
+   "settings": {
+    "alone": {
+     "macro_f1": 0.7953,
+     "recall_by_state": {
+      "AP": 0.7105,
+      "KA": 0.6515,
+      "KL": 0.7078,
+      "MH": 0.8354,
+      "TS": 0.6789
+     },
+     "worst_state_recall": 0.6515,
+     "real_flagged": 0.0606
+    },
+    "federated": {
+     "macro_f1": 0.7872,
+     "recall_by_state": {
+      "AP": 0.742,
+      "KA": 0.6531,
+      "KL": 0.6879,
+      "MH": 0.8089,
+      "TS": 0.6872
+     },
+     "worst_state_recall": 0.6531,
+     "real_flagged": 0.061
+    },
+    "together": {
+     "macro_f1": 0.7851,
+     "recall_by_state": {
+      "AP": 0.7427,
+      "KA": 0.6473,
+      "KL": 0.6824,
+      "MH": 0.8084,
+      "TS": 0.6828
+     },
+     "worst_state_recall": 0.6473,
+     "real_flagged": 0.061
+    }
+   },
+   "shared_per_round_bytes": 2960
+  },
+  "potato": {
+   "states": {
+    "AP": {
+     "train_windows": 40,
+     "test_windows": 22
+    },
+    "KA": {
+     "train_windows": 988,
+     "test_windows": 216
+    },
+    "KL": {
+     "train_windows": 4402,
+     "test_windows": 1074
+    },
+    "MH": {
+     "train_windows": 1823,
+     "test_windows": 554
+    },
+    "TS": {
+     "train_windows": 403,
+     "test_windows": 117
+    }
+   },
+   "settings": {
+    "alone": {
+     "macro_f1": 0.6794,
+     "recall_by_state": {
+      "AP": 0.6364,
+      "KA": 0.4959,
+      "KL": 0.5388,
+      "MH": 0.5815,
+      "TS": 0.5075
+     },
+     "worst_state_recall": 0.4959,
+     "real_flagged": 0.0439
+    },
+    "federated": {
+     "macro_f1": 0.6566,
+     "recall_by_state": {
+      "AP": 0.4261,
+      "KA": 0.4763,
+      "KL": 0.5314,
+      "MH": 0.4768,
+      "TS": 0.4872
+     },
+     "worst_state_recall": 0.4261,
+     "real_flagged": 0.0388
+    },
+    "together": {
+     "macro_f1": 0.6561,
+     "recall_by_state": {
+      "AP": 0.4091,
+      "KA": 0.4688,
+      "KL": 0.5312,
+      "MH": 0.4772,
+      "TS": 0.4882
+     },
+     "worst_state_recall": 0.4091,
+     "real_flagged": 0.0383
+    }
+   },
+   "shared_per_round_bytes": 2960
+  },
+  "carrot": {
+   "states": {
+    "KA": {
+     "train_windows": 1146,
+     "test_windows": 256
+    },
+    "KL": {
+     "train_windows": 5060,
+     "test_windows": 1246
+    },
+    "MH": {
+     "train_windows": 904,
+     "test_windows": 432
+    },
+    "TS": {
+     "train_windows": 375,
+     "test_windows": 138
+    }
+   },
+   "settings": {
+    "alone": {
+     "macro_f1": 0.8001,
+     "recall_by_state": {
+      "KA": 0.7158,
+      "KL": 0.7123,
+      "MH": 0.8139,
+      "TS": 0.9022
+     },
+     "worst_state_recall": 0.7123,
+     "real_flagged": 0.0743
+    },
+    "federated": {
+     "macro_f1": 0.7889,
+     "recall_by_state": {
+      "KA": 0.6982,
+      "KL": 0.6937,
+      "MH": 0.7925,
+      "TS": 0.8542
+     },
+     "worst_state_recall": 0.6937,
+     "real_flagged": 0.0652
+    },
+    "together": {
+     "macro_f1": 0.7886,
+     "recall_by_state": {
+      "KA": 0.7021,
+      "KL": 0.6914,
+      "MH": 0.7934,
+      "TS": 0.8496
+     },
+     "worst_state_recall": 0.6914,
+     "real_flagged": 0.0637
+    }
+   },
+   "shared_per_round_bytes": 2368
+  }
+ }
+}

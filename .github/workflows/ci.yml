@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install Python dependencies
-        run: pip install -r requirements-v3.txt
+        run: pip install -r requirements-v3.txt -r requirements-extra.txt
       - name: Build DuckDB / SQLite / Parquet layer (if db.py present)
         run: |
           if [ -f pipeline/db.py ]; then python pipeline/db.py; fi

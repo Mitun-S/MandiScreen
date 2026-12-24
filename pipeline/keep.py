@@ -7,7 +7,7 @@ git are the base and the fallback.
     python pipeline/keep.py mode kept/          # print full or light: may the kept pages be published with today's code?
     python pipeline/keep.py load kept/          # put the kept days on top of the data in git
     python pipeline/keep.py check kept/         # compare the new pages with the last published ones; fails on a bad day
-    python pipeline/keep.py save kept/          # write data.tar.gz, pages.tar.gz and refresh.json
+    python pipeline/keep.py save kept/          # write data.tar.gz, pages.tar.gz and refresh.json, add a line to refreshes.jsonl
 
 load never replaces the data in git: it adds only days from shortly before git's newest day onwards, so a correction
 committed later is not undone by an old release file.
@@ -34,6 +34,7 @@ DATA = [ONION, *PANELS, RAIN, PLACES, ARRIVALS]
 OVERLAP = dt.timedelta(days=15)  # prices sent late for days git already had
 CROPS = {"onion": "index.json", "tomato": "crops/tomato.json", "potato": "crops/potato.json", "carrot": "crops/carrot.json"}
 OLDEST_HOURS = 26                # after a failed evening, the next run tries the whole refresh again
+MOST_RUNS = 1000                 # lines kept in refreshes.jsonl, almost three years
 MOST_LOST = 0.15                 # a crop may not lose more than this share of its live markets in one refresh
 
 
@@ -115,6 +116,14 @@ def problems(before: dict[str, dict[str, Any]], after: dict[str, dict[str, Any]]
     return bad
 
 
+def note(kept: Path, info: dict[str, Any]) -> None:
+    """One line per refresh in refreshes.jsonl: the run list of the daily job (pipeline/runs.py keeps the one for training)."""
+    file = kept / "refreshes.jsonl"
+    old = file.read_text(encoding="utf-8").splitlines() if file.exists() else []
+    line = {"made": info["made"], "git": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip(), "crops": info["crops"]}
+    file.write_text("\n".join([*old[-(MOST_RUNS - 1):], json.dumps(line, separators=(",", ":"))]) + "\n", encoding="utf-8", newline="\n")
+
+
 def save(kept: Path) -> dict[str, Any]:
     kept.mkdir(parents=True, exist_ok=True)
     with tarfile.open(kept / "data.tar.gz", "w:gz") as tar:
@@ -126,6 +135,7 @@ def save(kept: Path) -> dict[str, Any]:
     info = {"made": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "built_from": trees(), "crops": new_pages(),
             "fetched": json.loads(last.read_text(encoding="utf-8")) if last.exists() else None}
     (kept / "refresh.json").write_text(json.dumps(info, indent=1), encoding="utf-8", newline="\n")
+    note(kept, info)
     return info
 
 

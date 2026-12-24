@@ -57,7 +57,7 @@ export const startServer = async (dist) => {
   let said = ''
   const child = spawn(own ?? 'python', ['-m', 'granian', '--interface', 'asgi', '--host', '127.0.0.1', '--port', String(free), '--workers', '1', 'server.site:app'], {
     cwd: root,
-    env: { ...process.env, SITE_DIST: dist, FEEDBACK_DB: join(folder, 'votes.sqlite'), DATA_GOV_KEY: '', PYTHONUTF8: '1' },
+    env: { ...process.env, SITE_DIST: dist, FEEDBACK_DB: join(folder, 'votes.sqlite'), DATA_GOV_KEY: '', PUSH_CONTACT: 'https://example.org/contact', PAGES_URL: '', PYTHONUTF8: '1' },
   })
   for (const out of [child.stdout, child.stderr]) out.on('data', (d) => (said += d))
   const home = `http://127.0.0.1:${free}/`

@@ -50,7 +50,7 @@ def main() -> None:
     assert not found, f"must not be inside: {found}"
 
     start = time.perf_counter()
-    box = docker("run", "-d", "--rm", "--read-only", "--tmpfs", "/tmp", "-p", f"127.0.0.1:{PORT}:10000", IMAGE)
+    box = docker("run", "-d", "--rm", "--read-only", "--tmpfs", "/tmp", "-e", "PAGES_URL=", "-p", f"127.0.0.1:{PORT}:10000", IMAGE)
     try:
         while True:
             try:

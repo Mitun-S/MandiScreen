@@ -209,3 +209,51 @@ describe('without a connection', () => {
     await context.close()
   })
 })
+
+describe('your markets', () => {
+  test('a followed market says what changed since the last look, then counts as read', async () => {
+    const { context, page, errors } = await open('phone')
+    const m = CROPS.tomato.markets.find((x) => x.flag === 'normal')
+    const flagged = CROPS.carrot.markets.find((x) => x.flag === 'look')
+    await go(page, `#/market/${m.id}`, '.market h2')
+    assert.equal(await page.locator('.yours').count(), 0, 'nothing is followed yet')
+    await page.getByRole('button', { name: 'Follow this market' }).click()
+    await page.getByRole('button', { name: 'Following', pressed: true }).waitFor()
+    assert.match(await page.innerText('.yours'), /No change since you last looked/)
+    // As if it had last been opened some days ago.
+    await page.evaluate(([a, b]) => localStorage.setItem('follow', JSON.stringify({ [a]: { price: 1000, date: '2026-01-01', flag: 'normal' }, [b]: { price: 1000, date: '2026-01-01', flag: 'normal' }, 'mh-closed-long-ago': { price: 1, date: '2020-01-01', flag: 'normal' } })), [m.id, flagged.id])
+    await go(page, '#/potato', '.yours li')
+    await page.reload()
+    await page.waitForSelector('.yours li')
+    const rows = await page.locator('.yours li').allInnerTexts()
+    assert.equal(rows.length, 2, rows.join(' / '))
+    assert.match(rows[0], /Now looks unusual/)
+    assert.match(rows[1], /It was ₹10 when you last looked/)
+    assert.ok((await sideways(page)) <= 0)
+    await page.locator('.yours li a').first().click()
+    await page.waitForFunction((id) => JSON.parse(localStorage.getItem('follow'))[id].flag === 'look', flagged.id)
+    assert.equal(await page.getByRole('button', { name: 'Notify me' }).count(), 0, 'plain files cannot send notifications')
+    await page.getByRole('button', { name: 'Following' }).click()
+    assert.equal(await page.evaluate((id) => id in JSON.parse(localStorage.getItem('follow')), flagged.id), false)
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
+  test('a flagged market shows its case file in every language', async () => {
+    const { cases } = data('cases.json')
+    assert.ok(cases.length, 'no case to test with')
+    for (const lang of LANGS) {
+      const { context, page, errors } = await open('phone', { lang })
+      const c = cases[LANGS.indexOf(lang) % cases.length]
+      await go(page, `#/market/${c.market}`, '.case')
+      const box = await page.innerText('.case')
+      const w = words(lang)
+      for (const s of [w['case.title'], w['case.intro'], w[`case.next.${c.next}`]]) assert.ok(box.includes(s), `${lang} ${c.market}: ${s}`)
+      assert.equal(await page.locator('.case li').count(), c.checks.filter((x) => x.found !== 'unknown').length)
+      assert.doesNotMatch(box, /\{\w+\}|undefined|NaN/)
+      assert.ok((await sideways(page)) <= 0, lang)
+      assert.deepEqual(errors, [])
+      await context.close()
+    }
+  })
+})

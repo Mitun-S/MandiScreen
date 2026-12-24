@@ -1,9 +1,53 @@
 // Made by server/ts_types.py from the server's OpenAPI document. Do not edit: run  python -m server.ts_types
 
+export type Alert = {
+  market: string
+  crop: 'onion' | 'tomato' | 'potato' | 'carrot'
+  kind: 'look' | 'cleared' | 'jump' | 'stopped'
+  date: string
+  price: number
+  found: string
+  was?: number
+  change?: number
+}
+
+export type Alerts = {
+  made: string
+  days: number
+  jump: number
+  alerts: Alert[]
+}
+
 export type Arrivals = {
   t: number
   date: string
   usual?: number
+}
+
+export type Case = {
+  market: string
+  crop: 'onion' | 'tomato' | 'potato' | 'carrot'
+  made: string
+  judged: Span
+  state: 'waiting for a person' | 'reviewed'
+  checks: CaseCheck[]
+  next: 'wait' | 'receipts' | 'ask' | 'data'
+  text: string
+  writer: 'template' | 'claude' | 'none'
+  problems: string[]
+  log: string[]
+  review?: Reviewed | null
+}
+
+export type CaseCheck = {
+  id: 'old' | 'side' | 'rain' | 'glut' | 'around'
+  found: 'explains' | 'open' | 'unknown'
+  n: number | null
+}
+
+export type Cases = {
+  made: string
+  cases: Case[]
 }
 
 export type Clues = {
@@ -68,6 +112,7 @@ export type Health = {
   models: ModelInfo[]
   livePrices: boolean
   votes: boolean
+  push: string | null
 }
 
 export type Limits = {
@@ -79,6 +124,17 @@ export type LivePrice = {
   price: number | null
   date?: string
   unavailable?: boolean
+}
+
+export type LogLine = {
+  id: number
+  at: string
+  actor: string
+  action: string
+  market: string
+  judgedTo: string
+  outcome: 'ordinary_reason' | 'asked_market' | 'reported' | 'data_error'
+  note: string
 }
 
 export type Market = {
@@ -162,6 +218,16 @@ export type Rate = {
   hi: number
 }
 
+export type Review = {
+  outcome: 'asked_market' | 'data_error' | 'ordinary_reason' | 'reported'
+  note?: string
+}
+
+export type Reviewed = {
+  outcome: 'ordinary_reason' | 'asked_market' | 'reported' | 'data_error'
+  at: string
+}
+
 /** Your own prices to check. At least 25 days, oldest first. The model compares the last 25 with the market's own past, so send at least 125 days, or name the published market they come from and its history is used. */
 export type Screen = {
   crop: 'carrot' | 'onion' | 'potato' | 'tomato'
@@ -201,6 +267,17 @@ export type StateResult = {
   state: 'TN' | 'KL' | 'KA' | 'AP' | 'TS' | 'MH'
   markets: number
   ringsFound: number
+}
+
+export type Subscribed = {
+  ok: boolean
+  markets: number
+}
+
+/** endpoint: the address the browser made for this site. markets: everything it follows; an empty list stops it. */
+export type Subscription = {
+  endpoint: string
+  markets: string[]
 }
 
 export type Vote = {

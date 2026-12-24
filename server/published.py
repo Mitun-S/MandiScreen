@@ -1,4 +1,4 @@
-"""What the daily refresh published, read once at start: every market of every crop, its price line, and the test results.
+"""What the daily refresh published, read at start and again when newer pages arrive (server/fresh.py): every market of every crop, its price line, and the test results.
 
 The app reads the same files from /data. The API answers from them too, so the two can never disagree.
 """
@@ -44,7 +44,12 @@ class Published:
         self.sorted_ids = {c: sorted(m["id"] for m in p["markets"]) for c, p in self.pages.items()}
         self.validation: dict[str, Any] = read(folder / "validation.json")
         self.tests: dict[str, dict[str, Any]] = {"onion": {"ai": self.validation["ai"], "check": {"boards": self.validation["boards"], "next": self.validation["next"]}}}
+        self.alerts: dict[str, Any] = self._maybe("alerts.json", {"made": "", "days": 0, "jump": 0, "alerts": []})  # pipeline/alerts.py
+        self.cases: dict[str, Any] = self._maybe("cases.json", {"made": "", "cases": []})                              # pipeline/agent.py
         self.tests |= {c["id"]: {"ai": c["ai"], "check": c["check"]} for c in read(folder / "crops" / "available.json")["crops"]}
+
+    def _maybe(self, name: str, without: dict[str, Any]) -> dict[str, Any]:
+        return read(self.folder / name) if (self.folder / name).exists() else without
 
     def series(self, ident: str) -> dict[str, Any]:
         """Only for ids in self.markets, so a request can never name a file of its own."""

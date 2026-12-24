@@ -166,8 +166,8 @@ export function load<T>(path: string): Promise<T> {
  * Markets and price lines are read from the published files everywhere. The server hands out the very same files, its
  * API answers from them (tests/test_api.py compares every market), and files are what the phone can keep for offline use.
  */
-export type ServerFeatures = { live: boolean; votes: boolean; api: boolean }
-const NO_SERVER: ServerFeatures = { live: false, votes: false, api: false }
+export type ServerFeatures = { live: boolean; votes: boolean; api: boolean; /** The key a browser needs to ask for notifications (server/push.py); null where there are none. */ push: string | null }
+const NO_SERVER: ServerFeatures = { live: false, votes: false, api: false, push: null }
 let features: Promise<ServerFeatures> | null = null
 export const serverFeatures = () =>
   (features ??= location.hostname.endsWith('.static.hf.space') // plain files there: nothing to ask
@@ -175,8 +175,8 @@ export const serverFeatures = () =>
     : fetch('/api/health')
     .then(async (r) => {
       if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return NO_SERVER
-      const h = (await r.json()) as { livePrices?: unknown; votes?: unknown; api?: unknown }
-      return { live: h.livePrices === true, votes: h.votes === true, api: h.api === 1 }
+      const h = (await r.json()) as { livePrices?: unknown; votes?: unknown; api?: unknown; push?: unknown }
+      return { live: h.livePrices === true, votes: h.votes === true, api: h.api === 1, push: typeof h.push === 'string' ? h.push : null }
     })
     .catch(() => NO_SERVER))
 /** The original Cloudflare functions sit at /api/, the typed server at /api/v1/. */

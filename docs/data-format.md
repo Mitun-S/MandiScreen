@@ -139,6 +139,18 @@ the model's `stack.json`, `features` the names, `thin` the states with a stricte
 judged), `p` (the score), `top` (the strongest reasons as `[feature, weight]`), `x` (the numbers the model read) and `variety` when
 the market sells another variety than its neighbours. The app does not load these files.
 
+## alerts.json
+
+What changed in the last 7 days, newest first, written by `pipeline/alerts.py`: `{"made", "days", "jump", "alerts": [...]}`. Each alert has
+`market`, `crop`, `kind`, `date`, `price` and `found` (the day it was noticed). `kind` is `look` (now flagged), `cleared` (no longer flagged),
+`jump` (30% or more within 7 days, with `was` and `change`) or `stopped`.
+
+## cases.json
+
+One case per flagged market, by `pipeline/agent.py`: `{"made", "cases": [...]}`. `checks` are the ordinary explanations looked at first: `old`
+(old price), `side` (dearer than its neighbours), `rain`, `glut`, `around` (others in the state look the same). `found` is `explains`, `open` or
+`unknown` (no data). `next` is `wait`, `receipts`, `ask` or `data`. `text` is for the owner; `writer` says what wrote it, `log` how.
+
 ## The typed API
 
 `server/site.py` describes every route, request and reply of `/api/v1` at `/schema/openapi.json`. Errors are

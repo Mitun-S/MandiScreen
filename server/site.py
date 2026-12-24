@@ -6,6 +6,7 @@
   POST /api/feedback           one anonymous "Was this useful?" vote, and the totals. Only when FEEDBACK_DB points at a
   GET  /api/feedback           file on lasting storage; otherwise both answer 404 and the app hides the vote buttons.
   GET  /healthz, /api/health   what is switched on; the app reads /api/health to know what to show.
+  /data/...                    the published files, from the newest pages this server has (server/fresh.py)
   everything else              the built app (web/dist), with the cache headers of web/public/_headers.
 
 Run: granian --interface asgi --host 0.0.0.0 --port 8000 server.site:app
@@ -16,11 +17,14 @@ from pathlib import Path
 from typing import Any
 
 from litestar import Litestar, Request, Response, get, post
+from litestar.exceptions import NotFoundException
 from litestar.openapi import OpenAPIConfig
+from litestar.response import File
 from litestar.static_files import create_static_files_router
 
-from server import api, live, votes
+from server import api, fresh, live, push, votes
 from server.guard import Guard
+from server.jobs import hourly
 from server.models import models
 from server.published import DIST, SITE
 
@@ -67,15 +71,26 @@ async def vote_totals() -> Response[Any]:
 
 @get(["/healthz", "/api/health"], include_in_schema=False)  # /healthz for the host's check; the app reads /api/health
 async def health() -> Response[dict[str, Any]]:
-    body = {"ok": True, "markets": len(SITE.markets), "livePrices": bool(live.key()), "votes": votes.STORE is not None, "api": 1,
+    body = {"ok": True, "markets": len(SITE.markets), "livePrices": bool(live.key()), "votes": votes.STORE is not None,
+            "push": push.STORE.public if push.STORE else None, "api": 1,
             "app": (SERVED["dist"] / "index.html").exists()}
     return Response(body, headers={"Cache-Control": "no-store"})
 
 
-@get("/data/today.json", include_in_schema=False)
-async def no_prices_today() -> Response[dict[str, Any]]:
-    """The file with today's prices is made only for hosts without a server. The app asks for it when live prices are off."""
-    return Response({"markets": {}})
+def data_route(dist: Path) -> Any:
+    """The published files. Downloaded newer pages come first; what they do not hold comes from the build."""
+
+    @get("/data/{name:path}", include_in_schema=False, sync_to_thread=True)
+    def data_file(name: str) -> Response[Any]:
+        for root in ([SITE.folder.resolve()] if fresh.HOLDS["folder"] else []) + [(dist / "data").resolve()]:
+            file = (root / str(name).lstrip("/")).resolve()
+            if file.is_relative_to(root) and file.is_file():
+                return File(file, content_disposition_type="inline")
+        if str(name).strip("/") == "today.json":  # made only for hosts without a server; the app asks for it when live prices are off
+            return Response({"markets": {}})
+        raise NotFoundException("There is no such file.")
+
+    return data_file
 
 
 # ── Headers (web/public/_headers) ────────────────────────────────────────────
@@ -146,17 +161,16 @@ def on_error(request: Request, exc: Exception) -> Response[Any]:
 def load_models() -> None:
     """Before the first visitor, and so that a changed model file stops the start instead of giving wrong answers."""
     models()
+    live.key()  # asks a cloud's secret store now, if one is set, so a wrong setting shows at the start
 
 
 def inner_app(dist: Path = DIST) -> Litestar:
-    routes: list[Any] = [api.router(), live_price, vote, vote_totals, health]
-    if not (dist / "data/today.json").exists():
-        routes.append(no_prices_today)
+    routes: list[Any] = [api.router(), live_price, vote, vote_totals, health, data_route(dist)]
     if dist.exists():
         routes.append(create_static_files_router(path="/", directories=[dist], html_mode=True, name="site"))
     docs = OpenAPIConfig(title="MandiScreen API", version="1", description="Government mandi prices for onion, tomato, potato and carrot in six states, with an honest check of each. "
                          "Source: data.gov.in. Prices are rupees per 100 kg.", path="/schema", render_plugins=[api.Described()])
-    return Litestar(route_handlers=routes, exception_handlers={Exception: on_error}, on_startup=[load_models], openapi_config=docs)
+    return Litestar(route_handlers=routes, exception_handlers={Exception: on_error}, on_startup=[load_models], lifespan=[hourly], openapi_config=docs)
 
 
 def build_app(dist: Path = DIST) -> SiteHeaders:

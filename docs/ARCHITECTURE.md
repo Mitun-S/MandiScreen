@@ -8,7 +8,7 @@ Short reference for anyone extending the project. Details live in the code and i
 | L1 client | React 19 + Vite PWA, hand-written SVG charts and map, service worker offline cache, 7 languages | `web/src/`, `web/public/sw.js` |
 | L2 API / DB | Typed API on Litestar (`/api/v1`, `server/`): markets, reasons, your own prices, today's price, votes in SQLite, a PDF report in 7 languages. DuckDB for analysis (`pipeline/db.py`) | `pipeline/db.py`, `server/` |
 | L3 engine | Causal Huber–Imhof screens, LightGBM/ExtraTrees/logistic/IsolationForest ensemble, isotonic/Platt calibration, per-state split-conformal limits, TreeSHAP, pickle-free saved models, ONNX | `pipeline/features.py`, `pipeline/injections.py`, `pipeline/stack.py`, `pipeline/ml_stats.py`, `pipeline/train_eval.py`, `pipeline/train_multicrop.py`, `pipeline/score_markets.py`, `pipeline/crop_publish.py`, `pipeline/publish_crops.py` |
-| L4 agent / cloud / ops | Today: CI, training and the daily refresh on GitHub Actions. Planned: case agent, Azure and AWS adapters, federated simulation | `.github/workflows/` |
+| L4 agent / cloud / ops | CI, training and the daily refresh on GitHub Actions; alerts, case agent, run list, federated simulation; Azure and AWS adapters (tested against stand-ins only) | `.github/workflows/`, `pipeline/{alerts,agent,runs,fl_sim}.py`, `server/{cloud,backup,push,jobs}.py`, `deploy/` |
 
 ## Data flow
 
@@ -31,7 +31,9 @@ Short reference for anyone extending the project. Details live in the code and i
    `pipeline/score.py` writes the onion JSON. `pipeline/publish_crops.py` does the same for tomato, potato and carrot with
    their own saved models (`pipeline/crop_publish.py`, shared with training, writes the crop JSON and price series).
    Markets silent for over 30 days go to `web/public/data/stopped/` (`pipeline/archive.py`), and `pipeline/coverage.py` counts
-   every crop and state from the published pages.
+   every crop and state from the published pages. `pipeline/alerts.py` then compares them with the pages before and lists what
+   changed, and `pipeline/agent.py` opens a case for every flagged market: fixed steps, a list of allowed look-ups, every number
+   in the text checked against the data, and a person at the end. No language model is used unless `AGENT_WRITER=claude`.
    `pipeline/enam.py` joins the Ministry's eNAM lists (data.gov.in) and measures the eNAM slice.
    `pipeline/refresh.py` runs the whole chain and the tests; `pipeline/ingest_daily.py` fetches the newest days of
    all four crops (`pipeline/newest.py`: from 10 days ago, or from the last day held when a state was missed), merges them,
@@ -51,11 +53,19 @@ Short reference for anyone extending the project. Details live in the code and i
      `PROXY_HOPS` says how many proxies stand in front, so a visitor cannot pretend to be someone else.
    - `server/votes.py` counts one vote per person, market and day; the salt for the hash changes daily and is deleted after two.
    - `server/report.py` with `report.typ` makes the one-page PDF.
+   - `server/fresh.py` takes newer pages from the daily job's release once an hour, and refuses pages scored by another model than
+     the server holds. `server/push.py` sends empty notifications: the phone reads what to say from the published alerts, so the
+     push service never learns which market. `server/backup.py` copies the database each day without the vote hashes.
+     `server/reviews.py` lets the owner close a case and keeps a log. Settings: [SERVER.md](SERVER.md).
    - `pipeline/verdict.py` holds the rules that turn a score into a verdict, shared by the daily refresh and the server.
 
    The app still reads markets and price lines from the published files, also on the server: the API answers from the very same
    files (`tests/test_api.py` compares every market), and files are what a phone can keep for offline use. It uses the API
-   for what files cannot do: today's price, votes and the PDF. The prices in a server image are those of the day it was built.
+   for what files cannot do: today's price, votes and the PDF. A server image starts with the prices of the day it was built, then takes the newer ones.
+
+6. `pipeline/runs.py` adds a line to `artifacts/runs.jsonl` for each training, experiment and simulation: code, seed, libraries, prices
+   used, settings, results. Lines marked `imported` are from before the list existed and have no exact time. The daily job keeps
+   its own list, `refreshes.jsonl`, in the release. `pipeline/fl_sim.py` is a simulation of federated learning; the site does not use it.
 
 ## Commands
 

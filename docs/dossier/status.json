@@ -26,7 +26,7 @@
     },
     "P6": {
       "name": "Agent, cloud adapters, alerts, federated simulation",
-      "status": "PLANNED"
+      "status": "DONE"
     },
     "P7": {
       "name": "CI, benchmarks, gates, release",
@@ -218,7 +218,7 @@
       "F31",
       "No alerts or action loop",
       "P6",
-      "OPEN"
+      "FIXED (followed markets on the phone, a daily alerts file, optional notifications from the server, a case with the next step for every flagged market; one 30% rule for price jumps instead of a direction and limit per person)"
     ],
     [
       "F32",
@@ -230,7 +230,7 @@
       "F33",
       "No experiment tracking or SQLite backup",
       "P6",
-      "OPEN"
+      "FIXED (artifacts/runs.jsonl for training, experiments and the simulation, refreshes.jsonl for the daily job; daily SQLite backups, 14 kept, without vote hashes)"
     ],
     [
       "F34",

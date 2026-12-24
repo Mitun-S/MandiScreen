@@ -108,6 +108,14 @@ main > * { min-width: 0; }
 .market > div { min-width: 0; }
 .market h2 { overflow-wrap: anywhere; }
 .market p { color: var(--soft); }
+.yours { display: grid; gap: 0.5rem; padding: 0.8rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; justify-items: start; }
+.yours ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; list-style: none; width: 100%; }
+.yours li { min-width: 0; }
+.yours li span { color: var(--soft); }
+.yours li small { display: block; color: var(--soft); }
+.yours :is(.look, .stopped) small { color: var(--bad); font-weight: 640; }
+.yours .cleared small { color: var(--good); font-weight: 640; }
+.yours .price small { color: var(--ink); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: -0.45rem; }
 .card { display: grid; align-content: start; gap: 0.6rem; padding: 1.05rem 1.3rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
 .card h3 { display: flex; align-items: center; gap: 0.6rem; }

@@ -28,6 +28,7 @@ import features as feat
 import injections as inj
 import numpy as np
 import pandas as pd
+import runs
 import stack as stk
 from config import DUCKDB_PATH, MODEL_DIR, REPORTS_DIR, ROOT, SEED, seed_everything
 from sklearn.metrics import average_precision_score, f1_score
@@ -215,6 +216,7 @@ def main() -> None:
     else:
         report = judge(Path(sys.argv[2]))
         (REPORTS_DIR / "experiments.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
+        runs.add("experiments", {"chosen": report["chosen"], "settings": report["settings"][:3]})
         print(json.dumps(report, indent=1))
 
 

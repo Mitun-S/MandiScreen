@@ -9,15 +9,18 @@ from typing import Annotated, Any
 import msgspec
 from litestar import Request, Response, Router, get, post
 from litestar.datastructures import CacheControlHeader
-from litestar.exceptions import HTTPException, NotFoundException, ServiceUnavailableException, ValidationException
+from litestar.exceptions import HTTPException, NotAuthorizedException, NotFoundException, ServiceUnavailableException, ValidationException
 from litestar.openapi.datastructures import ResponseSpec
 from litestar.openapi.plugins import JsonRenderPlugin
 from litestar.params import Parameter
 
-from server import live, votes
+from server import live, push, reviews, votes
 from server.models import MODEL_DIR, models
 from server.published import PAGES, SITE, read
 from server.schema import (
+    Alerts,
+    Case,
+    Cases,
     Crop,
     CropEvaluation,
     CropInfo,
@@ -28,18 +31,23 @@ from server.schema import (
     Kind,
     Lang,
     LivePrice,
+    LogLine,
     Market,
     MarketId,
     MarketPage,
     ModelInfo,
     Problem,
     Rate,
+    Review,
+    Reviewed,
     Role,
     Screen,
     ScreenResult,
     Series,
     State,
     StateResult,
+    Subscribed,
+    Subscription,
     Vote,
     VoteCounted,
     VoteTotals,
@@ -63,7 +71,7 @@ SENT = {413: _problem("More than 16 KB"), 415: _problem("Not JSON")}
 
 
 # ── Errors ───────────────────────────────────────────────────────────────────
-TITLES = {400: "Bad request", 404: "Not found", 405: "Method not allowed", 413: "Too large", 415: "Unsupported media type", 422: "Invalid value", 500: "Something went wrong here", 503: "Not available"}
+TITLES = {400: "Bad request", 401: "Not allowed", 404: "Not found", 405: "Method not allowed", 413: "Too large", 415: "Unsupported media type", 422: "Invalid value", 500: "Something went wrong here", 503: "Not available"}
 
 
 def problem(request: Request, exc: Exception) -> Response[Problem]:
@@ -98,7 +106,7 @@ def health() -> Health:
     held = models()
     return Health(ok=True, markets=len(SITE.markets), asOf={c: p["asOf"] for c, p in SITE.pages.items()},
                   models=[ModelInfo(c, held.hash[c], len(held.facts[c]["markets"]), held.in_step(c)) for c in PAGES if c in held.stacks],
-                  livePrices=bool(live.key()), votes=votes.STORE is not None)
+                  livePrices=bool(live.key()), votes=votes.STORE is not None, push=push.STORE.public if push.STORE else None)
 
 
 @get("/crops", cache_control=FIVE_MINUTES, sync_to_thread=False, responses=LIMITED, summary="Every crop, how much of it is live and judged")
@@ -219,10 +227,83 @@ def vote_totals() -> VoteTotals:
     return VoteTotals(**kept().totals())
 
 
+# ── Alerts and cases ─────────────────────────────────────────────────────────
+@get("/alerts", cache_control=FIVE_MINUTES, sync_to_thread=False, responses=LIMITED, summary="What changed in the last days, newest first")
+def alerts() -> Alerts:
+    return msgspec.convert(SITE.alerts, Alerts)
+
+
+@post("/alerts/subscription", status_code=200, cache_control=NO_STORE, sync_to_thread=True, summary="Follow markets with notifications, or stop",
+      responses=INVALID | SENT | LIMITED | {404: _problem("Unknown market, or this server sends no notifications"), 503: _problem("No room for more")})
+def subscribe(data: Subscription) -> Subscribed:
+    if push.STORE is None:
+        raise NotFoundException("This server sends no notifications.")
+    if not push.allowed(data.endpoint):
+        raise ValidationException("endpoint is not an address of a browser's push service.")
+    for ident in data.markets:
+        known(ident)
+    try:
+        return Subscribed(True, push.STORE.follow(data.endpoint, data.markets, SITE.alerts["made"]))
+    except OverflowError:
+        raise ServiceUnavailableException("No room for more followers.") from None
+
+
+def all_cases() -> list[Case]:
+    done = reviews.STORE.latest() if reviews.STORE else {}
+    out = []
+    for c in SITE.cases["cases"]:
+        seen = done.get((c["market"], c["judged"]["to"]))
+        out.append(msgspec.convert(c | ({"state": "reviewed", "review": seen} if seen else {}), Case))
+    return out
+
+
+NO_CASE = {404: _problem("No case for this market")}
+
+
+@get("/cases", cache_control=FIVE_MINUTES, sync_to_thread=True, responses=LIMITED, summary="Every flagged market as a case for a person")
+def cases() -> Cases:
+    return Cases(SITE.cases["made"], all_cases())
+
+
+def one_case(ident: str) -> Case:
+    got = next((c for c in all_cases() if c.market == ident), None)
+    if got is None:
+        raise NotFoundException("There is no case for this market.")
+    return got
+
+
+@get("/cases/{market_id:str}", cache_control=NO_STORE, sync_to_thread=True, responses=NO_CASE | INVALID | LIMITED, summary="One case: the checks, the next step and how it was made")
+def case(market_id: MarketId) -> Case:
+    return one_case(market_id)
+
+
+OWNER = {401: _problem("The owner's token is missing or wrong"), 404: _problem("No case for this market, or this server keeps no reviews")}
+
+
+def owner(request: Request) -> tuple[reviews.Reviews, str]:
+    if reviews.STORE is None:
+        raise NotFoundException("This server keeps no reviews.")
+    token = reviews.owner(request.headers.get("authorization"))
+    if token is None:
+        raise NotAuthorizedException("Send the owner's token as Authorization: Bearer ...")
+    return reviews.STORE, token
+
+
+@post("/cases/{market_id:str}/review", status_code=200, cache_control=NO_STORE, sync_to_thread=True, responses=INVALID | SENT | OWNER | LIMITED, summary="Close a case (the site's owner)")
+def review(market_id: MarketId, data: Review, request: Request) -> Reviewed:
+    store, token = owner(request)
+    return Reviewed(**store.add(token, market_id, one_case(market_id).judged.to, data.outcome, data.note))
+
+
+@get("/audit", cache_control=NO_STORE, sync_to_thread=True, responses=OWNER | LIMITED, summary="The last 500 reviews with their notes (the site's owner)")
+def audit(request: Request) -> list[LogLine]:
+    return [msgspec.convert(line, LogLine) for line in owner(request)[0].log()]
+
+
 def exact(doc: dict[str, Any]) -> dict[str, Any]:
     """What a request may hold, as msgspec itself checks it. Litestar's own description leaves out that unknown fields are
     refused and that every price must be above zero (found by the fuzzing in tests/test_api.py)."""
-    _, parts = msgspec.json.schema_components([Screen, Vote], ref_template="#/components/schemas/{name}")
+    _, parts = msgspec.json.schema_components([Screen, Vote, Review, Subscription], ref_template="#/components/schemas/{name}")
     doc["components"]["schemas"] |= {name: {k: v for k, v in body.items() if k != "title"} for name, body in parts.items()}
     return doc
 
@@ -236,4 +317,5 @@ class Described(JsonRenderPlugin):
 
 def router() -> Router:
     return Router(path="/api/v1", tags=["v1"], request_max_body_size=BODY_MAX,
-                  route_handlers=[health, crops, markets, market, series, explain, report, evaluation, screen, live_price, vote, vote_totals])
+                  route_handlers=[health, crops, markets, market, series, explain, report, evaluation, screen, live_price, vote, vote_totals,
+                                  alerts, subscribe, cases, case, review, audit])

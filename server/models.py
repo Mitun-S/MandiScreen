@@ -40,14 +40,17 @@ class Models:
         self.site, self.lock = site, threading.Lock()  # one prediction at a time: LightGBM shares buffers between calls
         self.stacks: dict[str, Stack] = {}
         self.hash: dict[str, str] = {}
-        self.facts: dict[str, dict[str, Any]] = {}
         for crop, files in (trusted or trusted_hashes()).items():
             for name, want in files.items():
                 if sha256(MODEL_DIR / crop / name) != want:
                     raise RuntimeError(f"{crop}/{name} is not the file that was trained and tested; not starting")
             self.stacks[crop], self.hash[crop] = Stack.load(MODEL_DIR / crop), files["stack.json"]
-            path = site.folder / "facts" / f"{crop}.json"
-            self.facts[crop] = read(path) if path.exists() else {"model": None, "features": [], "thin": [], "markets": {}}
+        self.renew(site)
+
+    def renew(self, site: Published) -> None:
+        """Take the facts that belong to these pages. The models themselves never change while the server runs."""
+        path = lambda crop: site.folder / "facts" / f"{crop}.json"  # noqa: E731
+        self.facts = {c: read(path(c)) if path(c).exists() else {"model": None, "features": [], "thin": [], "markets": {}} for c in self.stacks}
 
     def in_step(self, crop: str) -> bool:
         """Were the published verdicts made by the model this server holds?"""

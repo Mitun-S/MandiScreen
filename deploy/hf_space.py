@@ -1,7 +1,7 @@
 """Put the dynamic website (server/site.py + the built app) on a Hugging Face Docker Space. Guide: docs/DEPLOY_HF_SPACE.md.
 
 What goes up is only what the website image needs, taken from the last commit (never uncommitted work):
-web/, server/, the six pipeline files and four saved models the server uses, requirements-site.txt, requirements-v3.txt,
+web/, server/, the seven pipeline files and four saved models the server uses, requirements-site.txt, requirements-v3.txt,
 .dockerignore, deploy/site.Dockerfile (as Dockerfile) and a Space README. Not the training code, raw data, or .env.
 Hugging Face builds the image.
 
@@ -25,7 +25,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PIPELINE = [f"pipeline/{n}.py" for n in ("names", "config", "features", "facts", "stack", "verdict")]
+PIPELINE = [f"pipeline/{n}.py" for n in ("names", "config", "features", "facts", "stack", "verdict", "keep")]
 MODELS = [*(f"data/model/{c}" for c in ("onion", "tomato", "potato", "carrot")), "data/model/multicrop_eval_report.json", "artifacts/eval_manifest.json"]
 PATHS = ["web", "server", *PIPELINE, *MODELS, "requirements-site.txt", "requirements-v3.txt", ".dockerignore", "deploy/site.Dockerfile"]
 SKIP = ("web/functions/", "web/wrangler.toml")  # Cloudflare-only; the Space runs server/site.py instead

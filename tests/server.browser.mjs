@@ -64,3 +64,50 @@ test('a vote is counted, and remembered on this phone', async () => {
   assert.deepEqual(errors, [])
   await context.close()
 })
+
+// No push service is reached: the browser's own subscribe is replaced, and the message is handed to the worker directly.
+test('notifications: asked for once, sent to the server, and shown in the reader\'s language', async () => {
+  const { context, page, errors } = await open('ta')
+  await context.grantPermissions(['notifications'], { origin: new URL(site.home).origin })
+  await context.addInitScript(() => {
+    let sub = null
+    PushManager.prototype.getSubscription = async () => sub
+    PushManager.prototype.subscribe = async (o) => (sub = { endpoint: 'https://fcm.googleapis.com/fcm/send/test-only', key: o.applicationServerKey, unsubscribe: async () => !(sub = null) })
+  })
+  const { alerts } = JSON.parse(readFileSync(join(dist, 'data/alerts.json'), 'utf8'))
+  const index = JSON.parse(readFileSync(join(dist, 'data/crops/tomato.json'), 'utf8'))
+  const a = alerts.find((x) => x.crop === 'tomato' && index.markets.some((m) => m.id === x.market))
+  await page.goto(`${site.home}#/market/${a.market}`)
+  await page.getByRole('button', { name: words('ta')['follow.add'] }).click()
+  const told = page.waitForRequest((r) => r.url().endsWith('/api/v1/alerts/subscription'))
+  await page.getByRole('button', { name: words('ta')['push.ask'] }).click()
+  assert.deepEqual((await told).postDataJSON(), { endpoint: 'https://fcm.googleapis.com/fcm/send/test-only', markets: [a.market] })
+  await page.getByText(words('ta')['push.on']).waitFor()
+  // Pretend the last notification was long ago, then deliver one.
+  await page.evaluate(async () => {
+    const box = await caches.open('mandiscreen-follow')
+    const mine = await (await box.match('/follow')).json()
+    await box.put('/follow', new Response(JSON.stringify({ ...mine, shown: '2020-01-01' })))
+  })
+  const cdp = await context.newCDPSession(page)
+  const found = new Promise((done) => cdp.on('ServiceWorker.workerRegistrationUpdated', ({ registrations }) => registrations[0] && done(registrations[0].registrationId)))
+  await cdp.send('ServiceWorker.enable')
+  await cdp.send('ServiceWorker.deliverPushMessage', { origin: new URL(site.home).origin, registrationId: await found, data: '' })
+  const shown = await page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.ready
+    for (let i = 0; i < 50; i++) {
+      const [n] = await reg.getNotifications()
+      if (n) return { body: n.body, url: n.data.url }
+      await new Promise((done) => setTimeout(done, 100))
+    }
+    return null
+  })
+  assert.ok(shown?.body.includes(words('ta')[`news.${a.kind}`].split('{n}')[0]), JSON.stringify(shown))
+  assert.equal(shown.url, `/#/market/${a.market}`)
+  // Unfollowing the last market makes the server forget this phone.
+  const forgotten = page.waitForRequest((r) => r.url().endsWith('/api/v1/alerts/subscription'))
+  await page.getByRole('button', { name: words('ta')['follow.on'] }).click()
+  assert.deepEqual((await forgotten).postDataJSON().markets, [])
+  assert.deepEqual(errors, [])
+  await context.close()
+})

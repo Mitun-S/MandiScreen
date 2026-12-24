@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+import runs
 from config import DOCS_DIR, MODEL_DIR, REPORTS_DIR, ROOT
 
 VERSIONS = REPORTS_DIR / "evaluation_versions.json"
@@ -52,6 +53,9 @@ def record(now: dict[str, dict[str, Any]]) -> dict[str, Any]:
     kept = json.loads(VERSIONS.read_text(encoding="utf-8")) if VERSIONS.exists() else {}
     kept[str(now["onion"]["data_summary"]["evaluation_version"])] = {c: headline(r) for c, r in now.items()}
     VERSIONS.write_text(json.dumps(kept, indent=1) + "\n", encoding="utf-8", newline="\n")
+    version = str(now["onion"]["data_summary"]["evaluation_version"])
+    if not any(r["kind"] == "evaluation" and r["settings"] == {"version": version} and r["results"] == kept[version] for r in runs.read()):
+        runs.add("evaluation", kept[version], {"version": version})
     return kept
 
 

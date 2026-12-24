@@ -15,11 +15,13 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=42 PORT=10000
 # LightGBM needs the OpenMP library. PROXY_HOPS=1: the host puts one proxy in front, which adds the visitor's real address.
 ENV PROXY_HOPS=1
+# The daily job publishes new prices and verdicts here; the server takes them once an hour (server/fresh.py). Empty: stay as built.
+ENV PAGES_URL=https://github.com/Mitun-S/MandiScreen/releases/download/data-latest
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements-site.txt requirements-v3.txt ./
 RUN pip install --no-cache-dir -r requirements-site.txt -c requirements-v3.txt
-COPY pipeline/names.py pipeline/config.py pipeline/features.py pipeline/facts.py pipeline/stack.py pipeline/verdict.py pipeline/
+COPY pipeline/names.py pipeline/config.py pipeline/features.py pipeline/facts.py pipeline/stack.py pipeline/verdict.py pipeline/keep.py pipeline/
 COPY data/model/onion/ data/model/onion/
 COPY data/model/tomato/ data/model/tomato/
 COPY data/model/potato/ data/model/potato/

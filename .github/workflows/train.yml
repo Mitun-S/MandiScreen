@@ -2,6 +2,7 @@
 # looked at and committed by a person.
 #   experiment  ideas tried on 2014-2024 prices only (pipeline/experiments.py)
 #   train       the final training, with the 2025-2026 test prices scored once (pipeline/train_eval.py, train_multicrop.py)
+#   simulate    the rows for the federated learning simulation (pipeline/fl_sim.py)
 name: Train and evaluate
 
 on:
@@ -9,13 +10,13 @@ on:
     inputs:
       what:
         type: choice
-        options: [experiment, train]
+        options: [experiment, train, simulate]
         default: experiment
       crops:
         description: JSON list of crops
         default: '["onion", "tomato", "potato", "carrot"]'
   push:
-    branches: ["experiment/**", "train/**"]
+    branches: ["experiment/**", "train/**", "simulate/**"]
 
 permissions:
   contents: read
@@ -57,6 +58,11 @@ jobs:
           find artifacts/reports/parts -name "*.json" -exec git add -f {} +
           git diff --cached --name-only > out/files.txt
           tar -czf out/${{ matrix.crop }}.tar.gz -T out/files.txt
+      - name: Rows for the federated simulation
+        if: inputs.what == 'simulate' || startsWith(github.ref, 'refs/heads/simulate/')
+        run: |
+          python pipeline/fl_sim.py rows ${{ matrix.crop }}
+          mkdir -p out && cp artifacts/reports/parts/fl_${{ matrix.crop }}.parquet out/
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.crop }}

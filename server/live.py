@@ -6,7 +6,6 @@ answer is kept for 15 to 30 minutes.
 from __future__ import annotations
 
 import logging
-import os
 import re
 import threading
 import time
@@ -14,6 +13,7 @@ from typing import Any
 
 import httpx
 
+from server.cloud import secret
 from server.published import SITE
 
 import names  # isort: skip  (pipeline/names.py: the same market-name rules as web/src/names.ts, checked by tests/names.test.mjs)
@@ -63,7 +63,7 @@ _lock = threading.Lock()
 
 
 def key() -> str:
-    return os.environ.get("DATA_GOV_KEY", "").strip()
+    return secret("DATA_GOV_KEY")
 
 
 async def todays_price(ident: str) -> tuple[dict[str, Any], int]:

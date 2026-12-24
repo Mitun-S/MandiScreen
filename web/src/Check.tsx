@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BetterCard, PatternCard, PriceCard } from './Cards'
+import { CaseBox } from './CaseBox'
 import { Actions, OtherReasons } from './Extra'
+import { FollowButton, YourMarkets } from './Follow'
 import { CropSwitch } from './Crops'
 import { Finder, RoleSwitch } from './Finder'
 import { Gone } from './Gone'
@@ -8,6 +10,7 @@ import { History, Legend } from './History'
 import { Slip } from './Slip'
 import { Why } from './Why'
 import { livePrice, load, loadStopped, storyMarket, usualTrip, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { markSeen } from './followed'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
 
@@ -49,6 +52,9 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
   const newer = useFor(m.id, getLive).value
   const names = useNames()(m)
   const where = useWhere()
+  useEffect(() => {
+    if (live) markSeen(live)
+  }, [live])
   const types = index.markets.filter((x) => x.place === m.place)
 
   return (
@@ -62,6 +68,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
         <CropSwitch crop={crop} crops={crops} setCrop={setCrop} />
         <Finder index={index} crop={crop} current={lost.value ?? m} />
       </section>
+      <YourMarkets />
       {id && !live && !lost.done ? <p className="wait" role="status" /> : lost.value ? <Gone market={lost.value} all={index.markets} /> : <>
 
       <section className="market">
@@ -69,6 +76,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
           <h2>{names.main}{names.other && <span>{names.other}</span>}</h2>
           <p>{where.kind(m)} · {where.full(m)}{types.length < 2 && ` · ${t(`onion.${m.onion}`)}`}</p>
         </div>
+        <FollowButton market={m} />
         {types.length > 1 && (
           <div className="switch plain" role="group">
             {types.map((x) => <button key={x.id} aria-pressed={x.id === m.id} onClick={() => (location.hash = `#/market/${x.id}`)}>{t(`onion.${x.onion}`)}</button>)}
@@ -90,6 +98,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
       </section>
 
       <Why market={m} index={index} />
+      <CaseBox market={m} />
 
       <div className="two">
         <OtherReasons market={m} />

@@ -1,0 +1,9 @@
+# Only for optional parts, each switched off until you set it up: the Azure and AWS adapters (server/cloud.py, deploy/) and
+# the written case text by Claude (pipeline/agent.py). Install with -c requirements-v3.txt. CI installs them to test the
+# adapters against stand-ins; the website image does not have them.
+anthropic==2.25.0
+azure-functions==2.4.0
+azure-identity==1.27.1
+azure-keyvault-secrets==4.12.0
+azure-storage-blob==12.31.1
+boto3==1.45.8

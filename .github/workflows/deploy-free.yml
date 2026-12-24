@@ -89,7 +89,7 @@ jobs:
         if: steps.run.outputs.mode == 'full'
         run: |
           python pipeline/keep.py check kept
-          python -m pytest -q -m "not person" tests/test_coverage.py tests/test_crop_pages.py tests/test_phase2_db.py
+          python -m pytest -q -m "not person" tests/test_coverage.py tests/test_crop_pages.py tests/test_phase2_db.py tests/test_alerts.py tests/test_agent.py
           python -m pytest -q -m person tests/test_coverage.py || echo "::warning::A new market or name needs a look (see the lines above). The site is published without waiting for it."
       - name: Keep the data and the pages for the next run
         if: steps.run.outputs.mode == 'full'
@@ -97,7 +97,7 @@ jobs:
           python pipeline/keep.py save kept
           gh release view data-latest --json tagName > /dev/null 2>&1 || gh release create data-latest --latest=false --title "Data of the last good refresh" --notes "Written by .github/workflows/deploy-free.yml (pipeline/keep.py). Prices: data.gov.in, Government Open Data License - India."
           gh release upload data-latest kept/data.tar.gz kept/pages.tar.gz --clobber
-          gh release upload data-latest kept/refresh.json --clobber
+          gh release upload data-latest kept/refreshes.jsonl kept/refresh.json --clobber
       - name: Use the kept pages
         if: steps.run.outputs.mode == 'light' && hashFiles('kept/pages.tar.gz') != ''
         run: |

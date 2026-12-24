@@ -335,7 +335,7 @@ def test_the_report_says_what_the_app_says() -> None:
 def test_every_route_is_described_and_the_app_types_are_up_to_date() -> None:
     doc = get("/schema/openapi.json").json()
     routes = {(method, path) for path, ops in doc["paths"].items() for method in ops}
-    assert len(routes) == 12 and all(p.startswith("/api/v1/") for _, p in routes)
+    assert len(routes) == 18 and all(p.startswith("/api/v1/") for _, p in routes)
     for path, ops in doc["paths"].items():
         for op in ops.values():
             assert "$ref" in json.dumps(op["responses"]["200"]) or path.endswith("report.pdf"), path

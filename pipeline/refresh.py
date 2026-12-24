@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_STEPS = ["rejoin.py", "pack.py", "clean.py", "feed_names.py", "places.py", "rain.py", "arrivals.py", "boards.py", "db.py", "datasets.py"]
 TRAIN_STEPS = ["train_eval.py", "train_multicrop.py"]
 # The database also holds what was published (market list, chart prices, coverage), so it is brought up to date last.
-PUBLISH_STEPS = ["score_markets.py", "score.py", "publish_crops.py", "coverage.py", "db.py"]
+PUBLISH_STEPS = ["score_markets.py", "score.py", "publish_crops.py", "coverage.py", "alerts.py", "agent.py", "db.py"]
 
 
 def run(cmd: list[str]) -> None:
