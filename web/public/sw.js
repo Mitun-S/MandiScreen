@@ -5,6 +5,9 @@ const FIRST = ['/', '/data/index.json', '/data/crops/available.json', '/data/cov
 
 const mine = (url) => url.origin === location.origin && !url.pathname.startsWith('/api/') && !url.pathname.endsWith('.mp4')
 
+// Our own files are the same for everyone, so a saved copy counts even when the host marks its replies "vary: Origin".
+const SAVED = { ignoreVary: true }
+
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FIRST)).then(() => self.skipWaiting()))
 })
@@ -16,7 +19,7 @@ self.addEventListener('activate', (event) => {
 // addresses (src/main.tsx), so the app opens offline after one visit, not two.
 self.addEventListener('message', (event) => {
   const wanted = (Array.isArray(event.data) ? event.data : []).filter((u) => mine(new URL(u, location.origin)))
-  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(wanted.map(async (u) => (await cache.match(u)) || cache.add(u).catch(() => {})))))
+  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(wanted.map(async (u) => (await cache.match(u, SAVED)) || cache.add(u).catch(() => {})))))
 })
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || !mine(new URL(event.request.url))) return
@@ -29,6 +32,6 @@ self.addEventListener('fetch', (event) => {
         }
         return reply
       })
-      .catch(() => caches.match(event.request).then((saved) => saved || (event.request.mode === 'navigate' ? caches.match('/') : Response.error()))),
+      .catch(() => caches.match(event.request, SAVED).then((saved) => saved || (event.request.mode === 'navigate' ? caches.match('/') : Response.error()))),
   )
 })

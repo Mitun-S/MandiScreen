@@ -31,7 +31,8 @@ const serve = () =>
       try {
         const file = join(dist, path === '/' ? 'index.html' : path)
         const body = await readFile(file)
-        res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body)
+        // The live host adds "vary: Origin" to every file; without care, saved code is then refused offline.
+        res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', vary: 'Origin' }).end(body)
       } catch {
         res.writeHead(404).end()
       }
