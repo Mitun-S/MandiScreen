@@ -4,7 +4,7 @@
 
 | Dataset | Source | Coverage | Status |
 |---|---|---|---|
-| **Onion, whole history** | `data.gov.in` (Agmarknet), downloaded 23 December 2026 with a personal key | **830,549 reports** since 2001, all 6 states, equal to the feed's own total in every state (`artifacts/reports/onion_history.json`) | Included (`data/raw/onion_feed_history.parquet`; the part since January 2025, which the app uses, is `data/raw/onion.csv.gz`) |
+| **Onion, whole history** | `data.gov.in` (Agmarknet), downloaded 23 December 2026 with a personal key | **830,549 reports** since 2001, all 6 states, equal to the feed's own total in every state (`artifacts/reports/onion_history.json`) | Included (`data/raw/onion_feed_history.parquet`; the part since January 2023, which the app uses, is `data/raw/onion.csv.gz`; the 2014-2024 training set is `data/history/onion_training.parquet`) |
 | **Onion history (2014–2024 + arrivals)** | Mendeley Data (`doi:10.17632/ds9jmxp9zy.1`, CC BY 4.0) | **209,077 rows**, **100% arrivals**, 5 wholesale states | Included (`data/history/onion_2014_2024.csv.gz`) |
 | **Official daily arrivals** | KA (`krama.karnataka.gov.in`), MH (`msamb.com`), TS (`tgmarketing`) | **1,276 joined daily rows**, **100 matched markets**, **98.6% price agreement** | Included (`data/arrivals/arrivals.csv`) |
 | **Weather controls (rain + temp max/min)** | Open-Meteo Historical Archive (ERA5, CC BY 4.0, free no-key) | Full regional grid cached (`2025-11-01` → `2026-12-16`; later days use the daily rain file `data/clean/rain.json`, without temperature) | Included (`data/clean/weather_full.json.gz` or `rain.json`) |

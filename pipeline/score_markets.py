@@ -149,7 +149,8 @@ def plant_example(stack: Stack, blocks: dict[str, list[dict[str, Any]]], market:
     for lp in changes.values():
         rows.append(feat.vector_for_block(b) if lp is None else feat.vector_for_block(b, lp_override=lp))
     frame = pd.DataFrame(rows)
-    parts = stack.components(frame[stack.feat_cols].to_numpy(dtype=np.float64))
+    x = frame[stack.feat_cols].to_numpy(dtype=np.float64)
+    parts = stack.components(x)
     bands = stack.decide(parts["cal"], np.array([b["state"]] * len(rows)))
     pcts = stack.percentile(parts["cal"])
     old, _ = screen_scores(frame, screens["spread"])

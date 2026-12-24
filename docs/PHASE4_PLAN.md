@@ -94,7 +94,7 @@ Check current Render plan limits and prices at decision time.
 ### 9. Toward F3 (rings never seen)
 The models find copy-with-a-discount rings only 9% of the time when such rings were left out of training. Two honest ways up, both measured before anything ships:
 - **Field labels:** the feedback votes, plus a reviewer marking flagged stretches as checked/not checked, become real labels. Retrain only when there are enough (target 200 reviewed stretches), and report the result separately from planted rings.
-- **A rule screen beside the AI:** "the gap to nearby markets stopped changing" judged against real markets only (no ring labels), at a 2% limit. Measure leave-one-ring-type-out recall and the extra real flags it costs; ship it only if real flags stay under 6% in every state.
+- **A rule screen beside the AI:** "the gap to nearby markets stopped changing" judged against real markets only (no ring labels), at a 2% limit. Measure leave-one-ring-type-out recall and the extra real flags it costs; ship it only if real flags stay under 6% in every state. **Measured in Stage 3 (24 December 2026): it finds far more of these rings, but on 2025-2026 prices some states go over 6%, so it is not switched on.** Numbers in `docs/MODEL_CARD.md`.
 
 ## Gates for calling Phase 4 done
 - All routes typed, documented and tested; parity with the static files for all four crops.

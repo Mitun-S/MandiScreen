@@ -27,7 +27,7 @@ def fitted() -> tuple[stk.FitResult, np.ndarray, np.ndarray]:
     states = np.where(groups % 3 == 0, "KL", np.where(groups % 3 == 1, "MH", "AP"))
     kinds = np.where(y == 0, "real", "ring1")
     ends = np.where(np.arange(n) % 2 == 0, "2024-06-01", "2022-06-01")
-    fit = stk.fit_stack(x, y, np.ones(n), groups, kinds, states, ends, {"num_boost_round": 40, "num_leaves": 7}, COLS, "2024-01-01", {"crop": "test"})
+    fit = stk.fit_stack(x, y, np.ones(n), groups, kinds, states, ends, {"num_boost_round": 40, "num_leaves": 7}, COLS, {"crop": "test"}, recent_from="2024-01-01")
     return fit, x, states
 
 
@@ -173,3 +173,22 @@ def test_lead_lag_sees_a_late_copy_but_not_a_same_day_copy() -> None:
     assert feat._lead_lag(late, near) > 0.5
     assert feat._lead_lag(near + 0.01, near) <= 0.0
     assert feat._lead_lag(np.zeros(25), near) == 0.0
+
+
+def test_still_gap_rule_keeps_its_budget_and_needs_every_input() -> None:
+    rng = np.random.default_rng(5)
+    real = rng.normal(size=(4000, 2))
+    states = np.where(np.arange(4000) % 2 == 0, "KL", "MH")
+    rule = stk.still_gap_limits(real, ["raw_steady", "d_steady"], states, np.ones(4000, dtype=bool), 0.01)
+    for i, st in enumerate(("KL", "MH")):
+        below = rule["by_state"][st]["below"]
+        fires = (real[i::2] < below).all(axis=1)
+        assert 0.0 < fires.mean() <= 0.01, "at most the agreed share of untouched windows"
+    few = stk.still_gap_limits(real[:60], ["raw_steady", "d_steady"], states[:60], np.ones(60, dtype=bool), 0.01)
+    assert few["by_state"]["KL"]["pooled"] is True
+
+
+def test_still_gap_rule_needs_every_input_below_its_limit() -> None:
+    rule = {"inputs": ["a", "b"], "pooled": {"below": [0.0, 0.0]}, "by_state": {"KL": {"below": [-1.0, -1.0]}}}
+    x = np.array([[-0.5, -0.5], [-0.5, 0.5], [-0.5, -0.5], [-2.0, -2.0]])
+    assert stk.still_gap_fires(rule, x, np.array(["MH", "MH", "KL", "KL"]), ["a", "b"]).tolist() == [True, False, False, True]

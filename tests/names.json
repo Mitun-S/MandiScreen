@@ -39,5 +39,10 @@
   ["Maharashtra", "Shirpur APMC", "shirpur"],
   ["Kerala", "Neyyattinkara VFPCK", "neyyattinkara-vfpck"],
   ["Telangana", "Miryalaguda(RBZ)", "miryalguda"],
-  ["Telangana", "Falaknama(RBZ)", "falaknuma"]
+  ["Telangana", "Falaknama(RBZ)", "falaknuma"],
+  ["Telangana", "Karimnagar(Rythu Bazar)", "karimnagar-rythu-bazar"],
+  ["Telangana", "Karimnagar APMC", "karimnagar"],
+  ["Andhra Pradesh", "Kurnool(Rythu Bazar)", "kurnool-rythu-bazar"],
+  ["Andhra Pradesh", "Kurnool APMC", "kurnool"],
+  ["Telangana", "Siddipet(Rythu Bazar) APMC", "siddipet"]
 ]

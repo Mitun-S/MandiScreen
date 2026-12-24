@@ -8,6 +8,7 @@ from pathlib import Path
 
 import archive
 import boards
+import clean
 import names as N
 import next as ahead
 import numpy as np
@@ -73,9 +74,11 @@ def unjudged(days, need, near_share):
     return "days" if days < need else "alone" if near_share <= 0.5 else "rare"
 
 
-def judge_wholesale(item, m, sc, near_share):
+def judge_wholesale(item, m, sc, near_share, calculated=False):
     """Copy the ensemble's verdict for this market's newest block of 25 reports."""
     weak = [w for w in m["weak"] if w != "stopped"]
+    if calculated and "middle" not in weak:
+        weak.append("middle")
     if sc is None and not weak:
         weak.append(unjudged(item["days"], NEED_QUIET, near_share))
     if weak:
@@ -90,8 +93,8 @@ def judge_wholesale(item, m, sc, near_share):
 
 
 def judge_board(item, m, g):
-    if len(g) < boards.MIN_REPORTS or g.near.notna().mean() <= 0.5:
-        item.update(flag="weak", why=[unjudged(len(g), boards.MIN_REPORTS, g.near.notna().mean())], need=boards.MIN_REPORTS)
+    if len(g) < boards.MIN_REPORTS or boards.near_share(g) <= 0.5:
+        item.update(flag="weak", why=[unjudged(len(g), boards.MIN_REPORTS, boards.near_share(g))], need=boards.MIN_REPORTS)
         return
     last = boards.runs(g).iloc[-1]
     drift = 0.0 if pd.isna(last.drift) else round(float(last.drift), 1)
@@ -125,7 +128,7 @@ def main():
             stopped.append(item)
             continue
         if m["kind"] == "wholesale":
-            judge_wholesale(item, m, scores.get(ident), g.near.notna().mean())
+            judge_wholesale(item, m, scores.get(ident), boards.near_share(g), clean.calculated_now(g))
         else:
             judge_board(item, m, g)
         # Unusually low or high today (the app's own rule): what happened the last times it was like this.
@@ -151,6 +154,9 @@ def main():
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "example.json").write_text((ROOT / "data/model/example.json").read_text(encoding="utf-8"), encoding="utf-8")
     check = read("data/model/validation.json")
+    unseen = read("eval_report.json")["leave_one_state_out"]  # the AI trained without a state, then asked about it
+    check["newState"] = {"states": len(unseen), "ringsFound": [min(s["critical_recall"] for s in unseen), max(s["critical_recall"] for s in unseen)],
+                         "flagsRight": [min(s["critical_precision"] for s in unseen), max(s["critical_precision"] for s in unseen)]}
     check["boards"] = read("data/model/boards.json")
     check["next"] = after_check
     case = ROOT / "data/model/case_kurnool.json"

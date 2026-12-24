@@ -404,7 +404,7 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
         ["ONNX parity", "max |p_py - p_onnx|", "Export correctness", m("system_benchmarks.onnx.max_abs_diff"), "< 1e-4"],
         ["Inference latency", "ms per block (Python)", "Cost and speed", m("system_benchmarks.python_inference_ms_per_item"), "< 5 ms"],
         ["API /screen p95", "hyperfine / load test", "User-visible speed", pick(bench, "screen_p95_ms"), "< 150 ms"],
-        ["Peak RAM", "tracemalloc during train", "Fits free tier", m("system_benchmarks.tracemalloc_peak_mb"), "< 512 MB serve"],
+        ["Peak RAM", "tracemalloc while scoring 500 windows", "Fits free tier", m("system_benchmarks.tracemalloc_peak_mb"), "< 512 MB serve"],
         ["Cost per 1,000 requests", "hosting cost / requests", "Affordability", pick(bench, "inr_per_1000_requests"), "INR 0 on free tier"],
     ]
     out_rows = []

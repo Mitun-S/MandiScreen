@@ -6,46 +6,46 @@
   "onion": {
    "listed_on_enam": {
     "markets": 1,
-    "stretches": 5,
+    "stretches": 16,
     "v": 0.0,
     "lo": 0.0,
     "hi": 0.0
    },
    "not_listed": {
-    "markets": 5,
-    "stretches": 22,
-    "v": 0.0,
+    "markets": 6,
+    "stretches": 76,
+    "v": 0.0132,
     "lo": 0.0,
-    "hi": 0.0
+    "hi": 0.0341
    }
   },
   "tomato": {
    "listed_on_enam": {
     "markets": 10,
-    "stretches": 133,
-    "v": 0.0376,
+    "stretches": 151,
+    "v": 0.0331,
     "lo": 0.0,
-    "hi": 0.0697
+    "hi": 0.0749
    },
    "not_listed": {
-    "markets": 21,
-    "stretches": 227,
-    "v": 0.0044,
+    "markets": 19,
+    "stretches": 245,
+    "v": 0.0082,
     "lo": 0.0,
-    "hi": 0.0177
+    "hi": 0.0175
    }
   },
   "potato": {
    "listed_on_enam": {
-    "markets": 3,
-    "stretches": 14,
+    "markets": 4,
+    "stretches": 54,
     "v": 0.0,
     "lo": 0.0,
     "hi": 0.0
    },
    "not_listed": {
     "markets": 7,
-    "stretches": 84,
+    "stretches": 85,
     "v": 0.0,
     "lo": 0.0,
     "hi": 0.0
@@ -54,37 +54,37 @@
   "carrot": {
    "listed_on_enam": {
     "markets": 3,
-    "stretches": 39,
-    "v": 0.0,
+    "stretches": 48,
+    "v": 0.0208,
     "lo": 0.0,
-    "hi": 0.0
+    "hi": 0.0476
    },
    "not_listed": {
     "markets": 6,
-    "stretches": 91,
-    "v": 0.011,
+    "stretches": 90,
+    "v": 0.0111,
     "lo": 0.0,
-    "hi": 0.0298
+    "hi": 0.0362
    }
   }
  },
  "all_crops": {
   "listed_on_enam": {
-   "markets": 17,
-   "stretches": 191,
-   "v": 0.0262,
-   "lo": 0.0,
-   "hi": 0.0524
+   "markets": 18,
+   "stretches": 269,
+   "v": 0.0223,
+   "lo": 0.0041,
+   "hi": 0.047
   },
   "not_listed": {
-   "markets": 39,
-   "stretches": 424,
-   "v": 0.0047,
-   "lo": 0.0,
-   "hi": 0.0115
+   "markets": 38,
+   "stretches": 496,
+   "v": 0.0081,
+   "lo": 0.0022,
+   "hi": 0.0163
   }
  },
- "caution": "Small numbers: 17 listed and 39 other markets; onion has 1 listed market with 2025-2026 stretches.",
+ "caution": "Small numbers: 18 listed and 38 other markets; onion has 1 listed market with 2025-2026 stretches.",
  "reading": "The two ranges overlap: no measurable difference between listed eNAM markets and the others.",
  "listed_markets_matched": 11
 }

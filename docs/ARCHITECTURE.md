@@ -17,12 +17,16 @@ Short reference for anyone extending the project. Details live in the code and i
    counts match the feed exactly) into git-ignored `data/bulk/<crop>/`. `pipeline/ingest_kaggle_verified.py` cleans those and the
    Kaggle files with one shared rule set into tracked `data/parquet/feed_panel_<crop>.parquet` and `market_panel_2023_2026.parquet`.
    `pipeline/ingest_daily.py` folds each day's new rows into the same panels. `pipeline/onion_history.py` brings in the whole
-   onion history after checking it. `pipeline/rename_audit.py` finds markets the feed renamed; accepted pairs live in
+   onion history after checking it, and rebuilds the onion prices the app uses (since 2023) and the 2014-2024 training set
+   `data/history/onion_training.parquet` from it. `pipeline/rename_audit.py` finds markets the feed renamed; accepted pairs live in
    `pipeline/names.py` (`SAME_PLACE`) and `pipeline/rejoin.py` applies them to every table.
 2. `pipeline/db.py` builds `data/mandiscreen.duckdb` and Parquet snapshots.
 3. `pipeline/train_eval.py` (onion) and `pipeline/train_multicrop.py` (tomato, potato, carrot) write models to
    `data/model/<crop>/` (LightGBM text + `stack.npz` + `stack.json` with sha256), reports to `eval_report.json`,
-   `artifacts/eval_report.json` and `artifacts/eval_manifest.json`.
+   `artifacts/eval_report.json` and `artifacts/eval_manifest.json`. All four crops are measured by the same code,
+   `pipeline/evaluate.py`. Settings are chosen on 2014-2024 prices only by `pipeline/experiments.py`
+   (`artifacts/reports/experiments.json`), and `pipeline/model_card.py` writes `docs/MODEL_CARD.md` from the results. Training runs
+   on GitHub (`.github/workflows/train.yml`), one job per crop.
 4. `pipeline/score_markets.py` rescores the newest onion prices with the saved model (no training) and
    `pipeline/score.py` writes the onion JSON. `pipeline/publish_crops.py` does the same for tomato, potato and carrot with
    their own saved models (`pipeline/crop_publish.py`, shared with training, writes the crop JSON and price series).

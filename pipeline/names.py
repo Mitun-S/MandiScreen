@@ -43,6 +43,10 @@ SAME_PLACE = {
            "miryalaguda": "miryalguda", "falaknama": "falaknuma"},
     "AP": {"vayalapadu": "valmikipuram", "chittoor": "chittor"},
 }
+# Towns with a wholesale yard AND a farmers' market (Rythu Bazar) whose prices are two to three times apart. The plain key is the
+# wholesale yard; the farmers' market gets its own. Elsewhere only one of the two still reports, and it has the plain key.
+TWO_YARDS = {"TS": {"karimnagar"}, "AP": {"kurnool"}}
+RYTHU = "-rythu-bazar"
 # Spelling shown to people, where the feed's own spelling is out of date or garbled.
 SHOW = {"KA": {"belagavi": "Belagavi", "shivamogga": "Shivamogga", "hosapete": "Hosapete", "bengaluru": "Bengaluru", "hubballi": "Hubballi"},
         "TS": {"mahboob-manison": "Mahboob Mansion (Malakpet)"},
@@ -79,7 +83,8 @@ def plain_name(name, state):
 
 def market_key(name, state):
     key = slug(plain_name(name, state))
-    return SAME_PLACE.get(state, {}).get(key, key)
+    key = SAME_PLACE.get(state, {}).get(key, key)
+    return key + RYTHU if key in TWO_YARDS.get(state, ()) and FARMERS.search(str(name)) else key
 
 
 def rejoin(places):

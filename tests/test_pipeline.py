@@ -150,3 +150,20 @@ class SellOrWait(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_neighbours_are_counted_over_the_last_year_only() -> None:
+    """A market whose neighbours began reporting this year can be compared now, however long its own history is."""
+    days = pd.date_range("2023-01-01", "2026-12-01", freq="7D")
+    g = pd.DataFrame({"date": days, "near": [8.0 if d.year == 2026 else np.nan for d in days]})
+    assert g.near.notna().mean() < 0.5 < 0.9 < boards.near_share(g)
+
+
+def test_a_calculated_price_is_recognised_by_its_last_year() -> None:
+    days = pd.date_range("2024-01-01", "2026-12-01", freq="7D")
+    new = days.year == 2026
+    g = pd.DataFrame({"date": days, "low": 1000.0, "high": 3000.0, "price": np.where(new, 2000.0, 1700.0)})
+    assert clean.calculated_now(g)
+    assert not clean.calculated_now(g.assign(price=np.where(new, 1700.0, 2000.0))), "an old habit that stopped"
+    assert clean.calculated_now(g.assign(price=1700.0, middle=0.65)), "several varieties on one day: the stored share counts"
+    assert not clean.calculated_now(g.assign(low=1950.0, high=2050.0)), "the middle of a narrow range is a real price"

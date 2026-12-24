@@ -99,6 +99,7 @@ export type Validation = {
   boards?: { markets: number; reports: number; episodes: number; right: Rate; ordinary: number; now: number }
   /** How well the AI spots a kind of ring that was left out of its training. */
   newRing?: Rings
+  newState?: { states: number; ringsFound: [number, number]; flagsRight: [number, number] }
   /** All markets: after an unusually low (high) price, the share that was higher (lower) 3 to 10 days later, next to ordinary days. */
   next?: Record<'low' | 'high', { n: number; better: number; median: number; ordinary: number }>
   /** A real-world test: what the AI said about a market around a public statement that traders collude there. */

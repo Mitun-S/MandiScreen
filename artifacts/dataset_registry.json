@@ -13,9 +13,9 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 1037475,
-      "sha256": "df54be821ec638e8e1be88ee5df366916c1043193894276f5153d20242bc52ea",
-      "rows": 224427,
+      "bytes": 1651214,
+      "sha256": "e59e4a2d4fe29e343fd000862e82fd4d120df7cd274209a9f6ef5e037d49ef26",
+      "rows": 340662,
       "range": null
     },
     {
@@ -35,6 +35,23 @@
       "sha256": "e85eb8d6320c5b15d916b9978dff8fe09a29948b46de25d68a7c6516742c33b5",
       "rows": 830549,
       "range": null
+    },
+    {
+      "id": "onion_training_2014_2024",
+      "path": "data/history/onion_training.parquet",
+      "licence": "Government Open Data Licence - India; arrivals CC BY 4.0",
+      "source": "agmarknet_onion_history cleaned by today's rules, with the Mendeley dataset's arrivals (pipeline/onion_history.py)",
+      "present": true,
+      "status": "PRESENT",
+      "consumers": [
+        "pipeline/db.py"
+      ],
+      "consumers_verified": true,
+      "notes": "",
+      "bytes": 1750822,
+      "sha256": "4f34de222c6ba8104ddaacddb810fa75bb02a721b1d20b9d13b671976fcb2079",
+      "rows": 363958,
+      "range": "2014-01-01 to 2024-12-31"
     },
     {
       "id": "agmarknet_crops_daily",
@@ -120,14 +137,15 @@
       "status": "PRESENT",
       "consumers": [
         "pipeline/history.py",
-        "pipeline/db.py"
+        "pipeline/onion_history.py",
+        "pipeline/arrivals.py"
       ],
       "consumers_verified": true,
-      "notes": "",
+      "notes": "Gives the training history its daily arrivals; the prices come from the government feed.",
       "bytes": 1038272,
       "sha256": "6de3704084d794e53ce9f2b886e0255f95819e56cd1049fdbd3a4eb5be83c5f4",
       "rows": 209077,
-      "range": "2014-01-01 to 2024-12-31"
+      "range": null
     },
     {
       "id": "kaggle_market_panel_2023_2026",
@@ -340,8 +358,8 @@
       ],
       "consumers_verified": true,
       "notes": "",
-      "bytes": 54378,
-      "sha256": "add0b6efdf264e31b9801595144ab6dc54ee7490c855dda011af20ba742e7371",
+      "bytes": 54574,
+      "sha256": "540d8263a36cd586049f5f4b834d378f2dee175554ae1d790bf4950683a8b3b5",
       "rows": null,
       "range": null
     },

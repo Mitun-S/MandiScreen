@@ -15,6 +15,7 @@ from typing import Any
 
 import archive
 import boards
+import clean
 import duckdb
 import features as feat
 import names as N
@@ -424,7 +425,7 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
         drift_val: float | None = None
         need: int | None = None
 
-        near_share = float(g["near"].notna().mean())
+        near_share = boards.near_share(g)
         if m["kind"] == "farmers":
             if ident in board_map:
                 bg = board_map[ident]
@@ -441,6 +442,8 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
                 flag = "weak"
                 need = boards.MIN_REPORTS
                 why = [unjudged(days_cnt, need, near_share)]
+        elif clean.calculated_now(g):  # shown, but not judged: the same promise as for onion
+            flag, why, need = "weak", ["middle"], NEED_DAYS
         elif ident in latest_scores:
             sc = latest_scores[ident]
             flag = str(sc["flag"])

@@ -32,6 +32,8 @@ HISTORY = ROOT / "data" / "history"
 def join_panel(df: pd.DataFrame) -> pd.DataFrame:
     """One row per market and day under the names in force now. Markets that were not renamed keep their rows as they are."""
     place = N.rejoin(df["place"])
+    mixed = {f"{st.lower()}-{key}" for st, keys in N.TWO_YARDS.items() for key in keys}
+    place = place.where(~(place.isin(mixed) & df["kind"].eq("farmers")), place + N.RYTHU)  # a farmers' market filed under the wholesale yard
     touched = place.isin(set(place[place != df["place"]]))
     if not (place != df["place"]).any():
         return df

@@ -1,7 +1,7 @@
 {
-  "git_sha": "94558984aba8f0090dc62832531cf948e91c50be",
+  "git_sha": "b76ae70213165787b4979375055245873d9ae13b",
   "seed": 42,
-  "python": "3.14.6",
+  "python": "3.12.16",
   "libraries": {
     "lightgbm": "4.7.0",
     "scikit-learn": "1.10.0",
@@ -9,34 +9,40 @@
     "pandas": "3.1.2",
     "optuna": "5.1.0"
   },
-  "split_rule": "train 2014-2024 (GroupKFold by market, 5 folds); locked holdout 2025-2026; limits from untouched blocks ending 2024",
+  "split_rule": "train 2014-2024 (GroupKFold by market, 5 folds); locked holdout 2025-2026; limits from untouched blocks ending 2023-2024",
   "datasets": {
-    "agmarknet_onion_daily": "6b8380df7fb56f06c7af9542ae0b6da6699742d46962591c0ac06835af5d909b",
+    "agmarknet_onion_daily": "df54be821ec638e8e1be88ee5df366916c1043193894276f5153d20242bc52ea",
+    "agmarknet_onion_history": "e85eb8d6320c5b15d916b9978dff8fe09a29948b46de25d68a7c6516742c33b5",
     "agmarknet_crops_daily": "a2407ef83f3a8fa1da3dcbd186cfcb970311f381446be1b90ddee3c4574c8543",
-    "mendeley_onion_history_2014_2024": "a36fb4917b0b96bb5d1399f6ff084d7bf305fb8ad8c6c27f50f9bd776f43ba86",
+    "agmarknet_tomato_history": "29b961fc7ddbceafe98790f62f997cb079bd421576405a090b96af34aff58b77",
+    "agmarknet_potato_history": "a955a60914f12399f657bb475148c625cdd668e30c1902c699ade0bc772a8400",
+    "agmarknet_carrot_history": "f191df22170025accd7c2ac6473e9790ce9efded3590d71077adc42dc68b0d86",
+    "mendeley_onion_history_2014_2024": "6de3704084d794e53ce9f2b886e0255f95819e56cd1049fdbd3a4eb5be83c5f4",
     "kaggle_market_panel_2023_2026": "6ef581f61cf71293bb4da155a2bdb10ae0e314606bb554369f564c970e4175cb",
     "kaggle_state_supply_2022_2026": "899803ac0592cfbe99f481d647cbd70f7579e3fc53784eef485b247d8b18c754",
     "kaggle_messy_mandi_2023_2025": "02a3a8f440b7bbf9751d8ff05f61563bb19c2e166ea7dc9c18df47cb358249fa",
-    "state_board_arrivals": "224fb63005d3859b458a039a981c956a0df4580a6aca10f5b8060668482eb2b2",
+    "state_board_arrivals": "31fa37beabdfa81ad01bb8df912662b09fab54b55b5ea1c6dc164db842d84b6b",
     "open_meteo_weather": "a1c430e3376ef8cb39b2e1f23f3ae6fa19045fa56d2aadd7a7c7b1fe99cbb21c",
-    "open_meteo_rain_recent": "9266411afc231666e07df319353e4f12959812040af1072669870f88a213f766",
+    "open_meteo_rain_recent": "c8ad9a745fd8da9bc7f959335b7255810e98f0655f8061cbb96cd7013709669d",
     "onion_policy_regimes": "91ae7f46c66806e2fc508fa2d220c24b364c6f2cc1ed1c546712767c14947638",
-    "enam_mandi_list": null,
-    "market_places": "6aebe5154283b22a4e218e7dd1acb92adcb605f8d2cbbabfd2430f19c6002160",
-    "local_names": "152532e3b475d5483c1168732f49fc7462797062f689408043d1130db4fb89ad",
-    "districts": "5bea5f022ac1f1bc8babd0aff6c45871de168762b1eea836d8dc336385daf1fd",
+    "enam_mandi_list": "af4a3b764e512550f99e9c0e268ae5bd960190af2cba34cabfa04348c2850399",
+    "enam_state_counts": "86287ac6b5728858e49cd487282da928a16cfff90645a7f833a245d87ad7d781",
+    "market_places": "7632b5e4c0f2d68c38bf4bf95a9eed3c1deebf9b4a2e2b530e7bed6d80eb6fe9",
+    "local_names": "67524ffeb24b657eaecd12d9b39a401015d4b8413d68b88e1407da40f93ccf7e",
+    "feed_names": "add0b6efdf264e31b9801595144ab6dc54ee7490c855dda011af20ba742e7371",
+    "districts": "5e6140d4de9045519b18154ae9fab5536f9653dbf5821ee330b4ad88ef8519df",
     "state_outlines": "93bc49cd816db8219e265ca94c167fcf13b6a0e990751241b0ae00be0fdf8d0c"
   },
   "models": {
-    "onion/lgb.txt": "1a092704caa9b03b668fc36e878f76d095fe476158cf6708c617fc4be06e86b3",
-    "onion/stack.npz": "1e7d1c784566c2ed0e0f5c922356a485fb5574a6a956bd51948b3078ff1f3fca",
-    "onion/stack.json": "2db9f1cc63f5937b0d5fc5f0fce9ff073949896dcd245729770edd8547bf5d67"
+    "onion/lgb.txt": "654e7d694dd92f1ea32268b14cd526c0a3032e6dcb03ff5f318bc1860a93dc97",
+    "onion/stack.npz": "2f5555e7077b855d8b0db37fd0b232774d142fa791ccf34c0a4d22bbca1a4c6a",
+    "onion/stack.json": "2ed5ecff62a55cb011902d21c70cdee9a330e4efb7a3592179a26fe32773c394"
   },
-  "prediction_sha256_prefix": "a27c7201f54b13ec",
+  "prediction_sha256_prefix": "6f5657f2eab5e6e3",
   "headline": {
-    "macro_f1": 0.854,
-    "critical_recall": 0.82,
-    "auprc": 0.9769,
-    "ece": 0.02177
+    "macro_f1": 0.8529,
+    "critical_recall": 0.8193,
+    "auprc": 0.9782,
+    "ece": 0.02219
   }
 }

@@ -64,9 +64,14 @@ def ordinary_changes(boards):
     return np.concatenate(out) if out else np.array([])
 
 
+def near_share(g):
+    """How often this market had neighbours to compare with in the year up to its newest price. Older years say nothing about today."""
+    return float(g.near[g.date > g.date.max() - pd.Timedelta(days=365)].notna().mean())
+
+
 def judge_all(full, markets):
     full = full[full.id.map(lambda i: markets[i]["kind"] == "farmers")]
-    return {i: runs(g) for i, g in full.groupby("id") if len(g) >= MIN_REPORTS and g.near.notna().mean() > 0.5}
+    return {i: runs(g) for i, g in full.groupby("id") if len(g) >= MIN_REPORTS and near_share(g) > 0.5}
 
 
 def main():

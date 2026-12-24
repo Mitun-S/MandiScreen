@@ -6,7 +6,7 @@ One code path for training, batch scoring and the API:
     stack.save(MODEL_DIR / "onion")                                              # lgb.txt + stack.npz + stack.json
     stack = Stack.load(MODEL_DIR / "onion")                                      # scoring / API (sha256-checked)
     parts = stack.components(X)                                                  # lgb, et, lr, iso, raw, cal
-    flags = stack.decide(parts["cal"], states)                                   # look / borderline / normal
+    flags = stack.decide(parts["cal"], states, X)                                 # look / borderline / normal
 
 Members: LightGBM (Optuna-tuned), ExtraTrees, logistic regression on standardised screens, and an IsolationForest
 novelty score fit on negatives only. Weights and the calibrator are chosen on out-of-fold predictions grouped by
@@ -40,6 +40,9 @@ from sklearn.preprocessing import StandardScaler
 FORMAT = "mandiscreen-stack/1"
 ALPHA_LOOK = 0.05        # target share of untouched real blocks flagged "look"
 ALPHA_BORDER = 0.10      # between the two limits a block is "borderline" (the screen abstains)
+RECENT_FROM = "2023-01-01"   # untouched windows ending in the last two training years set the limits
+RULE_ALPHA = 0.005       # a rule tried beside the AI could add this share. It is measured in every report but NOT used (see still_gap_limits)
+RULE_INPUTS = ["raw_steady", "d_steady"]  # the gap to nearby markets barely moves, and moves less than this market's own past
 MIN_STATE_BLOCKS = 40    # fewer recent real blocks than this: use the pooled limit for that state
 ET_PARAMS = {"n_estimators": 160, "max_depth": 12, "min_samples_leaf": 8, "random_state": SEED, "n_jobs": 1, "class_weight": "balanced"}
 IF_PARAMS = {"n_estimators": 160, "contamination": 0.05, "random_state": SEED, "n_jobs": 1}
@@ -245,6 +248,33 @@ def state_limits(prob: np.ndarray, states: np.ndarray, min_n: int = MIN_STATE_BL
     return {"pooled": pooled, "by_state": by_state, "alpha_look": ALPHA_LOOK, "alpha_border": ALPHA_BORDER, "min_state_blocks": min_n}
 
 
+def still_gap_limits(values: np.ndarray, inputs: list[str], states: np.ndarray, recent: np.ndarray, alpha: float, min_n: int = MIN_STATE_BLOCKS) -> dict[str, Any]:
+    """A rule tried beside the AI: the gap to nearby markets is steadier than in almost all untouched windows, on every input at once.
+
+    Not switched on: on 2025-2026 prices more than 6% of real windows were flagged in some states, the condition set for using it.
+
+    It learns nothing from planted rings. `values` are the untouched training windows; at most `alpha` of the recent ones pass
+    all of the limits ("below"), per state where the state has enough of them."""
+    ref = np.sort(values, axis=0)
+    n = len(ref)
+    unusual = np.min([1.0 - np.searchsorted(ref[:, j], values[:, j], side="right") / n for j in range(len(inputs))], axis=0)
+
+    def limit(mask: np.ndarray) -> dict[str, Any]:
+        rank = int(np.floor((1.0 - conformal_limit(unusual[mask], alpha)) * n))
+        return {"below": [float(ref[rank, j]) if rank >= 0 else float("-1e9") for j in range(len(inputs))], "n": int(mask.sum())}
+
+    pooled = limit(recent)
+    by_state = {st: limit(recent & (states == st)) if (recent & (states == st)).sum() >= min_n else {**pooled, "pooled": True} for st in sorted(set(states.tolist()))}
+    return {"inputs": inputs, "alpha": alpha, "pooled": pooled, "by_state": by_state}
+
+
+def still_gap_fires(rule: dict[str, Any], x: np.ndarray, states: np.ndarray, feat_cols: list[str]) -> np.ndarray:
+    fires = np.ones(len(states), dtype=bool)
+    for i, col in enumerate(rule["inputs"]):
+        fires &= np.asarray(x)[:, feat_cols.index(col)] < np.array([rule["by_state"].get(s, rule["pooled"])["below"][i] for s in states])
+    return fires
+
+
 def decide(prob: np.ndarray, states: np.ndarray, limits: dict[str, Any]) -> np.ndarray:
     look = np.array([limits["by_state"].get(s, limits["pooled"])["look"] for s in states])
     border = np.array([limits["by_state"].get(s, limits["pooled"])["border"] for s in states])
@@ -368,6 +398,7 @@ class FitResult:
     nested_cal: np.ndarray
     calibration_ece: dict[str, float]
     recent_mask: np.ndarray
+    tried_rule: dict[str, Any] | None = None  # measured beside the model, never saved with it
 
 
 def nested_oof(parts: dict[str, np.ndarray], y: np.ndarray, fold: np.ndarray) -> np.ndarray:
@@ -384,7 +415,7 @@ def nested_oof(parts: dict[str, np.ndarray], y: np.ndarray, fold: np.ndarray) ->
 
 
 def fit_stack(x: np.ndarray, y: np.ndarray, w: np.ndarray, groups: np.ndarray, kinds: np.ndarray, states: np.ndarray, ends: np.ndarray,
-              params: dict[str, Any], feat_cols: list[str], recent_from: str, meta: dict[str, Any]) -> FitResult:
+              params: dict[str, Any], feat_cols: list[str], meta: dict[str, Any], recent_from: str = RECENT_FROM) -> FitResult:
     """Fit members out-of-fold, choose weights and calibrator, set per-state limits on recent untouched blocks, refit on all."""
     oof, fold = oof_members(x, y, w, groups, params, feat_cols)
     weights = choose_weights(oof, y)
@@ -396,7 +427,11 @@ def fit_stack(x: np.ndarray, y: np.ndarray, w: np.ndarray, groups: np.ndarray, k
     if recent.sum() < MIN_STATE_BLOCKS:
         recent = real
     limits = state_limits(oof_cal[recent], states[recent])
+    tried = None
+    if set(RULE_INPUTS) <= set(feat_cols):
+        cols = [feat_cols.index(c) for c in RULE_INPUTS]
+        tried = still_gap_limits(x[real][:, cols], RULE_INPUTS, states[real], recent[real], RULE_ALPHA)
     limits["calibration_window_from"] = recent_from if recent.sum() < real.sum() else "all"
     members = fit_members(x, y, w, params, feat_cols)
     stack = Stack.from_members(members, feat_cols, weights, calibrator, limits, oof_cal[real], meta)
-    return FitResult(stack, members, oof, fold, oof_raw, oof_cal, nested, cal_scores, recent)
+    return FitResult(stack, members, oof, fold, oof_raw, oof_cal, nested, cal_scores, recent, tried)

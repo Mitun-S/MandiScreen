@@ -99,6 +99,9 @@ const SAME_PLACE: Record<string, Record<string, string>> = {
   },
 }
 
+/** Towns with a wholesale yard and a farmers' market whose prices are far apart: the farmers' market has a key of its own. */
+const TWO_YARDS: Record<string, string[]> = { TS: ['karimnagar'], AP: ['kurnool'] }
+
 /** Links shared before a market was renamed: 'tomato-tn-arur' is now 'tomato-tn-harur'. Anything else comes back unchanged. */
 export function currentId(id: string) {
   const [, crop = '', state, key, small = ''] = /^((?:tomato|potato|carrot)-)?([a-z]{2})-(.+?)(-small)?$/.exec(id) ?? []
@@ -112,7 +115,8 @@ export function marketKey(name: string, state: string) {
   if (state === 'TN') text = text.replace(/\bRM\b/g, ' ')
   if (state === 'KL') text = text.trim().replace(/(\bmarket\b\s*)+$/i, '')
   const key = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-  return SAME_PLACE[state]?.[key] ?? key
+  const now = SAME_PLACE[state]?.[key] ?? key
+  return TWO_YARDS[state]?.includes(now) && /rythu\s*bazar|\brbz\b/i.test(name) ? `${now}-rythu-bazar` : now
 }
 
 /** Older spellings of a market that the feed may still use. */

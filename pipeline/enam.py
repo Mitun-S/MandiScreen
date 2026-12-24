@@ -146,7 +146,7 @@ def holdout_flags(stack, blocks: dict, thin: list[str], mismatch: set[str], plac
 
     rows = []
     for ident, bs in sorted(blocks.items()):
-        keep = [b for b in bs if b["end_iso"] >= HOLDOUT_FROM and b["state"] in ("TS", "AP")]
+        keep = [b for b in bs if b["start_iso"] >= HOLDOUT_FROM and b["state"] in ("TS", "AP")]
         if not keep:
             continue
         vecs = [feat.vector_for_block(b) for b in keep]

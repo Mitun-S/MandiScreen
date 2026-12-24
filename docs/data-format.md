@@ -81,8 +81,10 @@ Every rate is `{ "v": 0.93, "lo": 0.89, "hi": 0.97 }` (0-1, with the 95% range).
   "blocks": 1011, "markets": 133, "states": 5, "limit": 95,
   // ring1 copies the market at a discount, ring2 holds one price. innocent = harmless look-alikes wrongly marked "look". real = untouched real periods marked "look".
   "methods": [ { "id": "old" | "rule" | "ai", "ring1": Rate, "ring2": Rate, "innocent": Rate, "real": Rate } ],
-  // the AI trained WITHOUT this state, then tested on it
+  // the 2025-2026 test windows, split by state
   "byState": [ { "state": "KL", "blocks": 3318, "markets": 72, "ring1": Rate, "ring2": Rate, "innocent": Rate } ],
+  // the AI trained WITHOUT a state, then tested on it: lowest and highest over the states (from eval_report.json, leave_one_state_out)
+  "newState": { "states": 5, "ringsFound": [0.65, 0.70], "flagsRight": [0.91, 0.95] },
   // rings that cut price movement by 50%, 70% and 90%
   "strength": { "weak": { "ring1": Rate, "ring2": Rate }, "medium": {...}, "strong": {...} },
   // each kind of ring, spotted by an AI that was NOT trained on that kind. ring3 = a ceiling, ring4 = follows the market slowly
@@ -115,6 +117,7 @@ same shape as index.json, plus `"crop"`, `"source"` and `"needDays"`. Market ids
   stretches) from the crop's model, exactly as for onion. `borderline: true` when the score sits between the 10% and 5% limits,
   and `guards` when a "look" was turned into "normal" (`above_peers`, or `thin_state`: the state has too few wholesale
   markets for its own limit, so the screen abstains there).
+- `why: ["middle"]` with `flag: "weak"`: in the last year most of its prices were the exact middle of a wide range, so they are shown but not judged. The same rule holds for onion.
 - Farmers' markets: the price-board check (`sameFor`, `drift`), or `why: ["days"]` with `need` until 40 reports.
 - A market with no price for more than 30 days before the crop's newest price is not here but in `stopped/<crop>.json`.
 - `next` ("Sell today or wait?") after 5 past cases; `rank` and `usualGapPct` after 30 earlier days.

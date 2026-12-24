@@ -32,12 +32,32 @@ def load(path=RAW):
     return df
 
 
+def calculated_now(g: pd.DataFrame) -> bool:
+    """Does this wholesale market send a calculated price: in the year up to its newest price, mostly the exact middle of a wide range?"""
+    year = g[g.date > g.date.max() - pd.Timedelta(days=365)]
+    # Onion days can join several varieties, so their share of calculated reports was stored while cleaning ("middle").
+    middle = year.middle if "middle" in year else (year.low == year.high) | (((year.low + year.high) / 2 - year.price).abs() <= 1)
+    return bool(middle.mean() > 0.5 and ((year.high - year.low) / year.price).median() > WIDE)
+
+
+def periods(date):
+    """Two calendar years at a time (2023-24, ...), and everything since 2025 as one."""
+    return ((date.dt.year + 1) // 2).clip(upper=1013)
+
+
 def onion_type(df):
     """"big", "small", or "" when the feed does not make it clear.
 
     Kerala markets write "Onion" for either type, so there the price decides: each market's variety is compared with
-    the state's "Big" onion price on the same days, over its whole history.
+    the state's "Big" onion price on the same days. Two years at a time, and since 2025 as one period: a market that
+    changed what it sells years ago must not lose today's label.
     """
+    period = periods(df.date)
+    if period.nunique() > 1:
+        kind = pd.Series("", index=df.index, dtype=object)
+        for p in sorted(period.unique()):
+            kind[period == p] = onion_type(df[period == p])
+        return kind.to_numpy()
     kind = np.where(df.Variety == "Small", "small", "big").astype(object)
     # Bengaluru's "Bangalore-Samall" is an undersized big onion at half price: a grade, not the small onion.
     kind[(df.Variety == "Bangalore-Samall").values] = ""
@@ -104,7 +124,7 @@ def clean(df):
     daily, markets = [], {}
     newest = good.groupby("state").date.max()
     for (state, key, onion), rows in good.groupby(["state", "key", "onion"]):
-        used = main_variety(rows)
+        used = pd.concat([main_variety(part) for _, part in rows.groupby(periods(rows.date))])
         d = used.groupby("date").agg(price=("modal", "median"), low=("low", "min"), high=("high", "max"), middle=("middle", "mean")).reset_index()
         ident = f"{state.lower()}-{key}" + ("-small" if onion == "small" else "")
         d.insert(0, "id", ident)

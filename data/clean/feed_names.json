@@ -221,6 +221,11 @@
 "label": "Rythu Bazar",
 "seen": "2015-11-11"
 },
+"ap-kurnool-rythu-bazar": {
+"name": "Kurnool",
+"label": "Rythu Bazar",
+"seen": "2015-11-11"
+},
 "ap-kurupam": {
 "name": "Kurupam",
 "seen": "2005-12-07"
@@ -2873,6 +2878,11 @@
 "ts-karimnagar": {
 "name": "Karimnagar",
 "seen": "2026-10-24"
+},
+"ts-karimnagar-rythu-bazar": {
+"name": "Karimnagar",
+"label": "Rythu Bazar",
+"seen": "2025-05-16"
 },
 "ts-kashmir-gadda-area": {
 "name": "Kashmir Gadda Area",

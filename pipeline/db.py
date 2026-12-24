@@ -243,6 +243,22 @@ def _attach_weather_controls(
     return df, source_label
 
 
+def _history_positions(markets: dict[str, dict[str, Any]], places: dict[str, Any]) -> dict[str, dict[str, float]]:
+    """Where each training market is: the checked position, else the Mendeley dataset's, else the middle of its district's known markets."""
+    mendeley = json.loads((DATA_DIR / "history" / "markets.json").read_text(encoding="utf-8"))
+    known = {m["place"]: {"lat": m["lat"], "lon": m["lon"]} for m in mendeley.values()} | {p: v for p, v in places.items() if v}
+    where = {m["place"]: known[m["place"]] for m in markets.values() if m["place"] in known}
+    district: dict[tuple[str, str], list[dict[str, float]]] = {}
+    for m in markets.values():
+        if m["place"] in where:
+            district.setdefault((m["state"], m["district"]), []).append(where[m["place"]])
+    for m in markets.values():
+        near = district.get((m["state"], m["district"]))
+        if m["place"] not in where and near:
+            where[m["place"]] = {"lat": float(np.mean([p["lat"] for p in near])), "lon": float(np.mean([p["lon"] for p in near]))}
+    return where
+
+
 def _attach_enam_status(meta_df: pd.DataFrame, enam_path: Path | None = None) -> tuple[pd.DataFrame, dict[str, int]]:
     """Mark markets on the official eNAM list (`data/raw/enam_mandis.csv`, written by pipeline/enam.py).
 
@@ -393,10 +409,10 @@ def build_storage() -> dict[str, Any]:
     onion_full, arrival_stats = _join_official_arrivals(onion_full, onion_markets)
     onion_full, weather_source = _attach_weather_controls(onion_full, onion_markets, places, rain_map)
 
-    # Historical 2014-2024 training panel (real Mendeley CC BY 4.0 data WITH daily arrivals!).
-    hist_markets = json.loads((DATA_DIR / "history" / "markets.json").read_text(encoding="utf-8"))
-    hist_df = pd.read_csv(DATA_DIR / "history" / "onion_2014_2024.csv.gz", parse_dates=["date"])
-    hist_where = {m["place"]: places.get(m["place"]) or {"lat": m["lat"], "lon": m["lon"]} for m in hist_markets.values()}
+    # Onion training panel 2014-2024: the government feed's whole history, with the Mendeley dataset's daily arrivals (onion_history.py).
+    hist_markets = json.loads((DATA_DIR / "history" / "onion_training_markets.json").read_text(encoding="utf-8"))
+    hist_df = pd.read_parquet(DATA_DIR / "history" / "onion_training.parquet")
+    hist_where = _history_positions(hist_markets, places)
     hist_full = legacy_s.add_nearby(hist_df, hist_markets, hist_where)
     hist_full["policy_regime"] = hist_full["date"].dt.strftime("%Y-%m-%d").map(policy_regime_for_date)
 

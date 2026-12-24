@@ -135,14 +135,14 @@ export function How({ index }: { index: Index }) {
         <p className="fact"><b>{pc(method('ai').innocent)}</b> of harmless changes were wrongly marked "Worth a closer look".</p>
         {labels && (
           <p className="soft">
-            Spotted means marked "Worth a closer look" or "Price not updated". For ring 2 that is {share(labels.ring2.look)} and {share(labels.ring2.repeat)}. "Price not updated" is also right for {share(labels.real.repeat)} of real periods, because many markets do send the same price again.
+            Found counts only "Worth a closer look". "Price not updated" is a separate label and is not counted: it came up on {share(labels.ring2.repeat)} of ring 2 stretches, and on {share(labels.real.repeat)} of real ones, because many markets do send the same price again.
           </p>
         )}
       </section>
 
       <section className="panel">
-        <h2>Tested on states it had never seen</h2>
-        <p className="soft">For each row, the AI learned from the other states only, then judged all of that state's prices since 2014. Tamil Nadu isn't here because its markets are all farmers' markets, which get the price board check instead.</p>
+        <h2>The same test, state by state</h2>
+        <p className="soft">These are the 2025 and 2026 stretches again, split by state.{test.newState && ` We also trained the AI without a state and then asked it about that state, for ${test.newState.states} states in turn: it found ${share(test.newState.ringsFound[0])} to ${share(test.newState.ringsFound[1])} of the rings, and ${share(test.newState.flagsRight[0])} to ${share(test.newState.flagsRight[1])} of its flags were rings.`} Tamil Nadu isn't here because its markets are all farmers' markets, which get the price board check instead.</p>
         {tested.map((s) => <Bars key={s.state} name={s.name} about={`${n(s.markets)} markets, ${n(s.blocks)} stretches`} rings={s} />)}
         <p className="callout">We planted these rings ourselves. This shows what MandiScreen can notice, not that any real market is cheating.</p>
       </section>
@@ -218,7 +218,7 @@ export function How({ index }: { index: Index }) {
             </li>
           )}
           <li><b>Catch weak rings well.</b> It spots {[...new Set([pc(test.strength.weak.ring1), pc(test.strength.weak.ring2)])].join(' and ')} of them.</li>
-          {newRing && <li><b>Catch every new kind of ring.</b> Without being taught, it finds {pc(newRing.ring2)} of rings that hold a price, but only {pc(newRing.ring1)} of rings that copy the market.</li>}
+          {newRing && <li><b>Catch every new kind of ring.</b> Without being taught, it finds {pc(newRing.ring2)} of rings that hold a price and {pc(newRing.ring1)} of rings that copy the market.</li>}
           <li><b>See a ring that covers a whole region, or never stops.</b> There is nothing normal to compare it with.</li>
           <li><b>Know the supply everywhere.</b> {supply.length ? `Only ${supply.join(', ')} publish daily arrivals openly.` : "The open feed doesn't say how many onions arrived."}</li>
         </ul>
