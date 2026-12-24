@@ -75,7 +75,7 @@ English, Tamil, Hindi, Marathi, Telugu, Kannada and Malayalam, on every page.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Government price feed<br>data.gov.in] --> B[Clean<br>one name per market]
     R[Rain and arrivals<br>onion only] --> D
     B --> C[Compare with the<br>15 nearest markets]
