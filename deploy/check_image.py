@@ -36,13 +36,15 @@ def ask(path: str, body: dict | None = None) -> tuple[int, bytes, float]:
 def main() -> None:
     if "--no-build" not in sys.argv:
         subprocess.run(["docker", "build", "-f", "deploy/site.Dockerfile", "-t", IMAGE, "."], cwd=ROOT, check=True)
-    mb = int(docker("image", "inspect", IMAGE, "--format", "{{.Size}}")) / 1e6
-    print(f"size {mb:.0f} MB")
+    # Newer Docker versions report the compressed size, so the files are counted from inside, as they lie on the disk.
+    mb = int(docker("run", "--rm", "--user", "0", "--entrypoint", "du", IMAGE, "-sxb", "/").split()[0]) / 1e6
+    print(f"size {mb:.0f} MB unpacked, {int(docker('image', 'inspect', IMAGE, '--format', '{{.Size}}')) / 1e6:.0f} MB as Docker reports it")
     assert mb < MOST_MB, f"the image is {mb:.0f} MB, over {MOST_MB}"
     uid = docker("run", "--rm", "--entrypoint", "id", IMAGE, "-u")
     assert uid != "0", "runs as root"
     names = docker("run", "--rm", "--entrypoint", "pip", IMAGE, "list", "--format=freeze").lower()
-    extra = [n for n in ("pytest", "faker", "hypothesis", "ruff", "scikit-learn", "pandas", "optuna", "shap") if f"\n{n}==" in f"\n{names}"]
+    # Faker is not on this list: Litestar itself needs it (through polyfactory). Nothing here calls it.
+    extra = [n for n in ("pytest", "hypothesis", "ruff", "scikit-learn", "pandas", "optuna", "shap") if f"\n{n}==" in f"\n{names}"]
     assert not extra, f"training or test tools inside: {extra}"
     found = docker("run", "--rm", "--entrypoint", "find", IMAGE, "/app", "-name", "*.pkl", "-o", "-name", "*.joblib", "-o", "-name", ".env*")
     assert not found, f"must not be inside: {found}"
