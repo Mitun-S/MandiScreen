@@ -343,6 +343,7 @@ details p { margin-top: 0.7rem; max-width: 48rem; }
   .masthead nav a { flex: 1 1 auto; justify-content: center; text-align: center; padding: 0.2rem 0.5rem; font-size: 1rem; line-height: 1.2; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding-top: 0.7rem; padding-bottom: 1rem; }
   .hero .switch { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero .crops { justify-self: stretch; width: 100%; }
   .switch button { padding: 0.3rem 0.6rem; line-height: 1.2; }
   .finder { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .state select, .box { height: 46px; }

@@ -1,7 +1,7 @@
 # Free hosting, refreshed three times a day on GitHub's machines (not yours). Guide: docs/DEPLOY_FREE.md
 #
 # Full run (evening, 21:00 India time): fetch the newest days of all four crops, score them with the saved models, check
-#   the pages, keep the grown data and the pages in the private GitHub Release "data-latest", publish.
+#   the pages, keep the grown data and the pages in the GitHub Release "data-latest", publish.
 # Light run (12:00 and 17:00 India time): the kept pages plus today's prices (web/scripts/today.ts), publish.
 #   It turns into a full run by itself when the last evening failed or when pipeline/ or data/ changed.
 # If the feed does not answer or a check fails, the run stops before publishing: the last good site stays up.

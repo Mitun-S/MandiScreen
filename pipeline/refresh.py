@@ -43,6 +43,7 @@ def main(argv: list[str] | None = None) -> None:
     for step in steps:
         run([sys.executable, str(Path("pipeline") / step), *(["--fresh"] if args.fresh and step == "arrivals.py" else [])])
     if not args.no_tests:
+        run([sys.executable, str(Path("pipeline") / "readme_numbers.py")])
         run([sys.executable, "-m", "pytest", "-q", "tests"])
         run(["node", "--test", "tests/names.test.mjs"])
     print("refresh complete", flush=True)

@@ -4,55 +4,19 @@
 //   DIST=some/folder node --test tests/app.browser.mjs
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import { createRequire } from 'node:module'
-import { extname, join, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { after, before, describe, test } from 'node:test'
+import { serve as serveFolder, start, stop } from './browser.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = resolve(process.env.DIST ?? join(root, 'web/dist'))
-const { chromium } = createRequire(join(root, 'web/package.json'))('playwright-core')
+const serve = () => serveFolder(dist)
 const words = (lang) => JSON.parse(readFileSync(join(root, `web/src/i18n/${lang}.json`), 'utf8'))
 const data = (path) => JSON.parse(readFileSync(join(dist, 'data', path), 'utf8'))
 const LANGS = ['en', 'ta', 'hi', 'mr', 'te', 'kn', 'ml']
 const STATES = ['TN', 'KL', 'KA', 'AP', 'TS', 'MH']
 const CROPS = { onion: data('index.json'), tomato: data('crops/tomato.json'), potato: data('crops/potato.json'), carrot: data('crops/carrot.json') }
 const SIZES = { phone: { width: 375, height: 812 }, desktop: { width: 1366, height: 850 } }
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
-
-/** The site as plain files, plus the health answer a server gives when both of its extras are off. */
-const serve = () =>
-  new Promise((done) => {
-    const server = createServer(async (req, res) => {
-      const path = new URL(req.url, 'http://x').pathname
-      if (path === '/api/health') return res.writeHead(200, { 'content-type': 'application/json' }).end('{"livePrices":false,"votes":false}')
-      if (path === '/data/today.json') return res.writeHead(200, { 'content-type': 'application/json' }).end('{"markets":{}}')
-      try {
-        const file = join(dist, path === '/' ? 'index.html' : path)
-        const body = await readFile(file)
-        // The live host adds "vary: Origin" to every file; without care, saved code is then refused offline.
-        res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', vary: 'Origin' }).end(body)
-      } catch {
-        res.writeHead(404).end()
-      }
-    }).listen(0, '127.0.0.1', () => done(server))
-  })
-const stop = (server) =>
-  new Promise((done) => {
-    server.close(done)
-    server.closeAllConnections()
-  })
-const start = async () => {
-  for (const channel of ['chrome', 'msedge']) {
-    try {
-      return await chromium.launch({ channel })
-    } catch (e) {
-      if (channel === 'msedge') throw e
-    }
-  }
-}
-
 let server, browser, home
 before(async () => {
   server = await serve()

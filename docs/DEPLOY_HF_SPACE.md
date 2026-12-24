@@ -53,7 +53,7 @@ either run:
 ```
 
 or open the Space → **Settings** → **Change Space visibility** → **Public**. A public Space also shows its files
-(the website code above) to anyone; the rest of the project stays private on GitHub.
+(the website code above) to anyone; the rest of the project stays on GitHub only.
 
 ## Today's price (optional)
 

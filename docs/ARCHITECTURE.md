@@ -5,10 +5,10 @@ Short reference for anyone extending the project. Details live in the code and i
 
 | Layer | What | Where |
 |---|---|---|
-| L1 client | React 19 + Vite PWA, ECharts, MapLibre, service worker offline cache, 7 languages | `web/src/`, `web/public/sw.js` |
-| L2 API / DB | Litestar on Granian, msgspec types, DuckDB (analytics, read-only) + SQLite WAL (feedback, offers, alerts, audit) | `backend/`, `pipeline/db.py` |
+| L1 client | React 19 + Vite PWA, hand-written SVG charts and map, service worker offline cache, 7 languages | `web/src/`, `web/public/sw.js` |
+| L2 API / DB | Today: DuckDB (`pipeline/db.py`) and a small server (`server/site.py`) for today's price and votes. Planned: typed API on Litestar and SQLite ([plan](PHASE4_PLAN.md)) | `pipeline/db.py`, `server/` |
 | L3 engine | Causal Huber–Imhof screens, LightGBM/ExtraTrees/logistic/IsolationForest ensemble, isotonic/Platt calibration, per-state split-conformal limits, TreeSHAP, pickle-free saved models, ONNX | `pipeline/features.py`, `pipeline/injections.py`, `pipeline/stack.py`, `pipeline/ml_stats.py`, `pipeline/train_eval.py`, `pipeline/train_multicrop.py`, `pipeline/score_markets.py`, `pipeline/crop_publish.py`, `pipeline/publish_crops.py` |
-| L4 agent / cloud / ops | Case agent with verifier gate, storage/secret/scheduler adapters (local, Azure, AWS), CI, federated simulation | `backend/agent/`, `backend/adapters/`, `.github/workflows/`, `pipeline/fl_sim.py` |
+| L4 agent / cloud / ops | Today: CI, training and the daily refresh on GitHub Actions. Planned: case agent, Azure and AWS adapters, federated simulation | `.github/workflows/` |
 
 ## Data flow
 
@@ -37,13 +37,13 @@ Short reference for anyone extending the project. Details live in the code and i
    all four crops (`pipeline/newest.py`: from 10 days ago, or from the last day held when a state was missed), merges them,
    rebuilds the pages with the saved models and records each run.
    On GitHub this happens every evening (`.github/workflows/deploy-free.yml`). `pipeline/keep.py` carries the grown data and
-   the last good pages from run to run in the private release `data-latest`, on top of the copies in git, and refuses to
+   the last good pages from run to run in the GitHub release `data-latest`, on top of the copies in git, and refuses to
    publish pages that go back in time or lose more than 15% of a crop's markets. Pages made by other code or data than the
    current commit are rebuilt by themselves. The app counts a price's age from today (`web/src/age.ts`).
 5. Today the web app reads those JSON files (`web/public/data/`), kept offline by its service worker. Online it is a free Hugging Face static Space: today's prices are fetched at
    build time by `web/scripts/today.ts` (`docs/DEPLOY_FREE.md`). Where a server can run, `server/site.py`
    serves the app plus `/api/live` (today's price) and `/api/feedback` (votes, only with lasting storage). Phase 4 adds the
-   typed API (`backend/`, `/api/v1/*`) and Phase 5 switches the app to it, with the JSON files as the offline copy.
+   typed API (`/api/v1/*`) and Phase 5 switches the app to it, with the JSON files as the offline copy.
 
 ## Commands
 

@@ -9,7 +9,7 @@ data.gov.in where a market has reported one.
 | Step | Where | What |
 |---|---|---|
 | New prices, verdicts and charts | GitHub Actions, every evening | `pipeline/ingest_daily.py` fetches the newest days of all four crops, scores them with the saved models and rebuilds every page. `pipeline/keep.py` and the data tests check the result. |
-| Memory | Private GitHub Release `data-latest` | The grown price data and the last good pages, carried from run to run, so git does not grow every day. The copies in git are the fallback. |
+| Memory | GitHub Release `data-latest` (as open or closed as the repository) | The grown price data and the last good pages, carried from run to run, so git does not grow every day. The copies in git are the fallback. |
 | Today's prices | GitHub Actions (or your computer) | `web/scripts/today.ts` asks data.gov.in once per state and crop (6 x 4) with your `DATA_GOV_KEY`, keeps only the markets the site publishes (the same rules as `server/site.py /api/live`) and writes `data/today.json`. The key stays on the build machine. |
 | Build | same | `npm run build` (the app with its saved data for every crop and state). |
 | Host 1 | Hugging Face static Space | `deploy/hf_static.py` uploads only the built site. Free on every account. |
@@ -53,7 +53,7 @@ gh workflow run deploy-free.yml --repo Mitun-S/MandiScreen
 `auto` (the default) does the full refresh only when it is needed; choose `-f mode=full` to force one.
 
 Measured on 23 December 2026: the full run took 10 minutes and a light run 2. GitHub rounds each job up to a whole minute,
-so a day costs about 17 minutes and a month about 510 of the 2,000 free minutes of a private repository. A failed evening
+so a day costs about 17 minutes and a month about 510. Public repositories pay nothing; a private one has 2,000 free minutes a month. A failed evening
 adds up to two more full runs the next day.
 
 Karnataka's market board does not answer GitHub's machines, so its arrival tonnages stop at 12 December and
@@ -98,7 +98,7 @@ Cloudflare's free plan needs no card. It runs `web/functions` next to the site, 
 |---|---|
 | Render web service or static site | A new Render account must add a card before creating any service. |
 | Hugging Face Docker Space | Needs a PRO subscription (`docs/DEPLOY_HF_SPACE.md`). |
-| GitHub Pages | Pages from a private repository needs a paid GitHub plan. |
+| GitHub Pages | Free only while the repository is public; a private one needs a paid GitHub plan. |
 
 With a card or PRO later, the server version (`server/site.py`, `deploy/site.Dockerfile`) runs unchanged and adds
 today's price on request plus lasting votes.

@@ -74,19 +74,6 @@ def test_the_two_mixed_yards_are_apart() -> None:
         assert set(df.loc[df["place"].isin({p + N.RYTHU for p in mixed}), "kind"]) <= {"farmers"}, path.name
 
 
-def test_readme_quotes_the_result_files(reports: dict) -> None:
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    ds = reports["onion"]["data_summary"]
-    for n in (ds["train_blocks"], ds["train_markets"], ds["holdout_blocks"], ds["holdout_markets"]):
-        assert f"{n:,}" in text, n
-    for crop in CROPS[1:]:
-        h = reports[crop]["locked_holdout_2025_2026"]
-        e = h["ensemble_calibrated"]
-        row = next(line for line in text.splitlines() if line.startswith(f"| {crop.capitalize()} |"))
-        for want in (f"{reports[crop]['data_summary']['holdout_blocks']:,}", f"{e['critical_recall']:.0%}", f"{e['critical_precision']:.0%}", f"{e['macro_f1']:.2f}", f"{h['holdout_real_fpr']:.0%}"):
-            assert want in row, (crop, want)
-
-
 def test_the_page_shows_the_unseen_state_result(reports: dict) -> None:
     shown = json.loads((ROOT / "web/public/data/validation.json").read_text(encoding="utf-8"))
     found = [s["critical_recall"] for s in reports["onion"]["leave_one_state_out"]]

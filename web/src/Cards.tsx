@@ -33,11 +33,11 @@ function Card({ n, question, hint, children }: { n: number; question: string; hi
   )
 }
 
-/** A buyer can do what a seller cannot: buy more today and keep it, if the crop keeps. */
+/** A buyer can do what a seller cannot: buy more today and keep it, if the crop keeps. "Usually" needs 6 times in 10. */
 function Advice({ market: m }: { market: Market }) {
   const { t } = useWords()
   const v = verdictOf(m)
-  const clear = !!m.next && m.next.better / m.next.n > 0.5
+  const clear = !!m.next && m.next.better / m.next.n >= 0.6
   return (
     <>
       <b>{t('next.title.buy')}</b>
