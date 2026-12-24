@@ -191,7 +191,8 @@ describe('without a mouse', () => {
     await page.keyboard.press('Enter')
     await page.waitForFunction(() => location.hash.includes('lasalgaon'))
     assert.match(await shownMarket(page), /lasalgaon/)
-    await page.locator('.history[role=img]').focus()
+    // The chart of the market just chosen, not the one it replaces.
+    await page.locator('.history[aria-label*=Lasalgaon]:has(.line)').focus()
     await page.keyboard.press('ArrowLeft')
     assert.match(await page.innerText('.tip'), /₹/)
     await go(page, '#/map', '.map svg .dot')
@@ -217,19 +218,27 @@ describe('without a connection', () => {
     const { context, page } = await open('phone', { lang: 'ta', workers: 'allow' })
     await page.goto(`${url}#/`)
     await page.waitForSelector('.card .big')
-    // Wait until the page has handed over what it loaded (src/main.tsx).
-    await page.waitForFunction(async () => {
-      const cache = await caches.open((await caches.keys())[0] ?? 'none')
-      const kept = (await cache.keys()).map((r) => r.url)
-      const code = [...document.querySelectorAll('script[src], link[rel=stylesheet]')].map((e) => e.src || e.href)
-      return code.every((u) => kept.includes(u)) && ['/assets/ta-', '/data/series/'].every((p) => kept.some((u) => u.includes(p)))
-    }, null, { timeout: 20000 })
-    await page.waitForTimeout(500)
+    // Wait until everything on the page is saved (src/main.tsx). Asked in a loop: waitForFunction does not wait for a promise.
+    const missing = () =>
+      page.evaluate(async () => {
+        const kept = (await (await caches.open('mandiscreen-v2')).keys()).map((r) => r.url)
+        const code = [...document.querySelectorAll('script[src], link[rel=stylesheet]')].map((e) => e.src || e.href)
+        return [...code, '/assets/ta-', '/data/series/'].filter((need) => !kept.some((u) => u.includes(need)))
+      })
+    const until = Date.now() + 5000
+    while ((await missing()).length && Date.now() < until) await page.waitForTimeout(50)
+    assert.deepEqual(await missing(), [], 'saved within five seconds of the first price, also on a slow machine')
     await stop(away)
     await page.reload()
     await page.waitForSelector('.card .big', { timeout: 10000 })
     assert.match(await page.innerText('main'), /வெங்காய/, 'in the chosen language')
-    await page.waitForSelector('.history .line.this')
+    await page.waitForSelector('.history .line.this').catch(async () => {
+      const seen = await page.evaluate(async () => {
+        const cache = await caches.open('mandiscreen-v2')
+        return { market: document.querySelector('.market h2')?.textContent, chart: document.querySelector('.history')?.outerHTML.slice(0, 300), kept: (await cache.keys()).map((r) => r.url).filter((u) => u.includes('/series/')) }
+      })
+      assert.fail(`no price chart offline: ${JSON.stringify(seen)}`)
+    })
     await page.evaluate(() => (location.hash = '#/how'))
     await page.waitForSelector('#covered td')
     await context.close()

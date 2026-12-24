@@ -25,10 +25,9 @@ if ('serviceWorker' in navigator && import.meta.env.PROD)
     try {
       await navigator.serviceWorker.register('/sw.js')
       const ready = await navigator.serviceWorker.ready
-      // Whatever loaded before the offline script was in charge: hand it over now, and again once the page has settled.
-      const hand = () => ready.active?.postMessage(performance.getEntriesByType('resource').map((r) => r.name))
-      hand()
-      setTimeout(hand, 3000)
+      // Hand over every file the page has loaded so far, and each later one as it arrives, so losing signal seconds after
+      // the first visit still leaves a complete copy.
+      new PerformanceObserver((list) => ready.active?.postMessage(list.getEntries().map((r) => r.name))).observe({ type: 'resource', buffered: true })
     } catch {
       // No offline copy, but the app works.
     }
