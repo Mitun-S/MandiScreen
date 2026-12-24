@@ -13,7 +13,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from server import site
+from server import live, site, votes
+from server.published import SITE
 
 KADUR = "tomato-ka-kadur"
 
@@ -41,43 +42,43 @@ def feed_row(price: float, day: str, market: str = "Kadur", commodity: str = "To
 def test_every_published_market_is_known_with_its_feed_state() -> None:
     data = ROOT / "web" / "public" / "data"
     pages = [json.loads(p.read_text(encoding="utf-8")) for p in (data / "index.json", *(data / "crops" / f"{c}.json" for c in ("tomato", "potato", "carrot")))]
-    assert len(site.MARKETS) == sum(len(p["markets"]) for p in pages) > 1000
-    assert {m["crop"] for m in site.MARKETS.values()} == {"onion", "tomato", "potato", "carrot"}
-    assert all(m["feed_state"] for m in site.MARKETS.values())
-    assert site.MARKETS[KADUR]["feed_state"] == "Karnataka"
-    assert any(m["feed_state"] == "Keralam" for m in site.MARKETS.values())
+    assert len(SITE.markets) == sum(len(p["markets"]) for p in pages) > 1000
+    assert set(SITE.crop_of.values()) == {"onion", "tomato", "potato", "carrot"}
+    assert SITE.feed_state.keys() == SITE.markets.keys() and all(SITE.feed_state.values())
+    assert SITE.feed_state[KADUR] == "Karnataka"
+    assert "Keralam" in SITE.feed_state.values()
 
 
 def test_newest_price_keeps_only_our_market_and_the_newest_day() -> None:
-    m = site.MARKETS[KADUR]
+    m = SITE.markets[KADUR]
     base = m["price"]
     rows = [feed_row(base, "18/12/2026"), feed_row(base * 1.1, "20/12/2026"), feed_row(base * 1.3, "20/12/2026"),
             feed_row(base, "20/12/2026", market="Kadiri"), feed_row(base, "20/12/2026", commodity="Potato"),
             feed_row(base * 3, "21/12/2026")]  # three times the price: a typing error, ignored
-    got = site.newest_price(rows, m, "Tomato")
+    got = live.newest_price(rows, m, "Tomato")
     assert got == {"price": round(base * 1.2), "date": "2026-12-20"}
-    assert site.newest_price([feed_row(base, "20/12/2026", market="Kadiri")], m, "Tomato") == {"price": None}
+    assert live.newest_price([feed_row(base, "20/12/2026", market="Kadiri")], m, "Tomato") == {"price": None}
 
 
 def test_live_refuses_unknown_and_malformed_markets(dist: Path) -> None:
     app = site.build_app(dist)
-    assert call(app, "GET", "/api/live?market=../etc").status_code == 400
+    assert call(app, "GET", "/api/live?market=../etc").status_code == 404
     assert call(app, "GET", "/api/live?market=xx-nowhere").status_code == 404
 
 
 def test_live_without_a_key_says_unavailable_and_never_uses_a_shared_key(dist: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("DATA_GOV_KEY", raising=False)
-    site._live_cache.clear()
+    live.cache.clear()
     r = call(site.build_app(dist), "GET", f"/api/live?market={KADUR}")
     assert r.status_code == 200 and r.json() == {"price": None, "unavailable": True}
-    assert "579b464db66ec23bdd" not in (ROOT / "server" / "site.py").read_text(encoding="utf-8")
+    assert not any("579b464db66ec23bdd" in f.read_text(encoding="utf-8") for f in (ROOT / "server").glob("*.py"))
 
 
 def test_live_with_a_key_asks_the_feed_for_this_market_only(dist: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATA_GOV_KEY", "test-key")
-    site._live_cache.clear()
+    live.cache.clear()
     asked: list[dict[str, Any]] = []
-    price = site.MARKETS[KADUR]["price"]
+    price = SITE.markets[KADUR]["price"]
 
     async def fake_get(self: Any, url: str, params: dict[str, Any]) -> httpx.Response:
         asked.append(params)
@@ -93,7 +94,7 @@ def test_live_with_a_key_asks_the_feed_for_this_market_only(dist: Path, monkeypa
 
 
 def test_votes_are_hidden_without_lasting_storage(dist: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(site, "VOTES", None)
+    monkeypatch.setattr(votes, "STORE", None)
     app = site.build_app(dist)
     for method in ("GET", "POST"):
         r = call(app, method, "/api/feedback", json={"market": KADUR, "useful": True})
@@ -101,7 +102,8 @@ def test_votes_are_hidden_without_lasting_storage(dist: Path, monkeypatch: pytes
 
 
 def test_one_vote_per_person_market_and_day(dist: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(site, "VOTES", site.Votes(tmp_path / "votes" / "votes.sqlite"))
+    monkeypatch.setattr(votes, "STORE", votes.Votes(tmp_path / "votes" / "votes.sqlite"))
+    monkeypatch.setenv("PROXY_HOPS", "1")
     app = site.build_app(dist)
     me = {"x-forwarded-for": "203.0.113.7"}
     assert call(app, "POST", "/api/feedback", json={"market": KADUR, "useful": True}, headers=me).json() == {"ok": True, "counted": True}
@@ -124,8 +126,8 @@ def test_the_app_is_served_with_its_headers(dist: Path) -> None:
     assert call(app, "GET", "/data/states.json").headers["cache-control"] == "public, max-age=300"
     assert call(app, "GET", "/sw.js").headers["cache-control"] == "no-cache"
     health = call(app, "GET", "/healthz").json()
-    assert health["ok"] and health["app"] and health["markets"] == len(site.MARKETS)
-    assert json.loads(call(app, "GET", "/healthz").text)["markets"] == len(site.MARKETS)
+    assert health["ok"] and health["app"] and health["markets"] == len(SITE.markets)
+    assert json.loads(call(app, "GET", "/healthz").text)["markets"] == len(SITE.markets)
 
 
 def test_head_is_answered_like_get_without_a_body(dist: Path) -> None:
@@ -142,7 +144,7 @@ def test_the_app_learns_what_is_switched_on(dist: Path, monkeypatch: pytest.Monk
     """web/src/data.ts serverFeatures reads livePrices and votes from /api/health, each on its own."""
     app = site.build_app(dist)
     monkeypatch.delenv("DATA_GOV_KEY", raising=False)
-    monkeypatch.setattr(site, "VOTES", None)
+    monkeypatch.setattr(votes, "STORE", None)
     off = call(app, "GET", "/api/health")
     assert off.status_code == 200 and "json" in off.headers["content-type"] and off.headers["cache-control"] == "no-store"
     assert off.json()["livePrices"] is False and off.json()["votes"] is False

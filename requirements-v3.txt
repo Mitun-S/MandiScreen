@@ -9,6 +9,7 @@ colorlog==6.12.0
 duckdb==2.0.1
 Faker==40.83.0
 flatbuffers==26.12.11
+fonttools==4.69.1
 formulaic==1.2.2
 granian==2.8.10
 graphql-core==3.3.2

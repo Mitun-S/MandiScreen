@@ -26,6 +26,15 @@ test:
   .\.venv\Scripts\python.exe -m pytest -q tests
   node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
 
+browser-test:
+  node --test tests/app.browser.mjs tests/server.browser.mjs
+
+api-types:
+  .\.venv\Scripts\python.exe -m server.ts_types
+
+image:
+  .\.venv\Scripts\python.exe deploy/check_image.py
+
 readme:
   .\.venv\Scripts\python.exe pipeline/readme_numbers.py
   node docs/screenshots.mjs

@@ -1,4 +1,10 @@
-# The dynamic website (server/site.py). Installed with -c requirements-v3.txt so every dependency keeps the tested version.
+# What the website server needs to run (server/). Installed with -c requirements-v3.txt so every dependency keeps the tested
+# version. Training, tests and tools live in requirements-v3.txt only: no scikit-learn, pandas, pytest or Faker in the image.
 litestar==2.25.0
 granian==2.8.10
 httpx==0.29.0
+lightgbm==4.7.0
+msgspec==0.23.0
+numpy==2.5.5
+scipy==1.18.1
+typst==0.15.2

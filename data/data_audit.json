@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0",
   "as_of": "2026-12-22",
-  "generated_at": "2026-12-23T16:15:01+00:00",
+  "generated_at": "2026-12-24T11:52:28+00:00",
   "counts": {
     "onion_daily_rows": 296401,
     "onion_daily_rain_present": 110398,
@@ -10,10 +10,10 @@
     "weather_source": "open_meteo_archive_2025_2026",
     "onion_history_rows": 363958,
     "onion_history_arrivals_present": 199021,
-    "crop_daily_rows": 380857,
+    "crop_daily_rows": 375279,
     "crop_daily_by_crop": {
-      "onion": 107782,
       "tomato": 105966,
+      "onion": 102204,
       "potato": 83945,
       "carrot": 83164
     },
@@ -35,10 +35,10 @@
       "wholesale": 0,
       "farmers": 175,
       "judged": 174,
-      "stopped": 10,
-      "total_rows": 64596,
-      "median_days": 697,
-      "first_date": "2025-01-01",
+      "stopped": 13,
+      "total_rows": 61146,
+      "median_days": 867,
+      "first_date": "2024-06-23",
       "last_date": "2026-12-22",
       "status": "judged",
       "reason": "1 not judged: too few days of their own prices"
@@ -50,13 +50,13 @@
       "wholesale": 79,
       "farmers": 0,
       "judged": 71,
-      "stopped": 23,
-      "total_rows": 17834,
-      "median_days": 449,
-      "first_date": "2025-01-01",
+      "stopped": 29,
+      "total_rows": 16828,
+      "median_days": 843,
+      "first_date": "2023-01-01",
       "last_date": "2026-12-22",
       "status": "judged",
-      "reason": "5 not judged: too few days of their own prices; 3 not judged: reports too rarely"
+      "reason": "1 not judged: too few days of their own prices; 7 not judged: reports too rarely"
     },
     {
       "crop": "onion",
@@ -65,13 +65,13 @@
       "wholesale": 30,
       "farmers": 0,
       "judged": 16,
-      "stopped": 14,
-      "total_rows": 4430,
-      "median_days": 160,
-      "first_date": "2025-01-01",
+      "stopped": 24,
+      "total_rows": 4282,
+      "median_days": 317,
+      "first_date": "2023-01-01",
       "last_date": "2026-12-22",
       "status": "judged",
-      "reason": "11 not judged: too few days of their own prices; 2 not judged: sends the middle of a wide range; 1 not judged: reports too rarely"
+      "reason": "8 not judged: too few days of their own prices; 2 not judged: sends the middle of a wide range; 4 not judged: reports too rarely"
     },
     {
       "crop": "onion",
@@ -81,9 +81,9 @@
       "farmers": 0,
       "judged": 2,
       "stopped": 1,
-      "total_rows": 365,
-      "median_days": 274,
-      "first_date": "2025-01-06",
+      "total_rows": 348,
+      "median_days": 429,
+      "first_date": "2023-01-02",
       "last_date": "2026-12-22",
       "status": "thin",
       "reason": "every live market is judged"
@@ -94,14 +94,14 @@
       "markets": 18,
       "wholesale": 8,
       "farmers": 10,
-      "judged": 12,
-      "stopped": 8,
-      "total_rows": 2830,
-      "median_days": 162,
-      "first_date": "2025-01-02",
+      "judged": 13,
+      "stopped": 15,
+      "total_rows": 2779,
+      "median_days": 256,
+      "first_date": "2023-01-01",
       "last_date": "2026-12-22",
       "status": "judged",
-      "reason": "2 not judged: too few nearby markets on the same days; 3 not judged: too few days of their own prices; 1 not judged: sends the middle of a wide range"
+      "reason": "1 not judged: too few nearby markets on the same days; 2 not judged: too few days of their own prices; 1 not judged: sends the middle of a wide range; 1 not judged: reports too rarely"
     },
     {
       "crop": "onion",
@@ -110,13 +110,13 @@
       "wholesale": 91,
       "farmers": 0,
       "judged": 64,
-      "stopped": 20,
-      "total_rows": 17727,
-      "median_days": 352,
-      "first_date": "2025-01-01",
+      "stopped": 34,
+      "total_rows": 16821,
+      "median_days": 616,
+      "first_date": "2023-01-01",
       "last_date": "2026-12-22",
       "status": "judged",
-      "reason": "10 not judged: too few days of their own prices; 13 not judged: sends the middle of a wide range; 4 not judged: reports too rarely"
+      "reason": "4 not judged: too few days of their own prices; 14 not judged: sends the middle of a wide range; 9 not judged: reports too rarely"
     },
     {
       "crop": "tomato",
@@ -139,14 +139,14 @@
       "markets": 73,
       "wholesale": 73,
       "farmers": 0,
-      "judged": 69,
+      "judged": 66,
       "stopped": 29,
       "total_rows": 16902,
       "median_days": 2167,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "3 not judged: too few days of their own prices; 1 not judged: reports too rarely"
+      "reason": "3 not judged: too few days of their own prices; 4 not judged: reports too rarely"
     },
     {
       "crop": "tomato",
@@ -154,14 +154,14 @@
       "markets": 33,
       "wholesale": 33,
       "farmers": 0,
-      "judged": 32,
+      "judged": 24,
       "stopped": 30,
       "total_rows": 8099,
       "median_days": 2262,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "1 not judged: reports too rarely"
+      "reason": "5 not judged: sends the middle of a wide range; 4 not judged: reports too rarely"
     },
     {
       "crop": "tomato",
@@ -169,14 +169,14 @@
       "markets": 11,
       "wholesale": 11,
       "farmers": 0,
-      "judged": 11,
+      "judged": 10,
       "stopped": 19,
       "total_rows": 2843,
       "median_days": 2789,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "every live market is judged"
+      "reason": "1 not judged: sends the middle of a wide range"
     },
     {
       "crop": "tomato",
@@ -184,14 +184,14 @@
       "markets": 28,
       "wholesale": 14,
       "farmers": 14,
-      "judged": 22,
-      "stopped": 21,
+      "judged": 27,
+      "stopped": 22,
       "total_rows": 5887,
       "median_days": 958,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "5 not judged: too few nearby markets on the same days; 1 not judged: too few days of their own prices"
+      "reason": "1 not judged: sends the middle of a wide range"
     },
     {
       "crop": "tomato",
@@ -199,14 +199,14 @@
       "markets": 46,
       "wholesale": 46,
       "farmers": 0,
-      "judged": 45,
+      "judged": 31,
       "stopped": 30,
       "total_rows": 11434,
       "median_days": 2595,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "1 not judged: too few days of their own prices"
+      "reason": "14 not judged: sends the middle of a wide range; 1 not judged: reports too rarely"
     },
     {
       "crop": "potato",
@@ -229,14 +229,14 @@
       "markets": 62,
       "wholesale": 62,
       "farmers": 0,
-      "judged": 62,
+      "judged": 58,
       "stopped": 15,
       "total_rows": 14527,
       "median_days": 2350,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "every live market is judged"
+      "reason": "4 not judged: reports too rarely"
     },
     {
       "crop": "potato",
@@ -244,14 +244,14 @@
       "markets": 26,
       "wholesale": 26,
       "farmers": 0,
-      "judged": 21,
+      "judged": 16,
       "stopped": 35,
       "total_rows": 5304,
       "median_days": 1137,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "2 not judged: too few days of their own prices; 3 not judged: reports too rarely"
+      "reason": "2 not judged: too few days of their own prices; 1 not judged: sends the middle of a wide range; 7 not judged: reports too rarely"
     },
     {
       "crop": "potato",
@@ -274,14 +274,14 @@
       "markets": 22,
       "wholesale": 11,
       "farmers": 11,
-      "judged": 14,
+      "judged": 19,
       "stopped": 18,
       "total_rows": 4312,
       "median_days": 658,
       "first_date": "2014-01-02",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "6 not judged: too few nearby markets on the same days; 2 not judged: too few days of their own prices"
+      "reason": "1 not judged: too few nearby markets on the same days; 2 not judged: too few days of their own prices"
     },
     {
       "crop": "potato",
@@ -289,14 +289,14 @@
       "markets": 36,
       "wholesale": 36,
       "farmers": 0,
-      "judged": 35,
+      "judged": 23,
       "stopped": 30,
       "total_rows": 8529,
       "median_days": 1915,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "1 not judged: too few days of their own prices"
+      "reason": "1 not judged: too few days of their own prices; 10 not judged: sends the middle of a wide range; 2 not judged: reports too rarely"
     },
     {
       "crop": "carrot",
@@ -319,14 +319,14 @@
       "markets": 64,
       "wholesale": 64,
       "farmers": 0,
-      "judged": 64,
+      "judged": 63,
       "stopped": 17,
       "total_rows": 15630,
       "median_days": 2604,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "every live market is judged"
+      "reason": "1 not judged: reports too rarely"
     },
     {
       "crop": "carrot",
@@ -334,14 +334,14 @@
       "markets": 27,
       "wholesale": 27,
       "farmers": 0,
-      "judged": 22,
+      "judged": 20,
       "stopped": 20,
       "total_rows": 5853,
       "median_days": 1251,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "2 not judged: too few days of their own prices; 3 not judged: reports too rarely"
+      "reason": "2 not judged: too few days of their own prices; 1 not judged: sends the middle of a wide range; 4 not judged: reports too rarely"
     },
     {
       "crop": "carrot",
@@ -364,14 +364,14 @@
       "markets": 20,
       "wholesale": 8,
       "farmers": 12,
-      "judged": 13,
-      "stopped": 19,
+      "judged": 16,
+      "stopped": 20,
       "total_rows": 3938,
       "median_days": 581,
       "first_date": "2014-01-02",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "6 not judged: too few nearby markets on the same days; 1 not judged: too few days of their own prices"
+      "reason": "3 not judged: too few nearby markets on the same days; 1 not judged: too few days of their own prices"
     },
     {
       "crop": "carrot",
@@ -379,14 +379,14 @@
       "markets": 33,
       "wholesale": 33,
       "farmers": 0,
-      "judged": 30,
+      "judged": 21,
       "stopped": 15,
       "total_rows": 7186,
       "median_days": 1421,
       "first_date": "2014-01-01",
       "last_date": "2026-12-19",
       "status": "judged",
-      "reason": "1 not judged: too few days of their own prices; 2 not judged: reports too rarely"
+      "reason": "9 not judged: sends the middle of a wide range; 3 not judged: reports too rarely"
     }
   ],
   "arrivals_join": {
@@ -732,9 +732,9 @@
   "sizes_kb": {
     "onion_daily_parquet": 5863.5,
     "onion_history_parquet": 7106.5,
-    "crop_daily_parquet": 899.2,
+    "crop_daily_parquet": 885.4,
     "markets_meta_parquet": 65.7,
-    "duckdb": 150284.0
+    "duckdb": 149516.0
   },
   "msp_note": "India has no statutory MSP for onion; verified DGFT/MoF export-duty/MEP/ban policy regimes stored in policy_regimes table.",
   "enam_note": "eNAM status from the Ministry of Agriculture list on data.gov.in (pipeline/enam.py): listed markets true, all others NULL (unknown), never false."

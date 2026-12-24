@@ -1,7 +1,10 @@
 // Shared by the browser tests and the README screenshots: the built site on a local address, and an installed browser.
+import { spawn, spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
 
 const { chromium } = createRequire(resolve(import.meta.dirname, '../web/package.json'))('playwright-core')
@@ -38,4 +41,39 @@ export const start = async () => {
       if (channel === 'msedge') throw e
     }
   }
+}
+
+/** The same site from its real server (server/site.py), with votes kept in a folder that is thrown away afterwards. */
+export const startServer = async (dist) => {
+  const root = resolve(import.meta.dirname, '..')
+  const own = ['.venv/Scripts/python.exe', '.venv/bin/python'].map((p) => join(root, p)).find(existsSync)
+  const free = await new Promise((done) => {
+    const probe = createServer().listen(0, '127.0.0.1', () => {
+      const { port } = probe.address()
+      probe.close(() => done(port))
+    })
+  })
+  const folder = mkdtempSync(join(tmpdir(), 'mandiscreen-'))
+  let said = ''
+  const child = spawn(own ?? 'python', ['-m', 'granian', '--interface', 'asgi', '--host', '127.0.0.1', '--port', String(free), '--workers', '1', 'server.site:app'], {
+    cwd: root,
+    env: { ...process.env, SITE_DIST: dist, FEEDBACK_DB: join(folder, 'votes.sqlite'), DATA_GOV_KEY: '', PYTHONUTF8: '1' },
+  })
+  for (const out of [child.stdout, child.stderr]) out.on('data', (d) => (said += d))
+  const home = `http://127.0.0.1:${free}/`
+  for (let i = 0; ; i++) {
+    const ready = await fetch(`${home}api/v1/health`).then((r) => r.ok, () => false)
+    if (ready) break
+    if (i > 150 || child.exitCode != null) throw new Error(`the server did not start:\n${said}`)
+    await new Promise((done) => setTimeout(done, 200))
+  }
+  const close = async () => {
+    const ended = new Promise((done) => child.once('exit', done))
+    // On Windows a kill reaches only the first process and leaves the server's worker running.
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'])
+    else child.kill()
+    await ended
+    rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
+  }
+  return { home, close }
 }

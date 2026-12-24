@@ -1,4 +1,5 @@
 import { agedToday } from './age'
+import type { LivePrice as ApiLivePrice, Market as ApiMarket } from './api-types'
 
 export type Role = 'sell' | 'buy'
 /** Every crop has the same checks; each crop's model is trained on its own 2014-2024 prices (pipeline/train_multicrop.py). */
@@ -67,6 +68,10 @@ export type Market = {
   block?: Span
   past?: Span[]
 }
+
+/** Fails to compile when the server's market (api-types.ts, made from its types) is no longer what the app expects. */
+type Fits<A extends B, B> = A
+export type ServedMarket = Fits<ApiMarket, Omit<Market, 'why'>>
 
 export type StateInfo = { id: string; name: string; lang: string; markets: number; judged: number; thin: boolean }
 export type Index = {
@@ -154,21 +159,28 @@ export function load<T>(path: string): Promise<T> {
 /**
  * Today's price and the "Was this useful?" votes need the site's server (server/site.py), and each is switched on
  * separately there: today's price with the owner's data.gov.in key, votes with lasting storage. /api/health says
- * which are on (under /api/, so the service worker never keeps an old answer). A copy of the site served as plain
- * files has no such reply, so both parts stay hidden there instead of failing quietly.
+ * which are on (under /api/, so the service worker never keeps an old answer), and api: 1 when the typed API is there,
+ * which also makes the PDF report. A copy of the site served as plain files has no such reply, so these parts stay
+ * hidden there instead of failing quietly.
+ *
+ * Markets and price lines are read from the published files everywhere. The server hands out the very same files, its
+ * API answers from them (tests/test_api.py compares every market), and files are what the phone can keep for offline use.
  */
-export type ServerFeatures = { live: boolean; votes: boolean }
+export type ServerFeatures = { live: boolean; votes: boolean; api: boolean }
+const NO_SERVER: ServerFeatures = { live: false, votes: false, api: false }
 let features: Promise<ServerFeatures> | null = null
 export const serverFeatures = () =>
   (features ??= location.hostname.endsWith('.static.hf.space') // plain files there: nothing to ask
-    ? Promise.resolve({ live: false, votes: false })
+    ? Promise.resolve(NO_SERVER)
     : fetch('/api/health')
     .then(async (r) => {
-      if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return { live: false, votes: false }
-      const h = (await r.json()) as { livePrices?: unknown; votes?: unknown }
-      return { live: h.livePrices === true, votes: h.votes === true }
+      if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return NO_SERVER
+      const h = (await r.json()) as { livePrices?: unknown; votes?: unknown; api?: unknown }
+      return { live: h.livePrices === true, votes: h.votes === true, api: h.api === 1 }
     })
-    .catch(() => ({ live: false, votes: false })))
+    .catch(() => NO_SERVER))
+/** The original Cloudflare functions sit at /api/, the typed server at /api/v1/. */
+export const apiPath = (f: ServerFeatures, name: string) => (f.api ? `/api/v1/${name}` : `/api/${name}`)
 
 /**
  * Where there is no server (a static site), today's prices are fetched while the site is built, with the owner's key
@@ -186,10 +198,14 @@ export const todaysPrices = () =>
     .catch((): Record<string, LivePrice> => ({})))
 
 /** Today's price for one market: from the site's server when it has one switched on, else from the build's file. */
-export const livePrice = async (id: string): Promise<LivePrice> =>
-  (await serverFeatures()).live
-    ? ((await (await fetch(`/api/live?market=${encodeURIComponent(id)}`)).json()) as LivePrice)
-    : ((await todaysPrices())[id] ?? {})
+export const livePrice = async (id: string): Promise<LivePrice> => {
+  const server = await serverFeatures()
+  if (!server.live) return (await todaysPrices())[id] ?? {}
+  const reply = await fetch(`${apiPath(server, 'live')}?market=${encodeURIComponent(id)}`)
+  if (!reply.ok) return {}
+  const { price, date } = (await reply.json()) as ApiLivePrice
+  return price == null ? {} : { price, date }
+}
 
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
 /** Price per kilo: 2400 becomes ₹24, 2151 becomes ₹21.5. */

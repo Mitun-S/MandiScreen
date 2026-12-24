@@ -5,6 +5,7 @@
 Reads data/model/onion/ (written by train_eval.py) and the latest prices in DuckDB, and writes
   data/model/market_scores.json  every market: newest block's score, label, reasons, guards, earlier flagged blocks
   data/model/example.json        the "plant a ring" demo: one real block, and the same block with rings planted
+  web/public/data/facts/onion.json  the exact model inputs behind each verdict, so anyone can check it (pipeline/facts.py)
 No training happens here, so the daily refresh can rescore new prices in seconds.
 
 Labels
@@ -21,16 +22,16 @@ import json
 from typing import Any
 
 import duckdb
+import facts
 import features as feat
 import injections as inj
 import numpy as np
 import pandas as pd
 from config import DUCKDB_PATH, MODEL_DIR, REPEAT_RULE_THRESHOLD, ROOT, SEED
 from stack import Stack
+from verdict import BLOCK_REPORTS, clues, flag_of, quiet_meter, reasons
 
-BLOCK_REPORTS = 25
 EXAMPLE_MARKET = "mh-lasalgaon"
-REASON_WORD = {"variance_compression": "steady", "shape_rigidity": "still", "comovement": "still"}
 
 
 # ── Hand-written screens the ensemble is compared with ────────────────────────────
@@ -78,47 +79,13 @@ def live_blocks(live: pd.DataFrame, markets: dict[str, Any]) -> dict[str, list[d
     return feat.make_causal_blocks(live, markets, rain_map=rain, places=places)
 
 
-def quiet_meter(percentile: int, band: str) -> int:
-    """0-100 meter shown in the app; it must agree with the label (95 and up only when flagged)."""
-    return max(percentile, 95) if band == "look" else min(percentile, 94)
-
-
-def reasons(contrib: np.ndarray, feat_cols: list[str], gap: float) -> list[str]:
-    weight: dict[str, float] = {}
-    for grp, cols in feat.FEATURE_GROUPS.items():
-        word = REASON_WORD.get(grp)
-        if word:
-            weight[word] = weight.get(word, 0.0) + float(sum(contrib[feat_cols.index(c)] for c in cols if c in feat_cols))
-    words = [w for w, v in sorted(weight.items(), key=lambda kv: -kv[1]) if v > 0][:2] or ["still"]
-    level = float(sum(contrib[feat_cols.index(c)] for c in feat.FEATURE_GROUPS["persistent_level"] if c in feat_cols))
-    if level > 0 and abs(gap) >= 0.03:
-        words.append("low" if gap < 0 else "high")
-    return words
-
-
-def clues(vec: dict[str, float]) -> dict[str, list[float]]:
-    """The numbers behind a verdict, each as [last 25 prices, this market's usual], for the app's "Why this answer".
-
-    gap    how much the gap to nearby prices moved around, in percent
-    moves  how much this price moved for every 100 that nearby prices moved
-    same   prices equal to the report before, out of 24
-    level  distance from nearby prices, in percent (minus: below)
-    They are model inputs turned back into plain units; "usual" is the median of the market's earlier blocks.
-    """
-    def pair(raw: str, change: str, plain: Any) -> list[float]:
-        now = float(vec[raw])
-        return [round(float(plain(v)), 1) for v in (now, now - float(vec[change]))]
-
-    return {
-        "gap": pair("raw_steady", "d_steady", lambda v: max(0.0, np.exp(v) - 1e-3) * 100),
-        "moves": pair("raw_still", "d_still", lambda v: np.exp(v) * 100),
-        "same": pair("raw_repeats", "d_repeats", lambda v: v * (BLOCK_REPORTS - 1)),
-        "level": pair("raw_gap_level", "d_level", lambda v: np.expm1(v) * 100),
-    }
+def mismatched(meta: pd.DataFrame) -> set[str]:
+    """Markets whose onion variety does not match their neighbours'."""
+    return set(meta.loc[meta["variety_mismatch"].fillna(False).astype(bool), "id"]) if "variety_mismatch" in meta else set()
 
 
 def score_blocks(stack: Stack, blocks: dict[str, list[dict[str, Any]]], meta: pd.DataFrame) -> dict[str, dict[str, Any]]:
-    mismatch = set(meta.loc[meta["variety_mismatch"].fillna(False).astype(bool), "id"]) if "variety_mismatch" in meta else set()
+    mismatch = mismatched(meta)
     cols = stack.feat_cols
     out: dict[str, dict[str, Any]] = {}
     for ident in sorted(blocks):
@@ -133,12 +100,7 @@ def score_blocks(stack: Stack, blocks: dict[str, list[dict[str, Any]]], meta: pd
         cur, vec, band = bs[-1], vecs[-1], str(bands[-1])
         contrib = stack.contributions(x[-1:])[0]
         gap = float(vec["raw_gap_level"])
-        guards = []
-        if band == "look" and gap > 0:
-            guards.append("above_peers")
-        if band == "look" and ident in mismatch:
-            guards.append("variety_mismatch")
-        flag = "repeat" if repeated[-1] else ("look" if band == "look" and not guards else "normal")
+        flag, guards = flag_of(band, bool(repeated[-1]), gap, ["variety_mismatch"] if ident in mismatch else [])
         limits = stack.limits["by_state"].get(cur["state"], stack.limits["pooled"])
         top = sorted(({"feature": c, "value": round(float(vec[c]), 4), "shap": round(float(contrib[i]), 4)} for i, c in enumerate(cols)), key=lambda d: -abs(d["shap"]))[:8]
         out[ident] = {
@@ -193,6 +155,7 @@ def write_scores(stack: Stack, blocks: dict[str, list[dict[str, Any]]], live: pd
     scores = score_blocks(stack, blocks, meta)
     doc = {"seed": SEED, "model": "data/model/onion", "limits": stack.limits, "as_of": str(pd.to_datetime(live["date"]).max().date()), "markets": scores}
     (MODEL_DIR / "market_scores.json").write_text(json.dumps(doc, indent=1), encoding="utf-8", newline="\n")
+    facts.write("onion", stack, blocks, mismatch=mismatched(meta))
     (MODEL_DIR / "example.json").write_text(json.dumps(plant_example(stack, blocks), separators=(",", ":")), encoding="utf-8", newline="\n")
     return scores
 

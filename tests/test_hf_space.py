@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -14,9 +15,23 @@ import hf_space
 def test_space_gets_only_the_website(tmp_path: Path) -> None:
     files = hf_space.build_folder(tmp_path)
     tops = {f.split("/")[0] for f in files}
-    assert tops == {".dockerignore", "Dockerfile", "README.md", "pipeline", "requirements-site.txt",
+    assert tops == {".dockerignore", "Dockerfile", "README.md", "artifacts", "data", "pipeline", "requirements-site.txt",
                     "requirements-v3.txt", "server", "web"}
-    assert [f for f in files if f.startswith("pipeline/")] == ["pipeline/names.py"], "no pipeline code, models or data"
+    assert {f for f in files if f.startswith("pipeline/")} == set(hf_space.PIPELINE), "only what the server imports, no training code"
+    assert all(f.startswith("data/model/") for f in files if f.startswith("data/")), "the saved models, no raw data"
+
+
+def test_the_image_gets_every_pipeline_file_the_server_imports() -> None:
+    """Follow the imports from server/ through pipeline/, leaving out those made only while training or for type checks."""
+    docker = (ROOT / "deploy/site.Dockerfile").read_text(encoding="utf-8")
+    code = "import sys; import server.site, server.report; print(*sorted(m for m in sys.modules if hasattr(sys.modules[m], '__file__') and 'pipeline' in str(sys.modules[m].__file__)))"
+    loaded = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    assert loaded and {f"pipeline/{m}.py" for m in loaded} <= set(hf_space.PIPELINE)
+    assert all(f in docker for f in hf_space.PIPELINE)
+
+
+def test_the_space_folder_has_no_secrets(tmp_path: Path) -> None:
+    files = hf_space.build_folder(tmp_path)
     assert not any(f.endswith(".env") or "/.env" in f or f.startswith("web/functions/") for f in files)
 
 

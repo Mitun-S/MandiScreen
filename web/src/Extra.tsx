@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon, type IconName } from './Icon'
-import { FRESH_DAYS, kilo, serverFeatures, verdictOf, type Market } from './data'
+import { apiPath, FRESH_DAYS, kilo, serverFeatures, verdictOf, type Market, type Role, type ServerFeatures } from './data'
 import { HELPLINE, REPORT_OFFICE, REPORT_URL } from './help'
 import { useWords, type Key } from './i18n'
 import { arrivalsKey, flagKey, rainKey, useGapText, useNames, useReasons, VERDICT } from './sentences'
@@ -44,15 +44,21 @@ function useVoice(lang: string) {
   return voice
 }
 
+/** What the site's server can do, or null until it has answered. */
+function useServer() {
+  const [server, setServer] = useState<ServerFeatures | null>(null)
+  useEffect(() => {
+    serverFeatures().then(setServer)
+  }, [])
+  return server
+}
+
 /** "Was this useful?": one anonymous yes or no, once per market on this phone. */
 function Feedback({ market }: { market: Market }) {
   const { t } = useWords()
   const key = `voted:${market.id}`
   // Only where the site can store the vote: otherwise the buttons would thank people for a vote that was never saved.
-  const [server, setServer] = useState(false)
-  useEffect(() => {
-    serverFeatures().then((f) => setServer(f.votes))
-  }, [])
+  const server = useServer()
   const [sent, setSent] = useState(() => {
     try {
       return !!localStorage.getItem(key)
@@ -63,7 +69,7 @@ function Feedback({ market }: { market: Market }) {
   const vote = (useful: boolean) => {
     setSent(true)
     // Remember the vote only once it is really saved; if sending fails, the buttons come back.
-    fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ market: market.id, useful }) })
+    fetch(apiPath(server!, 'feedback'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ market: market.id, useful }) })
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status))
         try {
@@ -74,7 +80,7 @@ function Feedback({ market }: { market: Market }) {
       })
       .catch(() => setSent(false))
   }
-  if (!server) return null
+  if (!server?.votes) return null
   if (sent) return <p className="feedback" role="status">{t('fb.thanks')}</p>
   return (
     <div className="feedback">
@@ -85,8 +91,9 @@ function Feedback({ market }: { market: Market }) {
   )
 }
 
-export function Actions({ market: m }: { market: Market }) {
+export function Actions({ market: m, role }: { market: Market; role: Role }) {
   const { t, day, lang } = useWords()
+  const server = useServer()
   const gap = useGapText()(m)
   const names = useNames()(m)
   const reasons = useReasons()(m)
@@ -114,7 +121,10 @@ export function Actions({ market: m }: { market: Market }) {
       <div className="buttons">
         <a className="button main" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`${summary} ${location.origin}/#/market/${m.id}`)}`}><Icon name="share" />{t('act.whatsapp')}</a>
         {voice && <button className="button" onClick={speak}><Icon name={talking ? 'stop' : 'listen'} />{t(talking ? 'act.stop' : 'act.listen')}</button>}
-        <button className="button" onClick={() => print()}><Icon name="print" />{t('act.print')}</button>
+        {/* The server makes a real PDF, which works on every phone; without it the browser prints the same slip. */}
+        {server?.api
+          ? <a className="button" href={`/api/v1/markets/${m.id}/report.pdf?lang=${lang}&role=${role}`} download><Icon name="print" />{t('act.print')}</a>
+          : <button className="button" onClick={() => print()}><Icon name="print" />{t('act.print')}</button>}
       </div>
       <Feedback key={m.id} market={m} />
       <ul className="rows">

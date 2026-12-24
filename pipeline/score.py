@@ -14,6 +14,7 @@ import next as ahead
 import numpy as np
 import pandas as pd
 import screen as s
+from verdict import still_current
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "public" / "data"
@@ -130,7 +131,8 @@ def main():
             stopped.append(item)
             continue
         if m["kind"] == "wholesale":
-            judge_wholesale(item, m, scores.get(ident), boards.near_share(g), clean.calculated_now(g))
+            sc = scores.get(ident)
+            judge_wholesale(item, m, sc if sc and still_current(sc["block_to"], item["date"]) else None, boards.near_share(g), clean.calculated_now(g))
         else:
             judge_board(item, m, g)
         # Unusually low or high today (the app's own rule): what happened the last times it was like this.

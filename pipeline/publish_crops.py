@@ -15,6 +15,7 @@ from typing import Any
 
 import crop_publish as cp
 import duckdb
+import facts
 import features as feat
 from config import DUCKDB_PATH, MODEL_DIR, ROOT, SEED, seed_everything
 from stack import Stack
@@ -39,7 +40,9 @@ def publish(crop: str, con: duckdb.DuckDBPyConnection, base_places: dict[str, An
     ctx = cp.prepare(crop, df, base_places, sup)
     blocks = feat.make_causal_blocks(ctx.full, ctx.markets)
     stack = Stack.load(folder / crop)
-    latest, rows = cp.score_latest(stack, crop, blocks, thin_states_of(stack, crop))
+    thin = thin_states_of(stack, crop)
+    latest, rows = cp.score_latest(stack, crop, blocks, thin)
+    facts.write(crop, stack, blocks, thin=thin, model=folder / crop)
     board_map, board_check, next_per, next_summary = cp.run_checks(ctx.full, ctx.markets)
     web_markets, as_of, first = cp.write_app(crop, ctx, latest, blocks, board_map, board_check, next_per, next_summary)
     meta = cp.available_meta(crop, len(ctx.full), web_markets, as_of, first, board_check, next_summary)

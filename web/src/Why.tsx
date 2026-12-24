@@ -7,7 +7,10 @@ const GUARD: Record<NonNullable<Market['guards']>[number], Key> = { above_peers:
 /** The numbers behind the second answer. Wholesale: the last 25 prices against this market's own past. Farmers' market: against the limits of the board rule. */
 export function Why({ market: m, index }: { market: Market; index: Index }) {
   const { t } = useWords()
-  const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v))}%`
+  const signed = (v: number) => {
+    const n = Math.round(Math.abs(v))
+    return `${n === 0 ? '' : v > 0 ? '+' : '−'}${n}%`
+  }
   const board = m.kind === 'farmers'
   const c = m.clues
   const rows: [Key, string, string][] = c

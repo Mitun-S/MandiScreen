@@ -19,6 +19,7 @@ from typing import Any
 import crop_publish as cp
 import duckdb
 import evaluate as ev
+import facts
 import features as feat
 import injections as inj
 import numpy as np
@@ -146,6 +147,7 @@ def _train_and_export_crop(
     # 5. Save the ensemble without pickle (reload-checked) and export the LightGBM member to ONNX.
     S.meta["thin_states"] = thin_states   # publish_crops.py abstains in the same states without retraining
     hashes = S.save(MODEL_DIR / crop)
+    facts.write(crop, S, new_blocks_all, thin=thin_states)
     reload_diff = float(np.max(np.abs(stk.Stack.load(MODEL_DIR / crop).components(X_ho)["cal"] - p_cal_h)))
     parity = stk.parity(S, fit.members, X_ho)
     onnx_info = te._export_onnx_and_verify(S.booster, X_ho, feat_cols, MODEL_DIR / f"lightgbm_{crop}_v3.onnx")

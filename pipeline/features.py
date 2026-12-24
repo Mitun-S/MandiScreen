@@ -17,11 +17,13 @@ from __future__ import annotations
 
 import datetime as dt
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import pandas as pd
 from config import BLOCK_SIZE, MIN_PAST_BLOCKS, policy_regime_for_date
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 # Core raw statistics computed on a single 25-report window.
 RAW_FEATURES: tuple[str, ...] = (
@@ -342,6 +344,7 @@ def make_causal_blocks(
 
     Unlike v2, each block ONLY looks at earlier blocks (idx < i). Zero future leakage.
     """
+    import pandas as pd
     import screen as legacy_s
 
     out: dict[str, list[dict[str, Any]]] = {}

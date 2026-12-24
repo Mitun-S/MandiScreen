@@ -18,11 +18,11 @@
     },
     "P4": {
       "name": "Backend hardening (typed API)",
-      "status": "PLANNED"
+      "status": "DONE"
     },
     "P5": {
       "name": "Dynamic frontend",
-      "status": "PARTIAL (screens done; the switch to the typed API follows P4)"
+      "status": "DONE"
     },
     "P6": {
       "name": "Agent, cloud adapters, alerts, federated simulation",
@@ -38,7 +38,7 @@
       "F1",
       "Frontend reads static JSON; backend never committed",
       "P4/P5",
-      "OPEN (app reads static JSON; every crop now has full checks in it; live API is P4, client switch P5)"
+      "FIXED (typed API committed; the app uses it for today's price, votes and the PDF, and reads prices from the same published files so it works offline)"
     ],
     [
       "F2",
@@ -110,19 +110,19 @@
       "F13",
       "No .dockerignore; image copies 600 MB of raw bulk data",
       "P4",
-      "OPEN"
+      "FIXED (the image holds only the server, four models and the built app; GitHub checks it is under 600 MB)"
     ],
     [
       "F14",
       "Untyped API responses; OpenAPI has no schemas",
       "P4",
-      "OPEN"
+      "FIXED (every request and reply is a type; OpenAPI and the app's TypeScript types are made from them)"
     ],
     [
       "F15",
       "No idempotency on feedback/offer submissions",
       "P4",
-      "OPEN"
+      "FIXED (one vote per person, market and day; a repeat answers 200 and is not counted)"
     ],
     [
       "F16",
@@ -146,7 +146,7 @@
       "F19",
       "Uncommitted drafts mixed with modified tracked files",
       "P4/P5",
-      "OPEN (IDE drafts still uncommitted: backend/, Dockerfile, render.yaml, web/src drafts; audited 2026-12-21, rebuilt in Phase 4 per docs/PHASE4_PLAN.md; their sound pipeline tests moved to tests/test_layer3_properties.py)"
+      "FIXED (useful parts rebuilt with tests; the drafts are kept on a local branch and are in no commit)"
     ],
     [
       "F20",
@@ -308,7 +308,7 @@
       "F46",
       "IDE draft backend loads v3_ensemble.pkl: a pickle (unsafe) that Phase 3 removed, so its live screen would crash; English-only, onion-only panels",
       "P4",
-      "OPEN (rebuild on the pickle-free mandiscreen-stack/1 models, all crops, 7 languages)"
+      "FIXED (no pickle; model files are checked by sha256 at start; all four crops, seven languages)"
     ]
   ]
 }

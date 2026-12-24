@@ -93,7 +93,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
 
       <div className="two">
         <OtherReasons market={m} />
-        <Actions key={m.id} market={m} />
+        <Actions key={m.id} market={m} role={role} />
       </div>
       <Slip market={m} asOf={index.asOf} role={role} series={series.value} />
       </>}

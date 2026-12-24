@@ -45,7 +45,7 @@ One entry per market and onion type. A market that sells both big and small onio
 | `arrivals` | `{t, date, usual}`: official arrivals that day in tonnes, and the usual for this month in 2014-2024. Only where a state publishes them |
 | `need` | On weak markets: days of prices needed before we judge |
 | `days`, `first` | Days of prices we hold, and the first day |
-| `block` | `{from, to}` of the 25 prices that were judged (missing when weak) |
+| `block` | `{from, to}` of the 25 prices that were judged (missing when weak). When the market's newest price is over 60 days later, that verdict is out of date, so the market is weak with `rare` or `alone` |
 | `past` | Earlier quiet periods: `[{from, to}]` |
 
 Only markets with a price in the last 30 days are here. The rest are in `stopped/<crop>.json`.
@@ -131,6 +131,18 @@ Their price series are `series/<crop>-<place>.json`: the last year, or the last 
 own board and sell-or-wait validation) and `ai`, the crop model's results on locked 2025-2026 prices it never saw
 (`ringsFound`, `flagsRight`, `macroF1` with 95% ranges, `realFlagged`, `byState`, `thin`), copied from
 `data/model/multicrop_eval_report.json`.
+
+## facts/&lt;crop&gt;.json
+
+What the saved model saw for each judged market, so the server can explain a verdict without the raw data. `model` is the sha256 of
+the model's `stack.json`, `features` the names, `thin` the states with a stricter limit, and `markets.<id>` holds `to` (last day
+judged), `p` (the score), `top` (the strongest reasons as `[feature, weight]`), `x` (the numbers the model read) and `variety` when
+the market sells another variety than its neighbours. The app does not load these files.
+
+## The typed API
+
+`server/site.py` describes every route, request and reply of `/api/v1` at `/schema/openapi.json`. Errors are
+`application/problem+json` with `title`, `status`, `detail`.
 
 ## /api/feedback
 

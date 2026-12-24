@@ -23,19 +23,17 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import lightgbm as lgb
 import numpy as np
-import pandas as pd
 from config import SEED
 from scipy.special import expit
-from sklearn.ensemble import ExtraTreesClassifier, IsolationForest
-from sklearn.isotonic import IsotonicRegression
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score
-from sklearn.model_selection import GroupKFold
-from sklearn.preprocessing import StandardScaler
+
+if TYPE_CHECKING:  # training only: scoring and the server load a saved model without scikit-learn or pandas
+    from sklearn.ensemble import ExtraTreesClassifier, IsolationForest
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
 
 FORMAT = "mandiscreen-stack/1"
 ALPHA_LOOK = 0.05        # target share of untouched real blocks flagged "look"
@@ -52,6 +50,8 @@ WEIGHT_GRID = [(wl, we, wlr, round(1.0 - wl - we - wlr, 4)) for wl in (0.45, 0.5
 
 # ── LightGBM ─────────────────────────────────────────────────────────────────
 def fit_lgb(x: np.ndarray, y: np.ndarray, w: np.ndarray, params: dict[str, Any], feat_cols: list[str], seed: int = SEED) -> lgb.Booster:
+    import pandas as pd
+
     full = {"objective": "binary", "metric": "average_precision", "deterministic": True, "force_row_wise": True, "num_threads": 1,
             "seed": seed, "bagging_seed": seed, "feature_fraction_seed": seed, "verbose": -1, **params}
     rounds = int(full.pop("num_boost_round", 240))
@@ -59,7 +59,7 @@ def fit_lgb(x: np.ndarray, y: np.ndarray, w: np.ndarray, params: dict[str, Any],
 
 
 def lgb_proba(booster: lgb.Booster, x: np.ndarray, feat_cols: list[str]) -> np.ndarray:
-    return expit(booster.predict(pd.DataFrame(x, columns=feat_cols), raw_score=True))
+    return expit(booster.predict(np.asarray(x, dtype=np.float64), raw_score=True))
 
 
 # ── Trees as arrays (exact scikit-learn parity, no pickle) ──────────────────────
@@ -136,6 +136,9 @@ def forest_from_isolation(iso: IsolationForest) -> tuple[Forest, float]:
 
 # ── Calibration as plain numbers ───────────────────────────────────────────────
 def fit_calibrator(raw: np.ndarray, y: np.ndarray, kind: str) -> dict[str, Any]:
+    from sklearn.isotonic import IsotonicRegression
+    from sklearn.linear_model import LogisticRegression
+
     if kind == "isotonic":
         iso = IsotonicRegression(out_of_bounds="clip").fit(raw, y)
         return {"kind": "isotonic", "x": iso.X_thresholds_.tolist(), "y": iso.y_thresholds_.tolist()}
@@ -180,6 +183,10 @@ class Members:
 
 
 def fit_members(x: np.ndarray, y: np.ndarray, w: np.ndarray, params: dict[str, Any], feat_cols: list[str]) -> Members:
+    from sklearn.ensemble import ExtraTreesClassifier, IsolationForest
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+
     booster = fit_lgb(x, y, w, params, feat_cols)
     scaler = StandardScaler().fit(x)
     xs = scaler.transform(x)
@@ -192,6 +199,8 @@ def fit_members(x: np.ndarray, y: np.ndarray, w: np.ndarray, params: dict[str, A
 
 def oof_members(x: np.ndarray, y: np.ndarray, w: np.ndarray, groups: np.ndarray, params: dict[str, Any], feat_cols: list[str], n_splits: int = 5) -> tuple[dict[str, np.ndarray], np.ndarray]:
     """Out-of-fold member probabilities grouped by market, and the fold number of every row."""
+    from sklearn.model_selection import GroupKFold
+
     n_splits = min(n_splits, len(np.unique(groups)))
     out = {k: np.zeros(len(y)) for k in ("lgb", "et", "lr", "iso")}
     fold = np.full(len(y), -1, dtype=np.int64)
@@ -208,6 +217,8 @@ def blend(parts: dict[str, np.ndarray], weights: tuple[float, float, float, floa
 
 
 def choose_weights(parts: dict[str, np.ndarray], y: np.ndarray) -> tuple[float, float, float, float]:
+    from sklearn.metrics import average_precision_score
+
     best, best_ap = WEIGHT_GRID[0], -1.0
     for wts in WEIGHT_GRID:
         ap = float(average_precision_score(y, blend(parts, wts)))
@@ -333,7 +344,7 @@ class Stack:
 
     def contributions(self, x: np.ndarray) -> np.ndarray:
         """Exact TreeSHAP contributions of the LightGBM member (log-odds), one column per feature."""
-        return self.booster.predict(pd.DataFrame(np.asarray(x, dtype=np.float64), columns=self.feat_cols), pred_contrib=True)[:, :-1]
+        return self.booster.predict(np.asarray(x, dtype=np.float64), pred_contrib=True)[:, :-1]
 
     # persistence
     def save(self, folder: Path) -> dict[str, str]:

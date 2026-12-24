@@ -1,6 +1,7 @@
 """Every crop in every state: only markets that still report are listed, each is on the map in its own state, and each has a verdict or a reason."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ import coverage
 import names as N
 import rename_audit
 from clean import STOPPED_DAYS
+from verdict import OLDEST_BLOCK
 
 WEB = ROOT / "web" / "public" / "data"
 CASES = [(c, s) for c in coverage.CROPS for s in coverage.STATES]
@@ -51,6 +53,13 @@ def test_every_listed_market_is_live_and_judged_or_explained(crop: str, state: s
         why = m["why"][0]
         assert why in ("days", "alone", "rare", "middle"), f"{m['id']}: {m['why']}"
         assert (m["days"] < NEED[m["kind"]]) == (why == "days") or why == "middle", f"{m['id']}: says {why} with {m['days']} days"
+
+
+@pytest.mark.parametrize(("crop", "state"), CASES)
+def test_no_verdict_rests_on_old_prices(crop: str, state: str) -> None:
+    """A market that reports a few times a year must not show what the AI thought of its prices years ago."""
+    old = [m["id"] for m in live(crop, state) if "block" in m and (dt.date.fromisoformat(m["date"]) - dt.date.fromisoformat(m["block"]["to"])).days > OLDEST_BLOCK]
+    assert not old
 
 
 @pytest.mark.person

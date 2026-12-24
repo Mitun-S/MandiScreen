@@ -3,7 +3,7 @@ import { FlagBadge } from './Cards'
 import { Lines } from './Lines'
 import { Meter } from './Meter'
 import { PlantRing } from './PlantRing'
-import { CROPS, load, serverFeatures, type Coverage, type Crop, type CropAi, type Example, type Index, type Market, type Rate, type Rings, type Validation } from './data'
+import { apiPath, CROPS, load, serverFeatures, type Coverage, type Crop, type CropAi, type Example, type Index, type Market, type Rate, type Rings, type Validation } from './data'
 import { LANGUAGES, useWords, type Key } from './i18n'
 
 const share = (v: number) => `${Math.round(v * 100)}%`
@@ -74,7 +74,7 @@ export function How({ index }: { index: Index }) {
     load<{ crops: CropTest[] }>('/data/crops/available.json').then((x) => setOthers(x.crops), () => {})
     load<Coverage>('/data/coverage.json').then(setCover, () => {})
     serverFeatures().then((f) => {
-      if (f.votes) fetch('/api/feedback').then((r) => r.json()).then(setSaid, () => {})
+      if (f.votes) fetch(apiPath(f, 'feedback')).then((r) => r.json()).then(setSaid, () => {})
     })
   }, [])
   if (!got || got === 'failed') return <main><p className="wait" role="status">{got && t('error.load')}</p></main>

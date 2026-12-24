@@ -6,7 +6,7 @@ Short reference for anyone extending the project. Details live in the code and i
 | Layer | What | Where |
 |---|---|---|
 | L1 client | React 19 + Vite PWA, hand-written SVG charts and map, service worker offline cache, 7 languages | `web/src/`, `web/public/sw.js` |
-| L2 API / DB | Today: DuckDB (`pipeline/db.py`) and a small server (`server/site.py`) for today's price and votes. Planned: typed API on Litestar and SQLite ([plan](PHASE4_PLAN.md)) | `pipeline/db.py`, `server/` |
+| L2 API / DB | Typed API on Litestar (`/api/v1`, `server/`): markets, reasons, your own prices, today's price, votes in SQLite, a PDF report in 7 languages. DuckDB for analysis (`pipeline/db.py`) | `pipeline/db.py`, `server/` |
 | L3 engine | Causal Huber–Imhof screens, LightGBM/ExtraTrees/logistic/IsolationForest ensemble, isotonic/Platt calibration, per-state split-conformal limits, TreeSHAP, pickle-free saved models, ONNX | `pipeline/features.py`, `pipeline/injections.py`, `pipeline/stack.py`, `pipeline/ml_stats.py`, `pipeline/train_eval.py`, `pipeline/train_multicrop.py`, `pipeline/score_markets.py`, `pipeline/crop_publish.py`, `pipeline/publish_crops.py` |
 | L4 agent / cloud / ops | Today: CI, training and the daily refresh on GitHub Actions. Planned: case agent, Azure and AWS adapters, federated simulation | `.github/workflows/` |
 
@@ -42,8 +42,20 @@ Short reference for anyone extending the project. Details live in the code and i
    current commit are rebuilt by themselves. The app counts a price's age from today (`web/src/age.ts`).
 5. Today the web app reads those JSON files (`web/public/data/`), kept offline by its service worker. Online it is a free Hugging Face static Space: today's prices are fetched at
    build time by `web/scripts/today.ts` (`docs/DEPLOY_FREE.md`). Where a server can run, `server/site.py`
-   serves the app plus `/api/live` (today's price) and `/api/feedback` (votes, only with lasting storage). Phase 4 adds the
-   typed API (`/api/v1/*`) and Phase 5 switches the app to it, with the JSON files as the offline copy.
+   serves the app and the typed API, described at `/schema/openapi.json`:
+   - `server/schema.py` holds every request and reply as a type; `python -m server.ts_types` turns them into
+     `web/src/api-types.ts`, and the app does not compile when the two disagree.
+   - `server/models.py` loads the four saved models without pickle and stops the start when a file's sha256 differs from the one
+     written at training. It explains any published verdict from `web/public/data/facts/`, and judges prices a visitor sends.
+   - `server/guard.py` limits requests per visitor and minute, gives each reply an id and logs without addresses.
+     `PROXY_HOPS` says how many proxies stand in front, so a visitor cannot pretend to be someone else.
+   - `server/votes.py` counts one vote per person, market and day; the salt for the hash changes daily and is deleted after two.
+   - `server/report.py` with `report.typ` makes the one-page PDF.
+   - `pipeline/verdict.py` holds the rules that turn a score into a verdict, shared by the daily refresh and the server.
+
+   The app still reads markets and price lines from the published files, also on the server: the API answers from the very same
+   files (`tests/test_api.py` compares every market), and files are what a phone can keep for offline use. It uses the API
+   for what files cannot do: today's price, votes and the PDF. The prices in a server image are those of the day it was built.
 
 ## Commands
 

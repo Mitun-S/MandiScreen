@@ -1,7 +1,22 @@
 # Phase 4 plan: a typed, hardened API for every crop
 
 Written 21 December 2026, after Phases 1-3 were finished and deployed to Render as a dynamic web service.
-Phase 4 builds the server; Phase 5 switches the web app to it. Nothing here is started until the owner says so.
+Phase 4 builds the server; Phase 5 switches the web app to it.
+
+**Built on 24 December 2026.** What differs from the plan below, and why:
+
+- **The server stays in `server/`**, not `backend/`, and its needs are in `requirements-site.txt` (no scikit-learn, pandas or DuckDB: the
+  server reads the published files and predicts with LightGBM and NumPy alone). `requirements-v3.txt` holds training and tests.
+- **No ONNX in the server.** LightGBM's own text file is one library less and gives exactly the published scores.
+- **Your own prices need 125 days, not 25.** Sent only 25 prices, the model called all 14 flagged markets normal. With the
+  market's own history it agrees with the published verdict for 88 (carrot) to 99 (potato) markets in 100. With less it answers "not enough days".
+- **Verdicts older than 60 days are no longer shown.** Building this turned up 28 markets, reporting a few times a year,
+  whose verdict came from prices months or years old. They now say there are too few recent prices.
+- **The app keeps reading prices from files**, also on the server ([why](ARCHITECTURE.md)). It uses the API for today's price, votes and the PDF.
+- **Fonts are Anek**, as in the app, instead of Noto.
+- **Not deployed:** hosting a server free without a card was not possible, so the public site stays the static one. The image is built and
+  checked on GitHub at every push (`deploy/check_image.py`).
+- The IDE drafts were not committed. Their useful ideas are rebuilt here; the drafts themselves are kept on the owner's computer.
 
 ## Where things stand
 

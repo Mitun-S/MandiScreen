@@ -136,7 +136,7 @@ A stretch is 25 price reports in a row. Macro-F1 is an overall score from 0 to 1
 - **Find every kind of ring.** It finds only 13% of rings that copy the market when that kind is left out of its training.
 - **Find weak rings well.** When a ring cuts price movement by only half, it finds 67% of those that copy the market and 52% of those that hold a price.
 - **See a ring that never stops or covers a whole region.** There is nothing normal to compare it with.
-- **Judge every market.** 47 of 395 onion price series are too short, too patchy or carry a calculated price. The app says so for each one.
+- **Judge every market.** 55 of 395 onion price series are too short, too patchy or carry a calculated price. The app says so for each one.
 
 ## What we promised, and where it stands
 
@@ -157,9 +157,11 @@ From the first slide deck (13 December 2026) and the [engineering dossier](docs/
 | Dossier: under 5 ms to judge one stretch | **Met**: it takes 0.07 ms | `eval_report.json` |
 | Dossier: opens with the connection off | **Met** in Chrome, with the server switched off | `tests/app.browser.mjs` |
 | Dossier: vector map and chart libraries | **Changed**: hand-written charts and map, so the app stays small | `web/src/` |
-| Dossier: typed API server, rate limits, small Docker image, API speed | **Not built yet** (next stage) | [PHASE4_PLAN.md](docs/PHASE4_PLAN.md) |
+| Dossier: typed API server, rate limits, one vote per person and day, Docker image under 600 MB | **Met**, but it runs on your own computer only: free hosting without a card allows no server, so the public site has none | `tests/test_api.py`, `deploy/check_image.py` |
+| Dossier: API speed under load | **Not measured yet** | [PHASE4_PLAN.md](docs/PHASE4_PLAN.md) |
 | Dossier: alerts, case agent, Azure and AWS adapters, federated simulation | **Not built yet** | [PHASE4_PLAN.md](docs/PHASE4_PLAN.md) |
-| Dossier: Windows installer, Python type check, secret scan and API fuzzing in CI | **Not built yet** | `docs/dossier/status.json` |
+| Dossier: API fuzzing in CI | **Met** | `tests/test_api.py` |
+| Dossier: Windows installer, Python type check and secret scan in CI | **Not built yet** | `docs/dossier/status.json` |
 | Checked against a real, proven ring | **Not shown**: no such public list exists | [VALIDATION.md](docs/VALIDATION.md) |
 | Translations checked by native speakers | **Not done** | `web/src/i18n/` |
 
@@ -170,12 +172,12 @@ Markets that sent a price in the last 30 days / markets with a verdict. The app 
 | State | Onion | Tomato | Potato | Carrot |
 |---|---|---|---|---|
 | Tamil Nadu | 175 / 174 | 187 / 186 | 162 / 160 | 147 / 147 |
-| Kerala | 79 / 75 | 73 / 69 | 62 / 62 | 64 / 64 |
-| Karnataka | 30 / 17 | 33 / 27 | 26 / 20 | 27 / 21 |
+| Kerala | 79 / 71 | 73 / 66 | 62 / 58 | 64 / 63 |
+| Karnataka | 30 / 16 | 33 / 24 | 26 / 16 | 27 / 20 |
 | Andhra Pradesh | 2 / 2 | 11 / 10 | 1 / 1 | 0 / 0 |
 | Telangana | 18 / 13 | 28 / 27 | 22 / 19 | 20 / 16 |
-| Maharashtra | 91 / 67 | 46 / 32 | 36 / 25 | 33 / 22 |
-| **All** | **395 / 348** | **378 / 351** | **309 / 287** | **291 / 270** |
+| Maharashtra | 91 / 64 | 46 / 31 | 36 / 23 | 33 / 21 |
+| **All** | **395 / 340** | **378 / 344** | **309 / 277** | **291 / 267** |
 
 A market that sells big and small onions counts once for each. Tamil Nadu has farmers' markets only, so its verdicts come from the board check. Andhra Pradesh is nearly empty in the government feed itself; there the app shows the nearest markets across the border. Other official sources were tried and could not be used ([why](docs/DATA_DOWNLOAD_GUIDE.md)). Markets silent for more than 30 days leave the lists, but searching still finds them and says when they stopped.
 
@@ -190,6 +192,15 @@ cd web
 npm install
 npm run dev
 ```
+
+**The website with its server** adds a PDF report in 7 languages, a check of your own prices, and today's price and votes when you switch them on:
+
+```bash
+docker build -f deploy/site.Dockerfile -t mandiscreen .
+docker run --rm -p 10000:10000 mandiscreen      # open http://localhost:10000; the API is described at /schema/openapi.json
+```
+
+Add `-e DATA_GOV_KEY=...` for today's price, and `-e FEEDBACK_DB=/var/data/votes.sqlite -v votes:/var/data` for votes.
 
 **The full pipeline:**
 
@@ -210,6 +221,7 @@ python pipeline/train_multicrop.py       # retrain and test the tomato, potato a
 ```bash
 python -m pytest -q tests
 node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
+node --test tests/server.browser.mjs     # the same app on its server: PDF, votes, security headers
 node --test tests/app.browser.mjs        # after "npm run build" in web/: every crop, state and language in a real browser, and offline
 ```
 
@@ -236,7 +248,7 @@ A test (`tests/test_readme.py`) fails when a number here differs from these file
 | `pipeline/` | Collecting, cleaning, judging and publishing, one job per file |
 | `web/` | The app: React, TypeScript and Vite. `web/public/data/` holds the pages' data |
 | `data/` | Saved prices, market names and positions, and the trained AIs |
-| `server/` | A small server version of the site, for hosts that can run one |
+| `server/` | The site with a server: typed API, today's price, votes and a PDF report in 7 languages |
 | `deploy/` | Publishing to Hugging Face, and a Dockerfile |
 | `tests/` | Tests for the data, the AI, the app and this page |
 | `docs/` | Guides, results, the dossier and these pictures |

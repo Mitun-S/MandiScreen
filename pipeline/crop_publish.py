@@ -22,11 +22,11 @@ import names as N
 import next as next_check
 import numpy as np
 import pandas as pd
-import score_markets as smk
 import screen as legacy_s
 from config import DATA_DIR, DUCKDB_PATH, PARQUET_DIR, REPEAT_RULE_THRESHOLD, SEED, WEB_DIR
 from score import NEED_QUIET as NEED_DAYS
 from score import unjudged
+from verdict import BLOCK_REPORTS, clues, flag_of, quiet_meter, reasons, still_current
 
 STATE_INFO = {
     "TN": ("Tamil Nadu", "ta"),
@@ -331,12 +331,7 @@ def score_latest(S: Any, crop: str, new_blocks_all: dict[str, list[dict[str, Any
         svr = S.contributions(x[-1:])[0]
         top_shap = sorted(({"feature": c, "value": round(float(vec[c]), 4), "shap": round(float(svr[i]), 4)} for i, c in enumerate(cols)), key=lambda d: -abs(d["shap"]))[:6]
         gap = float(vec["raw_gap_level"])
-        guards = []
-        if band == "look" and gap > 0:
-            guards.append("above_peers")
-        if band == "look" and cb["state"] in thin_states:
-            guards.append("thin_state")
-        flag = "repeat" if repeated[-1] else ("look" if band == "look" and not guards else "normal")
+        flag, guards = flag_of(band, bool(repeated[-1]), gap, ["thin_state"] if cb["state"] in thin_states else [])
         entry = {
             "id": ident,
             "crop": crop,
@@ -345,15 +340,15 @@ def score_latest(S: Any, crop: str, new_blocks_all: dict[str, list[dict[str, Any
             "block_to": cb["end_iso"],
             "risk_prob": round(prob, 4),
             "risk_score_100": int(np.clip(round(prob * 100), 0, 100)),
-            "quiet": smk.quiet_meter(int(pcts[-1]), "look" if flag == "look" else "normal"),
+            "quiet": quiet_meter(int(pcts[-1]), "look" if flag == "look" else "normal"),
             "band": band,
             "guards": guards,
             "flag": flag,
-            "why": smk.reasons(svr, cols, gap) if flag == "look" else (["repeat"] if flag == "repeat" else ["normal"]),
+            "why": reasons(svr, cols, gap) if flag == "look" else (["repeat"] if flag == "repeat" else ["normal"]),
             "repeated": bool(repeated[-1]),
-            "repeats_count": int(round(float(vec["raw_repeats"]) * (smk.BLOCK_REPORTS - 1))),
+            "repeats_count": int(round(float(vec["raw_repeats"]) * (BLOCK_REPORTS - 1))),
             "persistent_gap_mean": round(float(vec["persistent_gap_mean"]), 4),
-            "clues": smk.clues(vec),
+            "clues": clues(vec),
             "past": [{"from": b["start_iso"], "to": b["end_iso"]} for b, bd, r in zip(bs[:-1], bands[:-1], repeated[:-1]) if bd == "look" and not r],
             "top_shap": top_shap,
             "components": {"lgb": round(float(parts["lgb"][-1]), 4), "extra_trees": round(float(parts["et"][-1]), 4), "logistic": round(float(parts["lr"][-1]), 4), "isolation_forest": round(float(parts["iso"][-1]), 4)},
@@ -445,7 +440,7 @@ def write_app(crop: str, ctx: CropData, latest_scores: dict[str, dict[str, Any]]
                 why = [unjudged(days_cnt, need, near_share)]
         elif clean.calculated_now(g):  # shown, but not judged: the same promise as for onion
             flag, why, need = "weak", ["middle"], NEED_DAYS
-        elif ident in latest_scores:
+        elif ident in latest_scores and still_current(latest_scores[ident]["block_to"], str(last["date"].date())):
             sc = latest_scores[ident]
             flag = str(sc["flag"])
             quiet = int(sc["quiet"])

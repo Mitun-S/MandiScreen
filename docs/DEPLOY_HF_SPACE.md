@@ -7,9 +7,9 @@ Hugging Face **Docker Space**, built from the same `deploy/site.Dockerfile` as t
 ("hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription"); only static Spaces are free.
 Without PRO, use the free hosting in `docs/DEPLOY_FREE.md` (Hugging Face static Space, Cloudflare Pages), which also shows today's price.
 
-What goes up: only the website, from the last commit (`web/`, `server/`, `pipeline/names.py`, the two requirements
-files, `.dockerignore`, the Dockerfile and a short Space README). The pipeline, models, raw data, `.env` and any
-uncommitted work stay on your computer. `tests/test_hf_space.py` checks this.
+What goes up: only the website, from the last commit (`web/`, `server/`, the four saved models, the six pipeline files the
+server uses, the two requirements files, `.dockerignore`, the Dockerfile and a short Space README). The training code, raw
+data, `.env` and any uncommitted work stay on your computer. `tests/test_hf_space.py` checks this.
 
 ## One-time setup
 
