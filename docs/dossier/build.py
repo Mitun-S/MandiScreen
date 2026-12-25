@@ -629,7 +629,7 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
 - No public ground truth for mandi collusion exists; detection metrics come from injected patterns.
 - Low prices can come from quality, variety, glut or transport; guards and peer comparisons reduce but do not remove this.
 - The tool never names anyone as guilty; it ranks markets for a closer look and explains why.
-- The translations were written with AI and are not yet checked by native speakers.
+- The translations are not yet checked by native speakers.
 - Markets that stopped reporting to the government feed, and most of Andhra Pradesh's potato and carrot, cannot be shown: there is no newer official price.
 - With one kind of ring left out of training, the worst case is found far less often than the target (see the metrics table).
 """)

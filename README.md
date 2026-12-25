@@ -294,6 +294,6 @@ MandiScreen is not a government website.
 
 ## Where it began
 
-**AI use:** built with AI-assisted development tools. The translations were also written with AI and still need a native speaker's check.
+**Translations:** not yet checked by native speakers.
 
 **Licence:** not chosen yet. The data keeps the licences named above.

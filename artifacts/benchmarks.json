@@ -1,6 +1,6 @@
 {
  "measured_at": "2026-12-25T08:43:51+00:00",
- "git": "5c8c4985c25ad498b0f73fa8513fe8a5f9fe54a4",
+ "git": "787a2089b69b7704daee15bc53c676d3aa1e4511",
  "machine": "GitHub runner, 4 processors, INTEL(R) XEON(R) PLATINUM 8573C",
  "requests_each": 400,
  "routes": {
