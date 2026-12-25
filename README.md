@@ -283,8 +283,6 @@ MandiScreen is not a government website.
 
 ## Where it began
 
-Built for Rack It Up 2026 by CodersNextDoor (theme: Local Business & Commerce). The original team's version is at https://mandiscreen.pages.dev, with a [demo video](https://mandiscreen.pages.dev/demo.mp4) and its code at [vkarjhun/mandiscreen](https://github.com/vkarjhun/mandiscreen). This repository continues that work.
-
 **AI use:** built with AI-assisted development tools. The translations were also written with AI and still need a native speaker's check.
 
 **Licence:** not chosen yet. The data keeps the licences named above.
