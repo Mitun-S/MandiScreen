@@ -65,9 +65,10 @@ export function newest(rows: Row[], m: Market, commodity: string): Price | null 
   return { price: Math.round(prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2), date: day }
 }
 
-/** Markets the feed names that our pages do not know, live or stopped, so a new market is noticed instead of dropped in silence. */
-export function unlisted(rows: Row[], state: string, places: Set<string>): string[] {
-  const names = rows.filter((r) => r.market && !places.has(`${state.toLowerCase()}-${marketKey(r.market, state)}`)).map((r) => r.market!.trim())
+/** Markets the feed names that our pages do not know, live or stopped, so a new market is noticed instead of dropped in silence.
+ *  Only rows of the crop itself: asked for Onion, the feed also sends Onion Green. */
+export function unlisted(rows: Row[], state: string, places: Set<string>, commodity: string): string[] {
+  const names = rows.filter((r) => r.commodity === commodity && r.market && !places.has(`${state.toLowerCase()}-${marketKey(r.market, state)}`)).map((r) => r.market!.trim())
   return [...new Set(names)].sort()
 }
 
@@ -99,6 +100,7 @@ async function rowsFor(key: string, state: string, commodity: string): Promise<R
 }
 
 async function main() {
+  const mixed = new Map<string, number>() // rows of other crops the feed sent along
   const key = (process.env.DATA_GOV_KEY ?? '').trim()
   const result = { fetchedAt: new Date().toISOString(), source: FEED, note: '', asked: 0, failed: [] as string[], rows: 0, unlisted: {} as Record<string, string[]>, markets: {} as Record<string, Price> }
   if (!key) {
@@ -125,7 +127,8 @@ async function main() {
           continue
         }
         result.rows += rows.length
-        const extra = unlisted(rows, state, new Set(markets.map((m) => m.place)))
+        const extra = unlisted(rows, state, new Set(markets.map((m) => m.place)), commodity)
+        for (const r of rows) if (r.commodity !== commodity) mixed.set(`${r.commodity}`, (mixed.get(`${r.commodity}`) ?? 0) + 1)
         if (extra.length) result.unlisted[`${state} ${crop}`] = extra.map((n) => `${n} (${lastDay(rows, n)})`)
         for (const m of markets) {
           const p = newest(rows, m, commodity)
@@ -139,6 +142,7 @@ async function main() {
   }
   writeFileSync(OUT, JSON.stringify(result))
   for (const [where, names] of Object.entries(result.unlisted)) console.log(`not listed yet, ${where}: ${names.join('; ')}`)
+  if (mixed.size) console.log(`rows of other crops, left out: ${[...mixed].map(([name, n]) => `${name} ${n}`).join(', ')}`)
   console.log(`today.json: ${result.note}${result.failed.length ? ` Failed: ${result.failed.join('; ')}` : ''}`)
 }
 

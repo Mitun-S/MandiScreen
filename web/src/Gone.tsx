@@ -22,7 +22,7 @@ export function NearestList({ found }: { found: { market: Market; km: number }[]
 }
 
 /** A market without a verdict because its price history has ended: its last price, and where to look instead.
- *  Some of them are still in the government's list of today's prices (now); then that price is shown, and nobody is told it stopped. */
+ *  If the government's list of today's prices names it again (now), that price is shown, and nobody is told it stopped. */
 export function Gone({ market: m, all, now }: { market: Stopped; all: Market[]; now?: LivePrice | null }) {
   const { t, day } = useWords()
   const names = useNames()(m)

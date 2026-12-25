@@ -37,8 +37,8 @@ test('Kerala onion: small onion rows only for small-onion markets', () => {
 
 test('a market the feed names and we do not list is reported, under its current name', () => {
   const places = new Set(tomatoes.markets.map((m) => m.place))
-  assert.deepEqual(unlisted([row(1, '20/12/2026'), row(1, '20/12/2026', 'Kadur APMC'), row(1, '20/12/2026', 'Newtown APMC '), row(1, '20/12/2026', 'Newtown APMC')], 'KA', places), ['Newtown APMC'])
-  assert.deepEqual(unlisted([row(1, '20/12/2026', 'Mulabagilu')], 'KA', places), [], 'Mulabagilu is Mulbagal')
+  assert.deepEqual(unlisted([row(1, '20/12/2026'), row(1, '20/12/2026', 'Kadur APMC'), row(1, '20/12/2026', 'Newtown APMC '), row(1, '20/12/2026', 'Newtown APMC'), row(1, '20/12/2026', 'Greentown', 'Tomato Green')], 'KA', places, 'Tomato'), ['Newtown APMC'])
+  assert.deepEqual(unlisted([row(1, '20/12/2026', 'Mulabagilu')], 'KA', places, 'Tomato'), [], 'Mulabagilu is Mulbagal')
 })
 
 test('a market whose history has ended is still asked for, and its old price is only a loose guide', () => {
