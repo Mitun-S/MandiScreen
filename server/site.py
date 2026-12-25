@@ -58,7 +58,7 @@ async def vote(request: Request) -> Response[Any]:
         return Response({"error": "Send a market and useful: true or false"}, status_code=400)
     if market not in SITE.markets:
         return Response({"error": "Unknown market"}, status_code=404)
-    counted = votes.STORE.add(market, useful, request.scope.get("visitor", ""), votes.today())
+    counted = votes.STORE.add(market, useful, str(request.scope.get("visitor", "")), votes.today())
     return Response({"ok": True, "counted": counted}, status_code=200, headers={"Cache-Control": "no-store"})
 
 

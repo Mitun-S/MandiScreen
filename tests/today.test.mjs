@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { newest, published, unlisted } from '../web/scripts/today.ts'
+import { lastDay, newest, published, unlisted } from '../web/scripts/today.ts'
 
 const row = (price, day, market = 'Kadur', commodity = 'Tomato', variety = 'Local') => ({ market, commodity, variety, arrival_date: day, modal_price: String(price) })
 const tomatoes = published().find((p) => p.crop === 'tomato')
@@ -56,4 +56,11 @@ test('Cloudflare functions: own key only, and a health answer in the server shap
   for (const field of ['livePrices', 'votes', "'no-store'"]) assert.ok(health.includes(field), field)
   const wrangler = readFileSync(new URL('../web/wrangler.toml', import.meta.url), 'utf8')
   assert.doesNotMatch(wrangler, /^\s*id\s*=\s*"34593448/m, "not bound to the original team's KV namespace")
+})
+
+test('the newest day of an unlisted market is found, whatever the order', () => {
+  const row = (market, arrival_date) => ({ market, arrival_date })
+  const rows = [row('Melur ', '02/01/2026'), row('Melur ', '24/12/2025'), row('Other', '05/06/2026')]
+  assert.equal(lastDay(rows, 'Melur'), '2026-01-02')
+  assert.equal(lastDay(rows, 'Nowhere'), '')
 })

@@ -33,6 +33,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -138,7 +139,7 @@ def listed_places() -> set[str]:
         return {f"{r['state'].lower()}-{names.market_key(r['market'], r['state'])}" for r in csv.DictReader(f)}
 
 
-def holdout_flags(stack, blocks: dict, thin: list[str], mismatch: set[str], place_of) -> list[dict]:  # type: ignore[no-untyped-def]
+def holdout_flags(stack: Any, blocks: dict[str, Any], thin: list[str], mismatch: set[str], place_of: Any) -> list[dict[str, Any]]:
     """One row per 2025-2026 stretch in a state with listed markets: was it flagged, with the app's own rules?"""
     import features as feat
     import numpy as np

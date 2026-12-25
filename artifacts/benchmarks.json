@@ -1,0 +1,75 @@
+{
+ "measured_at": "2026-12-25T08:22:39+00:00",
+ "git": "c31ea783e2b779dc945d5bd136a61207cacbe02a",
+ "machine": "GitHub runner, 4 processors, INTEL(R) XEON(R) PLATINUM 8573C",
+ "requests_each": 400,
+ "routes": {
+  "market": {
+   "1": {
+    "p50_ms": 0.8,
+    "p95_ms": 0.9,
+    "p99_ms": 1.0,
+    "per_second": 1196
+   },
+   "10": {
+    "p50_ms": 5.2,
+    "p95_ms": 32.4,
+    "p99_ms": 55.2,
+    "per_second": 944
+   },
+   "50": {
+    "p50_ms": 121.9,
+    "p95_ms": 439.5,
+    "p99_ms": 715.0,
+    "per_second": 300
+   }
+  },
+  "explain": {
+   "1": {
+    "p50_ms": 4.0,
+    "p95_ms": 4.1,
+    "p99_ms": 4.2,
+    "per_second": 252
+   },
+   "10": {
+    "p50_ms": 34.7,
+    "p95_ms": 35.9,
+    "p99_ms": 36.6,
+    "per_second": 287
+   },
+   "50": {
+    "p50_ms": 175.5,
+    "p95_ms": 177.1,
+    "p99_ms": 186.2,
+    "per_second": 280
+   }
+  },
+  "screen": {
+   "1": {
+    "p50_ms": 9.4,
+    "p95_ms": 11.8,
+    "p99_ms": 12.1,
+    "per_second": 103
+   },
+   "10": {
+    "p50_ms": 101.3,
+    "p95_ms": 114.0,
+    "p99_ms": 128.0,
+    "per_second": 99
+   },
+   "50": {
+    "p50_ms": 510.5,
+    "p95_ms": 529.3,
+    "p99_ms": 569.6,
+    "per_second": 98
+   }
+  }
+ },
+ "screen_p95_ms": 114.0,
+ "screen_p95_is": "10 people at once, one server process, no internet delay",
+ "ready_seconds": 2.5,
+ "server_peak_mb": 374.9,
+ "duckdb_query_ms": 19.8,
+ "inr_per_1000_requests": 0,
+ "cost_is": "The public site is plain files on a free plan and the server runs on the owner's computer. No server is rented, so no rented price was measured."
+}

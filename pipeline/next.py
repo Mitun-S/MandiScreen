@@ -7,6 +7,8 @@ first price reported 3 to 10 days later. A run of low days counts once, from its
 The same is measured for all markets together, next to ordinary days, so anyone can see whether "low" really tends to
 be followed by a rise. Unusually high prices are measured the same way, for buyers.
 """
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -26,10 +28,10 @@ def cases(g):
         change = float(price[later[0]] / price[t] - 1) * 100 if len(later) else np.nan
         kind = "low" if rank >= 0.9 and gap[t] <= np.log(0.97) else "high" if rank <= 0.1 and gap[t] >= np.log(1.03) else "usual"
         out.append({"id": g.id.iloc[0], "date": g.date.iloc[t], "kind": kind, "change": change})
-    t = pd.DataFrame(out)
-    if len(t):
-        t["first"] = t.kind != t.kind.shift()                    # a run of unusual days counts once
-    return t
+    found = pd.DataFrame(out)
+    if len(found):
+        found["first"] = found.kind != found.kind.shift()                    # a run of unusual days counts once
+    return found
 
 
 def summary(t, kind):
@@ -47,7 +49,7 @@ def build(full, markets):
     every["state"] = every.id.map(lambda i: markets[i]["state"])
     every["kindOfMarket"] = every.id.map(lambda i: markets[i]["kind"])
     ordinary = every[every.change.notna()]
-    check = {k: {**summary(every, k), "ordinary": round(float(((ordinary.change > 0) if k == "low" else (ordinary.change < 0)).mean()), 3)} for k in ("low", "high")}
+    check: dict[str, Any] = {k: {**summary(every, k), "ordinary": round(float(((ordinary.change > 0) if k == "low" else (ordinary.change < 0)).mean()), 3)} for k in ("low", "high")}
     check["ahead"] = list(AHEAD)
     per = {}
     for ident, t in every.groupby("id"):

@@ -10,6 +10,7 @@ import logging
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -290,6 +291,13 @@ def test_one_vote_per_person_market_and_day_and_nothing_to_trace(tmp_path: Path,
     with votes.closing(store._db()) as db:
         assert db.execute("SELECT COUNT(*) FROM seen").fetchone()[0] == db.execute("SELECT COUNT(*) FROM salts").fetchone()[0] == 1, "old hashes and salts are gone"
         assert db.execute("SELECT COUNT(*) FROM votes").fetchone()[0] == 3, "the votes stay"
+
+
+def test_five_equal_votes_at_once_count_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    store = votes.Votes(tmp_path / "votes.sqlite")
+    with ThreadPoolExecutor(5) as pool:
+        counted = list(pool.map(lambda _: store.add(KADUR, True, "203.0.113.7", votes.today()), range(5)))
+    assert sorted(counted) == [False] * 4 + [True] and store.totals()["yes"] == 1
 
 
 def test_votes_say_they_are_off_without_lasting_storage(monkeypatch: pytest.MonkeyPatch) -> None:

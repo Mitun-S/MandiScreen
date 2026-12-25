@@ -15,6 +15,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import fetch
 
@@ -80,7 +81,7 @@ def fetch_history(crops=("carrot",), states=tuple(fetch.STATES), out=None, per_s
     """
     api = fetch.Api(fetch.read_key(), fetch.ROWS_PER_CALL, 30, per_second)
     out = Path(out) if out else ROOT / "data" / "bulk"
-    report = {}
+    report: dict[str, Any] = {}
     with ThreadPoolExecutor(threads) as pool:
         for crop in crops:
             commodity = HISTORY[crop]

@@ -1,0 +1,43 @@
+{
+ "run_at": "2026-12-25T08:24:02+00:00",
+ "git": "c31ea783e2b779dc945d5bd136a61207cacbe02a",
+ "open": "The licence of MandiScreen's own code is not chosen yet",
+ "gates": [
+  {
+   "id": "G1 Offline",
+   "test": "Connection off: the app opens from what is saved",
+   "result": "PASS",
+   "evidence": "After one visit the server is switched off and the app still opens (tests/app.browser.mjs)"
+  },
+  {
+   "id": "G2 Cold start",
+   "test": "The Docker image starts with no setting at all",
+   "result": "PASS",
+   "evidence": "runs as user 1000, ready in 1.8 s, 1373 markets, 4 models checked; no setting given, read-only disk (deploy/check_image.py)"
+  },
+  {
+   "id": "G3 Replay",
+   "test": "The same vote sent 5 times at once: one row",
+   "result": "PASS",
+   "evidence": "Five equal votes at once count once: test_five_equal_votes_at_once_count_once"
+  },
+  {
+   "id": "G4 Corrupt input",
+   "test": "Bad prices or nonsense: a polite refusal, no crash",
+   "result": "PASS",
+   "evidence": "Refused in the RFC 9457 form (the successor of RFC 7807), nothing crashes: test_screen_refuses_what_cannot_be_right, test_nonsense_in_any_field_is_refused_politely, test_no_prices_sent_break_the_server"
+  },
+  {
+   "id": "G5 Reproducible",
+   "test": "Results tied to code, seed, split and predictions",
+   "result": "PASS",
+   "evidence": "Commit b76ae70, seed 42, split and predictions 6f5657f2eab5e6e3 belong together; the saved models repeat every published verdict"
+  },
+  {
+   "id": "G6 Honest scope",
+   "test": "'Not proof' and the data licences are visible",
+   "result": "PASS",
+   "evidence": "'Not proof' and 'not a government website' are shown in 7 languages, and every data source is named with its licence"
+  }
+ ]
+}

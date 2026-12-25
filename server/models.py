@@ -50,7 +50,7 @@ class Models:
     def renew(self, site: Published) -> None:
         """Take the facts that belong to these pages. The models themselves never change while the server runs."""
         path = lambda crop: site.folder / "facts" / f"{crop}.json"  # noqa: E731
-        self.facts = {c: read(path(c)) if path(c).exists() else {"model": None, "features": [], "thin": [], "markets": {}} for c in self.stacks}
+        self.facts: dict[str, dict[str, Any]] = {c: read(path(c)) if path(c).exists() else {"model": None, "features": [], "thin": [], "markets": {}} for c in self.stacks}
 
     def in_step(self, crop: str) -> bool:
         """Were the published verdicts made by the model this server holds?"""
@@ -70,7 +70,7 @@ class Models:
             "score": round(float(prob[0]), 4), "band": band, "flag": flag, "guards": guards,
             "quiet": quiet_meter(int(stack.percentile(prob)[0]), "look" if flag == "look" else "normal"),
             "why": reasons(contrib, stack.feat_cols, gap) if flag == "look" else (["repeat"] if flag == "repeat" else ["normal"]),
-            "clues": Clues(**{k: tuple(v) for k, v in clues(vec).items()}),
+            "clues": Clues(**{k: (v[0], v[1]) for k, v in clues(vec).items()}),
             "top": [Weight(name, round(vec[name], 4), w) for name, w in top_reasons(contrib, stack.feat_cols)],
         }
 

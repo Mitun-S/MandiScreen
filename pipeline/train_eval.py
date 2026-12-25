@@ -290,7 +290,7 @@ def run_all(n_trials: int = DEFAULT_OPTUNA_TRIALS, use_saved_optuna: bool = Fals
     b_no_ap = stk.fit_lgb(X_tr[no_ap], y_tr[no_ap], w_tr[no_ap], best_params, feat_cols)
     lim_no_ap = float(np.quantile(stk.lgb_proba(b_no_ap, X_tr[no_ap & real_tr], feat_cols), 1 - stk.ALPHA_LOOK))
     normal_no_ap = np.sort(stk.lgb_proba(b_no_ap, X_tr[no_ap & real_tr], feat_cols))
-    kb = old_blocks.get(KURNOOL["market"], [])
+    kb = old_blocks.get(str(KURNOOL["market"]), [])
     kurnool: dict[str, Any] = {"available": False}
     if kb:
         kv = [feat.vector_for_block(b) for b in kb]

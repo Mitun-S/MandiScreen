@@ -1,6 +1,9 @@
 # Same line endings on every computer. The saved AI model cannot be read with Windows ones.
 * text=auto eol=lf
 data/model/quiet.txt -text
+# Windows start files need Windows line endings.
+*.bat text eol=crlf
+*.ico binary
 *.gz binary
 *.png binary
 *.mp4 binary
@@ -16,3 +19,5 @@ web/public/data/** linguist-generated
 docs/*.pdf linguist-generated
 # The state market-board pages saved as raw evidence for arrivals: data, never counted as a language.
 data/arrivals/raw/*.html linguist-vendored linguist-detectable=false
+*.pdf binary
+*.pptx binary

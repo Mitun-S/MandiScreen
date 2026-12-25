@@ -2,41 +2,93 @@ name: MandiScreen v3 CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "check/**"]
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+env:
+  PYTHONHASHSEED: "42"
+  PYTHONUTF8: "1"
+
 jobs:
-  test-and-verify:
+  python:
     runs-on: ubuntu-latest
-    env:
-      PYTHONHASHSEED: "42"
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-*.txt
+      - name: Install Python dependencies
+        run: pip install --quiet -r requirements-v3.txt -r requirements-extra.txt
+      - name: Build the DuckDB database
+        run: python pipeline/db.py
+      - name: Run Python tests, API fuzzing included
+        run: python -m pytest -q tests
+
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-*.txt
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - name: Install Python dependencies
-        run: pip install -r requirements-v3.txt -r requirements-extra.txt
-      - name: Build DuckDB / SQLite / Parquet layer (if db.py present)
-        run: |
-          if [ -f pipeline/db.py ]; then python pipeline/db.py; fi
-      - name: Run Python tests
-        run: python -m pytest -q tests
-      - name: Run JS name tests
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install what the server needs
+        run: pip install --quiet -r requirements-site.txt -c requirements-v3.txt
+      - name: Names, prices, ages and wording
         run: node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
-      - name: Build React PWA
+      - name: Check the types and build the app
         working-directory: web
-        run: npm ci && npm run build
+        run: npm ci --no-audit --no-fund && npm run build
       - name: Open the app in a real browser (every crop, state and language, keyboard, offline)
         run: node --test tests/app.browser.mjs
-      - name: Open the app on its real server (security headers, PDF report, votes)
+      - name: Open the app on its real server (security headers, PDF report, votes, notifications)
         run: node --test tests/server.browser.mjs
-      - name: Ruff lint check
-        run: ruff check pipeline server deploy tests docs
+
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GITLEAKS: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # secrets are looked for in every commit, not only the newest
+      - name: Look for secrets in the whole history
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS/gitleaks_${GITLEAKS}_linux_x64.tar.gz"
+          echo "$GITLEAKS_SHA256  gitleaks.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/gitleaks" && tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP/gitleaks" gitleaks && rm gitleaks.tar.gz
+          "$RUNNER_TEMP/gitleaks/gitleaks" git --no-banner --redact --verbose .
+      - uses: actions/setup-python@v5
+        if: always()
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-*.txt
+      - name: Install Python dependencies
+        if: always()
+        run: pip install --quiet -r requirements-v3.txt -r requirements-extra.txt -r requirements-check.txt
+      - name: Lint
+        if: always()
+        run: ruff check pipeline server deploy tests docs tools
+      - name: Check the Python types
+        if: always()
+        run: mypy server pipeline deploy/hf_space.py deploy/hf_static.py deploy/check_image.py deploy/benchmark.py deploy/gates.py tools/start_app.py
 
   image:
     runs-on: ubuntu-latest

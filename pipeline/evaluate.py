@@ -49,7 +49,7 @@ def compute_ece(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> flo
 def metric_bundle(y_true: np.ndarray, y_prob: np.ndarray, threshold: float | None = None, pred: np.ndarray | None = None) -> dict[str, float]:
     """All decision and ranking metrics. Decisions come from `pred` when given, else from `y_prob >= threshold`."""
     y_pred = (np.asarray(pred) if pred is not None else (y_prob >= threshold)).astype(int)
-    out = {
+    out: dict[str, Any] = {
         "threshold": round(float(threshold), 4) if threshold is not None else "per-state conformal",
         "accuracy": round(float(accuracy_score(y_true, y_pred)), 4),
         "balanced_accuracy": round(float(balanced_accuracy_score(y_true, y_pred)), 4),
@@ -85,7 +85,7 @@ def pr_curve(y: np.ndarray, p: np.ndarray, points: int = 40) -> list[dict[str, f
     return [{"recall": round(float(rec[i]), 4), "precision": round(float(prec[i]), 4)} for i in idx]
 
 
-def _small_lgb_fit(x: np.ndarray, y: np.ndarray):  # type: ignore[no-untyped-def]
+def _small_lgb_fit(x: np.ndarray, y: np.ndarray) -> Any:
     booster = stk.fit_lgb(x, y, np.ones(len(y)), {"num_boost_round": 120, "num_leaves": 15, "learning_rate": 0.05, "min_child_samples": 40}, [f"f{i}" for i in range(x.shape[1])])
     return lambda xv: stk.lgb_proba(booster, xv, [f"f{i}" for i in range(x.shape[1])])
 
@@ -119,7 +119,7 @@ class Tested:
         self.prob = self.parts["cal"]
         self.bands = self.stack.decide(self.prob, self.st_ho)
         self.look = self.bands == "look"
-        self.rule = stk.still_gap_fires(self.fit.tried_rule, self.x_ho, self.st_ho, cols)
+        self.rule = stk.still_gap_fires(self.fit.tried_rule or {}, self.x_ho, self.st_ho, cols)
         self.oof_bands = self.stack.decide(self.fit.oof_cal, self.st_tr)
         self.nested_bands = self.stack.decide(self.fit.nested_cal, self.st_tr)
 
@@ -192,7 +192,8 @@ def shift(t: Tested) -> dict[str, Any]:
     behaviour = [i for i, c in enumerate(cols) if c not in feat.FEATURE_GROUPS["controls"]]
     auc = ms.adversarial_auc(t.x_tr[tr], t.x_ho[ho], t.g_tr[tr], t.g_ho[ho], _small_lgb_fit)
     auc_b = ms.adversarial_auc(t.x_tr[tr][:, behaviour], t.x_ho[ho][:, behaviour], t.g_tr[tr], t.g_ho[ho], _small_lgb_fit)
-    psi = sorted(({"feature": c, "psi": ms.psi(t.x_tr[tr][:, i], t.x_ho[ho][:, i])} for i, c in enumerate(cols)), key=lambda d: -d["psi"])
+    drift: list[dict[str, Any]] = [{"feature": c, "psi": ms.psi(t.x_tr[tr][:, i], t.x_ho[ho][:, i])} for i, c in enumerate(cols)]
+    psi = sorted(drift, key=lambda d: -d["psi"])
     xm = t.matched[cols].to_numpy(dtype=np.float64)
     pm = t.stack.components(xm)["cal"]
     matched = metric_bundle(t.matched["y"].to_numpy(dtype=int), pm, pred=t.stack.decide(pm, t.matched["state"].to_numpy()) == "look")
@@ -240,7 +241,7 @@ def leave_one_ring_out(t: Tested) -> dict[str, Any]:
 
 
 def leave_one_state_out(t: Tested) -> list[dict[str, Any]]:
-    out = []
+    out: list[dict[str, Any]] = []
     if len(np.unique(t.st_tr)) < 2:
         return out
     for tr, va in LeaveOneGroupOut().split(t.x_tr, t.y_tr, t.st_tr):
@@ -269,7 +270,7 @@ def tried_rule(t: Tested) -> dict[str, Any]:
     """The still-gap rule beside the same model: what it would add and what it would cost. Not used in the app."""
     look, real = t.look | t.rule, t.k_ho == "real"
     flagged = {st: ms.market_rate(look[real & (t.st_ho == st)], t.g_ho[real & (t.st_ho == st)]) for st in sorted(set(t.st_ho[real].tolist()))}
-    return {"in_use": False, "condition": "real prices flagged under 6% in every state", "condition_met": all(v["v"] < 0.06 for v in flagged.values()), "limits": t.fit.tried_rule,
+    return {"in_use": False, "condition": "real prices flagged under 6% in every state", "condition_met": all(v["v"] is not None and v["v"] < 0.06 for v in flagged.values()), "limits": t.fit.tried_rule,
             "ensemble_calibrated": metric_bundle(t.y_ho, t.prob, pred=look), "holdout_real_fpr": round(float(look[real].mean()), 4), "holdout_real_fpr_by_state_ci": flagged}
 
 
@@ -290,7 +291,8 @@ def explanations(t: Tested) -> dict[str, Any]:
     cols = t.stack.feat_cols
     size = np.abs(t.stack.contributions(t.x_ho[t.k_ho == "real"])).mean(axis=0)
     share = size / (float(size.sum()) + 1e-12)
-    top = sorted(({"feature": c, "mean_abs_shap": round(float(v), 5), "share": round(float(s), 4)} for c, v, s in zip(cols, size, share)), key=lambda d: -d["mean_abs_shap"])
+    weights: list[dict[str, Any]] = [{"feature": c, "mean_abs_shap": round(float(v), 5), "share": round(float(s), 4)} for c, v, s in zip(cols, size, share)]
+    top = sorted(weights, key=lambda d: -d["mean_abs_shap"])
     return {"by_group": {g: round(float(sum(share[cols.index(c)] for c in cs if c in cols)), 4) for g, cs in feat.FEATURE_GROUPS.items()}, "top_features": top[:15],
             "method": "LightGBM exact TreeSHAP (pred_contrib) on untouched holdout blocks"}
 

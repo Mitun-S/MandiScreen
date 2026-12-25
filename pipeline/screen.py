@@ -48,7 +48,7 @@ def add_nearby(daily, markets, places):
         if here:
             far = {i: km((here["lat"], here["lon"]), (places[markets[i]["place"]]["lat"], places[markets[i]["place"]]["lon"]))
                    for i in peers if places.get(markets[i]["place"])}
-            peers = sorted((i for i in far if far[i] <= MAX_KM), key=far.get)
+            peers = sorted((i for i in far if far[i] <= MAX_KM), key=lambda i: far[i])
         else:
             far, peers = {}, [i for i in peers if markets[i]["state"] == m["state"]]
         days = price.index[price[me].notna()]

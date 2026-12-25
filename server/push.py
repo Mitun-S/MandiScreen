@@ -97,6 +97,7 @@ class Push:
             rows = db.execute("SELECT endpoint_hash, endpoint, market, told FROM alert_subscriptions").fetchall()
         news = {who: endpoint for who, endpoint, market, told in rows if found.get(market, "") > told}
         did = {"sent": 0, "gone": 0, "failed": 0}
+        values: tuple[Any, ...]
         with client or httpx.Client(timeout=10) as http:
             for who, endpoint in news.items():
                 try:

@@ -3,7 +3,7 @@
 <p align="center"><b>Is today's price fair?</b><br>
 Pick any of 376 onion, 378 tomato, 309 potato or 291 carrot markets in six Indian states. MandiScreen says if the price is low, if it can be trusted, and where it is better. In seven languages, on any phone, without a login.</p>
 
-<p align="center"><a href="https://mitunsivakumar-mandiscreen.static.hf.space"><b>Open MandiScreen</b></a> · <a href="docs/VALIDATION.md">How it was tested</a> · <a href="docs/MODEL_CARD.md">Model card</a> · <a href="docs/MandiScreen_v4_Engineering_Dossier.pdf">Engineering dossier</a></p>
+<p align="center"><a href="https://mitunsivakumar-mandiscreen.static.hf.space"><b>Open MandiScreen</b></a> · <a href="docs/VALIDATION.md">How it was tested</a> · <a href="docs/MODEL_CARD.md">Model card</a> · <a href="docs/MandiScreen_v4_Engineering_Dossier.pdf">Engineering dossier</a> · <a href="docs/MandiScreen_Deck.pptx">Slides</a></p>
 
 ![The onion page: ₹12 per kilo at Akole is low today, the price moves normally, and three nearby markets pay more after transport](docs/img/home.png)
 
@@ -24,7 +24,7 @@ It is for farmers and farmer groups before they load the truck, for small shops 
 |---|---|
 | **On the web** | Open https://mitunsivakumar-mandiscreen.static.hf.space |
 | **On a phone, like an app** | Open the same link in Chrome, then menu → **Add to Home screen**. After one visit it also opens without a signal, with the last prices it showed |
-| **On your own computer** | See [Run it yourself](#run-it-yourself). All data is in this repository, so no key is needed |
+| **On your own computer** | Windows: download this repository and double-click **`START_APP.bat`**. No key is needed. Other systems: [Run it yourself](#run-it-yourself) |
 
 > Prices, verdicts and charts are renewed every evening, and today's prices twice more a day. If the government feed is down, the last good pages stay up. The page always says up to which day its prices go.
 
@@ -66,7 +66,13 @@ One tap lists the markets to check today: boards that may be out of date, prices
 
 ### 6. Follow markets
 
-Tap **Follow this market**. Next time you open MandiScreen, **Your markets** says what changed since you last looked: a new price, a new warning, or a market that stopped reporting. A market with a warning also shows what to check **before suspecting anyone**.
+Tap **Follow this market**. Next time you open MandiScreen, **Your markets** says what changed since you last looked: a new price, a new warning, or a market that stopped reporting.
+
+![Your markets: four followed markets with how much each price changed since the last look](docs/img/follow.png)
+
+A market with a warning also shows what to check **before suspecting anyone**: innocent causes first, then the next step.
+
+![The box "Before suspecting anyone": the newest price is old and above nearby markets, so wait for a newer price](docs/img/case.png)
 
 ### 7. Use your own language
 
@@ -162,14 +168,15 @@ From the first slide deck (13 December 2026) and the [engineering dossier](docs/
 | Dossier: opens with the connection off | **Met** in Chrome, with the server switched off | `tests/app.browser.mjs` |
 | Dossier: vector map and chart libraries | **Changed**: hand-written charts and map, so the app stays small | `web/src/` |
 | Dossier: typed API server, rate limits, one vote per person and day, Docker image under 600 MB | **Met**, but it runs on your own computer only: free hosting without a card allows no server, so the public site has none | `tests/test_api.py`, `deploy/check_image.py` |
-| Dossier: API speed under load | **Not measured yet** | [PHASE4_PLAN.md](docs/PHASE4_PLAN.md) |
+| Dossier: API speed under load, under 150 ms | **Met** for small groups: 95 of 100 price checks took 114 ms or less, with 10 people at once. With 50 people at once it is 529 ms, over the target. Measured on a GitHub machine, without internet delay | `artifacts/benchmarks.json` |
+| Dossier: six release gates | **Met**: 6 of 6 release gates passed: offline, clean start, repeats, bad input, reproducible, honest scope | `artifacts/gates.json` |
 | Dossier: alerts when a market changes | **Met**: follow markets on your phone, no account needed. Notifications need the server, so the public site has none | `web/src/Follow.tsx`, `server/push.py` |
 | Dossier: a case agent that hands over to a person | **Met**: fixed steps, every number checked against the data, and a person decides. Text written by an AI is optional and off | `pipeline/agent.py` |
 | Dossier: Azure and AWS adapters | **Built, not proven**: tested against stand-ins only, never on a real cloud account | `tests/test_cloud.py` |
 | Dossier: federated training across states | **Simulated on one computer**: sharing only weights did as well as pooling all data, but neither beat each state training alone | `artifacts/fl_report.json` |
 | Dossier: a record of every training run, and backups | **Met** | `artifacts/runs.jsonl`, `server/backup.py` |
 | Dossier: API fuzzing in CI | **Met** | `tests/test_api.py` |
-| Dossier: Windows installer, Python type check and secret scan in CI | **Not built yet** | `docs/dossier/status.json` |
+| Dossier: Windows start and install files, Python type check and secret scan in CI | **Met** | `START_APP.bat`, `.github/workflows/ci.yml` |
 | Checked against a real, proven ring | **Not shown**: no such public list exists | [VALIDATION.md](docs/VALIDATION.md) |
 | Translations checked by native speakers | **Not done** | `web/src/i18n/` |
 
@@ -191,7 +198,9 @@ A market that sells big and small onions counts once for each. Tamil Nadu has fa
 
 ## Run it yourself
 
-You need Python 3.12 or newer and Node 22 or newer.
+**Windows, two clicks:** `START_APP.bat` sets everything up the first time (a few minutes, needs internet) and opens the site with its server. `INSTALL_MANDISCREEN.bat` also puts a shortcut on your Desktop.
+
+For everything below you need Python 3.12 or newer and Node 22 or newer.
 
 **Only the website**, with the saved data:
 
@@ -233,7 +242,7 @@ node --test tests/server.browser.mjs     # the same app on its server: PDF, vote
 node --test tests/app.browser.mjs        # after "npm run build" in web/: every crop, state and language in a real browser, and offline
 ```
 
-**Pictures and numbers on this page:** `node docs/screenshots.mjs` takes the pictures again. `python pipeline/readme_numbers.py` updates the numbers.
+**Pictures and numbers on this page:** `node docs/screenshots.mjs` takes the pictures again. `python pipeline/readme_numbers.py` updates the numbers. `python docs/deck.py` builds [the slides](docs/MandiScreen_Deck.pptx) from the same files.
 
 **Host it free:** [docs/DEPLOY_FREE.md](docs/DEPLOY_FREE.md).
 
@@ -247,6 +256,7 @@ A test (`tests/test_readme.py`) fails when a number here differs from these file
 | Tomato, potato and carrot results | `data/model/multicrop_eval_report.json` |
 | Method comparison, board check, sell or wait, price check | `web/public/data/validation.json` |
 | Markets per crop and state | `web/public/data/coverage.json`, `index.json`, `crops/` |
+| Speed and release gates | `artifacts/benchmarks.json`, `gates.json` |
 | Size of the price history | `artifacts/reports/onion_history.json`, `crop_history.json` |
 
 ## What is where
@@ -259,7 +269,8 @@ A test (`tests/test_readme.py`) fails when a number here differs from these file
 | `server/` | The site with a server: typed API, today's price, votes and a PDF report in 7 languages |
 | `deploy/` | Publishing to Hugging Face, and a Dockerfile |
 | `tests/` | Tests for the data, the AI, the app and this page |
-| `docs/` | Guides, results, the dossier and these pictures |
+| `docs/` | Guides, results, the dossier, the slides and these pictures |
+| `tools/` | What the Windows start and install files run |
 | `artifacts/` | Reports from training and downloads |
 
 ## Data rules we follow

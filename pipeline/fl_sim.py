@@ -84,8 +84,8 @@ def steps(theta: np.ndarray, x: np.ndarray, y: np.ndarray, w: np.ndarray, n: int
 def shared_scale(nodes: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:
     """Mean and spread of every input, from each state's count, sums and squared sums. No row leaves its state."""
     n = sum(len(d["x"]) for d in nodes.values())
-    mean = sum(d["x"].sum(axis=0) for d in nodes.values()) / n
-    var = sum((d["x"] ** 2).sum(axis=0) for d in nodes.values()) / n - mean ** 2
+    mean = np.asarray(sum(d["x"].sum(axis=0) for d in nodes.values())) / n
+    var = np.asarray(sum((d["x"] ** 2).sum(axis=0) for d in nodes.values())) / n - mean ** 2
     return mean, np.sqrt(np.maximum(var, 1e-12))
 
 
@@ -103,8 +103,9 @@ def train(nodes: dict[str, Any]) -> dict[str, dict[str, Any]]:
     shared = zero
     for _ in range(ROUNDS):
         sent = {s: steps(shared, *ready[s], LOCAL_STEPS) for s in ready}
-        shared = sum(size[s] * sent[s] for s in sent) / sum(size.values())
-    whole = steps(zero, *(np.concatenate([ready[s][i] for s in ready]) for i in range(3)), ROUNDS * LOCAL_STEPS)
+        shared = np.asarray(sum(size[s] * sent[s] for s in sent)) / sum(size.values())
+    x, y, w = (np.concatenate([ready[s][i] for s in ready]) for i in range(3))
+    whole = steps(zero, x, y, w, ROUNDS * LOCAL_STEPS)
     alone = {}
     for s, d in nodes.items():
         own = shared_scale({s: d})
@@ -136,7 +137,9 @@ def judge(df: pd.DataFrame, cols: list[str]) -> dict[str, Any]:
             test = part["test"][s]
             hit, y = design(test[cols].to_numpy(float), scale) @ theta >= limit, test["y"].to_numpy(int)
             recall[s] = round(float(hit[y == 1].mean()), 4)
-            ys.append(y), hits.append(hit.astype(int)), reals.append(hit[(test["kind"] == "real").to_numpy()])
+            ys.append(y)
+            hits.append(hit.astype(int))
+            reals.append(hit[(test["kind"] == "real").to_numpy()])
         out["settings"][setting] = {"macro_f1": round(macro_f1(np.concatenate(ys), np.concatenate(hits)), 4), "recall_by_state": recall,
                                     "worst_state_recall": min(recall.values()), "real_flagged": round(float(np.concatenate(reals).mean()), 4)}
     out["shared_per_round_bytes"] = 2 * 8 * (len(cols) + 1) * len(states)
@@ -155,7 +158,7 @@ def run() -> dict[str, Any]:
         first = df[df["part"] == "train"]
         crops[crop] = judge(df, [c for c in inputs if first[c].std() > 1e-8])
     mean = lambda k, f, how=np.mean: round(float(how([c["settings"][k][f] for c in crops.values()])), 4)  # noqa: E731
-    report = {"simulation": True, "note": f"{NOTE} {verdict({k: mean(k, 'macro_f1') for k in NAMES})}", "trained_on": "2014-2024", "tested_on": "2025-2026", "rounds": ROUNDS, "local_steps": LOCAL_STEPS, "seed": SEED,
+    report: dict[str, Any] = {"simulation": True, "note": f"{NOTE} {verdict({k: mean(k, 'macro_f1') for k in NAMES})}", "trained_on": "2014-2024", "tested_on": "2025-2026", "rounds": ROUNDS, "local_steps": LOCAL_STEPS, "seed": SEED,
               "results": [{"setting": name, "macro_f1": mean(k, "macro_f1"), "worst_state_recall": mean(k, "worst_state_recall", np.min), "real_flagged": mean(k, "real_flagged")} for k, name in NAMES.items()],
               "crops": crops}
     OUT.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")

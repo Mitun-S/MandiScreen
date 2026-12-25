@@ -120,6 +120,11 @@ jobs:
       - name: Build
         working-directory: web
         run: npm run build
+      - name: Keep the built app, for START_APP.bat on computers without Node
+        if: steps.run.outputs.mode == 'full'
+        run: |
+          tar -czf site.tar.gz --exclude='*.mp4' --exclude=today.json -C web/dist .
+          gh release upload data-latest site.tar.gz --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: site

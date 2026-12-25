@@ -9,6 +9,7 @@ Works the same on Windows, Linux and macOS: every step runs with the current Pyt
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import subprocess
 import sys
@@ -44,6 +45,8 @@ def main(argv: list[str] | None = None) -> None:
         run([sys.executable, str(Path("pipeline") / step), *(["--fresh"] if args.fresh and step == "arrivals.py" else [])])
     if not args.no_tests:
         run([sys.executable, str(Path("pipeline") / "readme_numbers.py")])
+        if importlib.util.find_spec("pptx"):  # only with requirements-extra.txt; without it the deck and its test are left alone
+            run([sys.executable, str(Path("docs") / "deck.py")])
         run([sys.executable, "-m", "pytest", "-q", "tests"])
         run(["node", "--test", "tests/names.test.mjs"])
     print("refresh complete", flush=True)

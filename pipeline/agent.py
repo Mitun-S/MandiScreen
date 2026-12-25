@@ -199,8 +199,11 @@ def work(data: Data, ident: str, today: str, writer: Callable[..., str] | None =
         return case | {"checks": [], "next": "data", "text": "", "writer": "none", "problems": bad, "log": [*log, "facts did not match", "handed to a person"]}
     checks, step = propose(facts, today)
     log += ["facts match the price line", f"proposed: {step}"]
-    text, by, wrong = "", "template", []
-    for attempt in range(RETRIES + 1 if writer else 0):
+    text, by = "", "template"
+    wrong: list[str] = []
+    for attempt in range(RETRIES + 1):
+        if writer is None:
+            break
         try:
             text = writer(facts, step, wrong)
             wrong = wrong_text(text, facts, step)

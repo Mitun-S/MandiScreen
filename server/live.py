@@ -32,8 +32,8 @@ def other_spellings(key: str, state: str) -> list[str]:
 def belongs(row: dict[str, Any], market: dict[str, Any], commodity: str) -> bool:
     """Is this row about our market and crop (and type of onion), with a price that can be right?"""
     try:
-        price = float(row.get("modal_price"))
-    except (TypeError, ValueError):
+        price = float(row["modal_price"])
+    except (KeyError, TypeError, ValueError):
         return False
     return (
         # The feed matches loosely: "Onion" also returns "Onion Green", and a name can match other markets.

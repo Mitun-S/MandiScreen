@@ -8,6 +8,8 @@ __pycache__/
 .wrangler/
 .oxcode*/
 .venv/
+.venv-app/
+.mypy_cache/
 .dev.vars
 data/pages/
 artifacts/last_ingest.json

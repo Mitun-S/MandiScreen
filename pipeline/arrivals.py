@@ -129,15 +129,15 @@ def parse():
                 continue
             if date > 1 and c[date - 2]:
                 variety = c[date - 2]
-            nums = [number(x) for x in c[date + 1:date + 5]]
-            if len(nums) == 4 and None not in nums:
+            nums = [n for x in c[date + 1:date + 5] if (n := number(x)) is not None]
+            if len(nums) == 4:
                 rows.append(("TS", c[date - 1], c[date].replace("-", "/"), variety, nums[0] / 10, nums[2], nums[1], nums[3]))
-    date = ""
+    day = ""
     for c in table_rows((RAW / "mh-latest.html").read_text(encoding="utf-8")):
         if len(c) == 1 and re.fullmatch(r"\d{2}/\d{2}/\d{4}", c[0]):
-            date = c[0]
-        elif len(c) == 7 and date and number(c[3]) is not None:
-            rows.append(("MH", c[0], date, c[1], number(c[3]) / 10, number(c[4]), number(c[5]), number(c[6])))
+            day = c[0]
+        elif len(c) == 7 and day and number(c[3]) is not None:
+            rows.append(("MH", c[0], day, c[1], number(c[3]) / 10, number(c[4]), number(c[5]), number(c[6])))
     t = pd.DataFrame(rows, columns=["state", "market", "date", "variety", "tonnes", "low", "high", "modal"])
     t["date"] = pd.to_datetime(t.date, format="%d/%m/%Y")
     return t

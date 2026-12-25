@@ -93,7 +93,8 @@ class Forest:
 
     @classmethod
     def from_arrays(cls, z: Any, prefix: str) -> Forest:
-        return cls(*(z[f"{prefix}_{k}"] for k in ("left", "right", "feature", "threshold", "value", "roots")), int(z[f"{prefix}_depth"][0]))
+        left, right, feature, threshold, value, roots = (z[f"{prefix}_{k}"] for k in ("left", "right", "feature", "threshold", "value", "roots"))
+        return cls(left, right, feature, threshold, value, roots, int(z[f"{prefix}_depth"][0]))
 
 
 def _flatten(trees: list[Any], leaf_value: list[np.ndarray], features: list[np.ndarray] | None) -> Forest:
@@ -317,7 +318,7 @@ class Stack:
                      limits: dict[str, Any], real_reference: np.ndarray, meta: dict[str, Any]) -> Stack:
         iso_forest, denom = forest_from_isolation(m.iso)
         return cls(list(feat_cols), m.booster, m.scaler.mean_.copy(), m.scaler.scale_.copy(), m.lr.coef_[0].copy(), float(m.lr.intercept_[0]),
-                   forest_from_extra_trees(m.et), iso_forest, denom, m.iso_med, m.iso_iqr, tuple(weights), calibrator, limits,
+                   forest_from_extra_trees(m.et), iso_forest, denom, m.iso_med, m.iso_iqr, weights, calibrator, limits,
                    np.sort(np.asarray(real_reference, dtype=np.float64)), meta)
 
     def components(self, x: np.ndarray) -> dict[str, np.ndarray]:
@@ -344,13 +345,13 @@ class Stack:
 
     def contributions(self, x: np.ndarray) -> np.ndarray:
         """Exact TreeSHAP contributions of the LightGBM member (log-odds), one column per feature."""
-        return self.booster.predict(np.asarray(x, dtype=np.float64), pred_contrib=True)[:, :-1]
+        return np.asarray(self.booster.predict(np.asarray(x, dtype=np.float64), pred_contrib=True))[:, :-1]
 
     # persistence
     def save(self, folder: Path) -> dict[str, str]:
         folder.mkdir(parents=True, exist_ok=True)
         write_booster(self.booster, folder / "lgb.txt")
-        arrays = {"scaler_mean": self.scaler_mean, "scaler_scale": self.scaler_scale, "lr_coef": self.lr_coef, "real_reference": self.real_reference}
+        arrays: dict[str, Any] = {"scaler_mean": self.scaler_mean, "scaler_scale": self.scaler_scale, "lr_coef": self.lr_coef, "real_reference": self.real_reference}
         arrays |= self.et.arrays("et") | self.iso.arrays("iso")
         with open(folder / "stack.npz", "wb") as f:
             np.savez_compressed(f, **arrays)

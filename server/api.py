@@ -175,8 +175,8 @@ def evaluation(crop: Crop) -> CropEvaluation:
     else:
         left_out = read(MODEL_DIR / "multicrop_eval_report.json")["crops"][crop]["leave_one_ring_type_out"]
         unseen = {k: Rate(v["deployed_recall"], *v["deployed_recall_ci"]) for k, v in left_out.items()}
-    rates = {k: Rate(**ai[k]) for k in ("macroF1", "ringsFound", "flagsRight")}
-    plain = {k: ai[k] for k in ("trained", "tested", "blocks", "trainBlocks", "markets", "auprc", "mcc", "ece", "realFlagged", "abstain", "thin")}
+    rates: dict[str, Any] = {k: Rate(**ai[k]) for k in ("macroF1", "ringsFound", "flagsRight")}
+    plain: dict[str, Any] = {k: ai[k] for k in ("trained", "tested", "blocks", "trainBlocks", "markets", "auprc", "mcc", "ece", "realFlagged", "abstain", "thin")}
     return CropEvaluation(crop=crop, **plain, **rates, byState=[StateResult(s["state"], s["markets"], s["ringsFound"]) for s in ai["byState"]], ringsNeverSeen=unseen)
 
 
@@ -219,7 +219,7 @@ def kept() -> votes.Votes:
 def vote(data: Vote, request: Request) -> VoteCounted:
     store = kept()
     known(data.market)
-    return VoteCounted(ok=True, counted=store.add(data.market, data.useful, request.scope.get("visitor", ""), votes.today()))
+    return VoteCounted(ok=True, counted=store.add(data.market, data.useful, str(request.scope.get("visitor", "")), votes.today()))
 
 
 @get("/feedback", cache_control=FIVE_MINUTES, sync_to_thread=True, responses=NO_VOTES | LIMITED, summary="All votes so far")

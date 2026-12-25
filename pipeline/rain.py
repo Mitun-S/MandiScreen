@@ -17,8 +17,9 @@ def main():
         part = spots[i:i + 60]
         for _ in range(4):
             try:
-                reply = requests.get(URL, timeout=40, params={"latitude": ",".join(str(a) for a, _ in part), "longitude": ",".join(str(b) for _, b in part),
-                                                              "daily": "precipitation_sum", "past_days": 31, "forecast_days": 1, "timezone": "Asia/Kolkata"})
+                ask: dict[str, str | int] = {"latitude": ",".join(str(a) for a, _ in part), "longitude": ",".join(str(b) for _, b in part),
+                                             "daily": "precipitation_sum", "past_days": 31, "forecast_days": 1, "timezone": "Asia/Kolkata"}
+                reply = requests.get(URL, timeout=40, params=ask)
                 body = reply.json()
                 body = body if isinstance(body, list) else [body]
                 assert len(body) == len(part)

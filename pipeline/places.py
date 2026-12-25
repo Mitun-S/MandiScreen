@@ -13,6 +13,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 import names as N
 import pandas as pd
@@ -119,7 +120,7 @@ def main():
 
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(one, todo.items()))
-    by = {}
+    by: dict[str, Any] = {}
     for place, p in places.items():
         s = by.setdefault(place[:2].upper(), [0, 0, 0])
         s[0 if p and p["exact"] else 1 if p else 2] += 1

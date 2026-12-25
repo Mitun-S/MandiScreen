@@ -207,7 +207,7 @@ def _attach_weather_controls(
 
         for i in range(len(df)):
             raw_ck = id_coord.get(ids[i])
-            ck = grid_map.get(raw_ck, raw_ck) if raw_ck else None
+            ck = grid_map.get(raw_ck, raw_ck) if raw_ck else ""
             di = date_to_idx.get(date_strs[i])
             if ck in rolling_cache and di is not None:
                 r14, tm7, tr7 = rolling_cache[ck]
@@ -229,9 +229,9 @@ def _attach_weather_controls(
             r14 = s.reindex(full_idx).rolling(14, min_periods=14).sum().dropna()
             rolling_rain[coord_key] = {str(d.date()): float(v) for d, v in r14.items()}
         for i in range(len(df)):
-            ck = id_coord.get(ids[i])
-            if ck and ck in rolling_rain:
-                val = rolling_rain[ck].get(date_strs[i])
+            here = id_coord.get(ids[i])
+            if here and here in rolling_rain:
+                val = rolling_rain[here].get(date_strs[i])
                 if val is not None:
                     rain_out[i] = val
         source_label = "rain_json_32d_fallback"

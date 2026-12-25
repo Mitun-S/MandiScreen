@@ -69,7 +69,7 @@ def seed_everything(seed: int = SEED) -> np.random.Generator:
     random.seed(seed)
     np.random.seed(seed)
     try:
-        import torch  # type: ignore[import-not-found]
+        import torch
     except ImportError:
         torch = None
     if torch is not None:

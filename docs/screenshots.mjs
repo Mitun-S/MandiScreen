@@ -23,10 +23,21 @@ const PICTURES = {
   why: { at: '#/', size: wide, from: '.history', to: '.why', pad: 70 },
   map: { at: '#/map', size: wide, click: 'th:nth-child(3) button', height: 830 },
   watch: { at: '#/map/tomato', size: wide, click: '.tiles .stale', height: 760 },
+  follow: { at: '#/', size: wide, follows: ['mh-lasalgaon', 'mh-akole', 'tomato-ka-kolar', 'potato-mh-rahata'], from: '.yours', to: '.yours' },
+  case: { at: '#/market/mh-shrirampur', size: wide, from: '.case', to: '.case' },
   results: { at: '#/how', size: wide, from: '#crops', to: '#crops' },
   'phone-ta': { at: '#/', size: phone, lang: 'ta', height: 1300 },
   'phone-hi': { at: '#/market/potato-mh-rahata', size: phone, lang: 'hi', height: 1300 },
   'phone-te': { at: '#/tomato', size: phone, lang: 'te', role: 'buy', height: 1300 },
+}
+
+/** Markets as they were seven reports earlier, so the picture shows real changes. */
+function seenBefore(ids) {
+  const seen = ids.map((id) => {
+    const { d, p } = JSON.parse(readFileSync(join(dist, `data/series/${id}.json`), 'utf8'))
+    return [id, { price: p.at(-8), date: d.at(-8), flag: 'normal' }]
+  })
+  return JSON.stringify(Object.fromEntries(seen))
 }
 
 const wanted = process.argv.slice(2)
@@ -36,10 +47,11 @@ const browser = await start()
 for (const [name, p] of Object.entries(PICTURES)) {
   if (wanted.length && !wanted.includes(name)) continue
   const context = await browser.newContext({ viewport: p.size, deviceScaleFactor: p.size === phone ? 2 : 1.5, serviceWorkers: 'block', locale: 'en-IN' })
-  await context.addInitScript(([lang, role]) => {
+  await context.addInitScript(([lang, role, follows]) => {
     localStorage.setItem('lang', lang)
     localStorage.setItem('role', role)
-  }, [p.lang ?? 'en', p.role ?? 'sell'])
+    if (follows) localStorage.setItem('follow', follows)
+  }, [p.lang ?? 'en', p.role ?? 'sell', p.follows && seenBefore(p.follows)])
   const page = await context.newPage()
   await page.clock.setFixedTime(new Date(`${asOf}T12:00:00+05:30`))
   await page.goto(`http://127.0.0.1:${server.address().port}/${p.at}`)

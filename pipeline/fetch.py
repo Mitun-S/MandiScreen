@@ -16,6 +16,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import requests
 
@@ -37,7 +38,7 @@ NAME_DAYS = ["12/12/2026", "10/12/2026", "15/10/2026", "10/08/2026", "10/06/2026
 
 lock = threading.Lock()
 stats = {"ok": 0, "failed": 0, "rows": 0}
-errors = {}
+errors: dict[str, Any] = {}
 
 
 def read_key():
@@ -120,7 +121,7 @@ class Store:
     def __init__(self, state):
         self.dir = RAW / re.sub(r"\W+", "-", state.lower())
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.done = {}
+        self.done: dict[str, Any] = {}
         for p in self.lines("pages.jsonl"):
             self.done.setdefault(p["q"], []).append(p)
 
@@ -148,7 +149,8 @@ def market_names(api, pool, state, store):
     cache = store.dir / "names.json"
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
-    names, problems = {}, 0
+    names: dict[str, Any] = {}
+    problems = 0
     for spelling in STATES[state]:
         for day in NAME_DAYS:
             total, rows = api.get(0, sort=("Market", "asc"), State=spelling, Arrival_Date=day)
@@ -201,7 +203,7 @@ def main():
             store = Store(state)
             names = market_names(api, pool, state, store)
             # Markets seen on the most days first, with all names of one market together, so full histories arrive early.
-            seen = {}
+            seen: dict[str, set[str]] = {}
             for n, info in names.items():
                 seen.setdefault(plain(n), set()).update(info["days"])
             order = sorted(names, key=lambda n: (-len(seen[plain(n)]), plain(n), n))

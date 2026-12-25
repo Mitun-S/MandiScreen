@@ -45,7 +45,8 @@ class Limiter:
 
     def __init__(self) -> None:
         self.lock = threading.Lock()
-        self.minute, self.counts = 0, {}
+        self.minute = 0
+        self.counts: dict[tuple[str, str], int] = {}
         self.hour, self.salt = 0, ""
 
     def left(self, kind: str, who: str, now: float) -> int:

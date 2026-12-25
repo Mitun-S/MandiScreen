@@ -67,6 +67,11 @@ export function unlisted(rows: Row[], state: string, places: Set<string>): strin
   return [...new Set(names)].sort()
 }
 
+/** The newest day the feed has for a market it names, so a name with only old rows is not taken for a market that reports. */
+export function lastDay(rows: Row[], name: string): string {
+  return rows.filter((r) => r.market?.trim() === name).map((r) => String(r.arrival_date).split('/').reverse().join('-')).sort().at(-1) ?? ''
+}
+
 async function rowsFor(key: string, state: string, commodity: string): Promise<Row[]> {
   const rows: Row[] = []
   for (let offset = 0; ; offset += PAGE) {
@@ -117,7 +122,7 @@ async function main() {
         }
         result.rows += rows.length
         const extra = unlisted(rows, state, new Set(markets.map((m) => m.place)))
-        if (extra.length) result.unlisted[`${state} ${crop}`] = extra
+        if (extra.length) result.unlisted[`${state} ${crop}`] = extra.map((n) => `${n} (${lastDay(rows, n)})`)
         for (const m of markets) {
           const p = newest(rows, m, commodity)
           if (p) result.markets[m.id] = p

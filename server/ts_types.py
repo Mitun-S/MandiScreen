@@ -35,7 +35,7 @@ def ts(schema: dict[str, Any]) -> str:
         return f"({inner})[]" if "|" in inner else f"{inner}[]"
     if kind == "object":
         return f"Record<string, {ts(schema['additionalProperties'])}>"
-    return PLAIN[kind]
+    return PLAIN[str(kind)]
 
 
 def render() -> str:

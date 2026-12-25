@@ -89,7 +89,7 @@ def git_sha() -> str:
 def _save(fig: Any, name: str) -> str:
     FIG.mkdir(exist_ok=True)
     fig.tight_layout()
-    fig.savefig(FIG / f"{name}.svg")
+    fig.savefig(FIG / f"{name}.svg", bbox_inches="tight")
     fig.clf()
     plt.close(fig)
     return f"fig/{name}.svg"
@@ -185,11 +185,25 @@ def best_k_ari(ev: dict[str, Any]) -> Any:
     return f"{fmt(row['ari_vs_labels'])} / {fmt(row['nmi_vs_labels'])} (k={best})" if row else None
 
 
+def register(status: dict[str, Any], ev: dict[str, Any], crops: dict[str, Any], audit: dict[str, Any]) -> list[list[str]]:
+    """The flaw register. Its {numbers} come from the result files, so a retraining cannot leave an old one behind."""
+    share = lambda v: f"{100 * v:.0f}%"  # noqa: E731
+    span = lambda e: f"{100 * e['v']:.1f}% ({100 * e['lo']:.1f}-{100 * e['hi']:.1f}%)"  # noqa: E731
+    test = lambda crop: crops[crop]["locked_holdout_2025_2026"]["ensemble_calibrated"]  # noqa: E731
+    slice_ = ev["real_world"]["enam_slice"]["all_crops"]
+    now = {"fpr": f"{100 * ev['real_world']['holdout_real_fpr']:.1f}%", "carrot_f1": f"{test('carrot')['macro_f1']:.2f}", "potato_f1": f"{test('potato')['macro_f1']:.2f}",
+           "potato_rings": share(test("potato")["critical_recall"]), "enam_rows": audit["enam_join"]["matched_markets"], "enam_on": span(slice_["listed_on_enam"]),
+           "enam_off": span(slice_["not_listed"]), "ring1": share(min(v["deployed_recall"] for v in ev["leave_one_ring_type_out"].values() if isinstance(v, dict))),
+           **{f"ring{n}": share(next(v["deployed_recall"] for k, v in ev["unseen_pattern_suite"].items() if k.startswith(f"ring{n}"))) for n in (5, 6, 7)}}
+    return [[ident, flaw, phase, state.format(**now)] for ident, flaw, phase, state in status["flaws"]]
+
+
 # ---------------------------------------------------------------- document
 def build() -> Path:
     ev = load("eval_report.json")
     mc = load("artifacts/reports/multicrop_eval_report.json")
     audit = load("data/data_audit.json")
+    checked = load("web/public/data/validation.json")["crossCheck"]
     manifest = load("artifacts/eval_manifest.json")
     registry = load("artifacts/dataset_registry.json")
     gates = load("artifacts/gates.json")
@@ -200,7 +214,6 @@ def build() -> Path:
     today = dt.date.today().isoformat()
     crops_mc = pick(mc, "crops", {}) or {}
 
-    measured = f"MEASURED @ {sha}"
     parts: list[str] = []
     add = parts.append
 
@@ -217,7 +230,7 @@ def build() -> Path:
 
     # ---- cover
     n_flaws = len(status.get("flaws", []))
-    n_fixed = sum(1 for f in status.get("flaws", []) if f[3] in ("FIXED", "REPORTED"))
+    n_fixed = sum(f[3].startswith(("FIXED", "REPORTED")) for f in status.get("flaws", []))
     add(f"""#align(center)[
 #v(2.2cm)
 #text(size: 26pt, weight: "bold")[MandiScreen v4]
@@ -237,23 +250,25 @@ def build() -> Path:
 ]
 #v(1.2cm)
 #block(fill: luma(245), inset: 10pt, radius: 3pt)[
-*Integrity rule.* Every number below is read from a report file produced by the pipeline at the commit shown in the
-footer. A metric that has not been run prints as #badge("NOT RUN", "{BAD}") with its target. Badges:
-#badge("MEASURED", "{GOOD}") produced by code at this commit · #badge("TARGET", "{MUTED}") acceptance gate, not yet met or not yet run ·
+*Integrity rule.* Every number below is read from a result file in the repository when this PDF is built; the
+appendix names the commit that trained the models. A metric that has not been run prints as #badge("NOT RUN", "{BAD}") with its target. Badges:
+#badge("MEASURED", "{GOOD}") read from a result file · #badge("TARGET", "{MUTED}") acceptance gate, not yet met or not yet run ·
 #badge("N/A", "{MUTED}") mathematically inapplicable, with a reason. Collusion has no public ground truth in India; metrics on
 injected (synthetic) patterns are labelled as such and never presented as real-world accuracy.
 ]
-#outline(depth: 1, indent: 1em)
+#v(14pt)
+#text(size: 12pt, weight: "bold")[Contents]
+#outline(title: none, depth: 1, indent: 1em)
 """)
 
     # ---- 1 reality check
     add("= Executive reality check\n")
     add("""What the previous IDE session claimed versus what the repository contained, verified file by file before this
 plan was written. The register below is the contract for the whole programme; its status column updates on every build.\n""")
-    add(table(["ID", "Flaw (verified)", "Phase", "Status"], [f for f in status.get("flaws", [])], "(auto, 1fr, auto, auto)"))
+    add(table(["ID", "Flaw (verified)", "Phase", "Status"], register(status, ev, crops_mc, audit), "(auto, 1fr, auto, 1.5fr)"))
     add("""== Lessons carried forward
 - A phase is not done while its files are untracked or untested. The previous session wrote the backend and five UI
-  components and reported success while they were never committed and the app still read static JSON.
+  components and reported success while they were never committed and the app still read static JSON. The useful parts were later rebuilt with tests.
 - Synthetic-label metrics measure how well the model finds patterns we planted. They are reported separately from
   real-world checks (documented events, false alarms on real markets, named failure cases).
 - Reports stay short and factual; every claim points at a file.
@@ -271,9 +286,9 @@ Industrial Organization). MandiScreen applies those screens to daily Agmarknet p
 
 #table(columns: (auto, 1fr, 1fr), inset: 4pt, stroke: 0.4pt + luma(200),
  [*User*], [*Question answered*], [*Action enabled*],
- [Farmer selling], [Is today's price at my mandi normal, and is a nearby market better after transport?], [Sell, wait, or travel; record the price actually offered.],
+ [Farmer selling], [Is today's price at my mandi normal, and is a nearby market better after transport?], [Sell, wait, or travel; follow the market and be told when its price jumps.],
  [Kirana / vendor buying], [Where is my weekly basket cheapest after transport, and should I stock up?], [Buy plan for onion, tomato, potato, carrot.],
- [APMC official / researcher], [Which wholesale markets show screen fingerprints worth a closer look?], [Ranked watch list with SHAP reasons and a PDF case file.],
+ [APMC official / researcher], [Which wholesale markets show screen fingerprints worth a closer look?], [Ranked watch list with SHAP reasons and a PDF report, with a case for each flagged market.],
 )
 
 *Scope.* A screen is a reason to look, not proof of wrongdoing. Farmers' markets (Uzhavar Sandhai) have no auction,
@@ -292,8 +307,8 @@ controls instead.
             return f"{r['bytes'] / 1024:,.0f} KB" if r.get("bytes") else "-"
 
         add(table(["Dataset", "Licence", "Size", "Status", "Consumed by", "sha256"],
-                  [[r.get("id"), r.get("licence"), size(r), r.get("status", "-"), ", ".join(r.get("consumers", [])), (r.get("sha256") or "-")[:12]] for r in reg_rows],
-                  "(auto, auto, auto, auto, 1fr, auto)"))
+                  [[r.get("id"), r.get("licence"), size(r), r.get("status", "-"), ", ".join(c.rsplit("/", 1)[-1] for c in r.get("consumers", [])), (r.get("sha256") or "-")[:12]] for r in reg_rows],
+                  "(1.55fr, 1.3fr, auto, auto, 1.3fr, auto)"))
     else:
         add(table(["Dataset", "Licence / source", "Key count (from data_audit.json)"], [
             ["Agmarknet daily prices (data.gov.in API)", "Government Open Data Licence India", f"onion daily rows {fmt(counts.get('onion_daily_rows'))}"],
@@ -312,35 +327,36 @@ controls instead.
                   [[c.get("crop"), c.get("state"), c.get("markets"), c.get("wholesale"), c.get("farmers"), c.get("judged"), c.get("total_rows"), c.get("status")] for c in cov]))
     qg = pick(audit, "quality_guards", {}) or {}
     add("== Quality guards\n")
-    add(table(["Guard", "Count"], [[k, v if not isinstance(v, list) else len(v)] for k, v in qg.items()], "(1fr, auto)"))
-    add(f"Cross-check of Agmarknet against state boards: same price on {fmt(pick(audit, 'arrivals_join.cross_check_same_rate'))} of {fmt(pick(audit, 'arrivals_join.cross_check_compared'))} market-days.\n")
+    add(table(["Guard", "Count"], [[k.replace("_", " "), v if not isinstance(v, list) else len(v)] for k, v in qg.items() if not k.endswith("_count")], "(1fr, auto)"))
+    add(f"Cross-check of Agmarknet against state boards: same price on {100 * checked['same']:.1f}% of {fmt(checked['compared'])} onion market-days.\n")
 
     # ---- 4 architecture
     add("= Four-layer architecture\n")
     add(f"""#align(center)[#grid(columns: 4, gutter: 6pt,
-  ..(("L1 · UI and client", "React 19 + Vite PWA · ECharts · MapLibre · service worker + IndexedDB offline · 7 languages"),
-     ("L2 · API and database", "Litestar on Granian · msgspec types · RFC 7807 errors · DuckDB (analytics) + SQLite WAL (writes)"),
-     ("L3 · Core engine", "Causal Huber-Imhof screens · LightGBM + ExtraTrees + logistic · calibration · conformal threshold · SHAP · ONNX"),
+  ..(("L1 · UI and client", "React 19 + Vite PWA · hand-written SVG charts and map · service worker for offline use · 7 languages"),
+     ("L2 · API and database", "Litestar on Granian · msgspec types · RFC 9457 errors · DuckDB (analytics) + SQLite WAL (writes)"),
+     ("L3 · Core engine", "Causal Huber-Imhof screens · LightGBM + ExtraTrees + logistic · calibration · conformal limits per state · SHAP"),
      ("L4 · Agent, cloud, ops", "Case agent with verifier gate · storage/secret/scheduler adapters (local, Azure, AWS) · CI · federated simulation"))
   .map(((h, b)) => box(width: 100%, height: 3.4cm, fill: rgb("{ACCENT}").lighten(88%), stroke: 0.5pt + rgb("{ACCENT}"), inset: 6pt, radius: 3pt)[#text(weight: "bold", size: 8.5pt)[#h] \\ #text(size: 7.5pt)[#b]]))
 ]
 """)
     add(table(["Layer", "Component", "Choice", "Why not the Layer-1 default"], [
         ["L1", "Client", "React 19 + Vite PWA (existing, 7 languages kept)", "A rewrite would discard tested i18n; offline cache covers rural networks"],
-        ["L1", "Visuals", "ECharts (PR curve, reliability, SHAP), MapLibre vector map", "Hand-drawn SVG cannot cluster 1,200+ markets"],
+        ["L1", "Visuals", "Hand-written SVG charts and map", "Chart and map libraries were planned first; without them the app stays small, works offline and needs no map server"],
         ["L2", "API", "Litestar + Granian, msgspec structs", "Typed schemas let Schemathesis fuzz every route"],
         ["L2", "Analytics DB", "DuckDB over Parquet snapshots", "Window queries over 12 years of daily panels in milliseconds"],
-        ["L2", "Transactional DB", "SQLite WAL with CHECK and UNIQUE constraints", "Crash-safe writes for feedback, offers, alerts, audit"],
-        ["L3", "Model", "Ensemble + calibration + conformal abstention, exported to ONNX", "CPU-only, deterministic, explainable"],
+        ["L2", "Transactional DB", "SQLite WAL with CHECK and UNIQUE constraints", "Crash-safe writes for votes, followed markets and the review log"],
+        ["L3", "Model", "Ensemble + calibration + conformal abstention; saved without pickle, checked by sha256", "CPU-only, deterministic, explainable. The LightGBM part is also exported to ONNX as a check; the server does not use it"],
         ["L4", "Agent", "Detector, proposer, verifier, human escalation", "No free-form LLM decisions; numbers verified against data"],
-        ["L4", "Cloud", "Render live; adapters for Azure and AWS", "Zero lock-in; INR 0 default"],
+        ["L4", "Cloud", "Free Hugging Face static site, renewed by GitHub Actions; the server runs in Docker; adapters for Azure and AWS", "Free hosting without a card allows no server, so the public site is plain files"],
     ], "(auto, auto, 1fr, 1fr)"))
     add("""== Database schema (SQLite WAL, transactional)
-#raw(block: true, lang: "sql", "feedback(id, market_id, useful CHECK(useful IN (0,1)), client_hash, idempotency_key UNIQUE, created_at)
-offers(id, market_id, crop, offered_price CHECK(offered_price > 0), board_price, client_hash, idempotency_key UNIQUE, created_at)
-alert_subscriptions(id, market_id, crop, direction, threshold_pct, endpoint_hash UNIQUE(market_id, endpoint_hash), created_at)
-ingestion_runs(id, started_at, finished_at, source, rows_in, rows_upserted, status, error)
-audit_log(id, at, actor_hash, action, target, detail)")
+#raw(block: true, lang: "sql", "votes(day, useful, market)                       -- the answer, with nothing about the person
+seen(key PRIMARY KEY, day)                       -- one vote per person, market and day: a salted hash, deleted after two days
+salts(day PRIMARY KEY, salt)
+alert_subscriptions(id PRIMARY KEY, market, endpoint, endpoint_hash, told, created_at, UNIQUE(market, endpoint_hash))
+push_key(id PRIMARY KEY CHECK(id = 1), pem)
+audit_log(id PRIMARY KEY, at, actor_hash, action, target, detail)")
 DuckDB holds read-only analytics tables (market panels, features, scores, SHAP) rebuilt by `pipeline/db.py`.
 """)
 
@@ -403,15 +419,15 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
         ["Tomato Macro-F1 / Potato Macro-F1", "as above", "Multi-crop transfer", f"{fmt(pick(tom, 'locked_holdout_2025_2026.ensemble_calibrated.macro_f1'))} / {fmt(pick(pot, 'locked_holdout_2025_2026.ensemble_calibrated.macro_f1'))}", ">= 0.85 / >= 0.75"],
         ["ONNX parity", "max |p_py - p_onnx|", "Export correctness", m("system_benchmarks.onnx.max_abs_diff"), "< 1e-4"],
         ["Inference latency", "ms per block (Python)", "Cost and speed", m("system_benchmarks.python_inference_ms_per_item"), "< 5 ms"],
-        ["API /screen p95", "hyperfine / load test", "User-visible speed", pick(bench, "screen_p95_ms"), "< 150 ms"],
-        ["Peak RAM", "tracemalloc while scoring 500 windows", "Fits free tier", m("system_benchmarks.tracemalloc_peak_mb"), "< 512 MB serve"],
-        ["Cost per 1,000 requests", "hosting cost / requests", "Affordability", pick(bench, "inr_per_1000_requests"), "INR 0 on free tier"],
+        ["API /screen p95", bench.get("screen_p95_is", "load test"), "User-visible speed", pick(bench, "screen_p95_ms"), "< 150 ms"],
+        ["Server memory, MB", "highest during the load test", "Fits a small machine", pick(bench, "server_peak_mb"), "< 512"],
+        ["Cost per 1,000 requests", "hosting cost / requests", "Affordability", pick(bench, "inr_per_1000_requests"), "0 (free plan)"],
     ]
     out_rows = []
     for name, formula, why, val, target in rows:
-        prov = measured if (val is not None and val != "NOT RUN / NOT RUN") and "NOT RUN" not in str(fmt(val)) else "TARGET · NOT RUN"
+        prov = "MEASURED" if (val is not None and val != "NOT RUN / NOT RUN") and "NOT RUN" not in str(fmt(val)) else "TARGET · NOT RUN"
         out_rows.append([name, formula, why, fmt(val), target, prov])
-    add(table(["Metric", "Formula", "Why it matters", "Current", "Target", "Provenance"], out_rows, "(auto, auto, 1fr, auto, auto, auto)", "7pt"))
+    add(table(["Metric", "Formula", "Why it matters", "Current", "Target", "Provenance"], out_rows, "(1.2fr, 1.2fr, 1.3fr, auto, auto, auto)", "7pt"))
     add("Metrics computed on injected patterns are marked in their table titles. Silhouette and ARI are diagnostic: low values mean screen space does not split cleanly into two regimes, which is expected because collusion is rare and varied.\n")
 
     # ---- 7 results
@@ -549,48 +565,49 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     # ---- 8 agentic + pillars
     add("= Agentic capabilities and production evaluation pillars\n")
     add(table(["Capability", "How MandiScreen practises it", "Evidence in repo"], [
-        ["Model selection", "Deterministic screens and gradient boosting for decisions; ONNX for serving; a small LLM only for optional prose", "MODEL_CARD section, latency and accuracy versus baselines"],
-        ["Context engineering", "Agent sees a compact JSON (market, peers, top SHAP, guards) capped at 800 tokens", "backend/agent/context.py + token-cap test"],
-        ["Tool calling", "Allowlisted typed tools: get_market, get_peers, get_shap, render_dossier", "Injection tests return 422"],
-        ["Orchestration", "Detector, proposer, verifier, human escalation; max 2 retries; transitions logged", "backend/agent/ state machine"],
+        ["Model selection", "Deterministic screens and gradient boosting for decisions; an LLM only for optional wording, off by default", "docs/MODEL_CARD.md, pipeline/agent.py"],
+        ["Context engineering", "The agent sees compact facts of one market, capped at 800 tokens", "pipeline/agent.py, tests/test_agent.py"],
+        ["Tool calling", "Only five read-only tools: get_market, get_peers, get_reasons, get_history, get_supply", "tests/test_agent.py"],
+        ["Orchestration", "Facts, proposal, check of every number, hand-over to a person; at most 2 retries; each step logged", "pipeline/agent.py, server/reviews.py"],
         ["Evaluation", "Grouped and time splits, locked holdout, bootstrap CIs, unseen patterns, real events", "eval_report.json + artifacts/eval_manifest.json"],
     ], "(auto, 1fr, 1fr)"))
     add(table(["Pillar", "Check", "Pass evidence"], [
-        ["Correctness", "Determinism hash, leakage tests, ONNX parity, unseen-pattern suite", "pytest green, identical prediction hash on rerun"],
-        ["Security", "No secrets in git, parameterised SQL, no pickle, rate limits, idempotency keys, CORS", "gitleaks clean, negative tests"],
-        ["Performance", "p50/p95 latency, RAM peak, DuckDB query time", "artifacts/benchmarks.json"],
-        ["Reliability", "Offline PWA, RFC 7807 on bad input, circuit breaker on ingest, ABSTAIN band", "Schemathesis zero 5xx, Playwright offline test"],
-        ["Cost", "INR 0 local and free tier; LLM optional with token cap", "cost line in benchmarks"],
-        ["Maintainability", "Layered folders, typed contracts, lockfile, one-command setup", "fresh-clone timing, ARCHITECTURE.md"],
+        ["Correctness", "Same predictions on a second run, leakage tests, unseen-pattern suite", "tests/, artifacts/eval_manifest.json"],
+        ["Security", "No secrets in git, parameterised SQL, no pickle, limits per person, one vote a day, JSON only", "gitleaks over every commit in CI, tests/test_api.py"],
+        ["Performance", "Middle and 95th percentile, memory, database time", "artifacts/benchmarks.json"],
+        ["Reliability", "Works offline, RFC 9457 errors, the last good site stays when a refresh fails, abstains when unsure", "API fuzzing and browser tests in CI, artifacts/gates.json"],
+        ["Cost", "Free hosting; the optional LLM is off", "artifacts/benchmarks.json"],
+        ["Maintainability", "Typed code and API, pinned packages, one file to start", "mypy and ruff in CI, START_APP.bat, docs/ARCHITECTURE.md"],
     ], "(auto, 1fr, 1fr)"))
+    if bench:
+        add("== Speed under load\n")
+        names = {"market": "One market", "explain": "Why this answer", "screen": "Check your own prices"}
+        add(table(["Request", "People at once", "Middle, ms", "95th percentile, ms", "Per second"],
+                  [[names[n], people, r["p50_ms"], r["p95_ms"], r["per_second"]] for n, by in bench["routes"].items() for people, r in by.items()], "(1fr, auto, auto, auto, auto)"))
+        add(f"{bench['requests_each']} requests each, one server process, asked from the same computer, so an internet connection adds its own delay and the askers share the processor. {esc(bench['machine'])}. "
+            f"Ready in {bench['ready_seconds']} s; highest memory {bench['server_peak_mb']:.0f} MB; middle time of a database question over the whole onion history {bench['duckdb_query_ms']} ms. {esc(bench['cost_is'])}\n")
+    add("== Release gates\n")
     if gates:
-        add("== Anti-MandiScreen gates\n")
-        add(table(["Gate", "Test", "Result"], [[g.get("id"), g.get("test"), g.get("result")] for g in gates.get("gates", [])], "(auto, 1fr, auto)"))
+        add(table(["Gate", "Test", "Result", "Evidence"], [[g["id"], g["test"], g["result"], g["evidence"]] for g in gates["gates"]], "(auto, 1fr, auto, 1.6fr)"))
+        add(f"Run by `deploy/gates.py` on commit {gates['git'][:7]}. Still open: {esc(gates['open'])}.\n")
     else:
-        add(table(["Gate", "Test", "Result"], [
-            ["G1 Offline kill", "Wi-Fi off: core views load from cache", "NOT RUN"],
-            ["G2 Cold start", "Clean Docker boot with no missing env", "NOT RUN"],
-            ["G3 Replay abuse", "Submit 5 times fast: one row", "NOT RUN"],
-            ["G4 Corrupt input", "Bad series / NaN: RFC 7807, no crash", "NOT RUN"],
-            ["G5 Repro manifest", "eval_manifest ties SHA + seed + splits", "NOT RUN"],
-            ["G6 Honest scope", "Licences and 'not proof' notice visible", "NOT RUN"],
-        ], "(auto, 1fr, auto)"))
+        add("NOT RUN. `python deploy/gates.py` runs all six.\n")
 
     # ---- 9 domains
     add("= Domain coverage\n")
     add(table(["Domain", "Layer", "What MandiScreen does", "Where"], [
-        ["Full-stack web", "L1-L2", "Typed API serving a PWA; same origin; offline cache", "backend/, web/"],
+        ["Full-stack web", "L1-L2", "Typed API serving a PWA; same origin; offline cache", "server/, web/"],
         ["Data engineering", "L2", "Idempotent ingestion, DuckDB + Parquet, dataset registry with hashes", "pipeline/db.py, pipeline/datasets.py"],
-        ["AI / ML", "L3", "Ensemble, calibration, conformal threshold, SHAP, ONNX", "pipeline/train_eval.py"],
+        ["AI / ML", "L3", "Ensemble, calibration, conformal limits, SHAP", "pipeline/train_eval.py"],
         ["Time-series econometrics", "L3", "Variance screens, persistent-level residuals, event windows", "pipeline/features.py"],
         ["Unsupervised learning", "L3", "IsolationForest, KMeans/GMM sweep, HDBSCAN", "pipeline/train_eval.py"],
         ["MLOps", "L4", "Seeded runs, eval manifest, experiment tracking, model hashes", "artifacts/runs.jsonl, pipeline/runs.py"],
         ["Federated learning", "L4", "Simulation of federated averaging on real prices split by state: five states, four for carrot (no user-sent prices exist yet)", "pipeline/fl_sim.py"],
         ["Agentic AI", "L4", "Bounded case agent with verifier gate", "pipeline/agent.py"],
-        ["GIS", "L1", "Vector map, distance-based transport comparison", "web/src/VectorMap.tsx"],
+        ["GIS", "L1", "SVG map, cheapest nearby market after transport", "web/src/MapPage.tsx"],
         ["Cloud / DevOps", "L4", "Hugging Face static site live; Azure (Blob, Key Vault, Functions) and AWS (S3, SSM, Lambda) adapters, tested against stand-ins only; Docker; CI", "server/cloud.py, deploy/"],
-        ["Security", "L2-L4", "Secret hygiene, input validation, rate limiting, no pickle", "backend/"],
-        ["Testing / QA", "all", "pytest, Hypothesis, Schemathesis, Playwright, load test", "tests/"],
+        ["Security", "L2-L4", "Secret scan, input checks, limits per person, no pickle", "server/guard.py, CI"],
+        ["Testing / QA", "all", "pytest, Hypothesis, Schemathesis, Playwright, load test, gates", "tests/"],
         ["Accessibility / i18n", "L1", "7 Indian languages, keyboard and screen-reader labels", "web/src/i18n/"],
     ], "(auto, auto, 1fr, auto)"))
     if flr:
@@ -601,17 +618,19 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     # ---- 10 roadmap
     add("= Roadmap, risks and limitations\n")
     add(table(["Phase", "Scope", "Status"], [[k, v["name"], v["status"]] for k, v in status.get("phases", {}).items()], "(auto, 1fr, auto)"))
-    add("""== Blocked on the owner
-- A personal data.gov.in API key (`DATA_GOV_KEY`) for the daily live refresh; without it the app serves the last snapshot and says so.
-- The official eNAM mandi list for the eNAM versus non-eNAM comparison. On 2026-12-20 the eNAM site's own list endpoints returned HTTP 500 and its directory PDF 404, so it cannot be downloaded automatically.
-- Azure or AWS accounts only if a real cloud mirror is wanted; adapters are tested with mocks.
-- The command to deploy to Render.
+    add("""== Waiting for the owner
+- A licence for MandiScreen's own code.
+- A native speaker's check of the six translations.
+- Cloudflare's two secrets, if the free site should collect votes. Until then only the server version can.
+- An Azure or AWS account, if a real cloud copy is wanted; the adapters are tested against stand-ins only.
 
 == Limitations and ethics
 - No public ground truth for mandi collusion exists; detection metrics come from injected patterns.
 - Low prices can come from quality, variety, glut or transport; guards and peer comparisons reduce but do not remove this.
 - The tool never names anyone as guilty; it ranks markets for a closer look and explains why.
-- Translations were checked by back-translation, not yet by native speakers.
+- The translations were written with AI and are not yet checked by native speakers.
+- Markets that stopped reporting to the government feed, and most of Andhra Pradesh's potato and carrot, cannot be shown: there is no newer official price.
+- With one kind of ring left out of training, the worst case is found far less often than the target (see the metrics table).
 """)
     if manifest:
         add("= Appendix: reproducibility manifest\n")

@@ -54,6 +54,7 @@ def facts() -> Facts:
         "judged": {c: sum(x["judged"] for (k, _), x in cells.items() if k == c) for c in CROPS},
         "feed": {"onion": sum(s["rows"] for s in read(REPORTS_DIR / "onion_history.json")["states"].values()),
                  **{c: read(REPORTS_DIR / "crop_history.json")[c]["raw_rows"] for c in CROPS[1:]}},
+        "bench": read(ROOT / "artifacts" / "benchmarks.json"), "gates": read(ROOT / "artifacts" / "gates.json")["gates"],
         "inputs": len(read(MODEL_DIR / "onion" / "stack.json")["feat_cols"]),
     }
 
@@ -178,6 +179,9 @@ def readme_rules(f: Facts) -> list[tuple[str, list[str]]]:
         (r"new shapes of ring: (\d+%) and (\d+%) found", [pct(unseen["ring5"]["deployed_recall"]), pct(unseen["ring7"]["deployed_recall"])]),
         (r"missed in (\d+) of the (\d+) places tested", [str(len(f["over"])), str(sum(len(r[c]["real_world"]["holdout_real_fpr_by_state_ci"]) for c in CROPS))]),
         (r"same price sent again is now flagged (\d+%) of the time", [pct(o["locked_holdout_2025_2026"]["pattern_breakdown"]["resent"]["ai_flag_rate"])]),
+        (r"(\d+) of 6 release gates passed", [str(sum(g["result"] == "PASS" for g in f["gates"]))]),
+        (r"95 of 100 price checks took (\d+) ms or less, with 10 people at once", [f"{f['bench']['screen_p95_ms']:.0f}"]),
+        (r"With 50 people at once it is (\d+) ms", [f"{f['bench']['routes']['screen']['50']['p95_ms']:.0f}"]),
         (r"takes ([\d.]+) ms", [f"{o['system_benchmarks']['python_inference_ms_per_item']:.2f}"]),
         (r"(\d+) of (\d+) onion price series are too short", [str(live["onion"] - judged["onion"]), str(live["onion"])]),
         (r"\| \*\*All\*\* \| \*\*(\d+ / \d+)\*\* \| \*\*(\d+ / \d+)\*\* \| \*\*(\d+ / \d+)\*\* \| \*\*(\d+ / \d+)\*\* \|", [f"{live[c]} / {judged[c]}" for c in CROPS]),

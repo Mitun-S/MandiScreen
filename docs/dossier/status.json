@@ -30,7 +30,7 @@
     },
     "P7": {
       "name": "CI, benchmarks, gates, release",
-      "status": "PLANNED"
+      "status": "DONE"
     }
   },
   "flaws": [
@@ -50,13 +50,13 @@
       "F3",
       "Weak generalization to unseen ring shapes (leave-one-ring-type-out)",
       "P3",
-      "PARTIAL (a limit, not a bug: never-seen families ring5 97% and ring7 96%; ring6 38%, not blind; with copy-discount rings left out of training only 13% are found. Raising it honestly needs field-checked cases from the Phase 4 feedback loop, or a rule screen that also raises false flags; planned in docs/PHASE4_PLAN.md)"
+      "PARTIAL (a limit, not a bug: never-seen families ring5 {ring5} and ring7 {ring7}; ring6 {ring6}, not blind; with copy-discount rings left out of training only {ring1} are found. A rule that would raise it was measured in Stage 3 and stays off on the owner's decision; an honest gain needs field-checked cases)"
     ],
     [
       "F4",
       "Threshold drift: real-market false-positive rate rises from OOF to holdout",
       "P3",
-      "FIXED (per-state conformal limits; holdout real FPR 10.7% -> 5.6%)"
+      "FIXED (per-state conformal limits; {fpr} of untouched 2025-2026 stretches are flagged, against 10.7% before)"
     ],
     [
       "F5",
@@ -80,7 +80,7 @@
       "F8",
       "Potato weak; carrot only state aggregate",
       "P3",
-      "FIXED (cold-storage season control, per-state analysis, thin-state abstention, full 2001-2026 history; carrot now a market-level model, Macro-F1 0.86). Potato remains the weakest crop: Macro-F1 0.68 -> 0.72, rings found 54% -> 59%"
+      "FIXED (cold-storage season control, per-state analysis, thin-state abstention, full 2001-2026 history; carrot now a market-level model, Macro-F1 {carrot_f1}). Potato remains the weakest crop: Macro-F1 {potato_f1}, {potato_rings} of planted rings found"
     ],
     [
       "F9",
@@ -92,13 +92,13 @@
       "F10",
       "eNAM status never joined",
       "P2",
-      "FIXED (Ministry of Agriculture eNAM lists from data.gov.in via pipeline/enam.py: 44 Telangana and 12 Andhra Pradesh markets named (Sept 2016), per-state counts as of 31 Oct 2024; 52 market rows marked, unlisted markets stay unknown, never 'not on eNAM'; enam.gov.in itself still answers every address with one fallback page)"
+      "FIXED (Ministry of Agriculture eNAM lists from data.gov.in via pipeline/enam.py: 44 Telangana and 12 Andhra Pradesh markets named (Sept 2016), per-state counts as of 31 Oct 2024; {enam_rows} market rows marked, unlisted markets stay unknown, never 'not on eNAM'; enam.gov.in itself still answers every address with one fallback page)"
     ],
     [
       "F11",
       "API loads model bundles with pickle",
       "P4",
-      "FIXED in models (pickle-free saved stack); API switch in P4"
+      "FIXED (saved models without pickle, checked by sha256 before the server starts)"
     ],
     [
       "F12",
@@ -140,7 +140,7 @@
       "F18",
       "CI covers 7 files; no type check, secret scan, API fuzz or E2E",
       "P7",
-      "PARTIAL (CI runs the whole pytest suite and lints all Python; type check, secret scan, API fuzz and E2E come in P7)"
+      "FIXED (four parallel CI jobs: Python tests with API fuzzing, the app in a real browser, type check with lint and a secret scan of every commit, and the Docker image)"
     ],
     [
       "F19",
@@ -224,7 +224,7 @@
       "F32",
       "No real-event backtest beyond Kurnool; no eNAM slice",
       "P2/P3",
-      "FIXED (real-world flag rates by policy period, supply gluts/shortfalls and heavy rain; Kurnool 2021; eNAM slice on 2025-2026 prices: listed 2.6% (0-5.2%) vs other 0.5% (0-1.2%), ranges overlap, small numbers)"
+      "FIXED (real-world flag rates by policy period, supply gluts/shortfalls and heavy rain; Kurnool 2021, which is still missed; eNAM slice on 2025-2026 prices: listed {enam_on} vs other {enam_off}, ranges overlap, small numbers)"
     ],
     [
       "F33",
@@ -236,7 +236,7 @@
       "F34",
       "Installer not built",
       "P7",
-      "OPEN"
+      "FIXED (INSTALL_MANDISCREEN.bat puts the online app on the Desktop, START_APP.bat runs it on the computer; both tried on Windows 11)"
     ],
     [
       "F35",

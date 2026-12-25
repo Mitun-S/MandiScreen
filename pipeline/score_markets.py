@@ -102,7 +102,8 @@ def score_blocks(stack: Stack, blocks: dict[str, list[dict[str, Any]]], meta: pd
         gap = float(vec["raw_gap_level"])
         flag, guards = flag_of(band, bool(repeated[-1]), gap, ["variety_mismatch"] if ident in mismatch else [])
         limits = stack.limits["by_state"].get(cur["state"], stack.limits["pooled"])
-        top = sorted(({"feature": c, "value": round(float(vec[c]), 4), "shap": round(float(contrib[i]), 4)} for i, c in enumerate(cols)), key=lambda d: -abs(d["shap"]))[:8]
+        ranked: list[dict[str, Any]] = [{"feature": c, "value": round(float(vec[c]), 4), "shap": round(float(contrib[i]), 4)} for i, c in enumerate(cols)]
+        top = sorted(ranked, key=lambda d: -abs(d["shap"]))[:8]
         out[ident] = {
             "id": ident, "state": cur["state"], "block_from": cur["start_iso"], "block_to": cur["end_iso"],
             "risk_prob": round(float(parts["cal"][-1]), 4), "risk_score_100": int(np.clip(round(float(parts["cal"][-1]) * 100), 0, 100)),

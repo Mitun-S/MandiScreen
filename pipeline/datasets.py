@@ -123,7 +123,7 @@ def sha256(path: Path) -> str:
 def count_rows(path: Path) -> int | None:
     name = path.name.lower()
     if name.endswith(".parquet"):
-        return int(duckdb.sql(f"SELECT count(*) FROM read_parquet('{path.as_posix()}')").fetchall()[0][0])
+        return int(duckdb.execute(f"SELECT count(*) FROM read_parquet('{path.as_posix()}')").fetchall()[0][0])
     if name.endswith(".csv.gz"):
         with gzip.open(path, "rt", encoding="utf-8", errors="replace") as f:
             return max(sum(1 for _ in f) - 1, 0)
@@ -143,7 +143,7 @@ def date_range(spec: str | None) -> str | None:
     p = ROOT / rel
     if not p.exists():
         return None
-    lo, hi = duckdb.sql(f"SELECT min({col}), max({col}) FROM read_parquet('{p.as_posix()}')").fetchall()[0]
+    lo, hi = duckdb.execute(f"SELECT min({col}), max({col}) FROM read_parquet('{p.as_posix()}')").fetchall()[0]
     return f"{str(lo)[:10]} to {str(hi)[:10]}"
 
 

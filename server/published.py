@@ -10,11 +10,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from server.schema import Crop
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))  # names, features, stack and verdict are shared with the pipeline
 
 DIST = Path(os.environ.get("SITE_DIST", ROOT / "web" / "dist"))
-PAGES = {"onion": "index.json", "tomato": "crops/tomato.json", "potato": "crops/potato.json", "carrot": "crops/carrot.json"}
+PAGES: dict[Crop, str] = {"onion": "index.json", "tomato": "crops/tomato.json", "potato": "crops/potato.json", "carrot": "crops/carrot.json"}
 FEED_STATE = {"KL": "Keralam"}  # the feed's own name for a state, where it differs from ours
 
 
@@ -29,9 +31,9 @@ def data_folder(dist: Path = DIST) -> Path:
 class Published:
     def __init__(self, folder: Path) -> None:
         self.folder = folder
-        self.pages: dict[str, dict[str, Any]] = {c: read(folder / p) for c, p in PAGES.items() if (folder / p).exists()}
+        self.pages: dict[Crop, dict[str, Any]] = {c: read(folder / p) for c, p in PAGES.items() if (folder / p).exists()}
         self.markets: dict[str, dict[str, Any]] = {}  # the published market by id, exactly as in the file
-        self.crop_of: dict[str, str] = {}
+        self.crop_of: dict[str, Crop] = {}
         self.feed_state: dict[str, str] = {}
         self.stopped: dict[str, dict[str, Any]] = {}
         for crop, page in self.pages.items():

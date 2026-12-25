@@ -39,5 +39,15 @@ readme:
   .\.venv\Scripts\python.exe pipeline/readme_numbers.py
   node docs/screenshots.mjs
 
+deck:
+  .\.venv\Scripts\python.exe docs/deck.py
+
+dossier:
+  .\.venv\Scripts\python.exe docs/dossier/build.py
+
+check:
+  .\.venv\Scripts\ruff.exe check pipeline server deploy tests docs tools
+  .\.venv\Scripts\mypy.exe server pipeline
+
 build-web:
   cd web && npm run build
