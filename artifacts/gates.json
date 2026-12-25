@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-25T08:24:02+00:00",
- "git": "c31ea783e2b779dc945d5bd136a61207cacbe02a",
+ "run_at": "2026-12-25T08:45:08+00:00",
+ "git": "5c8c4985c25ad498b0f73fa8513fe8a5f9fe54a4",
  "open": "The licence of MandiScreen's own code is not chosen yet",
  "gates": [
   {
@@ -13,7 +13,7 @@
    "id": "G2 Cold start",
    "test": "The Docker image starts with no setting at all",
    "result": "PASS",
-   "evidence": "runs as user 1000, ready in 1.8 s, 1373 markets, 4 models checked; no setting given, read-only disk (deploy/check_image.py)"
+   "evidence": "runs as user 1000, ready in 1.7 s, 1373 markets, 4 models checked; no setting given, read-only disk (deploy/check_image.py)"
   },
   {
    "id": "G3 Replay",

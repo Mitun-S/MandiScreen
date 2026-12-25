@@ -168,7 +168,7 @@ From the first slide deck (13 December 2026) and the [engineering dossier](docs/
 | Dossier: opens with the connection off | **Met** in Chrome, with the server switched off | `tests/app.browser.mjs` |
 | Dossier: vector map and chart libraries | **Changed**: hand-written charts and map, so the app stays small | `web/src/` |
 | Dossier: typed API server, rate limits, one vote per person and day, Docker image under 600 MB | **Met**, but it runs on your own computer only: free hosting without a card allows no server, so the public site has none | `tests/test_api.py`, `deploy/check_image.py` |
-| Dossier: API speed under load, under 150 ms | **Met** for small groups: 95 of 100 price checks took 114 ms or less, with 10 people at once. With 50 people at once it is 529 ms, over the target. Measured on a GitHub machine, without internet delay | `artifacts/benchmarks.json` |
+| Dossier: API speed under load, under 150 ms | **Met** for small groups: 95 of 100 price checks took 112 ms or less, with 10 people at once. With 50 people at once it is 508 ms, over the target. Measured on a GitHub machine, without internet delay | `artifacts/benchmarks.json` |
 | Dossier: six release gates | **Met**: 6 of 6 release gates passed: offline, clean start, repeats, bad input, reproducible, honest scope | `artifacts/gates.json` |
 | Dossier: alerts when a market changes | **Met**: follow markets on your phone, no account needed. Notifications need the server, so the public site has none | `web/src/Follow.tsx`, `server/push.py` |
 | Dossier: a case agent that hands over to a person | **Met**: fixed steps, every number checked against the data, and a person decides. Text written by an AI is optional and off | `pipeline/agent.py` |

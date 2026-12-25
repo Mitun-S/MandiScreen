@@ -203,7 +203,8 @@ def build() -> Path:
     ev = load("eval_report.json")
     mc = load("artifacts/reports/multicrop_eval_report.json")
     audit = load("data/data_audit.json")
-    checked = load("web/public/data/validation.json")["crossCheck"]
+    today_checks = load("web/public/data/validation.json")  # what the app and the README show, newer than the copies in the training report
+    checked = today_checks["crossCheck"]
     manifest = load("artifacts/eval_manifest.json")
     registry = load("artifacts/dataset_registry.json")
     gates = load("artifacts/gates.json")
@@ -504,7 +505,7 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     add("== Real-world checks (no synthetic labels)\n")
     rw = pick(ev, "real_world", {}) or {}
     k = pick(ev, "kurnool_2021_real_world_test", {}) or {}
-    rwrows = [["Kurnool APMC, Aug 2021 (documented allegation)", f"peak probability {fmt(k.get('peak_prob_around_claim'))}, flagged {fmt(k.get('any_flagged_around_claim'))}"]]
+    rwrows = [["Kurnool APMC, Aug 2021 (documented allegation)", f"trained without Andhra Pradesh; highest probability of the stretches around the date {fmt(k.get('peak_prob_around_claim'))}, flagged {fmt(k.get('any_flagged_around_claim'))}"]]
     for name, e in (rw.get("flag_rate_by_policy_regime") or {}).items():
         rwrows.append([f"Policy period: {name}", f"flag rate {fmt(e.get('v'))} ({fmt(e.get('lo'))} to {fmt(e.get('hi'))}) on {e.get('blocks')} untouched blocks"])
     for name, e in (rw.get("flag_rate_in_shocks") or {}).items():
@@ -532,9 +533,10 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
     srows = []
     for crop in ("tomato", "potato", "carrot"):
         ea = pick(crops_mc, f"{crop}.error_analysis", {}) or {}
-        for st, v in sorted((ea.get("by_state") or {}).items()):
+        thin = ea.get("thin_states_abstained") or []
+        for st, v in sorted((k, v) for k, v in (ea.get("by_state") or {}).items() if k not in thin):
             srows.append([crop, st, v.get("train_markets"), fmt(v.get("critical_recall"))])
-        for st in ea.get("thin_states_abstained") or []:
+        for st in thin:
             srows.append([crop, st, "too few", "abstains"])
     if srows:
         add("Rings found by state on the locked holdout; a state with too few wholesale markets for its own limit abstains.\n")
@@ -552,8 +554,7 @@ markets; a per-state split-conformal threshold with an abstain band replaces a s
                   "(auto, auto, auto, auto, auto, 1fr)", "7pt"))
         add("Each state was paged by date; the first and last day of every page were dropped and fetched again on their own, so row counts equal the feed's own total. Models train on 2014-2024 and are tested on locked 2025-2026 blocks.\n")
     add("== Non-ML checks\n")
-    b = pick(ev, "non_ml_verified_checks.boards", {}) or {}
-    nx = pick(ev, "non_ml_verified_checks.next_sell_or_wait.low", {}) or {}
+    b, nx = today_checks["boards"], today_checks["next"]["low"]
     add(table(["Check", "Result"], [
         ["Farmers' market board freshness", f"right {fmt(pick(b, 'right.v'))} (95 % CI {fmt(pick(b, 'right.lo'))} to {fmt(pick(b, 'right.hi'))}) over {b.get('episodes')} episodes"],
         ["Sell or wait (low-price days)", f"{nx.get('better')} of {nx.get('n')} cases were higher 3-10 days later; median {fmt(nx.get('median'))} %; ordinary-day rate {fmt(nx.get('ordinary'))}"],
