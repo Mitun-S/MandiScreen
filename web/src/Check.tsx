@@ -49,7 +49,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
   const m = live ?? start
   const trip = chosen?.role === role ? chosen.trip : usualTrip(m.kind, role)
   const series = useFor(m.id, getSeries)
-  const newer = useFor(m.id, getLive).value
+  const newer = useFor(lost.value?.id ?? m.id, getLive).value
   const names = useNames()(m)
   const where = useWhere()
   useEffect(() => {
@@ -69,7 +69,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
         <Finder index={index} crop={crop} current={lost.value ?? m} />
       </section>
       <YourMarkets />
-      {id && !live && !lost.done ? <p className="wait" role="status" /> : lost.value ? <Gone market={lost.value} all={index.markets} /> : <>
+      {id && !live && !lost.done ? <p className="wait" role="status" /> : lost.value ? <Gone market={lost.value} all={index.markets} now={newer} /> : <>
 
       <section className="market">
         <div>

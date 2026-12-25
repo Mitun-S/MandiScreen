@@ -1,4 +1,4 @@
-import { kilo, nearestLive, spotOf, type Market, type Stopped } from './data'
+import { kilo, nearestLive, spotOf, type LivePrice, type Market, type Stopped } from './data'
 import { Icon } from './Icon'
 import { useWords } from './i18n'
 import { useNames, useWhere } from './sentences'
@@ -21,12 +21,14 @@ export function NearestList({ found }: { found: { market: Market; km: number }[]
   )
 }
 
-/** A market that no longer sends prices: when it stopped, its last price, and where to look instead. No verdict, no "today". */
-export function Gone({ market: m, all }: { market: Stopped; all: Market[] }) {
+/** A market without a verdict because its price history has ended: its last price, and where to look instead.
+ *  Some of them are still in the government's list of today's prices (now); then that price is shown, and nobody is told it stopped. */
+export function Gone({ market: m, all, now }: { market: Stopped; all: Market[]; now?: LivePrice | null }) {
   const { t, day } = useWords()
   const names = useNames()(m)
   const where = useWhere()
   const spot = spotOf(m)
+  const today = now?.price != null && now.date && now.date > m.date ? { price: now.price, date: now.date } : null
   const found = spot ? nearestLive(spot, all, m.onion) : []
   return (
     <>
@@ -37,8 +39,15 @@ export function Gone({ market: m, all }: { market: Stopped; all: Market[] }) {
         </div>
       </section>
       <section className="panel gone">
-        <p className="stale"><Icon name="weak" />{t('gone.title')}</p>
-        <p>{t('gone.last', { price: t('price.kilo', { price: kilo(m.price) }), date: day(m.date) })}</p>
+        <p className="stale"><Icon name="weak" />{t(today ? 'gone.today' : 'gone.title')}</p>
+        {today ? (
+          <>
+            <p>{t('gone.now', { price: t('price.kilo', { price: kilo(today.price) }), date: day(today.date) })}</p>
+            <p className="soft">{t('gone.why', { date: day(m.date) })}</p>
+          </>
+        ) : (
+          <p>{t('gone.last', { price: t('price.kilo', { price: kilo(m.price) }), date: day(m.date) })}</p>
+        )}
         {found.length > 0 && (
           <>
             <h3>{t('gone.near')}</h3>

@@ -23,7 +23,7 @@ const PAGE = 1000
 const BUDGET_MS = 240_000 // Render allows far longer builds; data.gov.in can take 30 s or more per answer
 const AT_ONCE = 4 // requests in flight together, to stay polite to the feed
 
-export type Market = { id: string; place: string; state: string; name: string; price: number; onion?: string }
+export type Market = { id: string; place: string; state: string; name: string; price: number; onion?: string; stopped?: boolean }
 export type Row = { state?: string; market?: string; commodity?: string; variety?: string; arrival_date?: string; modal_price?: string }
 type Price = { price: number; date: string }
 
@@ -35,7 +35,10 @@ export function published() {
   for (const [crop, file] of [['onion', 'index.json'], ['tomato', 'crops/tomato.json'], ['potato', 'crops/potato.json'], ['carrot', 'crops/carrot.json']]) {
     if (!existsSync(new URL(file, DATA))) continue
     const doc = read(file)
-    out.push({ crop, markets: doc.markets, states: new Map(doc.states.map((s: { id: string; name: string }) => [s.id, s.name])) })
+    // The feed of today's prices still names some markets whose price history has ended (data/stopped), so they are asked for too.
+    const old = `stopped/${crop}.json`
+    const stopped = existsSync(new URL(old, DATA)) ? read(old).markets.map((m: Market) => ({ ...m, stopped: true })) : []
+    out.push({ crop, markets: [...doc.markets, ...stopped], states: new Map(doc.states.map((s: { id: string; name: string }) => [s.id, s.name])) })
   }
   return out
 }
@@ -45,7 +48,8 @@ export function belongs(row: Row, m: Market, commodity: string): number | null {
   if (!Number.isFinite(price) || row.commodity !== commodity) return null
   if (`${m.state.toLowerCase()}-${marketKey(String(row.market ?? ''), m.state)}` !== m.place) return null
   if (commodity === 'Onion' && m.state === 'KL' && (row.variety === 'Small') !== (m.onion === 'small')) return null
-  return m.price / 2 < price && price < m.price * 2 ? price : null
+  const most = m.stopped ? 4 : 2 // an old price may be months away from today's, but not ten times
+  return m.price / most < price && price < m.price * most ? price : null
 }
 
 export function newest(rows: Row[], m: Market, commodity: string): Price | null {
@@ -61,7 +65,7 @@ export function newest(rows: Row[], m: Market, commodity: string): Price | null 
   return { price: Math.round(prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2), date: day }
 }
 
-/** Markets the feed names that our pages do not list, so a new market is noticed instead of dropped in silence. */
+/** Markets the feed names that our pages do not know, live or stopped, so a new market is noticed instead of dropped in silence. */
 export function unlisted(rows: Row[], state: string, places: Set<string>): string[] {
   const names = rows.filter((r) => r.market && !places.has(`${state.toLowerCase()}-${marketKey(r.market, state)}`)).map((r) => r.market!.trim())
   return [...new Set(names)].sort()

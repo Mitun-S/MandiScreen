@@ -143,6 +143,24 @@ describe('languages', { concurrency: 2 }, () => {
     })
 })
 
+describe('a market whose price history has ended', () => {
+  const shown = async (today) => {
+    const { context, page } = await open('phone')
+    await context.route('**/data/today.json', (r) => r.fulfill({ json: { markets: today } }))
+    await go(page, '#/market/tn-mecheri', '.gone')
+    await page.waitForTimeout(300)
+    const text = await page.innerText('.gone')
+    await context.close()
+    return text
+  }
+  test('says it stopped when no list has a price', async () => assert.match(await shown({}), /stopped reporting/))
+  test('shows the price of today, and no verdict, when the daily list has one', async () => {
+    const text = await shown({ 'tn-mecheri': { price: 4000, date: '2099-01-02' } })
+    assert.match(text, /₹40 per kilo.*2 Jan 2099/)
+    assert.doesNotMatch(text, /stopped reporting/)
+  })
+})
+
 describe('without a mouse', () => {
   test('find a market, read the chart, use the map', async () => {
     const { context, page } = await open('desktop')

@@ -41,6 +41,14 @@ test('a market the feed names and we do not list is reported, under its current 
   assert.deepEqual(unlisted([row(1, '20/12/2026', 'Mulabagilu')], 'KA', places), [], 'Mulabagilu is Mulbagal')
 })
 
+test('a market whose history has ended is still asked for, and its old price is only a loose guide', () => {
+  const gone = tomatoes.markets.find((m) => m.stopped)
+  assert.ok(gone && kadur && !kadur.stopped)
+  const now = (times) => newest([row(gone.price * times, '20/12/2026', gone.place.slice(3))], { ...gone }, 'Tomato')
+  assert.deepEqual(now(3), { price: Math.round(gone.price * 3), date: '2026-12-20' })
+  assert.equal(now(10), null, 'ten times the old price is a typing error')
+})
+
 test('the key is read from the build environment only, never written into the site', () => {
   const src = readFileSync(new URL('../web/scripts/today.ts', import.meta.url), 'utf8')
   assert.match(src, /process\.env\.DATA_GOV_KEY/)

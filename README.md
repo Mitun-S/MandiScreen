@@ -194,7 +194,7 @@ Markets that sent a price in the last 30 days / markets with a verdict. The app 
 | Maharashtra | 91 / 64 | 46 / 31 | 36 / 23 | 33 / 21 |
 | **All** | **395 / 340** | **378 / 344** | **309 / 277** | **291 / 267** |
 
-A market that sells big and small onions counts once for each. Tamil Nadu has farmers' markets only, so its verdicts come from the board check. Andhra Pradesh is nearly empty in the government feed itself; there the app shows the nearest markets across the border. Other official sources were tried and could not be used ([why](docs/DATA_DOWNLOAD_GUIDE.md)). Markets silent for more than 30 days leave the lists, but searching still finds them and says when they stopped.
+A market that sells big and small onions counts once for each. Tamil Nadu has farmers' markets only, so its verdicts come from the board check. Andhra Pradesh is nearly empty in the government feed itself; there the app shows the nearest markets across the border. Other official sources were tried and could not be used ([why](docs/DATA_DOWNLOAD_GUIDE.md)). Markets silent for more than 30 days leave the lists, but searching still finds them and says when they stopped. A few of them are still in the government's list of today's prices but not in its price history; for those the site shows today's price, without a verdict.
 
 ## Run it yourself
 
