@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { goTogether, inHand, kmBetween, lowestPrice, NO_EXTRAS, ROAD, roadKm, TRUCK_BAGS, vehicle, worth } from '../web/src/trip.ts'
+import { goTogether, inHand, kmBetween, lowestPrice, NO_EXTRAS, ODD, oddPrice, ROAD, roadKm, TRUCK_BAGS, vehicle, worth } from '../web/src/trip.ts'
 
 const trip = (x) => ({ bags: 10, perKm: 25, ...NO_EXTRAS, ...x })
-const stop = (name, price, km, t) => ({ market: name, price, date: '2026-12-26', km, hand: inHand(price, km, t), floor: lowestPrice(km, t) })
+const stop = (name, price, km, t) => ({ market: name, price, date: '2026-12-26', km, hand: inHand(price, km, t), floor: lowestPrice(km, t), odd: false })
 
 test('10 bags at ₹1,200, 40 km away: the sale less the vehicle there and back', () => {
   assert.equal(inHand(1200, 40, trip()), 10 * 1200 - 2 * 40 * 25)
@@ -90,6 +90,26 @@ test('over many loads and prices: a shared trip is always worth it, and one bag 
         assert.ok(shared(x.total - 1) - alone < worth(alone) + 1)
       }
   assert.ok(tried > 10, `only ${tried} cases`)
+})
+
+test('a price too good to be true is not what the advice rests on', () => {
+  // Kalyan, December 2026: 4,900 sent again sixteen times, neighbours at 1,600, usually 25% above them.
+  const kalyan = { price: 4900, near: 1600, usualGapPct: 25, flag: 'repeat' }
+  assert.equal(oddPrice(kalyan, 4900, 'sell'), true)
+  assert.equal(oddPrice({ ...kalyan, flag: 'normal' }, 4900, 'sell'), true, 'also without the repeat mark: 2.45 times its usual place')
+  assert.equal(oddPrice(kalyan, 2200, 'sell'), false, 'a new, likely price clears it')
+  const plain = { price: 1500, near: 1000, usualGapPct: null, flag: 'normal' }
+  assert.equal(oddPrice(plain, 1500, 'sell'), false)
+  assert.equal(oddPrice(plain, 1501, 'sell'), true)
+  assert.equal(oddPrice(plain, 600, 'sell'), false, 'a low price does not lure a seller')
+  assert.equal(oddPrice(plain, 600, 'buy'), true, 'but it does lure a buyer')
+  assert.equal(oddPrice({ price: 1500, near: null, flag: 'normal' }, 9000, 'sell'), false, 'no neighbours: nothing to compare with')
+  const t = trip({ bags: 2 })
+  const near = stop('near', 1200, 0, t)
+  assert.equal(goTogether([near, { ...stop('far', 2600, 90, t), odd: true }], t), null, 'no truck is shared for it')
+  const past = JSON.parse(readFileSync(new URL('../artifacts/odd_prices.json', import.meta.url), 'utf8'))
+  assert.equal(past.limit, ODD)
+  assert.ok(past.odd.fell > 5 * past.ordinary.fell, 'such prices really vanish more often')
 })
 
 test('road distance: a straight line made longer by what we measured between our markets', () => {

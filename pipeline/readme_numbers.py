@@ -55,6 +55,7 @@ def facts() -> Facts:
         "feed": {"onion": sum(s["rows"] for s in read(REPORTS_DIR / "onion_history.json")["states"].values()),
                  **{c: read(REPORTS_DIR / "crop_history.json")[c]["raw_rows"] for c in CROPS[1:]}},
         "bench": read(ROOT / "artifacts" / "benchmarks.json"), "gates": read(ROOT / "artifacts" / "gates.json")["gates"],
+        "odd": read(ROOT / "artifacts" / "odd_prices.json"),
         "road": read(ROOT / "artifacts" / "road_factor.json"),
         "inputs": len(read(MODEL_DIR / "onion" / "stack.json")["feat_cols"]),
     }
@@ -164,6 +165,8 @@ def readme_rules(f: Facts) -> list[tuple[str, list[str]]]:
         (r"holds ([\d,]+) onion, ([\d,]+) tomato, ([\d,]+) potato and ([\d,]+) carrot reports", [f"{f['feed'][c]:,}" for c in CROPS]),
         (r"([\d,]+) spellings became ([\d,]+) onion markets", [f"{tot['names']:,}", f"{tot['markets'] + tot['stopped']:,}"]),
         (r"([\d,]+) impossible rows were removed", [f"{tot['rejected']:,}"]),
+        (r"On ([\d,]+) past reports such a price fell by a fifth or more at the next report in (\d+%) of cases, against (\d+%) for ordinary prices",
+         [f"{f['odd']['all']:,}", pct(f["odd"]["odd"]["fell"]), pct(f["odd"]["ordinary"]["fell"])]),
         (r"On ([\d,]+) pairs of our markets the road was ([\d.]+) times as long", [f"{f['road']['pairs']:,}", f"{f['road']['median']:.2f}"]),
         (r"in Kerala the road was ([\d.]+) times as long", [f"{f['road']['byState']['KL']:.2f}"]),
         (r"reads (\d+) measurements", [str(f["inputs"])]),

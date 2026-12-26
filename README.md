@@ -119,6 +119,8 @@ flowchart TB
 
 **The sum behind "in hand":** price × load − commission − (loading + weighing) × bags − 2 × distance × cost per km − other costs. Growing costs are not in it.
 
+**Unusual prices:** a price more than 1.5 times above a market's usual place among its neighbours is listed last, with a warning, and never called best. On 116,060 past reports such a price fell by a fifth or more at the next report in 44% of cases, against 4% for ordinary prices. The same goes for a price that is only sent again.
+
 **Distance:** roads are longer than a straight line. On 922 pairs of our markets the road was 1.25 times as long (middle value, OpenStreetMap), so the app multiplies by that. It is an estimate: in Kerala the road was 1.37 times as long.
 
 MandiScreen covers wholesale markets (191 for onion), where buyers bid, and farmers' markets (185 for onion), where officials [post a price each morning](https://agritech.tnau.ac.in/agricultural_marketing/agrimark_Farmers%20market.html). More in [architecture](docs/ARCHITECTURE.md) and [data format](docs/data-format.md).

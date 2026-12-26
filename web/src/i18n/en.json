@@ -373,6 +373,7 @@
   "take.only": "Only transport is counted so far: add what you pay for loading, weighing and commission.",
   "take.best": "Best now: {market}. You take home about {price}.",
   "take.loss": "Every trip loses money at these prices. Call the market before you load.",
+  "take.doubt": "Unusual price. Call before you go.",
   "take.empty": "Type how many bags you have.",
   "take.none": "No market you can reach has a price from the last 7 days.",
   "take.hand": "{price} in hand",

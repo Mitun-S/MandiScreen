@@ -38,14 +38,29 @@ export function lowestPrice(km: number, t: Trip): number | null {
   return ((vehicle(km, t) + t.other) / t.bags + t.loading + t.weighing) / kept
 }
 
-export type Stop<M> = { market: M; price: number; date: string; km: number; hand: number; floor: number | null }
+/** Past prices this many times above a market's usual place were mostly gone at the next report far more often (pipeline/odd_prices.py). */
+export const ODD = 1.5
+type Known = { price: number; near?: number | null; usualGapPct?: number | null; flag: string }
+/**
+ * A price nobody should travel for without a call: the same one sent again and again, or far better than this market's
+ * usual place among its neighbours. For a seller that is far too high, for a buyer far too low.
+ */
+export function oddPrice(m: Known, price: number, role: 'sell' | 'buy') {
+  if ((m.flag === 'repeat' || m.flag === 'stale') && price === m.price) return true
+  if (!m.near) return false
+  const times = price / (m.near * (1 + (m.usualGapPct ?? 0) / 100))
+  return role === 'sell' ? times > ODD : times < 1 / ODD
+}
+
+export type Stop<M> = { market: M; price: number; date: string; km: number; hand: number; floor: number | null; /** see oddPrice */ odd: boolean }
 export type Shared<M> = { stop: Stop<M>; /** everybody's bags together */ total: number; /** the seller's own part of the vehicle, in rupees */ part: number; hand: number; more: number }
 
 /**
  * The smallest shared load at which a better-paying market leaves the seller clearly more than their best trip alone (worth).
- * The vehicle is shared by bags; every other cost stays the seller's own. null when alone is best, or one truck is not enough.
+ * Odd prices are left out. The vehicle is shared by bags; every other cost stays the seller's own. null when alone is best, or one truck is not enough.
  */
-export function goTogether<M>(stops: Stop<M>[], t: Trip): Shared<M> | null {
+export function goTogether<M>(all: Stop<M>[], t: Trip): Shared<M> | null {
+  const stops = all.filter((s) => !s.odd)
   if (!stops.length || t.bags <= 0) return null
   const alone = Math.max(0, ...stops.map((s) => s.hand)) // staying at home leaves zero
   let best: Shared<M> | null = null

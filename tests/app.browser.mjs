@@ -157,9 +157,12 @@ describe('opening page', () => {
     assert.ok(Math.abs(money(await own.locator('b').innerText()) - (before - 25 * 4 - before * 0.005 - 70)) <= 1, 'every cost is taken off once')
     // The list is sorted by money in hand, best first, and the box above names the first one.
     await page.locator('.take .all').click()
-    const hands = await page.locator('.stops li b').evaluateAll((all) => all.map((b) => (b.classList.contains('loss') ? -1 : 1) * Number(b.textContent.replace(/[^\d]/g, ''))))
+    const hands = await page.locator('.stops li:not(:has(small.odd)) b').evaluateAll((all) => all.map((b) => (b.classList.contains('loss') ? -1 : 1) * Number(b.textContent.replace(/[^\d]/g, ''))))
     assert.deepEqual(hands, [...hands].sort((a, b) => b - a))
     assert.ok((await page.innerText('.take-best')).includes(await page.locator('.stops li a').first().innerText()))
+    // Unusual prices are listed too, after all the others and with a warning.
+    const odd = await page.locator('.stops li').evaluateAll((all) => all.map((li) => Boolean(li.querySelector('small.odd'))))
+    assert.deepEqual(odd, [...odd].sort((a, b) => a - b))
     // Emptying the only cost left must not fold the box away under the seller's thumb.
     for (const i of [0, 1, 2, 3]) await extras.nth(i).fill('')
     assert.ok(await extras.nth(0).isVisible())

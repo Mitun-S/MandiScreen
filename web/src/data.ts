@@ -1,6 +1,6 @@
 import { agedToday, daysBetween, indiaToday } from './age'
 import type { LivePrice as ApiLivePrice, Market as ApiMarket } from './api-types'
-import { inHand, kmBetween, lowestPrice, NO_EXTRAS, roadKm, vehicle, type Spot, type Stop, type Trip } from './trip'
+import { inHand, kmBetween, lowestPrice, NO_EXTRAS, oddPrice, roadKm, vehicle, type Spot, type Stop, type Trip } from './trip'
 
 export { kmBetween, type Spot, type Trip }
 
@@ -281,6 +281,7 @@ export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip
       const diff = (m.price - from.price) * (role === 'sell' ? 1 : -1)
       if (!there || diff <= 0 || m.place === from.place || m.kind !== from.kind || m.onion !== from.onion || m.daysOld > FRESH_DAYS) return []
       if (kmBetween(here, there) > REACH_KM[from.kind]) return []
+      if (oddPrice(m, m.price, role)) return []
       const km = roadKm(here, there)
       return [{ market: m, km, gain: diff * trip.bags - vehicle(km, trip), landed: m.price + vehicle(km, trip) / Math.max(trip.bags, 0.01) }]
     })
@@ -289,7 +290,7 @@ export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip
 
 /**
  * Every market a seller can reach, by what the load leaves in hand there. Counted from the seller's own place when it is
- * known, else from the market on screen. today: newer prices from the daily list, where there are any.
+ * known, else from the market on screen. Best first; odd prices come last. today: newer prices from the daily list, where there are any.
  */
 export function sellerStops(from: Market, all: Market[], trip: Trip, origin: Spot | null, today: Record<string, LivePrice>): Stop<Market>[] {
   const here = origin ?? spotOf(from)
@@ -304,9 +305,9 @@ export function sellerStops(from: Market, all: Market[], trip: Trip, origin: Spo
       const sameTown = !origin && m.place === from.place
       if (!sameTown && (!here || !there || kmBetween(here, there) > REACH_KM[from.kind])) return []
       const km = sameTown ? 0 : Math.max(1, roadKm(here!, there!))
-      return [{ market: m, price, date, km, hand: inHand(price, km, trip), floor: lowestPrice(km, trip) }]
+      return [{ market: m, price, date, km, hand: inHand(price, km, trip), floor: lowestPrice(km, trip), odd: oddPrice(m, price, 'sell') }]
     })
-    .sort((a, b) => b.hand - a.hand || a.km - b.km)
+    .sort((a, b) => Number(a.odd) - Number(b.odd) || b.hand - a.hand || a.km - b.km)
 }
 /** Newer prices of all markets at once. A site with its own server is asked one market at a time (livePrice), so there: none. */
 export const newerPrices = async () => ((await serverFeatures()).live ? {} : todaysPrices())

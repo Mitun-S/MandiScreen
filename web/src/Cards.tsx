@@ -149,8 +149,8 @@ function toTakeHome() {
 export function SellCard({ market, stops, home, trip }: { market: Market; stops: Stop<Market>[]; /** in hand at the market on screen */ home: number; trip: Trip }) {
   const { t } = useWords()
   const namesOf = useNames()
-  const better = stops.filter((s) => s.market.id !== market.id && s.hand > Math.max(0, home)).slice(0, 3)
-  const dearer = stops.some((s) => s.market.id !== market.id && s.price > market.price)
+  const better = stops.filter((s) => !s.odd && s.market.id !== market.id && s.hand > Math.max(0, home)).slice(0, 3)
+  const dearer = stops.some((s) => !s.odd && s.market.id !== market.id && s.price > market.price)
   return (
     <Card n={3} question={t('q3')} hint={t('q3.hint')}>
       {better.length > 0 ? (

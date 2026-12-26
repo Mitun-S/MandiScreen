@@ -30,7 +30,7 @@ export function TakeHome({ market, stops, trip, setTrip, origin, setOrigin }: { 
   const [open] = useState(() => EXTRAS.some((k) => trip[k] > 0))
   const [note, setNote] = useState<Key | null>(null)
   const place = namesOf(market).main
-  const best = stops[0]
+  const best = stops.find((s) => !s.odd)
   const top = stops.slice(0, SHOWN)
   const own = stops.find((s) => s.market.id === market.id)
   // The market on screen is always in the list, so the others can be compared with it.
@@ -66,27 +66,28 @@ export function TakeHome({ market, stops, trip, setTrip, origin, setOrigin }: { 
         </div>
       </details>
       <div aria-live="polite">
-        {!best || trip.bags <= 0
-          ? <p>{t(best ? 'take.empty' : 'take.none')}</p>
-          : best.hand > 0
+        {!stops.length || trip.bags <= 0
+          ? <p>{t(stops.length ? 'take.empty' : 'take.none')}</p>
+          : best && best.hand > 0
             ? <p className="take-best"><Icon name="normal" /><span>{t('take.best', { market: namesOf(best.market).main, price: rupees(best.hand) })}</span></p>
-            : <p className="take-best loss"><Icon name="look" /><span>{t('take.loss')}</span></p>}
+            : <p className="take-best loss"><Icon name="look" /><span>{t(stops.some((s) => s.hand > 0) ? 'take.doubt' : 'take.loss')}</span></p>}
       </div>
-      {best && trip.bags > 0 && (
+      {stops.length > 0 && trip.bags > 0 && (
         <ul className="better stops">
           {shown.map((s) => (
             <li key={s.market.id} className={s.market.id === market.id ? 'own' : undefined}>
               <a href={`#/market/${s.market.id}`}>{namesOf(s.market).main}</a>
-              <b className={s.hand > 0 ? undefined : 'loss'}>{s.hand > 0 ? t('take.hand', { price: rupees(s.hand) }) : t('take.lose', { price: rupees(-s.hand) })}</b>
+              <b className={s.hand <= 0 ? 'loss' : s.odd ? 'odd' : undefined}>{s.hand > 0 ? t('take.hand', { price: rupees(s.hand) }) : t('take.lose', { price: rupees(-s.hand) })}</b>
               <p>
                 <span>{t('price.kilo', { price: kilo(s.price) })}, {day(s.date, false)}{s.km > 0 && ` \u00b7 ${t('better.km', { n: s.km })}`}</span>
                 {s.floor != null && s.floor > 0 && <span>{t('take.floor', { price: kilo(s.floor) })}</span>}
               </p>
+              {s.odd && <small className="odd">{t('take.doubt')}</small>}
             </li>
           ))}
         </ul>
       )}
-      {best && trip.bags > 0 && !all && stops.length > shown.length && <button className="button all" onClick={() => setAll(true)}>{t('take.all', { n: stops.length })}</button>}
+      {trip.bags > 0 && !all && stops.length > shown.length && <button className="button all" onClick={() => setAll(true)}>{t('take.all', { n: stops.length })}</button>}
       {together && (
         <div className="next together">
           <b>{t('take.together')}</b>
