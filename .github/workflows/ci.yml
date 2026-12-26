@@ -57,6 +57,13 @@ jobs:
         run: node --test tests/app.browser.mjs
       - name: Open the app on its real server (security headers, PDF report, votes, notifications)
         run: node --test tests/server.browser.mjs
+      - name: Open the app as the free host serves it (gzipped price files)
+        run: |
+          cp -r web/dist packed
+          python deploy/hf_static.py --pack-only packed
+          DIST=packed node --test tests/app.browser.mjs
+      - name: Lighthouse, with the lowest scores allowed
+        run: node tests/lighthouse.mjs packed
 
   code:
     runs-on: ubuntu-latest

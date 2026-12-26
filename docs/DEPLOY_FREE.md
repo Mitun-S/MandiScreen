@@ -12,7 +12,7 @@ data.gov.in where a market has reported one.
 | Memory | GitHub Release `data-latest` (as open or closed as the repository) | The grown price data and the last good pages, carried from run to run, so git does not grow every day. The copies in git are the fallback. |
 | Today's prices | GitHub Actions (or your computer) | `web/scripts/today.ts` asks data.gov.in once per state and crop (6 x 4) with your `DATA_GOV_KEY`, keeps only the markets the site publishes (the same rules as `server/site.py /api/live`) and writes `data/today.json`. The key stays on the build machine. |
 | Build | same | `npm run build` (the app with its saved data for every crop and state). |
-| Host 1 | Hugging Face static Space | `deploy/hf_static.py` uploads only the built site. Free on every account. |
+| Host 1 | Hugging Face static Space | `deploy/hf_static.py` uploads only the built site. Free on every account. It sends files uncompressed, so the script adds gzipped copies of the prices and the code, which the page unpacks; the plain files stay as the fallback. |
 | Host 2 (optional) | Cloudflare Pages | The same build plus `web/functions`: today's price is also asked for live, and votes can be kept in Cloudflare KV. Free plan, no card. |
 | Refresh | GitHub Actions, set for 12:00, 17:00 (light) and 21:00 (full) India time; GitHub often starts up to an hour or more late | `.github/workflows/deploy-free.yml`. A host whose secrets are missing is skipped. |
 

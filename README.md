@@ -240,6 +240,7 @@ python -m pytest -q tests
 node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
 node --test tests/server.browser.mjs     # the same app on its server: PDF, votes, security headers
 node --test tests/app.browser.mjs        # after "npm run build" in web/: every crop, state and language in a real browser, and offline
+python deploy/hf_static.py --pack-only web/dist && node tests/lighthouse.mjs   # Google Lighthouse, on the files as the free host sends them
 ```
 
 **Pictures and numbers on this page:** `node docs/screenshots.mjs` takes the pictures again. `python pipeline/readme_numbers.py` updates the numbers. `python docs/deck.py` builds [the slides](docs/MandiScreen_Deck.pptx) from the same files.

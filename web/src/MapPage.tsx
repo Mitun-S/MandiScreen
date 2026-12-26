@@ -44,7 +44,7 @@ function project(outlines: Outline[], markets: Market[]) {
 
 type SortKey = 'name' | 'price' | 'gapPct' | 'quiet'
 
-export function MapPage({ index, crop, crops, setCrop }: { index: Index; crop: Crop; crops: Crop[]; setCrop: (c: Crop) => void }) {
+export function MapPage({ index, crop, crops, setCrop }: { index: Index; crop: Crop; crops: readonly Crop[]; setCrop: (c: Crop) => void }) {
   const { t, day, lang } = useWords()
   const gapText = useGapText()
   const names = useNames()

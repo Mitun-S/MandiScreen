@@ -2,7 +2,7 @@ import { CROPS, type Crop } from './data'
 import { useWords, type Key } from './i18n'
 
 /** Onion, tomato, potato, carrot: a button for each crop that has prices. */
-export function CropSwitch({ crop, crops, setCrop, plain }: { crop: Crop; crops: Crop[]; setCrop: (c: Crop) => void; plain?: boolean }) {
+export function CropSwitch({ crop, crops, setCrop, plain }: { crop: Crop; crops: readonly Crop[]; setCrop: (c: Crop) => void; plain?: boolean }) {
   const { t } = useWords()
   if (crops.length < 2) return null
   return (

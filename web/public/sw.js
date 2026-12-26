@@ -1,8 +1,11 @@
 // Works without a connection: every page and price file is fetched fresh when possible, and the last copy is kept for offline use.
-// Network first, so nobody ever sees old prices while online. Today's live price (/api/) and the video are never stored.
+// Network first, so nobody ever sees old prices while online. Only code and fonts come from the saved copy at once: their names
+// change whenever they do (vite), so a second visit downloads the prices and little else. Today's live price (/api/) and the video are never stored.
 const CACHE = 'mandiscreen-v2'
 const FOLLOW = 'mandiscreen-follow' // what the reader follows, written by src/Follow.tsx; must outlive new versions
-const FIRST = ['/', '/data/index.json', '/data/crops/available.json', '/data/coverage.json', '/data/validation.json', '/data/example.json', '/data/states.json']
+// On a host with gzipped copies (deploy/hf_static.py) the page asks for those, so those are the ones to keep.
+const Z = new URL(location.href).searchParams.has('packed') ? 'z' : ''
+const FIRST = ['/', ...['index', 'crops/available', 'coverage', 'validation', 'example', 'states'].map((name) => `/data/${name}.json${Z}`)]
 
 const mine = (url) => url.origin === location.origin && !url.pathname.startsWith('/api/') && !url.pathname.endsWith('.mp4')
 
@@ -24,7 +27,7 @@ self.addEventListener('message', (event) => {
 })
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || !mine(new URL(event.request.url))) return
-  event.respondWith(
+  const fresh = () =>
     fetch(event.request)
       .then((reply) => {
         if (reply.ok) {
@@ -33,8 +36,8 @@ self.addEventListener('fetch', (event) => {
         }
         return reply
       })
-      .catch(() => caches.match(event.request, SAVED).then((saved) => saved || (event.request.mode === 'navigate' ? caches.match('/') : Response.error()))),
-  )
+  if (new URL(event.request.url).pathname.startsWith('/assets/')) return event.respondWith(caches.match(event.request, SAVED).then((saved) => saved || fresh()))
+  event.respondWith(fresh().catch(() => caches.match(event.request, SAVED).then((saved) => saved || (event.request.mode === 'navigate' ? caches.match('/') : Response.error()))))
 })
 
 // Notifications. The server sends an empty message; what to say is found here, in the reader's language, so the push service

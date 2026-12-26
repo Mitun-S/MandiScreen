@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { loadFont } from './fonts'
 import { LANGUAGES, wordingFor, WordingContext, type Lang, type Words } from './i18n'
 
 const files = import.meta.glob<Words>(['./i18n/*.json', '!./i18n/en.json'], { import: 'default' })
@@ -31,6 +32,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = shown
+    loadFont(shown)
   }, [shown])
 
   const value = useMemo(() => {

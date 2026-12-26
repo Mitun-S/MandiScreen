@@ -1,12 +1,25 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Check } from './Check'
-import { How } from './How'
-import { MapPage } from './MapPage'
 import { cropOf, CROPS, load, loadIndex, type Crop, type Index, type Role } from './data'
 import { currentId } from './names'
 import { LANGUAGES, useWords, type Key, type Lang } from './i18n'
 
 type Page = 'check' | 'map' | 'how'
+
+// Loaded when opened, so the first price arrives sooner. src/main.tsx fetches both later, for use without a connection.
+const MapPage = lazy(() => import('./MapPage').then((m) => ({ default: m.MapPage })).catch(gone))
+const How = lazy(() => import('./How').then((m) => ({ default: m.How })).catch(gone))
+/** A page left open while a new version is published asks for a file that is gone. One reload gets the new version; if that does not help, say so. */
+function gone() {
+  if (navigator.onLine && sessionStorage.getItem('reloaded') !== import.meta.url) {
+    sessionStorage.setItem('reloaded', import.meta.url)
+    location.reload()
+  }
+  return { default: NotLoaded }
+}
+function NotLoaded() {
+  return <main><p className="wait" role="status">{useWords().t('error.load')}</p></main>
+}
 
 const isCrop = (x: string): x is Crop => (CROPS as readonly string[]).includes(x)
 /** #/tomato, #/map/tomato; onion needs no name. */
@@ -42,7 +55,7 @@ export default function App() {
   const [role, setRole] = useState<Role>(savedRole)
   const [crop, setCrop] = useState<Crop>(() => readRoute().crop ?? 'onion')
   const [indexes, setIndexes] = useState<Partial<Record<Crop, Index | 'failed'>>>({})
-  const [crops, setCrops] = useState<Crop[]>(['onion'])
+  const [crops, setCrops] = useState<readonly Crop[]>(CROPS)
   const [online, setOnline] = useState(navigator.onLine)
 
   useEffect(() => {
@@ -60,7 +73,7 @@ export default function App() {
     addEventListener('online', net)
     addEventListener('offline', net)
     loadIndex('onion').then((i) => setIndexes((x) => ({ ...x, onion: i })), () => setIndexes((x) => ({ ...x, onion: 'failed' })))
-    // Only crops with prices get a button.
+    // Only crops with prices keep their button. All four are there from the start, so the page does not jump.
     load<{ crops: { id: Crop }[] }>('/data/crops/available.json').then((a) => setCrops(['onion', ...a.crops.map((c) => c.id)]), () => {})
     return () => {
       removeEventListener('hashchange', go)
@@ -108,6 +121,7 @@ export default function App() {
         </select>
       </header>
       {!online && <p className="offline" role="status">{t('offline.note')}</p>}
+      <Suspense fallback={<main><p className="wait" role="status" /></main>}>
       {!ready ? (
         <main><p className="wait" role="status">{index === 'failed' && t('error.load')}</p></main>
       ) : route.page === 'map' ? (
@@ -117,6 +131,7 @@ export default function App() {
       ) : (
         <Check key={crop} index={ready} id={route.id} role={role} setRole={pickRole} crop={crop} crops={crops} setCrop={pickCrop('check')} />
       )}
+      </Suspense>
       {ready && (
         <footer className="foot">
           <a href="https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity">{t('foot.source')}</a> · {t('foot.saved', { date: day(ready.asOf) })} · {t('foot.notgov')}

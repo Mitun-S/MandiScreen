@@ -29,6 +29,10 @@ test:
 browser-test:
   node --test tests/app.browser.mjs tests/server.browser.mjs
 
+lighthouse:
+  .\.venv\Scripts\python.exe deploy/hf_static.py --pack-only web/dist
+  node tests/lighthouse.mjs
+
 api-types:
   .\.venv\Scripts\python.exe -m server.ts_types
 

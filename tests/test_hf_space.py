@@ -1,6 +1,7 @@
 """deploy/hf_space.py uploads only the website, from the last commit, on the port the image listens on."""
 from __future__ import annotations
 
+import gzip
 import re
 import subprocess
 import sys
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "deploy"))
 
 import hf_space
+import hf_static
+import pytest
 
 
 def test_space_gets_only_the_website(tmp_path: Path) -> None:
@@ -45,3 +48,29 @@ def test_space_port_and_user_match_the_image(tmp_path: Path) -> None:
     assert "--uid 1000 " in docker and "USER site" in docker, "Hugging Face runs Docker Spaces as user 1000"
     short = re.search(r"^short_description: (.*)$", readme, re.M)
     assert short and len(short.group(1)) <= 60, "Hugging Face limits short_description to 60 characters"
+
+
+def test_the_static_space_gets_gzipped_copies_and_keeps_the_plain_files(tmp_path: Path) -> None:
+    (tmp_path / "data/series").mkdir(parents=True)
+    (tmp_path / "data/crops").mkdir()
+    page = '{"markets": []}'
+    for name in ("index", "crops/tomato", "series/mh-lasalgaon"):
+        (tmp_path / f"data/{name}.json").write_text(page, encoding="utf-8")
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "assets/index-a1.js").write_text("import(`./How-b2.js`);s(import.meta.url)", encoding="utf-8")
+    (tmp_path / "index.html").write_text('<html><head><script type="module" crossorigin src="/assets/index-a1.js"></script></head></html>', encoding="utf-8")
+    assert hf_static.pack(tmp_path) == 3
+    once = (tmp_path / "index.html").read_text(encoding="utf-8")
+    hf_static.pack(tmp_path)
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") == once, "packing twice changes nothing"
+    assert gzip.decompress((tmp_path / "assets/index-a1.jsz").read_bytes()).decode() == "import(`@assets/How-b2.js`);s((location.origin+'/assets/index-a1.js'))"
+    for name in ("index", "crops/tomato"):
+        assert gzip.decompress((tmp_path / f"data/{name}.jsonz").read_bytes()).decode() == (tmp_path / f"data/{name}.json").read_text(encoding="utf-8") == page
+    assert not (tmp_path / "data/series/mh-lasalgaon.jsonz").exists()
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('name="packed"') == 1
+
+
+@pytest.mark.parametrize("code", ["import{a}from'./other.js';a()", "import.meta.env.MODE.toString().length"])
+def test_code_that_would_break_when_unpacked_stops_the_upload(code: str) -> None:
+    with pytest.raises(SystemExit):
+        hf_static.pack_code(code + " " * 30, "/assets/index-a1.js")

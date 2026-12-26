@@ -38,7 +38,7 @@ function recentOf(m: Market, s: Series) {
   return { p: s.p.slice(start, end), n: s.n.slice(start, end) }
 }
 
-export function Check({ index, id, role, setRole, crop, crops, setCrop }: { index: Index; id?: string; role: Role; setRole: (r: Role) => void; crop: Crop; crops: Crop[]; setCrop: (c: Crop) => void }) {
+export function Check({ index, id, role, setRole, crop, crops, setCrop }: { index: Index; id?: string; role: Role; setRole: (r: Role) => void; crop: Crop; crops: readonly Crop[]; setCrop: (c: Crop) => void }) {
   const { t, lang, day } = useWords()
   const [start] = useState(() => storyMarket(index))
   const word = (c: Crop) => (lang === 'en' ? t(`crop.${c}` as Key).toLowerCase() : t(`crop.${c}` as Key))

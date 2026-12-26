@@ -142,14 +142,28 @@ export type Validation = {
 
 const cache = new Map<string, Promise<unknown>>()
 
+/** The free host sends files uncompressed, so deploy/hf_static.py adds gzipped copies there (index.json: index.jsonz) and says so in the page. */
+export const packedHost = () => !!document.querySelector('meta[name=packed]') && 'DecompressionStream' in window
+
+async function readJson<T>(path: string): Promise<T> {
+  // Price lines are small and stay plain files.
+  if (packedHost() && !path.startsWith('/data/series/'))
+    try {
+      const r = await fetch(`${path}z`)
+      if (r.ok && r.body) return (await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()) as T
+    } catch {
+      // The plain file is always there too.
+    }
+  const r = await fetch(path)
+  if (!r.ok) throw new Error(`Could not load ${path}`)
+  return (await r.json()) as T
+}
+
 /** Fetch a JSON file once and reuse it. A failed request is forgotten so it can be retried. */
 export function load<T>(path: string): Promise<T> {
   let hit = cache.get(path) as Promise<T> | undefined
   if (!hit) {
-    hit = fetch(path).then((r) => {
-      if (!r.ok) throw new Error(`Could not load ${path}`)
-      return r.json() as Promise<T>
-    })
+    hit = readJson<T>(path)
     hit.catch(() => cache.delete(path))
     cache.set(path, hit)
   }
@@ -189,13 +203,10 @@ export const apiPath = (f: ServerFeatures, name: string) => (f.api ? `/api/v1/${
 export type LivePrice = { price?: number; date?: string }
 let today: Promise<Record<string, LivePrice>> | null = null
 export const todaysPrices = () =>
-  (today ??= fetch('/data/today.json')
-    .then(async (r) => {
-      if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return {} as Record<string, LivePrice>
-      const d = (await r.json()) as { markets?: Record<string, LivePrice> }
-      return d.markets ?? {}
-    })
-    .catch((): Record<string, LivePrice> => ({})))
+  (today ??= readJson<{ markets?: Record<string, LivePrice> }>('/data/today.json').then(
+    (d) => d.markets ?? {},
+    (): Record<string, LivePrice> => ({}),
+  ))
 
 /** Today's price for one market: from the site's server when it has one switched on, else from the build's file. */
 export const livePrice = async (id: string): Promise<LivePrice> => {

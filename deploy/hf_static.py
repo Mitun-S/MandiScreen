@@ -15,7 +15,9 @@ HUGGING_FACE_ACCESS_TOKEN (environment first, then .env) and is never printed.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -55,12 +57,69 @@ def check_dist(dist: Path) -> str:
     return str(json.loads(today.read_text(encoding="utf-8")).get("note", ""))
 
 
+# Unpacks the app's main code file and starts it. The other code files import that same file by its address, so the page
+# maps the address to the unpacked copy. Older browsers, or a failed download, take the plain file.
+LOADER = """<script>(async () => {
+  const main = '%s'
+  try {
+    if (!HTMLScriptElement.supports?.('importmap')) throw 0
+    const r = await fetch(main + 'z')
+    if (!r.ok) throw 0
+    const code = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()
+    const map = Object.assign(document.createElement('script'), { type: 'importmap' })
+    map.textContent = JSON.stringify({ imports: { [main]: URL.createObjectURL(new Blob([code], { type: 'text/javascript' })), '@assets/': '/assets/' } })
+    document.head.append(map)
+  } catch {}
+  if (document.readyState === 'loading') await new Promise((ok) => addEventListener('DOMContentLoaded', ok))
+  import(main)
+})()</script>"""
+
+
+def pack_code(code: str, address: str) -> str:
+    """The main code file, made to work from an unpacked copy, which has no folder of its own to find other files from."""
+    code = re.sub(r"""import\((["'`])\./""", r"import(\1@assets/", code)
+    code = code.replace("import.meta.resolve", "null").replace("import.meta.url", f"(location.origin+'{address}')")
+    left = re.findall(r"""import\.meta.{20}|(?:from|import)\s*\(?["'`]\.{1,2}/.{20}""", code)
+    if left:
+        sys.exit(f"{address} finds other files in a way pack_code does not know: {left[:3]}")
+    return code
+
+
+def pack(site: Path) -> int:
+    """Static Spaces send every file uncompressed: index.json is 246 KB instead of 37 KB, the code 290 KB instead of 94 KB.
+    So a gzipped copy goes next to each data file (index.jsonz) and the main code file (.jsz), and the page is told to use
+    them (web/src/data.ts, web/public/sw.js, LOADER). The plain files stay, for browsers that cannot unpack and for anyone
+    who reads the data. The one file per market stays plain: they are small, and a second copy of 1,400 files would slow
+    the upload down. Returns how many copies were made."""
+    page = site / "index.html"
+    text = page.read_text(encoding="utf-8")
+    files = [p for p in sorted((site / "data").rglob("*.json")) if "series" not in p.relative_to(site).parts]
+    for p in files:
+        p.with_suffix(".jsonz").write_bytes(gzip.compress(p.read_bytes(), 9, mtime=0))
+    if 'name="packed"' not in text:
+        entry = re.findall(r'<script type="module" crossorigin src="(/assets/[^"]+\.js)"></script>', text)
+        if text.count("<head>") != 1 or len(entry) != 1:
+            sys.exit(f"{page} should have one <head> and one main code file, found {entry}")
+        code = pack_code((site / entry[0].lstrip("/")).read_text(encoding="utf-8"), entry[0])
+        (site / f"{entry[0].lstrip('/')}z").write_bytes(gzip.compress(code.encode(), 9, mtime=0))
+        # Without the font line the browser asks for the letters only after the code has run.
+        head = '<meta name="packed" content="gzip">' + LOADER % entry[0] + '<link rel="preload" href="/data/index.jsonz" as="fetch" crossorigin>'
+        head += "".join(f'<link rel="preload" href="/assets/{p.name}" as="font" type="font/woff2" crossorigin>' for p in (site / "assets").glob("anek-latin-latin-wght-normal-*.woff2"))
+        text = re.sub(r'\s*<script type="module"[^>]*></script>', "", text)
+        page.write_text(text.replace("<head>", "<head>" + head), encoding="utf-8", newline="\n")
+    return len(files) + 1
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dist", default=str(ROOT / "web" / "dist"), help="the built site (default web/dist)")
     ap.add_argument("--space", help="owner/name (default: <your account>/mandiscreen)")
     ap.add_argument("--private", action="store_true", help="keep the Space private (only you can open it)")
+    ap.add_argument("--pack-only", metavar="FOLDER", help="only add the gzipped copies to this built folder, upload nothing (for the tests)")
     a = ap.parse_args()
+    if a.pack_only:
+        print(f"packed {pack(Path(a.pack_only))} files")
+        return
 
     dist = Path(a.dist).resolve()
     today = check_dist(dist)
@@ -76,6 +135,7 @@ def main() -> None:
         site = Path(tmp) / "site"
         shutil.copytree(dist, site)
         (site / "README.md").write_text(README.format(commit=commit, today=today), encoding="utf-8", newline="\n")
+        pack(site)
         files = sum(1 for p in site.rglob("*") if p.is_file())
         # delete_patterns="*" mirrors the build: files gone from it leave the Space too (.gitattributes stays).
         api.upload_folder(repo_id=space, repo_type="space", folder_path=site, delete_patterns="*",

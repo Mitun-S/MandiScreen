@@ -2,8 +2,9 @@
 // languages, keyboard only, and with the server switched off.
 //   node --test tests/app.browser.mjs            tests web/dist (run "npm run build" in web/ first)
 //   DIST=some/folder node --test tests/app.browser.mjs
+// The public site has gzipped copies of its data: python deploy/hf_static.py --pack-only web/dist, then the same test again.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { after, before, describe, test } from 'node:test'
 import { serve as serveFolder, start, stop } from './browser.mjs'
@@ -80,6 +81,49 @@ describe('every crop and state', { concurrency: 2 }, () => {
 })
 
 describe('opening page', () => {
+  test('a page file that is gone (a new version was published) means one reload, then a message, never an empty page', async () => {
+    const { context, page } = await open('phone')
+    await context.route('**/assets/MapPage-*', (r) => r.fulfill({ status: 404 }))
+    let loads = 0
+    page.on('request', (r) => r.isNavigationRequest() && loads++)
+    await go(page, '#/map', '.wait:not(:empty)')
+    await page.waitForTimeout(500) // would show a reload that never ends
+    assert.equal(loads, 2)
+    assert.ok(await page.isVisible('header'))
+    await context.close()
+  })
+
+  test('asks for each price file once: the gzipped copy where the host has one, else the plain file', async () => {
+    const packed = existsSync(join(dist, 'data/index.jsonz'))
+    const { context, page, errors } = await open('phone')
+    const asked = []
+    page.on('request', (r) => asked.push(new URL(r.url()).pathname))
+    await go(page, '#/tomato', '.card .big')
+    await page.waitForLoadState('networkidle')
+    for (const name of ['index', 'crops/tomato']) assert.deepEqual(asked.filter((p) => p.startsWith(`/data/${name}.json`)), [`/data/${name}.json${packed ? 'z' : ''}`])
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
+  test('starts from the plain code file when the gzipped one is damaged or missing', async () => {
+    for (const reply of [{ body: 'not gzip' }, { status: 404 }]) {
+      const { context, page } = await open('phone')
+      await context.route('**/*.jsz', (r) => r.fulfill(reply))
+      await go(page, '#/', '.card .big')
+      await context.close()
+    }
+  })
+
+  test('falls back to the plain file when a gzipped copy is damaged or missing', async () => {
+    const { context, page } = await open('phone')
+    await page.addInitScript(() => document.documentElement.append(Object.assign(document.createElement('meta'), { name: 'packed' })))
+    await context.route('**/data/index.jsonz', (r) => r.fulfill({ body: 'not gzip' }))
+    await context.route('**/data/crops/tomato.jsonz', (r) => r.fulfill({ status: 404 }))
+    await go(page, '#/tomato', '.card .big')
+    await go(page, '#/', '.card .big')
+    await context.close()
+  })
+
   test('each crop opens on a wholesale market the AI has judged, not on a flagged one', async () => {
     const { context, page } = await open('desktop')
     for (const [crop, index] of Object.entries(CROPS)) {
@@ -138,6 +182,10 @@ describe('languages', { concurrency: 2 }, () => {
         }
         assert.ok((await sideways(page)) <= 0, `${lang} ${hash}: sticks out sideways`)
       }
+      // Each script's own letters arrive, and only those: the largest file is 257 KB.
+      const script = { ta: 'Tamil', hi: 'Devanagari', mr: 'Devanagari', te: 'Telugu', kn: 'Kannada', ml: 'Malayalam' }[lang]
+      const fonts = await page.evaluate(() => document.fonts.ready.then((all) => [...new Set([...all].filter((f) => f.status === 'loaded').map((f) => f.family.split(' ')[1]))].sort()))
+      assert.deepEqual(fonts, ['Latin', script].filter(Boolean).sort())
       assert.deepEqual(errors, [])
       await context.close()
     })
@@ -146,7 +194,7 @@ describe('languages', { concurrency: 2 }, () => {
 describe('a market whose price history has ended', () => {
   const shown = async (today) => {
     const { context, page } = await open('phone')
-    await context.route('**/data/today.json', (r) => r.fulfill({ json: { markets: today } }))
+    await context.route('**/data/today.json*', (r) => r.fulfill(r.request().url().endsWith('z') ? { status: 404 } : { json: { markets: today } }))
     await go(page, '#/market/tn-mecheri', '.gone')
     await page.waitForTimeout(300)
     const text = await page.innerText('.gone')
@@ -195,8 +243,9 @@ describe('without a mouse', () => {
 })
 
 describe('without a connection', () => {
-  test('opens after a single visit, with the server gone', async () => {
+  test('opens after a single visit, with the server gone', async (t) => {
     const away = await serve()
+    t.after(() => away.listening && stop(away)) // a failed check must not leave it running
     const url = `http://127.0.0.1:${away.address().port}/`
     const { context, page } = await open('phone', { lang: 'ta', workers: 'allow' })
     await page.goto(`${url}#/`)
@@ -206,7 +255,7 @@ describe('without a connection', () => {
       page.evaluate(async () => {
         const kept = (await (await caches.open('mandiscreen-v2')).keys()).map((r) => r.url)
         const code = [...document.querySelectorAll('script[src], link[rel=stylesheet]')].map((e) => e.src || e.href)
-        return [...code, '/assets/ta-', '/data/series/'].filter((need) => !kept.some((u) => u.includes(need)))
+        return [...code, '/assets/ta-', '/assets/MapPage-', '/assets/How-', '/data/series/'].filter((need) => !kept.some((u) => u.includes(need)))
       })
     const until = Date.now() + 5000
     while ((await missing()).length && Date.now() < until) await page.waitForTimeout(50)
@@ -224,6 +273,8 @@ describe('without a connection', () => {
     })
     await page.evaluate(() => (location.hash = '#/how'))
     await page.waitForSelector('#covered td')
+    await page.evaluate(() => (location.hash = '#/map'))
+    await page.waitForSelector('.map svg .dot')
     await context.close()
   })
 })

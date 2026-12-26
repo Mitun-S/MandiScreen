@@ -1,14 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// Each file only declares fonts for its own script, so a browser downloads Tamil, Telugu and so on only when a page uses them.
-import '@fontsource-variable/anek-latin'
-import '@fontsource-variable/anek-tamil'
-import '@fontsource-variable/anek-devanagari'
-import '@fontsource-variable/anek-telugu'
-import '@fontsource-variable/anek-kannada'
-import '@fontsource-variable/anek-malayalam'
 import './index.css'
 import App from './App'
+import { packedHost } from './data'
 import { LanguageProvider } from './LanguageProvider'
 
 createRoot(document.getElementById('root')!).render(
@@ -20,15 +14,22 @@ createRoot(document.getElementById('root')!).render(
 )
 
 // Keep the last prices on the phone, so the app opens without a connection.
-if ('serviceWorker' in navigator && import.meta.env.PROD)
-  addEventListener('load', async () => {
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  const keep = async () => {
     try {
-      await navigator.serviceWorker.register('/sw.js')
+      await navigator.serviceWorker.register(packedHost() ? '/sw.js?packed' : '/sw.js')
       const ready = await navigator.serviceWorker.ready
       // Hand over every file the page has loaded so far, and each later one as it arrives, so losing signal seconds after
       // the first visit still leaves a complete copy.
       new PerformanceObserver((list) => ready.active?.postMessage(list.getEntries().map((r) => r.name))).observe({ type: 'resource', buffered: true })
+      // The other two pages, so they open without a connection too. A little later: the chart on this page comes first.
+      await new Promise((ok) => setTimeout(ok, 1500))
+      await Promise.all([import('./MapPage'), import('./How')])
     } catch {
       // No offline copy, but the app works.
     }
-  })
+  }
+  // Unpacked code (deploy/hf_static.py) can start after the page's load event, which would then never come.
+  if (document.readyState === 'complete') void keep()
+  else addEventListener('load', keep)
+}
