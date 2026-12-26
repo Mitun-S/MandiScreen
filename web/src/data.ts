@@ -1,5 +1,8 @@
-import { agedToday } from './age'
+import { agedToday, daysBetween, indiaToday } from './age'
 import type { LivePrice as ApiLivePrice, Market as ApiMarket } from './api-types'
+import { inHand, kmBetween, lowestPrice, NO_EXTRAS, roadKm, vehicle, type Spot, type Stop, type Trip } from './trip'
+
+export { kmBetween, type Spot, type Trip }
 
 export type Role = 'sell' | 'buy'
 /** Every crop has the same checks; each crop's model is trained on its own 2014-2024 prices (pipeline/train_multicrop.py). */
@@ -243,14 +246,7 @@ export const FRESH_DAYS = 7
 /** How far it makes sense to travel. Farmers' markets serve one neighbourhood, wholesale loads go further. */
 export const REACH_KM = { farmers: 60, wholesale: 200 }
 
-type Spot = { lat: number; lon: number }
 export const spotOf = (m: Pick<Market, 'lat' | 'lon'>): Spot | null => (m.lat != null && m.lon != null ? { lat: m.lat, lon: m.lon } : null)
-
-export function kmBetween(a: Spot, b: Spot) {
-  const rad = Math.PI / 180
-  const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2
-  return 12742 * Math.asin(Math.sqrt(h))
-}
 
 /** A crop's page, with every price's age counted from today. */
 export const loadIndex = (crop: Crop) => load<Index>(crop === 'onion' ? '/data/index.json' : `/data/crops/${crop}.json`).then((page) => agedToday(page))
@@ -263,17 +259,15 @@ export function nearestLive(from: Spot, all: Market[], onion: Market['onion'], n
   return all
     .flatMap((m) => {
       const there = spotOf(m)
-      return there && m.onion === onion && m.daysOld <= FRESH_DAYS ? [{ market: m, km: Math.round(kmBetween(from, there)) }] : []
+      return there && m.onion === onion && m.daysOld <= FRESH_DAYS ? [{ market: m, km: roadKm(from, there) }] : []
     })
     .sort((a, b) => a.km - b.km)
     .slice(0, n)
 }
 
-/** A load in bags of 100 kg (a buyer's 25 kg is 0.25), and what a kilometre costs. */
-export type Trip = { bags: number; perKm: number }
 /** A seller brings bags in a hired vehicle. A household buys a few kilos at a farmers' market; a shop buys more, wholesale. */
 export const usualTrip = (kind: Market['kind'], role: Role): Trip =>
-  role === 'sell' ? { bags: kind === 'farmers' ? 2 : 10, perKm: 25 } : kind === 'farmers' ? { bags: 0.25, perKm: 5 } : { bags: 5, perKm: 25 }
+  role === 'sell' ? { ...NO_EXTRAS, bags: kind === 'farmers' ? 2 : 10, perKm: 25 } : kind === 'farmers' ? { ...NO_EXTRAS, bags: 0.25, perKm: 5 } : { ...NO_EXTRAS, bags: 5, perKm: 25 }
 /** gain: rupees better for the whole load, after transport. landed: price per 100 kg with transport added, for a buyer. */
 export type Better = { market: Market; km: number; gain: number; landed: number }
 
@@ -286,11 +280,36 @@ export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip
       const there = spotOf(m)
       const diff = (m.price - from.price) * (role === 'sell' ? 1 : -1)
       if (!there || diff <= 0 || m.place === from.place || m.kind !== from.kind || m.onion !== from.onion || m.daysOld > FRESH_DAYS) return []
-      const km = Math.round(kmBetween(here, there))
-      return km > REACH_KM[from.kind] ? [] : [{ market: m, km, gain: diff * trip.bags - 2 * km * trip.perKm, landed: m.price + (2 * km * trip.perKm) / Math.max(trip.bags, 0.01) }]
+      if (kmBetween(here, there) > REACH_KM[from.kind]) return []
+      const km = roadKm(here, there)
+      return [{ market: m, km, gain: diff * trip.bags - vehicle(km, trip), landed: m.price + vehicle(km, trip) / Math.max(trip.bags, 0.01) }]
     })
     .sort((a, b) => b.gain - a.gain)
 }
+
+/**
+ * Every market a seller can reach, by what the load leaves in hand there. Counted from the seller's own place when it is
+ * known, else from the market on screen. today: newer prices from the daily list, where there are any.
+ */
+export function sellerStops(from: Market, all: Market[], trip: Trip, origin: Spot | null, today: Record<string, LivePrice>): Stop<Market>[] {
+  const here = origin ?? spotOf(from)
+  const now = indiaToday()
+  return all
+    .flatMap((m) => {
+      if (m.kind !== from.kind || m.onion !== from.onion) return []
+      const newer = today[m.id]
+      const { price, date } = newer?.price && newer.date && newer.date > m.date ? { price: newer.price, date: newer.date } : m
+      if (daysBetween(date, now) > FRESH_DAYS) return []
+      const there = spotOf(m)
+      const sameTown = !origin && m.place === from.place
+      if (!sameTown && (!here || !there || kmBetween(here, there) > REACH_KM[from.kind])) return []
+      const km = sameTown ? 0 : Math.max(1, roadKm(here!, there!))
+      return [{ market: m, price, date, km, hand: inHand(price, km, trip), floor: lowestPrice(km, trip) }]
+    })
+    .sort((a, b) => b.hand - a.hand || a.km - b.km)
+}
+/** Newer prices of all markets at once. A site with its own server is asked one market at a time (livePrice), so there: none. */
+export const newerPrices = async () => ((await serverFeatures()).live ? {} : todaysPrices())
 
 /**
  * The market to open first, or when a state is chosen: a wholesale market the AI has judged, with a price from the last
@@ -298,7 +317,7 @@ export function betterNearby(from: Market, all: Market[], role: Role, trip: Trip
  * extra points: the first page should not single out one real market.
  */
 export function storyMarket(index: Index, state?: string) {
-  const trip = { bags: 10, perKm: 25 }
+  const trip = usualTrip('wholesale', 'sell')
   const points = (m: Market) =>
     (m.daysOld <= 3 ? 12 : m.daysOld <= FRESH_DAYS ? 10 : 0) +
     (m.kind === 'wholesale' && m.quiet != null ? 8 : 0) +

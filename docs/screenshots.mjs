@@ -20,6 +20,7 @@ const PICTURES = {
   tomato: { at: '#/market/tomato-ka-kolar', size: wide, to: '.cards' },
   potato: { at: '#/market/potato-mh-rahata', size: wide, to: '.cards' },
   carrot: { at: '#/market/carrot-ts-bowenpally', size: wide, to: '.cards' },
+  take: { at: '#/', size: wide, from: '.take', to: '.take' },
   why: { at: '#/', size: wide, from: '.history', to: '.why', pad: 70 },
   map: { at: '#/map', size: wide, click: 'th:nth-child(3) button', height: 830 },
   watch: { at: '#/map/tomato', size: wide, click: '.tiles .stale', height: 760 },

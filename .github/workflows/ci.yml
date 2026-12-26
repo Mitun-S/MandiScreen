@@ -49,7 +49,7 @@ jobs:
       - name: Install what the server needs
         run: pip install --quiet -r requirements-site.txt -c requirements-v3.txt
       - name: Names, prices, ages and wording
-        run: node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
+        run: node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/trip.test.mjs tests/words.test.mjs
       - name: Check the types and build the app
         working-directory: web
         run: npm ci --no-audit --no-fund && npm run build

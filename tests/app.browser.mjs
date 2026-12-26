@@ -71,7 +71,7 @@ describe('every crop and state', { concurrency: 2 }, () => {
           await page.waitForSelector('.market h2')
           const text = await page.innerText('main')
           assert.match(text, /per kilo/, at)
-          for (const s of [m.near != null && 'Nearby price', 'Price history', m.flag !== 'weak' && 'Why this answer']) if (s) assert.ok(text.includes(s), `${at}: "${s}" is missing`)
+          for (const s of [m.near != null && 'Nearby price', 'What will I take home?', 'Price history', m.flag !== 'weak' && 'Why this answer']) if (s) assert.ok(text.includes(s), `${at}: "${s}" is missing`)
           assert.ok((await sideways(page)) <= 0, `${at}: sticks out sideways`)
         }
       }
@@ -136,6 +136,80 @@ describe('opening page', () => {
     await context.close()
   })
 
+  test('a seller sees the money left in hand, also when it is nothing', async () => {
+    const { context, page, errors } = await open('phone')
+    const start = CROPS.onion.markets.find((m) => m.kind === 'wholesale' && m.daysOld <= 2 && m.gapPct < -10 && m.lat != null)
+    await go(page, `#/market/${start.id}`, '.take .stops li')
+    const money = (text) => Number(text.replace(/[^\d]/g, ''))
+    const [bags, perKm] = [page.locator('.take .trip:not(.extras) input').nth(0), page.locator('.take .trip:not(.extras) input').nth(1)]
+    // The market on screen needs no trip: price x load, with nothing taken off yet.
+    const own = page.locator('.stops .own')
+    const price = Number((await own.locator('p span').first().innerText()).match(/₹([\d.,]+)/)[1])
+    await bags.fill('4')
+    assert.ok(Math.abs(money(await own.locator('b').innerText()) - price * 400) <= 21, 'price x 400 kg') // the price per kilo on screen is rounded
+    const before = money(await own.locator('b').innerText())
+    await page.locator('.take summary').click()
+    const extras = page.locator('.extras input')
+    await extras.nth(0).fill('20')
+    await extras.nth(1).fill('5')
+    await extras.nth(2).pressSequentially('0.5')
+    await extras.nth(3).fill('70')
+    assert.ok(Math.abs(money(await own.locator('b').innerText()) - (before - 25 * 4 - before * 0.005 - 70)) <= 1, 'every cost is taken off once')
+    // The list is sorted by money in hand, best first, and the box above names the first one.
+    await page.locator('.take .all').click()
+    const hands = await page.locator('.stops li b').evaluateAll((all) => all.map((b) => (b.classList.contains('loss') ? -1 : 1) * Number(b.textContent.replace(/[^\d]/g, ''))))
+    assert.deepEqual(hands, [...hands].sort((a, b) => b - a))
+    assert.ok((await page.innerText('.take-best')).includes(await page.locator('.stops li a').first().innerText()))
+    // Emptying the only cost left must not fold the box away under the seller's thumb.
+    for (const i of [0, 1, 2, 3]) await extras.nth(i).fill('')
+    assert.ok(await extras.nth(0).isVisible())
+    // Costs above the price: said before the truck is loaded, and no market is called best.
+    await extras.nth(0).fill('1000')
+    await extras.nth(3).fill('100000')
+    await page.waitForSelector('.take-best.loss')
+    assert.match(await page.innerText('.take-best'), /Every trip loses money/)
+    assert.match(await own.locator('b').innerText(), /You lose/)
+    // Kept on this phone for the next visit.
+    await bags.fill('6')
+    await perKm.fill('30')
+    await page.reload()
+    await page.waitForSelector('.take .stops li')
+    assert.ok(await extras.nth(0).isVisible(), 'costs that count are in sight')
+    assert.deepEqual([await bags.inputValue(), await perKm.inputValue(), await extras.nth(0).inputValue()], ['6', '30', '1000'])
+    await bags.fill('')
+    assert.match(await page.innerText('.take'), /Type how many bags you have/)
+    assert.ok((await sideways(page)) <= 0)
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
+  test('the money is counted from where the seller is, and the place is not kept or sent', async () => {
+    const { context, page, errors } = await open('phone')
+    const start = CROPS.onion.markets.find((m) => m.kind === 'wholesale' && m.state === 'MH' && m.daysOld <= 2 && m.lat != null)
+    await context.grantPermissions(['geolocation'])
+    await context.setGeolocation({ latitude: 19.6123, longitude: 74.3123 })
+    const sent = []
+    page.on('request', (r) => sent.push(`${r.url()} ${r.postData() ?? ''}`))
+    await go(page, `#/market/${start.id}`, '.take .stops li')
+    assert.doesNotMatch(await page.innerText('.stops .own'), /km/)
+    await page.locator('.take .trip:not(.extras) input').first().fill('2')
+    await page.locator('.take-from button').click()
+    await page.waitForFunction(() => /Counted from where you are now/.test(document.querySelector('.take').innerText))
+    assert.match(await page.innerText('.stops .own'), /about \d+ km/)
+    // With 2 bags a shared truck pays. The message has the sum, and not the place.
+    const link = new URL(await page.locator('.together a').getAttribute('href'))
+    const message = link.searchParams.get('text')
+    assert.equal(link.host, 'wa.me')
+    assert.match(message, /I have 2 bags .* onion for .*, about \d+ km away.* If we fill one truck with \d+ bags/)
+    const kept = await page.evaluate(() => JSON.stringify(localStorage))
+    for (const text of [message, kept, ...sent]) assert.doesNotMatch(text, /19\.6123|74\.3123/)
+    await page.locator('.take-from button').click()
+    assert.match(await page.innerText('.take'), /Counted from/)
+    assert.doesNotMatch(await page.innerText('.stops .own'), /km/)
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
   test('a buyer gets other answers than a seller', async () => {
     const { context, page } = await open('phone', { role: 'buy' })
     const keep = { onion: /Onions keep for weeks/, tomato: /Tomatoes keep only a few days/, potato: /Potatoes keep for weeks/, carrot: /Carrots keep only a few days/ }
@@ -143,7 +217,7 @@ describe('opening page', () => {
       await go(page, `#/${crop}`, '.card .big')
       const text = await page.innerText('main')
       for (const s of [/Is the price high\?/, /Stock up or wait\?/, /Where is it cheapest\?/, keep[crop]]) assert.match(text, s, crop)
-      assert.doesNotMatch(text, /Sell today or wait/)
+      assert.doesNotMatch(text, /Sell today or wait|What will I take home/)
     }
     // Buying more spreads the transport: the price per kilo with transport can only fall.
     const landed = async () => (await page.innerText('main')).match(/₹([\d.,]+) per kilo with transport/)?.[1]

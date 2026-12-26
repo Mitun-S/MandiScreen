@@ -1,0 +1,22 @@
+{
+  "source": "OpenStreetMap roads through routing.openstreetmap.de",
+  "date": "2026-12-26",
+  "requests": 18,
+  "pairs": 922,
+  "median": 1.249,
+  "p5": 1.103,
+  "p95": 1.611,
+  "byState": {
+    "AP": 1.241,
+    "KA": 1.228,
+    "KL": 1.369,
+    "MH": 1.223,
+    "TN": 1.258,
+    "TS": 1.191
+  },
+  "byKm": {
+    "10-50": 1.257,
+    "50-100": 1.236,
+    "100-201": 1.251
+  }
+}

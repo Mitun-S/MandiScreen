@@ -46,25 +46,33 @@ A seller sees who pays more and what happened the last times the price was this 
 
 ![Buyer mode for potato at Kolar: high today, what to do about it, and nearby markets that charge less](docs/img/buyer.png)
 
-### 3. See why
+### 3. See what you will take home
+
+Type your load, the transport cost, loading, weighing, commission and other costs. For every market in reach the page shows the **money left in hand** and the **lowest price at which the trip still pays**. If every trip loses money, it says so before you load.
+
+**Go together** gives the smallest shared load that clearly pays better, with a WhatsApp message ready for your neighbours. Everything is worked out on your phone. Your location is not sent or saved.
+
+![What will I take home: money in hand at each market in reach from Akole, and how many bags to share a truck with](docs/img/take.png)
+
+### 4. See why
 
 Every AI verdict opens up: the price history, the numbers behind the answer, and what is usual for this market.
 
 ![Price history and the table "Why this answer"](docs/img/why.png)
 
-### 4. Look at the whole map
+### 5. Look at the whole map
 
 Every market of the crop, coloured by its price against its neighbours. Tap a column to sort the list.
 
 ![Map of six states with onion prices, and a list of markets sorted by how low they are](docs/img/map.png)
 
-### 5. Share a watch list
+### 6. Share a watch list
 
 One tap lists the markets to check today: boards that may be out of date, prices not updated, prices gone quiet. **Share this list** sends it on WhatsApp.
 
 ![Watch list of tomato markets whose board may be out of date](docs/img/watch.png)
 
-### 6. Follow markets
+### 7. Follow markets
 
 Tap **Follow this market**. Next time you open MandiScreen, **Your markets** says what changed since you last looked: a new price, a new warning, or a market that stopped reporting.
 
@@ -74,7 +82,7 @@ A market with a warning also shows what to check **before suspecting anyone**: i
 
 ![The box "Before suspecting anyone": the newest price is old and above nearby markets, so wait for a newer price](docs/img/case.png)
 
-### 7. Use your own language
+### 8. Use your own language
 
 English, Tamil, Hindi, Marathi, Telugu, Kannada and Malayalam, on every page.
 
@@ -109,7 +117,9 @@ flowchart TB
 
 **The idea behind the AI:** when a few buyers fix a price, it stops moving with the market. Economists call this a [variance screen](https://www.ftc.gov/reports/variance-screen-collusion). It was used for fish, petrol and public tenders.
 
-**The sum behind "extra after transport":** price difference × your load − 2 × distance × cost per km.
+**The sum behind "in hand":** price × load − commission − (loading + weighing) × bags − 2 × distance × cost per km − other costs. Growing costs are not in it.
+
+**Distance:** roads are longer than a straight line. On 922 pairs of our markets the road was 1.25 times as long (middle value, OpenStreetMap), so the app multiplies by that. It is an estimate: in Kerala the road was 1.37 times as long.
 
 MandiScreen covers wholesale markets (191 for onion), where buyers bid, and farmers' markets (185 for onion), where officials [post a price each morning](https://agritech.tnau.ac.in/agricultural_marketing/agrimark_Farmers%20market.html). More in [architecture](docs/ARCHITECTURE.md) and [data format](docs/data-format.md).
 
@@ -238,7 +248,7 @@ python pipeline/train_multicrop.py       # retrain and test the tomato, potato a
 
 ```bash
 python -m pytest -q tests
-node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/words.test.mjs
+node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/trip.test.mjs tests/words.test.mjs
 node --test tests/server.browser.mjs     # the same app on its server: PDF, votes, security headers
 node --test tests/app.browser.mjs        # after "npm run build" in web/: every crop, state and language in a real browser, and offline
 python deploy/hf_static.py --pack-only web/dist && node tests/lighthouse.mjs   # Google Lighthouse, on the files as the free host sends them

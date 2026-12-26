@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
-import { BetterCard, PatternCard, PriceCard } from './Cards'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { BuyCard, PatternCard, PriceCard, SellCard } from './Cards'
 import { CaseBox } from './CaseBox'
 import { Actions, OtherReasons } from './Extra'
 import { FollowButton, YourMarkets } from './Follow'
@@ -8,8 +8,10 @@ import { Finder, RoleSwitch } from './Finder'
 import { Gone } from './Gone'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
+import { TakeHome } from './TakeHome'
 import { Why } from './Why'
-import { livePrice, load, loadStopped, storyMarket, usualTrip, type Crop, type Index, type Market, type Role, type Series, type Trip } from './data'
+import { livePrice, load, loadStopped, newerPrices, sellerStops, spotOf, storyMarket, usualTrip, type Crop, type Index, type LivePrice, type Market, type Role, type Series, type Spot, type Trip } from './data'
+import { inHand, NO_EXTRAS, roadKm } from './trip'
 import { markSeen } from './followed'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
@@ -38,16 +40,45 @@ function recentOf(m: Market, s: Series) {
   return { p: s.p.slice(start, end), n: s.n.slice(start, end) }
 }
 
+const TRIP = 'mandiscreen-trip'
+/** A seller's own load and costs, kept on this phone. Where they are is never kept. */
+function savedTrip(): { role: Role; trip: Trip } | null {
+  try {
+    const x = JSON.parse(localStorage.getItem(TRIP) ?? 'null') as Partial<Trip> | null
+    const trip = { bags: 10, perKm: 25, ...NO_EXTRAS, ...x }
+    return x && Object.values(trip).every((n) => Number.isFinite(n) && n >= 0) ? { role: 'sell', trip } : null
+  } catch {
+    return null
+  }
+}
+
 export function Check({ index, id, role, setRole, crop, crops, setCrop }: { index: Index; id?: string; role: Role; setRole: (r: Role) => void; crop: Crop; crops: readonly Crop[]; setCrop: (c: Crop) => void }) {
   const { t, lang, day } = useWords()
   const [start] = useState(() => storyMarket(index))
   const word = (c: Crop) => (lang === 'en' ? t(`crop.${c}` as Key).toLowerCase() : t(`crop.${c}` as Key))
-  const [chosen, setTrip] = useState<{ role: Role; trip: Trip } | null>(null)
+  const [chosen, setTrip] = useState<{ role: Role; trip: Trip } | null>(savedTrip)
+  const [origin, setOrigin] = useState<Spot | null>(null)
+  const [today, setToday] = useState<Record<string, LivePrice>>({})
+  useEffect(() => {
+    newerPrices().then(setToday)
+  }, [])
   const live = index.markets.find((x) => x.id === id)
   // Not in the live list: it may have stopped reporting. Anything else opens the usual first market.
   const lost = useFor(id && !live ? id : '', useCallback((x: string) => (x ? loadStopped(crop).then((all) => all.find((s) => s.id === x) ?? null) : Promise.resolve(null)), [crop]))
   const m = live ?? start
   const trip = chosen?.role === role ? chosen.trip : usualTrip(m.kind, role)
+  const pickTrip = (trip: Trip) => {
+    setTrip({ role, trip })
+    try {
+      if (role === 'sell') localStorage.setItem(TRIP, JSON.stringify(trip))
+    } catch {
+      // Private browsing: the numbers last until the page is closed.
+    }
+  }
+  const stops = useMemo(() => (role === 'sell' ? sellerStops(m, index.markets, trip, origin, today) : []), [role, m, index, trip, origin, today])
+  const spot = spotOf(m)
+  // The market on screen may have no price from this week; its last one is then the comparison.
+  const home = stops.find((s) => s.market.id === m.id)?.hand ?? inHand(m.price, origin && spot ? roadKm(origin, spot) : 0, trip)
   const series = useFor(m.id, getSeries)
   const newer = useFor(lost.value?.id ?? m.id, getLive).value
   const names = useNames()(m)
@@ -88,8 +119,9 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
       <div className="cards">
         <PriceCard market={m} role={role} live={newer?.price && newer.date && newer.date > m.date ? { price: newer.price, date: newer.date } : null} />
         <PatternCard market={m} index={index} recent={series.value && recentOf(m, series.value)} />
-        <BetterCard market={m} index={index} role={role} trip={trip} setTrip={(trip) => setTrip({ role, trip })} />
+        {role === 'sell' ? <SellCard market={m} stops={stops} home={home} trip={trip} /> : <BuyCard market={m} index={index} trip={trip} setTrip={pickTrip} />}
       </div>
+      {role === 'sell' && <TakeHome key={m.kind} market={m} stops={stops} trip={trip} setTrip={pickTrip} origin={origin} setOrigin={setOrigin} />}
 
       <section className="panel">
         <h3>{t('chart.title')}</h3>

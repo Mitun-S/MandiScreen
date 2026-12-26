@@ -163,6 +163,20 @@ main > * { min-width: 0; }
 .better strong { text-align: right; font-weight: 640; color: var(--good); }
 .trip { display: grid; grid-template-columns: auto 1fr 1fr; align-items: end; gap: 0.75rem; color: var(--soft); }
 .trip .icon { width: 1.7rem; height: 1.7rem; margin-bottom: 0.4rem; }
+/* What will I take home? */
+.take h3:focus { outline: none; }
+.trip.extras { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-top: 0.8rem; }
+.take > .trip:not(.extras) { max-width: 34rem; }
+.take-from { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.take-best { display: flex; gap: 0.6rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--good-bg); color: var(--good); font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
+.take-best.loss { background: var(--bad-bg); color: var(--bad); }
+.take-best .icon { margin-top: 0.15em; }
+.stops .own { background: #f8f3f6; margin-inline: -0.6rem; padding: 0.4rem 0.6rem 0.6rem; border-radius: 8px; }
+.stops p { flex-wrap: wrap; }
+.stops span { flex: 0 1 auto; }
+.stops b { color: var(--good); }
+.stops b.loss { color: var(--bad); }
+.take .all, .together .button { justify-self: start; }
 .trip label { font-size: 0.875rem; line-height: 1.25; }
 .trip input { display: block; width: 100%; height: 40px; margin-top: 0.2rem; padding: 0 0.6rem; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); color: var(--ink); font-size: 1.0625rem; }
 

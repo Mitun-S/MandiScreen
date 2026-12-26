@@ -4,7 +4,9 @@ import { Icon, type IconName } from './Icon'
 import { Lines } from './Lines'
 import { Meter } from './Meter'
 import { cropOf, betterNearby, isFlagged, kilo, rupees, toneOf, verdictOf, type Flag, type Index, type Market, type Role, type Series, type Trip } from './data'
-import { useWords, type Key } from './i18n'
+import { TripNumber } from './TakeHome'
+import type { Stop } from './trip'
+import { useWords } from './i18n'
 import { flagKey, questionKey, useGapText, useNames, usePatternText, useReasons, VERDICT } from './sentences'
 
 const FLAG_TONE: Record<Flag, string> = { look: 'bad', repeat: 'bad', stale: 'bad', normal: 'good', weak: 'plain' }
@@ -136,39 +138,74 @@ export function PatternCard({ market: m, index, recent }: { market: Market; inde
   )
 }
 
-export function BetterCard({ market, index, role, trip, setTrip }: { market: Market; index: Index; role: Role; trip: Trip; setTrip: (t: Trip) => void }) {
+/** Goes to the panel, for the eye and for the keyboard. */
+function toTakeHome() {
+  const panel = document.getElementById('take')
+  panel?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  panel?.querySelector('h3')?.focus({ preventScroll: true })
+}
+
+/** For a seller: who leaves more in hand than the market on screen, by the same sum as "What will I take home?" below. */
+export function SellCard({ market, stops, home, trip }: { market: Market; stops: Stop<Market>[]; /** in hand at the market on screen */ home: number; trip: Trip }) {
   const { t } = useWords()
   const namesOf = useNames()
-  const found = betterNearby(market, index.markets, role, trip)
+  const better = stops.filter((s) => s.market.id !== market.id && s.hand > Math.max(0, home)).slice(0, 3)
+  const dearer = stops.some((s) => s.market.id !== market.id && s.price > market.price)
+  return (
+    <Card n={3} question={t('q3')} hint={t('q3.hint')}>
+      {better.length > 0 ? (
+        <>
+          <p className="soft">{t('better.sell')}</p>
+          <ul className="better">
+            {better.map((s) => (
+              <li key={s.market.id}>
+                <a href={`#/market/${s.market.id}`}>{namesOf(s.market).main}</a>
+                <b>{kilo(s.price)}</b>
+                <p><span>{t('better.km', { n: s.km })}</span><strong>{t('take.gain', { price: rupees(s.hand - home) })}</strong></p>
+              </li>
+            ))}
+          </ul>
+          {market.kind === 'farmers' && <p className="soft">{t('better.card')}</p>}
+        </>
+      ) : <p>{t(dearer ? 'better.loss' : 'better.none')}</p>}
+      <p className="soft">{t('take.basis', { n: trip.bags, price: rupees(trip.perKm) })}</p>
+      <button className="button" onClick={toTakeHome}><Icon name="truck" />{t('take.open')}</button>
+    </Card>
+  )
+}
+
+/** For a buyer: who is cheaper once transport is paid. */
+export function BuyCard({ market, index, trip, setTrip }: { market: Market; index: Index; trip: Trip; setTrip: (t: Trip) => void }) {
+  const { t } = useWords()
+  const namesOf = useNames()
+  const found = betterNearby(market, index.markets, 'buy', trip)
   // A better price that transport eats up is not a better price.
   const better = found.filter((x) => x.gain > 0).slice(0, 3)
-  // Sellers count bags of 100 kg, buyers count kilos.
-  const number = (key: keyof Trip, label: Key, max: number, unit = 1) => (
-    <label>
-      {t(label)}
-      <input type="number" inputMode="numeric" min={1} max={max} value={Math.round(trip[key] * unit) || ''} onChange={(e) => setTrip({ ...trip, [key]: Math.min(max, Math.max(0, Number(e.target.value))) / unit })} />
-    </label>
-  )
   return (
-    <Card n={3} question={t(role === 'sell' ? 'q3' : 'q3.buy')} hint={t('q3.hint')}>
-      {better.length > 0 && (
+    <Card n={3} question={t('q3.buy')} hint={t('q3.hint')}>
+      {better.length > 0 ? (
         <>
-          <p className="soft">{t(role === 'sell' ? 'better.sell' : 'better.buy')}</p>
+          <p className="soft">{t('better.buy')}</p>
           <ul className="better">
             {better.map(({ market: m, km, gain, landed }) => (
               <li key={m.id}>
                 <a href={`#/market/${m.id}`}>{namesOf(m).main}</a>
                 <b>{kilo(m.price)}</b>
-                <p><span>{t('better.km', { n: km })}</span><strong>{t(role === 'sell' ? 'better.gain' : 'better.save', { price: rupees(gain) })}</strong></p>
-                {role === 'buy' && <small>{t('buy.landed', { price: kilo(landed) })}</small>}
+                <p><span>{t('better.km', { n: km })}</span><strong>{t('better.save', { price: rupees(gain) })}</strong></p>
+                <small>{t('buy.landed', { price: kilo(landed) })}</small>
               </li>
             ))}
           </ul>
         </>
+      ) : <p>{t('buy.here')}</p>}
+      {/* Buyers count kilos. */}
+      {found.length > 0 && (
+        <div className="trip">
+          <Icon name="truck" />
+          <TripNumber label={t('buy.need')} value={trip.bags} max={50000} unit={100} set={(bags) => setTrip({ ...trip, bags })} />
+          <TripNumber label={t('better.cost')} value={trip.perKm} max={500} set={(perKm) => setTrip({ ...trip, perKm })} />
+        </div>
       )}
-      {!better.length && <p>{t(role === 'buy' ? 'buy.here' : found.length ? 'better.loss' : 'better.none')}</p>}
-      {better.length > 0 && market.kind === 'farmers' && role === 'sell' && <p className="soft">{t('better.card')}</p>}
-      {found.length > 0 && <div className="trip"><Icon name="truck" />{role === 'sell' ? number('bags', 'better.load', 500) : number('bags', 'buy.need', 50000, 100)}{number('perKm', 'better.cost', 500)}</div>}
     </Card>
   )
 }
