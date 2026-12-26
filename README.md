@@ -159,13 +159,14 @@ From the first slide deck (13 December 2026) and the [engineering dossier](docs/
 | Slides: then potato and tomato | **Met**, plus carrot | `web/public/data/crops/` |
 | Slides: arrivals and weather, so a glut isn't mistaken for a ring | **Partly met**: for onion only. Rain covers all six states; arrivals cover Karnataka, Maharashtra and Telangana, because we found no open daily figures for the other three | `pipeline/rain.py`, `pipeline/arrivals.py` |
 | Slides: a fixed rule, no AI inside | **Changed**: the rule missed too many rings, so each crop now has a trained AI. The same price sent again is now flagged 4% of the time; the slides reported 45%, on a smaller and different test | [VALIDATION.md](docs/VALIDATION.md) |
-| Slides: a live price check when the page opens | **Changed**: on the free site, today's prices are fetched twice a day instead | [DEPLOY_FREE.md](docs/DEPLOY_FREE.md) |
+| Slides: a live price check when the page opens | **Changed**: on the free site, today's prices are fetched three times a day instead | [DEPLOY_FREE.md](docs/DEPLOY_FREE.md) |
 | Dossier: accuracy targets set before the last training | **Met** for 13 of 14 accuracy targets | [MODEL_CARD.md](docs/MODEL_CARD.md) |
 | Dossier: the hardest ring shape is still found when left out of training: 13%, the target was 40% | **Missed** | [MODEL_CARD.md](docs/MODEL_CARD.md) |
 | Dossier: two new shapes of ring: 97% and 96% found | **Met** | [VALIDATION.md](docs/VALIDATION.md) |
 | Under 6% of real prices flagged in every state and crop | **Not met**, missed in 9 of the 19 places tested | [MODEL_CARD.md](docs/MODEL_CARD.md) |
 | Dossier: under 5 ms to judge one stretch | **Met**: it takes 0.07 ms | `eval_report.json` |
 | Dossier: opens with the connection off | **Met** in Chrome, with the server switched off | `tests/app.browser.mjs` |
+| Google Lighthouse on the live site, start page, phone on slow 4G | **100 for speed**, accessibility and search on 26 Dec 2026; the first prices show in 1.8 s (87 and 4.1 s before). CI fails when speed falls under 90 or another score under 100 | `tests/lighthouse.mjs` |
 | Dossier: vector map and chart libraries | **Changed**: hand-written charts and map, so the app stays small | `web/src/` |
 | Dossier: typed API server, rate limits, one vote per person and day, Docker image under 600 MB | **Met**, but it runs on your own computer only: free hosting without a card allows no server, so the public site has none | `tests/test_api.py`, `deploy/check_image.py` |
 | Dossier: API speed under load, under 150 ms | **Met** for small groups: 95 of 100 price checks took 112 ms or less, with 10 people at once. With 50 people at once it is 508 ms, over the target. Measured on a GitHub machine, without internet delay | `artifacts/benchmarks.json` |

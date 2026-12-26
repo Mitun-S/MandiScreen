@@ -98,15 +98,16 @@ def pack(site: Path) -> int:
         p.with_suffix(".jsonz").write_bytes(gzip.compress(p.read_bytes(), 9, mtime=0))
     if 'name="packed"' not in text:
         entry = re.findall(r'<script type="module" crossorigin src="(/assets/[^"]+\.js)"></script>', text)
-        if text.count("<head>") != 1 or len(entry) != 1:
-            sys.exit(f"{page} should have one <head> and one main code file, found {entry}")
+        charset = '<meta charset="UTF-8" />'  # stays first: a browser looks for it in the first 1,024 bytes only
+        if text.count(charset) != 1 or len(entry) != 1:
+            sys.exit(f"{page} should have one {charset} and one main code file, found {entry}")
         code = pack_code((site / entry[0].lstrip("/")).read_text(encoding="utf-8"), entry[0])
         (site / f"{entry[0].lstrip('/')}z").write_bytes(gzip.compress(code.encode(), 9, mtime=0))
         # Without the font line the browser asks for the letters only after the code has run.
         head = '<meta name="packed" content="gzip">' + LOADER % entry[0] + '<link rel="preload" href="/data/index.jsonz" as="fetch" crossorigin>'
         head += "".join(f'<link rel="preload" href="/assets/{p.name}" as="font" type="font/woff2" crossorigin>' for p in (site / "assets").glob("anek-latin-latin-wght-normal-*.woff2"))
         text = re.sub(r'\s*<script type="module"[^>]*></script>', "", text)
-        page.write_text(text.replace("<head>", "<head>" + head), encoding="utf-8", newline="\n")
+        page.write_text(text.replace(charset, charset + head), encoding="utf-8", newline="\n")
     return len(files) + 1
 
 

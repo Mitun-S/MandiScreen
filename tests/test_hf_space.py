@@ -58,7 +58,7 @@ def test_the_static_space_gets_gzipped_copies_and_keeps_the_plain_files(tmp_path
         (tmp_path / f"data/{name}.json").write_text(page, encoding="utf-8")
     (tmp_path / "assets").mkdir()
     (tmp_path / "assets/index-a1.js").write_text("import(`./How-b2.js`);s(import.meta.url)", encoding="utf-8")
-    (tmp_path / "index.html").write_text('<html><head><script type="module" crossorigin src="/assets/index-a1.js"></script></head></html>', encoding="utf-8")
+    (tmp_path / "index.html").write_text('<html><head><meta charset="UTF-8" /><script type="module" crossorigin src="/assets/index-a1.js"></script></head></html>', encoding="utf-8")
     assert hf_static.pack(tmp_path) == 3
     once = (tmp_path / "index.html").read_text(encoding="utf-8")
     hf_static.pack(tmp_path)
@@ -67,7 +67,8 @@ def test_the_static_space_gets_gzipped_copies_and_keeps_the_plain_files(tmp_path
     for name in ("index", "crops/tomato"):
         assert gzip.decompress((tmp_path / f"data/{name}.jsonz").read_bytes()).decode() == (tmp_path / f"data/{name}.json").read_text(encoding="utf-8") == page
     assert not (tmp_path / "data/series/mh-lasalgaon.jsonz").exists()
-    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('name="packed"') == 1
+    assert once.count('name="packed"') == 1
+    assert once.index("<meta charset") < once.index("<script>"), "a browser looks for the charset in the first 1,024 bytes only"
 
 
 @pytest.mark.parametrize("code", ["import{a}from'./other.js';a()", "import.meta.env.MODE.toString().length"])
