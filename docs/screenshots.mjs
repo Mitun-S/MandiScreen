@@ -21,6 +21,7 @@ const PICTURES = {
   potato: { at: '#/market/potato-mh-rahata', size: wide, to: '.cards' },
   carrot: { at: '#/market/carrot-ts-bowenpally', size: wide, to: '.cards' },
   take: { at: '#/', size: wide, from: '.take', to: '.take' },
+  bill: { at: '#/', size: wide, click: '#bill > button', fill: [1200, 1600, 1152, 192, 300, 120, 17000], from: '#bill', to: '#bill' },
   why: { at: '#/', size: wide, from: '.history', to: '.why', pad: 70 },
   map: { at: '#/map', size: wide, click: 'th:nth-child(3) button', height: 830 },
   watch: { at: '#/map/tomato', size: wide, click: '.tiles .stale', height: 760 },
@@ -58,6 +59,12 @@ for (const [name, p] of Object.entries(PICTURES)) {
   await page.goto(`http://127.0.0.1:${server.address().port}/${p.at}`)
   await page.waitForSelector(p.to ?? '.map svg .dot, .card .big')
   if (p.click) await page.click(p.click)
+  if (p.fill) {
+    const typed = page.locator(`${p.from} input:visible`)
+    await typed.first().waitFor()
+    for (const [i, n] of p.fill.entries()) await typed.nth(i).fill(String(n))
+    await page.evaluate(() => document.activeElement.blur())
+  }
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(700)
   const clip = await page.evaluate(({ from, to, height, pad = 18 }) => {

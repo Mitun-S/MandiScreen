@@ -220,7 +220,7 @@ describe('opening page', () => {
       await go(page, `#/${crop}`, '.card .big')
       const text = await page.innerText('main')
       for (const s of [/Is the price high\?/, /Stock up or wait\?/, /Where is it cheapest\?/, keep[crop]]) assert.match(text, s, crop)
-      assert.doesNotMatch(text, /Sell today or wait|What will I take home/)
+      assert.doesNotMatch(text, /Sell today or wait|What will I take home|Check my bill/)
     }
     // Buying more spreads the transport: the price per kilo with transport can only fall.
     const landed = async () => (await page.innerText('main')).match(/₹([\d.,]+) per kilo with transport/)?.[1]
@@ -234,6 +234,108 @@ describe('opening page', () => {
       if (small && big) return void (assert.ok(Number(big) <= Number(small), `${m.id}: ${small} then ${big}`), await context.close())
     }
     assert.fail('no market showed a cheaper one nearby')
+  })
+})
+
+describe('check my bill', { concurrency: 2 }, () => {
+  const law = JSON.parse(readFileSync(join(root, 'web/src/charges.json'), 'utf8'))
+  const NAMES = ['commission', 'fee', 'loading', 'weighing', 'cut', 'donation', 'other', 'own']
+  const fill = async (page, w, values) => {
+    if (await page.locator('#bill > button').count()) await page.locator('#bill > button').click()
+    await page.waitForSelector('#bill input')
+    await page.evaluate(() => (document.querySelector('#bill details').open = true))
+    for (const [key, value] of Object.entries(values)) await page.locator('#bill').getByLabel(w[key], { exact: true }).fill(String(value))
+  }
+  const link = async (page) => new URL(await page.locator('#bill a[href*="wa.me"]').getAttribute('href')).searchParams.get('text')
+
+  test('the sum, the cuts that are not the seller\'s, and the letter; nothing is sent or kept', async () => {
+    const { context, page, errors } = await open('phone')
+    const m = CROPS.onion.markets.find((x) => x.state === 'MH' && x.kind === 'wholesale')
+    await go(page, `#/market/${m.id}`, '#bill > button')
+    await page.waitForLoadState('networkidle')
+    const w = words('en')
+    await fill(page, w, {})
+    assert.match(await page.innerText('#bill'), /Type the weight and the price first/)
+    const sent = []
+    page.on('request', (r) => sent.push(r.url()))
+    await fill(page, w, { 'bill.in.weight': 1200, 'bill.in.price': 1600, 'bill.commission': 1152, 'bill.loading': 300, 'bill.in.brought': 1210, 'bill.in.paid': 17000 })
+    const box = await page.innerText('#bill')
+    for (const says of ['1,200 kg at ₹16 per kilo comes to ₹19,200.', 'After these cuts you should get ₹17,748.', '₹1,312 was taken that is not yours to pay.', 'You were paid ₹748 less than the bill\'s own sum.', 'Weight cut: 10 kg', '6.0% of the sale.']) assert.ok(box.includes(says), says)
+    assert.deepEqual(await page.locator('.bill-lines a').allInnerTexts(), ['Section 31(2)', 'Section 39'])
+    const letter = await link(page)
+    for (const says of [`To the Secretary, market committee, `, '₹1,312 paid back to me', '- Commission: ₹1,152 (Maharashtra Agricultural Produce Marketing (Development and Regulation) Act, 1963, Section 31(2))', 'Cuts on the bill: ₹1,452. That leaves ₹17,748 for me.', 'I was paid ₹748 less', '- Loading and unloading: ₹300']) assert.ok(letter.includes(says), `${says} in ${letter}`)
+    // Only the letter prints, and the price slip is back afterwards.
+    await page.evaluate(() => (window.print = () => (window.printed = document.querySelectorAll('.bill-slip').length)))
+    await page.emulateMedia({ media: 'print' })
+    assert.equal(await page.locator('.slip:visible').count(), 1)
+    await page.evaluate(() => [...document.querySelectorAll('#bill button')].at(-1).click())
+    assert.equal(await page.evaluate(() => window.printed), 1)
+    assert.deepEqual(await page.locator('.slip:visible h1').allInnerTexts(), [letter.split('\n')[0]])
+    await page.evaluate(() => dispatchEvent(new Event('afterprint')))
+    await page.waitForFunction(() => !document.querySelector('.bill-slip'))
+    assert.equal(await page.locator('.slip:visible').count(), 1)
+    await page.emulateMedia({ media: 'screen' })
+    // A right bill is called right, and one that leaves nothing says so.
+    await fill(page, w, { 'bill.commission': '', 'bill.loading': '', 'bill.in.brought': '', 'bill.own': 200, 'bill.in.paid': 19000 })
+    assert.match(await page.innerText('#bill'), /The sum is right\./)
+    assert.equal(await page.locator('#bill a[href*="wa.me"]').count(), 0, 'nothing to complain about')
+    await fill(page, w, { 'bill.own': 19200, 'bill.in.paid': '' })
+    assert.match(await page.innerText('#bill'), /nothing is left for you/)
+    await fill(page, w, { 'bill.own': 19300 })
+    assert.match(await page.innerText('#bill'), /you would have to pay ₹100 yourself/)
+    assert.deepEqual(sent, [])
+    assert.doesNotMatch(await page.evaluate(() => JSON.stringify({ ...localStorage })), /1152|19300/)
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
+  test('every crop, state and kind of market follows the rules file', async () => {
+    const { context, page, errors } = await open('phone')
+    const w = words('en')
+    const seen = new Set()
+    for (const [crop, index] of Object.entries(CROPS))
+      for (const state of STATES)
+        for (const kind of ['wholesale', 'farmers']) {
+          const m = index.markets.find((x) => x.state === state && x.kind === kind)
+          if (!m) continue
+          seen.add(state)
+          await go(page, `#/market/${m.id}`, '#bill > button')
+          await page.waitForFunction((id) => location.hash.endsWith(id), m.id)
+          await fill(page, w, { 'bill.in.weight': 1000, 'bill.in.price': 2000, ...Object.fromEntries(NAMES.map((n) => [`bill.${n}`, 10])) })
+          const rules = law.states[state][kind] ?? {}
+          const rows = await page.locator('.bill-lines li').allInnerTexts()
+          assert.equal(rows.length, NAMES.length)
+          for (const [i, n] of NAMES.entries()) assert.ok(rows[i].includes(w[`bill.is.${n === 'own' ? 'own' : (rules[n]?.[0] ?? 'unknown')}`]), `${crop} ${state} ${kind} ${n}: ${rows[i]}`)
+          const back = 10 * Object.values(rules).filter(([s]) => ['buyer', 'free', 'no'].includes(s)).length
+          const text = await page.innerText('#bill')
+          assert.equal(text.includes('that is not yours to pay'), back > 0, `${crop} ${state} ${kind}`)
+          if (back) assert.ok(text.includes(`₹${back} was taken`), `${crop} ${state} ${kind}`)
+          assert.equal(/We found no market law/.test(text), state === 'KL')
+          assert.equal(/G\.O\. 58/.test(text), state === 'AP')
+          assert.ok((await sideways(page)) <= 0, `${crop} ${state} ${kind}`)
+        }
+    assert.deepEqual([...seen].sort(), [...STATES].sort())
+    assert.deepEqual(errors, [])
+    await context.close()
+  })
+
+  test('in every language', async () => {
+    const english = words('en')
+    const markets = ['MH', 'KA', 'TN', 'AP', 'TS', 'KL', 'MH'].map((s) => Object.values(CROPS).flatMap((c) => c.markets).find((x) => x.state === s))
+    for (const [i, lang] of LANGS.entries()) {
+      const { context, page, errors } = await open('phone', { lang })
+      const w = words(lang)
+      for (const m of new Set([markets[i], markets[0]])) {
+        await go(page, `#/market/${m.id}`, '#bill > button')
+        await fill(page, w, { 'bill.in.weight': 1000, 'bill.in.price': 2000, 'bill.in.brought': 1010, 'bill.in.paid': 15000, ...Object.fromEntries(NAMES.map((n) => [`bill.${n}`, 10])) })
+        const text = `${await page.innerText('#bill')} ${await link(page)}`
+        assert.doesNotMatch(text, /\{\w+\}|undefined|NaN/, lang)
+        if (lang !== 'en') assert.deepEqual(Object.entries(english).filter(([k, v]) => k.startsWith('bill.') && v.length > 8 && !v.includes('{') && text.includes(v)), [], `${lang}: still in English`)
+        assert.ok((await sideways(page)) <= 0, `${lang} ${m.id}`)
+      }
+      assert.deepEqual(errors, [])
+      await context.close()
+    }
   })
 })
 
@@ -332,7 +434,7 @@ describe('without a connection', () => {
       page.evaluate(async () => {
         const kept = (await (await caches.open('mandiscreen-v2')).keys()).map((r) => r.url)
         const code = [...document.querySelectorAll('script[src], link[rel=stylesheet]')].map((e) => e.src || e.href)
-        return [...code, '/assets/ta-', '/assets/MapPage-', '/assets/How-', '/data/series/'].filter((need) => !kept.some((u) => u.includes(need)))
+        return [...code, '/assets/ta-', '/assets/MapPage-', '/assets/How-', '/assets/Bill-', '/data/series/'].filter((need) => !kept.some((u) => u.includes(need)))
       })
     const until = Date.now() + 5000
     while ((await missing()).length && Date.now() < until) await page.waitForTimeout(50)
@@ -348,6 +450,8 @@ describe('without a connection', () => {
       })
       assert.fail(`no price chart offline: ${JSON.stringify(seen)}`)
     })
+    await page.locator('#bill > button').click()
+    await page.waitForSelector('#bill input')
     await page.evaluate(() => (location.hash = '#/how'))
     await page.waitForSelector('#covered td')
     await page.evaluate(() => (location.hash = '#/map'))

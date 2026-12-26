@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { BuyCard, PatternCard, PriceCard, SellCard } from './Cards'
 import { CaseBox } from './CaseBox'
 import { Actions, OtherReasons } from './Extra'
@@ -6,6 +6,7 @@ import { FollowButton, YourMarkets } from './Follow'
 import { CropSwitch } from './Crops'
 import { Finder, RoleSwitch } from './Finder'
 import { Gone } from './Gone'
+import { Icon } from './Icon'
 import { History, Legend } from './History'
 import { Slip } from './Slip'
 import { TakeHome } from './TakeHome'
@@ -15,6 +16,27 @@ import { inHand, NO_EXTRAS, roadKm } from './trip'
 import { markSeen } from './followed'
 import { useWords, type Key } from './i18n'
 import { useNames, useWhere } from './sentences'
+
+// Loaded when opened; src/main.tsx fetches it later for use without a connection. If the file is gone, only this box says so.
+const Bill = lazy(() => import('./Bill').then((m) => ({ default: m.Bill })).catch(() => ({ default: NoBill })))
+function NoBill() {
+  return <p role="status">{useWords().t('error.load')}</p>
+}
+
+/** A closed box with one button: most visitors come for the price, not for a bill. */
+function BillBox({ market }: { market: Market }) {
+  const { t } = useWords()
+  const [open, setOpen] = useState(false)
+  return (
+    <section className="panel" id="bill">
+      <h3>{t('bill.title')}</h3>
+      <p className="soft">{t('bill.sub')}</p>
+      {open
+        ? <Suspense fallback={<p className="wait" role="status" />}><Bill market={market} /></Suspense>
+        : <button className="button" onClick={() => setOpen(true)}><Icon name="ask" />{t('bill.open')}</button>}
+    </section>
+  )
+}
 
 /** Loads something for one market and forgets it when the market changes. */
 function useFor<T>(id: string, get: (id: string) => Promise<T>) {
@@ -122,6 +144,7 @@ export function Check({ index, id, role, setRole, crop, crops, setCrop }: { inde
         {role === 'sell' ? <SellCard market={m} stops={stops} home={home} trip={trip} /> : <BuyCard market={m} index={index} trip={trip} setTrip={pickTrip} />}
       </div>
       {role === 'sell' && <TakeHome key={m.kind} market={m} stops={stops} trip={trip} setTrip={pickTrip} origin={origin} setOrigin={setOrigin} />}
+      {role === 'sell' && <BillBox key={m.id} market={m} />}
 
       <section className="panel">
         <h3>{t('chart.title')}</h3>

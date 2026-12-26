@@ -24,7 +24,7 @@ serve:
 
 test:
   .\.venv\Scripts\python.exe -m pytest -q tests
-  node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/trip.test.mjs tests/words.test.mjs
+  node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/trip.test.mjs tests/bill.test.mjs tests/words.test.mjs
 
 browser-test:
   node --test tests/app.browser.mjs tests/server.browser.mjs

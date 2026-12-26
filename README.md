@@ -54,25 +54,44 @@ Type your load, the transport cost, loading, weighing, commission and other cost
 
 ![What will I take home: money in hand at each market in reach from Akole, and how many bags to share a truck with](docs/img/take.png)
 
-### 4. See why
+### 4. Check the bill
+
+Type in the bill the agent gave you: weight, price, each cut and the money paid. The page checks the sum and says for each cut who has to pay it by the state's market law, with a link to the rule. If money was taken that was not yours to pay, or the payment is short, a polite letter to the market is ready to print or send, in your language.
+
+![Check my bill at Akole: commission and market fee are the buyer's to pay, and the payment is ₹436 short](docs/img/bill.png)
+
+The rules come only from texts we could open and read, listed with their sections in [charges.json](web/src/charges.json). Where we found none, the page says **not known**:
+
+| State | What the official texts say about a seller's bill |
+|---|---|
+| Maharashtra | Commission and market fee are the buyer's. No cuts for quality, weight or sample. Loading and weighing: not known |
+| Karnataka | Commission, market fee and charges after the sale are the buyer's. No donations. Other cuts only if the rules list them |
+| Andhra Pradesh | Market fee is the buyer's. Any other cut only if the market's rules list it |
+| Telangana | In wholesale markets the fee is the buyer's. A district page says sellers pay commission and handling. Other cuts only if the rules list them |
+| Tamil Nadu | No fee and free scales at the farmers' markets. In wholesale markets the fee is the buyer's; the rest is not known |
+| Kerala | Not known. Only the sum is checked |
+
+This is not legal advice, and the rules are for sales inside a regulated market. Nothing you type is sent.
+
+### 5. See why
 
 Every AI verdict opens up: the price history, the numbers behind the answer, and what is usual for this market.
 
 ![Price history and the table "Why this answer"](docs/img/why.png)
 
-### 5. Look at the whole map
+### 6. Look at the whole map
 
 Every market of the crop, coloured by its price against its neighbours. Tap a column to sort the list.
 
 ![Map of six states with onion prices, and a list of markets sorted by how low they are](docs/img/map.png)
 
-### 6. Share a watch list
+### 7. Share a watch list
 
 One tap lists the markets to check today: boards that may be out of date, prices not updated, prices gone quiet. **Share this list** sends it on WhatsApp.
 
 ![Watch list of tomato markets whose board may be out of date](docs/img/watch.png)
 
-### 7. Follow markets
+### 8. Follow markets
 
 Tap **Follow this market**. Next time you open MandiScreen, **Your markets** says what changed since you last looked: a new price, a new warning, or a market that stopped reporting.
 
@@ -82,7 +101,7 @@ A market with a warning also shows what to check **before suspecting anyone**: i
 
 ![The box "Before suspecting anyone": the newest price is old and above nearby markets, so wait for a newer price](docs/img/case.png)
 
-### 8. Use your own language
+### 9. Use your own language
 
 English, Tamil, Hindi, Marathi, Telugu, Kannada and Malayalam, on every page.
 
@@ -250,7 +269,7 @@ python pipeline/train_multicrop.py       # retrain and test the tomato, potato a
 
 ```bash
 python -m pytest -q tests
-node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/trip.test.mjs tests/words.test.mjs
+node --test tests/names.test.mjs tests/today.test.mjs tests/age.test.mjs tests/trip.test.mjs tests/bill.test.mjs tests/words.test.mjs
 node --test tests/server.browser.mjs     # the same app on its server: PDF, votes, security headers
 node --test tests/app.browser.mjs        # after "npm run build" in web/: every crop, state and language in a real browser, and offline
 python deploy/hf_static.py --pack-only web/dist && node tests/lighthouse.mjs   # Google Lighthouse, on the files as the free host sends them

@@ -1,0 +1,144 @@
+{
+  "about": "Who pays which market charge when a farmer sells vegetables in a regulated market. Only what an official text says; everything else is unknown. Status words are explained in billsum.ts.",
+  "checked": "2026-12-26",
+  "states": {
+    "MH": {
+      "source": "MH-ACT",
+      "changedTo": 2018,
+      "disputes": "MH-10",
+      "desk": { "phone": "020-24528100", "source": "MSAMB" },
+      "wholesale": {
+        "commission": ["buyer", "MH-31-2"],
+        "fee": ["buyer", "MH-31-1"],
+        "loading": ["unknown"],
+        "weighing": ["unknown"],
+        "cut": ["no", "MH-39"],
+        "donation": ["unknown"],
+        "other": ["unknown"]
+      }
+    },
+    "KA": {
+      "source": "KA-ACT",
+      "changedTo": 2014,
+      "disputes": "KA-84",
+      "payNow": "KA-75",
+      "wholesale": {
+        "commission": ["buyer", "KA-78"],
+        "fee": ["buyer", "KA-65"],
+        "loading": ["after", "KA-79A"],
+        "weighing": ["after", "KA-79A"],
+        "cut": ["listed", "KA-80"],
+        "donation": ["no", "KA-79-3"],
+        "other": ["listed", "KA-80"]
+      }
+    },
+    "TN": {
+      "source": "TN-ACT",
+      "desk": { "phone": "044-22253884", "source": "TN-DEPT" },
+      "wholesale": {
+        "commission": ["unknown"],
+        "fee": ["buyer", "TN-24"],
+        "loading": ["unknown"],
+        "weighing": ["unknown"],
+        "cut": ["unknown"],
+        "donation": ["unknown"],
+        "other": ["unknown"]
+      },
+      "farmers": {
+        "commission": ["free", "TN-BOOK"],
+        "fee": ["free", "TN-BOOK"],
+        "loading": ["unknown"],
+        "weighing": ["free", "TN-TNAU"],
+        "cut": ["unknown"],
+        "donation": ["unknown"],
+        "other": ["unknown"]
+      }
+    },
+    "AP": {
+      "source": "AP-ACT",
+      "changedTo": 2022,
+      "disputes": "AP-17A",
+      "wholesale": {
+        "commission": ["listed", "AP-17"],
+        "fee": ["buyer", "AP-12"],
+        "loading": ["listed", "AP-17"],
+        "weighing": ["listed", "AP-17"],
+        "cut": ["listed", "AP-17"],
+        "donation": ["listed", "AP-17"],
+        "other": ["listed", "AP-17"]
+      },
+      "farmers": {
+        "commission": ["listed", "AP-17"],
+        "fee": ["free", "AP-WG"],
+        "loading": ["listed", "AP-17"],
+        "weighing": ["listed", "AP-17"],
+        "cut": ["listed", "AP-17"],
+        "donation": ["listed", "AP-17"],
+        "other": ["listed", "AP-17"]
+      }
+    },
+    "TS": {
+      "source": "TS-ACT",
+      "disputes": "TS-17A",
+      "wholesale": {
+        "commission": ["seller", "TS-WNP"],
+        "fee": ["buyer", "TS-12"],
+        "loading": ["seller", "TS-WNP"],
+        "weighing": ["seller", "TS-WNP"],
+        "cut": ["listed", "TS-17"],
+        "donation": ["listed", "TS-17"],
+        "other": ["listed", "TS-17"]
+      },
+      "farmers": {
+        "commission": ["listed", "TS-17"],
+        "fee": ["unknown"],
+        "loading": ["listed", "TS-17"],
+        "weighing": ["listed", "TS-17"],
+        "cut": ["listed", "TS-17"],
+        "donation": ["listed", "TS-17"],
+        "other": ["listed", "TS-17"]
+      }
+    },
+    "KL": {
+      "desk": { "phone": "0471-2304481", "source": "KL-DEPT" }
+    }
+  },
+  "sources": {
+    "MH-ACT": { "title": "Maharashtra Agricultural Produce Marketing (Development and Regulation) Act, 1963", "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/202502111800601393.pdf" },
+    "MH-31-1": { "in": "MH-ACT", "section": "31(1)", "says": "fees are collected from every purchaser of agricultural produce" },
+    "MH-31-2": { "in": "MH-ACT", "section": "31(2)", "says": "commission (adat) is charged by the commission agents from the buyer (Act 7 of 2017)" },
+    "MH-39": { "in": "MH-ACT", "section": "39", "says": "no trade allowance: any deduction for quality, weight, grade, container, sample or admixture" },
+    "MH-10": { "in": "MH-ACT", "section": "10", "says": "the market committee's Dispute Sub-Committee settles disputes on quality, weight or payment" },
+    "MSAMB": { "title": "Maharashtra State Agricultural Marketing Board, Pune", "url": "https://www.msamb.com/ContactUs/ContactUs" },
+    "KA-ACT": { "title": "Karnataka Agricultural Produce Marketing (Regulation) Act, 1966", "url": "https://www.latestlaws.com/wp-content/uploads/2015/10/Karnataka-Agricultural-Produce-Marketing-Regulation-Act-1966.pdf" },
+    "KA-65": { "in": "KA-ACT", "section": "65(2)", "says": "market fees are collected from every buyer" },
+    "KA-75": { "in": "KA-ACT", "section": "75", "says": "the buyer pays the seller in cash immediately after the sale, unless credit was agreed in writing" },
+    "KA-78": { "in": "KA-ACT", "section": "78(1)", "says": "commission only from the buyer, at most 5% for fruits, vegetables and flowers" },
+    "KA-79-3": { "in": "KA-ACT", "section": "79(3)", "says": "no contribution for religious, educational or charitable purposes from a seller" },
+    "KA-79A": { "in": "KA-ACT", "section": "79A", "says": "market charges payable after the sale are recovered from the buyer" },
+    "KA-80": { "in": "KA-ACT", "section": "80", "says": "no deduction in weight or payment other than those in the Act, the rules or the bye-laws" },
+    "KA-84": { "in": "KA-ACT", "section": "84", "says": "the market committee's Disputes Committee settles disputes on quality, weight or payment" },
+    "TN-ACT": { "title": "Tamil Nadu Agricultural Produce Marketing (Regulation) Act, 1987", "url": "https://indiankanoon.org/doc/34276038/" },
+    "TN-24": { "in": "TN-ACT", "section": "24(2)", "says": "the fee is paid by the purchaser; by the seller only if the purchaser cannot be identified" },
+    "TN-BOOK": { "title": "Handbook of the Department of Agricultural Marketing and Agri Business, Tamil Nadu", "url": "https://agrimark.tn.gov.in/includes/downloads/handbook-Agrimark.pdf", "page": 7, "says": "no fee is collected from farmers at the Uzhavar Sandhai" },
+    "TN-TNAU": { "title": "Tamil Nadu Agricultural University: Farmers' markets", "url": "https://agritech.tnau.ac.in/agricultural_marketing/agrimark_Farmers%20market.html", "says": "weighing scales are given to the farmers without any fee" },
+    "TN-DEPT": { "title": "Department of Agricultural Marketing and Agri Business, Chennai", "url": "https://www.agrimark.tn.gov.in/" },
+    "AP-ACT": { "title": "Andhra Pradesh (Agricultural Produce and Livestock) Markets Act, 1966", "url": "https://prsindia.org/files/bills_acts/acts_states/andhra-pradesh/1966/1966AP16.pdf" },
+    "AP-12": { "in": "AP-ACT", "section": "12(2)", "says": "the fees are paid by the purchaser; by the seller only if the purchaser cannot be identified" },
+    "AP-17": { "in": "AP-ACT", "section": "17", "says": "no trade allowance other than those in the rules or bye-laws; almost every deduction counts as one" },
+    "AP-17A": { "in": "AP-ACT", "section": "17-A", "says": "the market committee recovers what a trader or agent collected without authority and refunds the grower" },
+    "AP-WG": { "title": "Marketing Department, West Godavari district", "url": "https://westgodavari.ap.gov.in/marketing/", "says": "no service charges or market fees for selling vegetables in Rythu Bazars" },
+    "TS-ACT": { "title": "Telangana (Agricultural Produce and Livestock) Markets Act, 1966", "url": "https://lawgist.in/states/telangana/telangana-agricultural-produce-and-livestock-markets-act-1966/17" },
+    "TS-12": { "in": "TS-ACT", "section": "12(2)", "url": "https://lawgist.in/states/telangana/telangana-agricultural-produce-and-livestock-markets-act-1966/12", "says": "the fees are paid by the purchaser; by the seller only if the purchaser cannot be identified" },
+    "TS-17": { "in": "TS-ACT", "section": "17", "says": "no trade allowance other than those in the rules or bye-laws; almost every deduction counts as one" },
+    "TS-17A": { "in": "TS-ACT", "section": "17-A", "url": "https://lawgist.in/states/telangana/telangana-agricultural-produce-and-livestock-markets-act-1966/17-A", "says": "the market committee recovers what a trader or agent collected without authority and refunds the grower" },
+    "TS-WNP": { "title": "Marketing Department, Wanaparthy district", "url": "https://wanaparthy.telangana.gov.in/marketing/", "says": "handling and commission charges are borne by the sellers; no rate is given" },
+    "KL-DEPT": { "title": "Department of Agriculture Development and Farmers' Welfare, Kerala", "url": "https://keralaagriculture.gov.in/en/" }
+  },
+  "leftOpen": [
+    { "state": "TS", "what": "Farmers' markets: section 12(2) puts the fee on the seller when the buyer cannot be identified, which may fit selling straight to shoppers. So the fee there stays unknown." },
+    { "state": "AP", "what": "G.O. 58 of 2 July 2019 (apagrisnet.gov.in/GO/2019/2-7-2019.PDF) is quoted by search engines as saying that sellers of fruits and vegetables pay no commission. The site did not answer, so the app only says the order is reported." },
+    { "state": "KL", "what": "Government answers of 2008 and 2016 are quoted by search engines as saying that Kerala has no market (APMC) Act. The pages refused to open, so every charge stays unknown." },
+    { "state": "KA", "what": "The copy of the Act includes changes up to 2014. The amendment bill of 2025 leaves sections 78 to 80 as they are; the acts in between were not opened." }
+  ]
+}

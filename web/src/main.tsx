@@ -22,9 +22,9 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
       // Hand over every file the page has loaded so far, and each later one as it arrives, so losing signal seconds after
       // the first visit still leaves a complete copy.
       new PerformanceObserver((list) => ready.active?.postMessage(list.getEntries().map((r) => r.name))).observe({ type: 'resource', buffered: true })
-      // The other two pages, so they open without a connection too. A little later: the chart on this page comes first.
+      // The other two pages and the bill check, so they open without a connection too. A little later: the chart on this page comes first.
       await new Promise((ok) => setTimeout(ok, 1500))
-      await Promise.all([import('./MapPage'), import('./How')])
+      await Promise.all([import('./MapPage'), import('./How'), import('./Bill')])
     } catch {
       // No offline copy, but the app works.
     }
