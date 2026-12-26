@@ -6,6 +6,7 @@ import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
+import { gzipSync } from 'node:zlib'
 
 const { chromium } = createRequire(resolve(import.meta.dirname, '../web/package.json'))('playwright-core')
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
@@ -17,6 +18,7 @@ export const serve = (dist) =>
       const path = new URL(req.url, 'http://x').pathname
       if (path === '/api/health') return res.writeHead(200, { 'content-type': 'application/json' }).end('{"livePrices":false,"votes":false}')
       if (path === '/data/today.json') return res.writeHead(200, { 'content-type': 'application/json' }).end('{"markets":{}}')
+      if (path === '/data/today.jsonz') return res.writeHead(200).end(gzipSync('{"markets":{}}'))
       try {
         const file = join(dist, path === '/' ? 'index.html' : path)
         const body = await readFile(file)
